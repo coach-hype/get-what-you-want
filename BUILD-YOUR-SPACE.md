@@ -57,7 +57,7 @@ space-src/theme.css verbatim: calm cream background, one pink accent, large read
 
 ## 7. Configuration
 
-config.json (from config.example.json): person name, host persona, timezone, schedule times (six daytime interrupts, night-before, evening-after), skill/answers paths, Space slug. Known limit, stated plainly: flow_runner.py and questions.json hardcode ET times today and do not read config; keep config aligned with them or accept the scheduler warning. Do not silently claim parameterization the runner doesn't have.
+config.json (from config.example.json): person name, host persona, timezone, schedule times (six daytime interrupts, night-before, evening-after), skill/answers paths, Space slug. flow_runner.py, registry.py, and the scripts read config.json when present (else config.example.json): timezone, timezone_label, schedule times, and paths drive the runner and generated schedule. Question content and slots live in registry.json with schedule content removed; counts derive from the registry. Legacy answer files remain readable through dual-read timestamp parsing.
 
 ## 8. Embedded files in the tech tab
 

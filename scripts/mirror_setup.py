@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Regenerate setup.html from the three SSOT files, verified byte-exact.
+"""Regenerate setup.html from the canonical SSOT files, verified byte-exact.
 
 What this is: the mirror step for the shareable Get What You Want setup page.
-Why it exists: setup.html embeds copies of SKILL.md, questions.json, and
-flow_runner.py so one saved file carries the whole empty system offline.
+Why it exists: setup.html embeds copies of SKILL.md, the canonical registry
+(registry.json), config.example.json, registry.py, and flow_runner.py so one
+saved file carries the whole empty system offline.
 Embedded copies go stale the moment an SSOT file changes, and a stale
 share teaches the wrong flow. This script regenerates the page from the
 SSOT files, embeds a hash manifest (bundle version + SHA-256 per file),
@@ -12,15 +13,16 @@ verifies each one is byte-exact against its SSOT file before reporting ok.
 How to use:
   mirror_setup.py [--bundle-dir DIR] [--out PATH] [--config PATH]
                   [--check-only]
-  --bundle-dir folder holding SKILL.md/questions.json/flow_runner.py
+  --bundle-dir folder holding the SSOT files
                (default: the parent of this script's folder)
   --out        setup.html to write (default: <bundle-dir>/setup.html)
   --config     config.json/config.example.json for display values
                (default: config.json if present, else config.example.json)
   --check-only verify the existing --out file against the SSOT files and
                its manifest; write nothing
-Next step: run after any change to SKILL.md, questions.json, or
-flow_runner.py, and before sharing setup.html anywhere.
+Next step: run after any change to SKILL.md, registry.json,
+config.example.json, registry.py, or flow_runner.py, and before sharing
+setup.html anywhere.
 Attribution: adapted from Dan Koe, "How to fix your entire life in 1 day",
 via Ariana Pineda; carried in the generated page and in SKILL.md.
 Portable: Python 3 stdlib only, no external assets in the output.
@@ -33,7 +35,18 @@ import re
 import sys
 from pathlib import Path
 
-SSOT_FILES = ["SKILL.md", "questions.json", "flow_runner.py"]
+BUNDLE_DIR_DEFAULT = Path(__file__).resolve().parent.parent
+if str(BUNDLE_DIR_DEFAULT) not in sys.path:
+    sys.path.insert(0, str(BUNDLE_DIR_DEFAULT))
+import registry as registry_mod  # noqa: E402
+
+SSOT_FILES = [
+    "SKILL.md",
+    "registry.json",
+    "config.example.json",
+    "registry.py",
+    "flow_runner.py",
+]
 BUNDLE_VERSION = "2.4.0"
 PRE_RE = re.compile(
     r'<pre data-file="(?P<name>[^"]+)" data-sha256="(?P<sha>[0-9a-f]{64})">'
@@ -95,22 +108,27 @@ def manifest_for(files, questions):
 
 def render(bundle_dir, files, config):
     try:
-        questions = json.loads(files["questions.json"].decode("utf-8"))
+        questions = json.loads(files["registry.json"].decode("utf-8"))
     except (UnicodeDecodeError, json.JSONDecodeError) as e:
-        refuse(f"questions.json is not valid UTF-8 JSON (error: {e}). Why: the "
+        refuse(f"registry.json is not valid UTF-8 JSON (error: {e}). Why: the "
                f"question listing and version come from it. Fix: restore a "
-               f"valid questions.json and re-run.")
+               f"valid registry.json and re-run.")
+    try:
+        tz = registry_mod.timezone_name(config)
+        schedule = registry_mod.schedule_config(config, questions)
+    except registry_mod.RegistryError as e:
+        refuse(str(e))
     manifest = manifest_for(files, questions)
     person = config.get("person", {})
     name = person.get("name", "you")
     host = person.get("host")
-    tz = config.get("timezone", "America/New_York")
     slug = config.get("space", {}).get("slug")
+    counts = registry_mod.derive_counts(questions)
 
     esc = lambda s: html.escape(str(s), quote=True)
     phase_html = []
     total = 0
-    for phase in questions.get("phases", []):
+    for phase in registry_mod.phases_with_schedule(questions, schedule):
         items = []
         for q in phase.get("questions", []):
             total += 1
@@ -145,17 +163,18 @@ def render(bundle_dir, files, config):
             f"{html.escape(text, quote=True)}</pre>")
 
     host_text = f" Host: {esc(host)}." if host else ""
+    ssot_code_html = ", ".join(f"<code>{esc(n)}</code>" for n in SSOT_FILES)
     slug_text = (f" Space mirror <code>{esc(slug)}</code> is optional and may "
                  f"lag; it never blocks logging." if slug else "")
     page = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Get What You Want flow — self-contained setup</title>
 <style>body{{font-family:Georgia,serif;max-width:760px;margin:2rem auto;padding:0 1rem;line-height:1.55;color:#1c1917;background:#faf7f2}}h1{{font-style:italic}}code,pre{{font-family:ui-monospace,monospace;font-size:.85em}}pre{{background:#1c1917;color:#faf7f2;padding:1rem;overflow:auto;border-radius:8px;white-space:pre-wrap;word-break:break-word}}li{{margin:.6rem 0}}.sched{{color:#78716c}}button{{padding:.6rem 1rem;border-radius:999px;border:1px solid #1c1917;background:#fff;cursor:pointer}}table{{border-collapse:collapse;font-size:.8em}}td{{border-top:1px solid #d6d3d1;padding:.35rem .5rem;vertical-align:top;word-break:break-all}}</style></head><body>
 <h1>what you want.</h1>
-<p><strong>What this is:</strong> a self-contained setup page for the Get What You Want daily flow — morning excavation, daytime interrupts, night-before plan, evening synthesis ({total} exact questions). No external assets; save this one file and it works offline, with any LLM. Bundle version {BUNDLE_VERSION}; questions version {esc(questions.get('version'))}. Configured for {esc(name)} in {esc(tz)}.{host_text}</p>
+<p><strong>What this is:</strong> a self-contained setup page for the Get What You Want daily flow — morning excavation, daytime interrupts, night-before plan, evening synthesis ({total} exact questions, {counts['slots']} slots across {counts['slot_questions']} questions). No external assets; save this one file and it works offline, with any LLM. Bundle version {BUNDLE_VERSION}; questions version {esc(questions.get('version'))}; registry version {esc(questions.get('registry_version'))}. Configured for {esc(name)} in {esc(tz)}.{host_text}</p>
 <p><strong>Why it exists:</strong> LLM turns are stateless and context dilutes, so agents improvise questions. This system holds state in files: one questions single-source-of-truth, an append-only answers file, and a fail-closed runner.</p>
 <p><strong>Attribution:</strong> adapted from Dan Koe, “How to fix your entire life in 1 day” (<a href="https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1">letter</a> · <a href="https://x.com/thedankoe/status/2010751592346030461">X</a>), via Ariana Pineda’s <a href="https://www.instagram.com/share/BAgcXOvWs7">Instagram breakdown</a>. Wording below is an adaptation, not Dan Koe verbatim.</p>
 <p><strong>Logging (one leg):</strong> the answers file written by <code>flow_runner.py</code>, confirmed by its hash receipt, is the sole source of truth.{slug_text} No Dropbox state patch is part of logging.</p>
-<p><strong>How to use it:</strong> 1) Save the three blocks at the bottom as <code>SKILL.md</code>, <code>questions.json</code>, <code>flow_runner.py</code> in one folder (keep the bundle's <code>scripts/</code>, <code>config.example.json</code>, and <code>INSTALL.md</code> too when sharing the full skill; this page embeds only the three SSOT files). 2) Point your agent at <code>SKILL.md</code>. 3) Each session it runs <code>flow_runner.py --date YYYY-MM-DD --next</code>, asks only that exact question, and logs your verbatim answer (multi-part questions: <code>--partial</code> per required slot until all slots fill, then <code>--log</code>; missed question: <code>--nudge</code> once, <code>--skip</code>, backfill with <code>--late</code>). <strong>Next step:</strong> run <code>python3 flow_runner.py --date $(TZ={esc(tz)} date +%F) --next</code> and answer the exact question it prints.</p>
+<p><strong>How to use it:</strong> 1) Save the {len(SSOT_FILES)} blocks at the bottom as {ssot_code_html} in one folder (keep the bundle's <code>scripts/</code> and <code>INSTALL.md</code> too when sharing the full skill; this page embeds the canonical SSOT files). 2) Point your agent at <code>SKILL.md</code>. 3) Each session it runs <code>flow_runner.py --date YYYY-MM-DD --next</code>, asks only that exact question, and logs your verbatim answer (multi-part questions: <code>--partial</code> per required slot until all slots fill, then <code>--log</code>; missed question: <code>--nudge</code> once, <code>--skip</code>, backfill with <code>--late</code>). <strong>Next step:</strong> run <code>python3 flow_runner.py --date $(TZ={esc(tz)} date +%F) --next</code> and answer the exact question it prints.</p>
 <p><button onclick="const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([document.documentElement.outerHTML],{{type:'text/html'}}));a.download='get-what-you-want-setup.html';a.click()">Download this setup page</button></p>
 <h2>Hash manifest</h2>
 <p class='sched'>bundle version {BUNDLE_VERSION} · questions version {esc(questions.get('version'))} · verify an extracted copy with <code>sha256sum</code> against this table, or run <code>scripts/mirror_setup.py --check-only</code>.</p>
@@ -215,7 +234,7 @@ def verify(page_text, files):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--bundle-dir", help="folder holding the three SSOT files "
+    ap.add_argument("--bundle-dir", help="folder holding the SSOT files "
                     "(default: parent of this script's folder)")
     ap.add_argument("--out", help="setup.html path (default: <bundle-dir>/setup.html)")
     ap.add_argument("--config", help="config path for display values")

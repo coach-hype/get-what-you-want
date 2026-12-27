@@ -37,14 +37,14 @@ This system removes that burden. You talk — especially if you are hyperverbal 
 
 ```bash
 GET_WHAT_YOU_WANT_ANSWERS_DIR="$HOME/workspace/daily-questions" \
-  python3 flow_runner.py --date "$(TZ=America/New_York date +%F)" --status
+  python3 flow_runner.py --date "$(TZ=<your-configured-timezone> date +%F)" --status
 ```
 
 For a quick smoke test that writes nothing to real answers, use a fresh temporary directory:
 
 ```bash
 GET_WHAT_YOU_WANT_ANSWERS_DIR="$(mktemp -d)" \
-  python3 flow_runner.py --date "$(TZ=America/New_York date +%F)" --next
+  python3 flow_runner.py --date "$(TZ=<your-configured-timezone> date +%F)" --next
 ```
 
 ## Privacy
@@ -56,10 +56,11 @@ Answers are private and local. The shareable artifact is the empty system — th
 - `README.md` — this front page.
 - `INSTALL.md` — step-by-step install and smoke test.
 - `SKILL.md` — the canonical skill an agent reads.
-- `questions.json` — the single source of truth for question wording, order, slots, and timing.
-- `flow_runner.py` — the fail-closed Python runner that holds position and logs answers verbatim.
+- `registry.json` — the canonical registry for question wording, order, keys, slots, and approved totals (`questions.json` is a compatibility symlink).
+- `config.example.json` — canonical configuration for timezone, schedule, paths, and host; copy to local `config.json` to override.
+- `registry.py` — canonical loader that validates registry/config, derives counts, and builds schedule labels.
+- `flow_runner.py` — the fail-closed Python runner that holds position and logs timezone-aware answers verbatim, with dual-read support for legacy answer files.
 - `setup.html` — self-contained shareable setup page with byte-exact embedded copies of the core files.
-- `config.example.json` — example configuration to copy to `config.json`.
 - `scripts/` — setup mirror, scheduler spec generator, worker isolation check, and baseline acceptance check.
 - `docs/worker-isolation.md` — the worker isolation rule and how to verify it.
 - `baseline/` — synthetic dialogue fixtures, event fields, and reproducible turn/dead-air baseline metrics (COA-1405).
@@ -71,4 +72,4 @@ Answers are private and local. The shareable artifact is the empty system — th
 
 This repository was seeded and published in **Phase R** (ticket **COA-1404**) under epic **COA-1403**.
 
-Epic COA-1403 covers the Get What You Want system. Phase R (COA-1404) covers seeding this repository from the bundle, adding worker isolation, and publishing this README front page. COA-1405 adds the synthetic dialogue baseline fixtures, event fields, and turn/dead-air metric definitions under `baseline/`.
+Epic COA-1403 covers the Get What You Want system. Phase R (COA-1404) covers seeding this repository from the bundle, adding worker isolation, and publishing this README front page. COA-1405 adds the synthetic dialogue baseline fixtures, event fields, and turn/dead-air metric definitions under `baseline/`. COA-1406 adds the canonical registry and configuration promotion: schedule content moves out of question content into config, timestamps and timezone handling are config-driven with dual-read compatibility for old answer files, and counts derive from the registry.

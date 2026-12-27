@@ -9,8 +9,10 @@ Why it exists: the dialogue remediation build needs a reproducible "before"
 measurement. These metrics describe the current flow (answers-file format and
 questions.json schedule) and must not change when dialogue behavior changes.
 
-Safety: this tool reads only questions.json (the wording/order SSOT) and the
-fixture paths explicitly passed on the command line. It never reads the live
+Safety: this tool reads only registry.json (the wording/order SSOT) and the
+frozen baseline schedule snapshot (historical fixture labels, independent of
+personal runtime config) plus the fixture paths explicitly passed on the
+command line. It never reads the live
 answers directory, never consults GET_WHAT_YOU_WANT_ANSWERS_DIR, and never
 imports flow_runner.py. All committed fixtures are synthetic.
 
@@ -32,7 +34,12 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 REPO_ROOT = HERE.parent
-QUESTIONS_PATH = REPO_ROOT / "questions.json"
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+import registry as registry_mod  # noqa: E402
+
+REGISTRY_PATH = REPO_ROOT / "registry.json"
+BASELINE_SCHEDULE_PATH = HERE / "schedule-baseline.json"
 DEFAULT_FIXTURES = HERE / "fixtures"
 DEFAULT_EXPECTED = HERE / "expected" / "baseline-metrics.json"
 
@@ -58,18 +65,26 @@ EVENT_FIELDS = [
 
 DATE_HEADER_RE = re.compile(r"^# Answers (\d{4}-\d{2}-\d{2})\s*$")
 LOG_HEADER_RE = re.compile(r"^### (\S+) (\S+) — (.+)$")
-LOG_REST_RE = re.compile(r"^scheduled (.*), actual (\S+) ET(?:\s+\(late\))?$")
+LOG_REST_RE = re.compile(r"^scheduled (.*), actual (.+?)(?:\s+\(late\))?$")
 PARTIAL_HEADER_RE = re.compile(
-    r"^#### partial (\S+) (\S+) slot=(\S+) — actual (\S+) ET(?:\s+\(late\))?$"
+    r"^#### partial (\S+) (\S+) slot=(\S+) — actual (.+?)(?:\s+\(late\))?$"
 )
-NUDGE_HEADER_RE = re.compile(r"^#### nudge (\S+) — (\S+) ET$")
+NUDGE_HEADER_RE = re.compile(r"^#### nudge (\S+) — (.+?)(?:\s+\(late\))?$")
 CLOCK_RE = re.compile(r"(?<!\d)([01]\d|2[0-3]):([0-5]\d)(?!\d)")
 TIME_RE = re.compile(r"^([01]\d|2[0-3]):[0-5]\d$")
+LEGACY_ZONE_TOKEN_RE = re.compile(r"^[A-Za-z]{2,6}\.?$")
 
 
 def load_question_index():
-    """Build canonical question/phase lookup from questions.json only."""
-    data = json.loads(QUESTIONS_PATH.read_text(encoding="utf-8"))
+    """Build question/phase lookup from registry + frozen baseline schedule.
+
+    The baseline is a historical measurement; it intentionally does not read
+    live config so personal timezone or check-in-time changes cannot alter
+    committed fixture metrics.
+    """
+    registry = registry_mod.load_registry(REPO_ROOT)
+    schedule = json.loads(BASELINE_SCHEDULE_PATH.read_text(encoding="utf-8"))
+    data = {"phases": registry_mod.phases_with_schedule(registry, schedule)}
     by_key = {}
     for phase in data["phases"]:
         for q in phase["questions"]:
@@ -87,6 +102,29 @@ def load_question_index():
 
 
 QUESTION_BY_KEY, LEGACY_IDS = load_question_index()
+
+
+def parse_actual_clock(text, label, source, lineno):
+    """Extract HH:MM from a legacy HH:MM header or a new ISO timestamp header."""
+    value = (text or "").strip()
+    if value.endswith("(late)"):
+        value = value[:-6].strip()
+    parts = value.split()
+    if not parts:
+        raise ValueError(f"{source}:{lineno}: missing {label}")
+    if TIME_RE.match(parts[0]) and len(parts) in (1, 2):
+        if len(parts) == 2 and not LEGACY_ZONE_TOKEN_RE.match(parts[1]):
+            raise ValueError(
+                f"{source}:{lineno}: malformed {label} zone marker {parts[1]!r}"
+            )
+        return validate_time(parts[0], label, source, lineno)
+    try:
+        parsed = datetime.fromisoformat(parts[0])
+    except ValueError:
+        raise ValueError(
+            f"{source}:{lineno}: {label} must be HH:MM or ISO-8601 timestamp, got {value!r}"
+        )
+    return validate_time(parsed.strftime("%H:%M"), label, source, lineno)
 
 
 def scheduled_clock(scheduled_text):
@@ -149,8 +187,13 @@ def extract_events(text, source_name):
                     f"{source_name}:{lineno}: malformed partial header {line!r}"
                 )
             qid, key, slot = match.group(1), match.group(2), match.group(3)
-            actual = validate_time(match.group(4), "actual ET", source_name, lineno)
             late = line.rstrip().endswith("(late)")
+            actual_text = line.split(" — actual ", 1)[1]
+            if late:
+                actual_text = actual_text[:-6].strip()
+            actual = parse_actual_clock(
+                actual_text, "actual time", source_name, lineno
+            )
             info = resolve_question(qid, key, source_name, lineno)
             events.append(
                 _event(
@@ -167,7 +210,9 @@ def extract_events(text, source_name):
                     f"{source_name}:{lineno}: malformed nudge header {line!r}"
                 )
             key = match.group(1)
-            actual = validate_time(match.group(2), "nudge ET", source_name, lineno)
+            actual = parse_actual_clock(
+                match.group(2), "nudge time", source_name, lineno
+            )
             info = QUESTION_BY_KEY.get(key)
             if not info:
                 raise ValueError(
@@ -203,10 +248,13 @@ def extract_events(text, source_name):
                 raise ValueError(
                     f"{source_name}:{lineno}: malformed answer header tail {rest!r}"
                 )
-            actual = validate_time(
-                rest_match.group(2), "actual ET", source_name, lineno
-            )
             late = rest.rstrip().endswith("(late)")
+            actual_text = rest_match.group(2)
+            if actual_text.endswith("(late)"):
+                actual_text = actual_text[:-6].strip()
+            actual = parse_actual_clock(
+                actual_text, "actual time", source_name, lineno
+            )
             events.append(
                 _event(
                     events, source_name, date, info, "log", None,

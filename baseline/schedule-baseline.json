@@ -1,0 +1,17 @@
+{
+  "_about": "Frozen historical schedule labels for baseline fixtures. These match the committed synthetic fixtures' legacy answer headers and must not change when personal runtime config changes timezone or check-in times.",
+  "phase_scheduled": {
+    "morning_excavation": "first thing ET",
+    "daytime": "timed ET, one at a time",
+    "night_before": "20:45 ET, plan_date = tomorrow ET",
+    "evening_synthesis": "after 21:00 ET"
+  },
+  "question_scheduled": {
+    "day_1100": "11:00 ET",
+    "day_1330": "13:30 ET",
+    "day_1515": "15:15 ET",
+    "day_1700": "17:00 ET",
+    "day_1930": "19:30 ET",
+    "day_2100": "21:00 ET"
+  }
+}

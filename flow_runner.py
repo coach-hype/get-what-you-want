@@ -5,10 +5,12 @@ What this is: the only way to ask/log Get What You Want questions.
 Why it exists: LLM turns are stateless, there is no session state machine
 in conversation, and context dilutes — so agents improvise questions and
 logging lags behind a mode switch (Dec 24, 2026 drift). This runner holds
-state outside the model: exact questions from questions.json (SSOT),
-position derived from the append-only answers file, sequential-only logging.
+state outside the model: exact questions and slots from the canonical
+registry (registry.json), schedule times and timezone from configuration
+(config.json when present, else config.example.json), position derived
+from the append-only answers file, sequential-only logging.
 Slot filling (v2.0.0, Dec 24, 2026): multi-part questions carry required
-slots in questions.json. A partial answer ("Lack of money." = 1 of 3
+slots in the registry. A partial answer ("Lack of money." = 1 of 3
 complaints) is appended verbatim with --partial and the question stays
 open across turns, calls, and compaction; --log refuses until every slot
 reaches its minimum, then logs the complete answer once with a hash receipt.
@@ -23,22 +25,28 @@ One-leg logging (v2.3.0): answers file via flow_runner.py is the sole source
 of truth; logging means file write plus hash receipt, nothing else required.
 Space mirror may lag and never blocks logging; Dropbox state_patch obligation
 removed; position derives from the file.
+Registry/config + timezone timestamps (v2.4.0): question content comes from
+registry.json, schedule and timezone come from configuration, and new answer
+headers carry timezone-aware ISO-8601 timestamps plus the configured IANA
+zone. Legacy answer files with HH:MM headers remain fully readable.
 How to use:
   flow_runner.py --date YYYY-MM-DD --next [--phase morning_excavation]
-  flow_runner.py --date YYYY-MM-DD --partial KEY --slot NAME [--actual-et HH:MM] --answer-file FILE [--late]
-  flow_runner.py --date YYYY-MM-DD --log KEY [--actual-et HH:MM] [--answer-file FILE] [--late]
+  flow_runner.py --date YYYY-MM-DD --partial KEY --slot NAME [--actual-at TIMESTAMP] --answer-file FILE [--late]
+  flow_runner.py --date YYYY-MM-DD --log KEY [--actual-at TIMESTAMP] [--answer-file FILE] [--late]
   flow_runner.py --date YYYY-MM-DD --skip KEY
   flow_runner.py --date YYYY-MM-DD --nudge
   flow_runner.py --date YYYY-MM-DD --status
   (--answer-file is required for non-slot questions; for slot questions it
   is optional — without it, --log assembles the verbatim partial fragments.
-   --actual-et defaults to now ET when omitted.)
+   --actual-at accepts HH:MM or an ISO-8601 timestamp and defaults to now in
+   the configured timezone; --actual-et HH:MM is kept as a compatibility
+   alias.)
 Next step: ask only the exact question --next prints; if it shows slots
 remaining, ask for exactly those parts; log verbatim; confirm.
 Attribution: adapted from Dan Koe, "How to fix your entire life in 1 day";
-see questions.json _about. Portable: Python 3 stdlib only, LLM-agnostic.
-Answers dir defaults to ~/workspace/daily-questions; override with
-GET_WHAT_YOU_WANT_ANSWERS_DIR when porting.
+see registry.json _about. Portable: Python 3 stdlib only, LLM-agnostic.
+Answers dir comes from GET_WHAT_YOU_WANT_ANSWERS_DIR when set, else
+config.paths.answers_dir.
 """
 import argparse, hashlib, json, os, re, sys
 from datetime import datetime
@@ -46,15 +54,29 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 HERE = Path(__file__).resolve().parent
-ANSWERS_DIR = Path(os.environ.get("GET_WHAT_YOU_WANT_ANSWERS_DIR",
-                                  Path.home() / "workspace/daily-questions"))
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
+import registry as registry_mod
+
 try:
-    DATA = json.loads((HERE / "questions.json").read_text())
-    PHASES = DATA["phases"]
-except Exception as e:
-    sys.exit(f"REFUSED: cannot load questions.json next to runner ({HERE}). "
-             f"Why: questions.json is the wording/order SSOT and the runner will not ask from memory. "
-             f"Error: {e}. Fix: restore questions.json in this folder.")
+    REGISTRY = registry_mod.load_registry(HERE)
+    CONFIG, CONFIG_PATH = registry_mod.load_config(HERE)
+    SCHEDULE = registry_mod.schedule_config(CONFIG, REGISTRY)
+except registry_mod.RegistryError as e:
+    sys.exit(f"REFUSED: {e}")
+PHASES = registry_mod.phases_with_schedule(REGISTRY, SCHEDULE)
+REGISTRY_COUNTS = registry_mod.derive_counts(REGISTRY)
+
+def _answers_dir():
+    env_dir = os.environ.get("GET_WHAT_YOU_WANT_ANSWERS_DIR")
+    configured = env_dir or (CONFIG.get("paths") or {}).get("answers_dir")
+    if not configured:
+        sys.exit("REFUSED: no answers directory configured. Why: answers files are "
+                 "the sole state source and must live in a real directory. Fix: set "
+                 "GET_WHAT_YOU_WANT_ANSWERS_DIR or paths.answers_dir in config.")
+    return Path(configured).expanduser()
+
+ANSWERS_DIR = _answers_dir()
 ALL = [(p["phase"], p["label"], q) for p in PHASES for q in p["questions"]]
 KEY_INDEX = {q["key"]: i for i, (_, _, q) in enumerate(ALL)}
 KEY_BY_KEY = {q["key"]: q for _, _, q in ALL}
@@ -62,12 +84,16 @@ KEY_BY_ID = {q["id"]: q for _, _, q in ALL}
 # Legacy morning headers used "### Q1 pain_tolerate"; accept both.
 LEGACY = {f"Q{i+1}": q["id"] for i, q in enumerate(PHASES[0]["questions"])}
 PARTIAL_RE = re.compile(
-    r"^#### partial (\S+) (\S+) slot=(\S+) — actual (\S+) ET.*?\n(.*?)(?=^#### partial |^### |\Z)",
+    r"^#### partial (\S+) (\S+) slot=(\S+) — actual (.+?)\n(.*?)(?=^#### partial |^#### nudge |^### |\Z)",
     re.M | re.S)
 LOGGED_RE = re.compile(r"^### (\S+) (\S+) — (.+)$", re.M)
 NUDGE_RE = re.compile(r"^#### nudge (\S+).*$", re.M)
+CLOCK_RE = re.compile(r"^([01]\d|2[0-3]):[0-5]\d$")
+LEGACY_ZONE_RE = re.compile(r"^[A-Za-z]{2,6}\.?$")
 
-ET = ZoneInfo("America/New_York")
+TZ_NAME = SCHEDULE["timezone"]
+TZ = ZoneInfo(TZ_NAME)
+TZ_LABEL = SCHEDULE["timezone_label"]
 
 def refuse(msg):
     if "Why:" not in msg:
@@ -76,14 +102,67 @@ def refuse(msg):
                f"Fix:{fix}" if fix else f"{msg} Why: the runner fails closed so answers stay verbatim and in order.")
     sys.exit(f"REFUSED: {msg}")
 
-def now_et():
-    return datetime.now(ET).strftime("%H:%M")
+def now_local():
+    return datetime.now(TZ).replace(microsecond=0)
+
+def format_actual(dt):
+    return f"{dt.isoformat(timespec='seconds')} {TZ_NAME}"
+
+def parse_actual_text(text):
+    """Parse legacy HH:MM headers and new ISO-8601 + IANA zone headers.
+
+    Returns {"clock": "HH:MM", "iso": str|None, "timezone": str|None,
+    "legacy": bool} or None.
+    """
+    if text is None:
+        return None
+    value = text.strip()
+    if value.endswith("(late)"):
+        value = value[:-6].strip()
+    parts = value.split()
+    if not parts:
+        return None
+    if CLOCK_RE.match(parts[0]) and len(parts) in (1, 2):
+        if len(parts) == 2 and not LEGACY_ZONE_RE.match(parts[1]):
+            return None
+        return {"clock": parts[0], "iso": None,
+                "timezone": parts[1] if len(parts) == 2 else None,
+                "legacy": True}
+    if len(parts) in (1, 2):
+        try:
+            dt = datetime.fromisoformat(parts[0])
+        except ValueError:
+            return None
+        return {"clock": dt.strftime("%H:%M"), "iso": parts[0],
+                "timezone": parts[1] if len(parts) == 2 else None,
+                "legacy": False}
+    return None
+
+def parse_logged_rest(rest):
+    value = rest.strip()
+    skipped = value.lower().startswith("skipped") or "skipped" in value.lower().split()
+    if skipped:
+        return {"scheduled": "", "actual": None, "late": False, "skipped": True}
+    late = value.endswith("(late)")
+    if late:
+        value = value[:-6].strip()
+    marker = ", actual "
+    idx = value.rfind(marker)
+    if idx != -1:
+        sched = value[:idx]
+        if sched.startswith("scheduled "):
+            sched = sched[len("scheduled "):]
+        actual = parse_actual_text(value[idx + len(marker):])
+    else:
+        sched = ""
+        actual = parse_actual_text(value[len("actual "):] if value.startswith("actual ") else value)
+    return {"scheduled": sched, "actual": actual, "late": late, "skipped": False}
 
 class Parser(argparse.ArgumentParser):
     def error(self, message):
         self.exit(1, f"REFUSED: invalid arguments ({message}). "
-                     f"Why: the runner needs a real --date (YYYY-MM-DD), valid --actual-et (HH:MM), "
-                     f"and exactly one mode flag. "
+                     f"Why: the runner needs a real --date (YYYY-MM-DD), valid "
+                     f"--actual-at/--actual-et time, and exactly one mode flag. "
                      f"Fix: correct the named argument and re-run; --help shows the shape.\n")
 
 def valid_date(s):
@@ -96,9 +175,31 @@ def valid_date(s):
     return s
 
 def valid_time(s):
-    if not re.fullmatch(r"([01]\d|2[0-3]):[0-5]\d", s):
-        raise argparse.ArgumentTypeError(f"actual-et must be HH:MM 24h (00:00-23:59), got {s}")
+    if not CLOCK_RE.match(s):
+        raise argparse.ArgumentTypeError(
+            f"actual time must be HH:MM 24h (00:00-23:59), got {s}")
     return s
+
+def valid_actual_arg(s):
+    if CLOCK_RE.match(s):
+        return s
+    try:
+        datetime.fromisoformat(s)
+    except ValueError:
+        raise argparse.ArgumentTypeError(
+            f"actual timestamp must be HH:MM or ISO-8601, got {s}")
+    return s
+
+def resolve_actual(actual_arg, date):
+    if actual_arg is None:
+        return now_local()
+    if CLOCK_RE.match(actual_arg):
+        return datetime.strptime(f"{date} {actual_arg}", "%Y-%m-%d %H:%M").replace(
+            tzinfo=TZ)
+    dt = datetime.fromisoformat(actual_arg)
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=TZ)
+    return dt.astimezone(TZ).replace(microsecond=0)
 
 def answers_path(date): return ANSWERS_DIR / f"answers-{date}.md"
 
@@ -117,14 +218,16 @@ def logged(date):
     out = {}
     for m in LOGGED_RE.finditer(read_answers(date)):
         qid = LEGACY.get(m.group(1), m.group(1))
-        rest = m.group(3)
-        skipped = rest.lower().startswith("skipped") or "skipped" in rest.lower().split()
-        am = re.search(r"actual (\S+) ET", rest)
-        actual = am.group(1) if am else ("skipped" if skipped else "")
-        sm = re.search(r"scheduled (.+?)(?:,|$)", rest)
-        sched = sm.group(1).strip() if sm else ""
-        out[m.group(2)] = {"id": qid, "scheduled": sched, "actual_et": actual,
-                           "skipped": skipped}
+        rest = parse_logged_rest(m.group(3))
+        actual = rest["actual"]
+        skipped = rest["skipped"]
+        entry = {"id": qid, "scheduled": rest["scheduled"],
+                 "actual_et": actual["clock"] if actual else ("skipped" if skipped else ""),
+                 "actual_at": actual["iso"] if actual else None,
+                 "actual_timezone": actual["timezone"] if actual else None,
+                 "late": rest["late"],
+                 "skipped": skipped}
+        out[m.group(2)] = entry
     return out
 
 def partials(date):
@@ -151,9 +254,14 @@ def validate_answers(date):
         if key in seen:
             warnings.append(f"duplicate header for {key} (position uses the later one)")
         seen[key] = True
+        parsed = parse_logged_rest(rest)
+        if not parsed["skipped"] and parsed["actual"] is None:
+            warnings.append(f"malformed actual time in header for {key}: {rest}")
     for m in PARTIAL_RE.finditer(text):
         qid, key, slot = m.group(1), m.group(2), m.group(3)
         q = KEY_BY_KEY.get(key)
+        if parse_actual_text(m.group(4)) is None:
+            warnings.append(f"malformed actual time in partial for {key}: {m.group(4)}")
         if not q:
             warnings.append(f"partial for unknown key: {key}")
             continue
@@ -200,7 +308,9 @@ def status(date):
             prog = slot_progress(date, q)
             if any(s["filled"] for s in prog["slots"]):
                 part[q["key"]] = prog
-    return {"date": date, "questions_version": DATA.get("version"),
+    return {"date": date, "timezone": TZ_NAME,
+            "questions_version": REGISTRY.get("version"),
+            "counts": REGISTRY_COUNTS,
             "phases": phases, "partials": part,
             "warnings": validate_answers(date),
             "next": next_question(date)}
@@ -278,7 +388,7 @@ def read_answer_file(path):
                f"Why: the answer file exists but this process cannot read it. "
                f"Fix: check permissions, then retry.")
 
-def log_partial(date, key, slot, actual_et, fragment, late=False):
+def log_partial(date, key, slot, actual_dt, fragment, late=False):
     ph, label, q, nxt = require_next(date, key, "fill", late=late)
     if not q.get("slots"):
         refuse(f"{q['id']} {key} has no slots; it is a single-part question. "
@@ -295,13 +405,16 @@ def log_partial(date, key, slot, actual_et, fragment, late=False):
         refuse(f"slot {slot} for {q['id']} {key} is already full "
                f"({filled} of max {spec['max']}). Fix: fill a remaining slot or --log.")
     late_tag = " (late)" if late else ""
-    p = append_block(date, f"\n#### partial {q['id']} {key} slot={slot} — actual {actual_et} ET{late_tag}\n"
+    actual_text = format_actual(actual_dt)
+    p = append_block(date, f"\n#### partial {q['id']} {key} slot={slot} — actual {actual_text}{late_tag}\n"
                            f"{fragment.strip()}\n")
     prog = slot_progress(date, q)
     print(json.dumps({
         "partial_logged": f"{q['id']} {key} slot={slot}" + (" (late)" if late else ""),
         "phase": ph, "date": date,
-        "actual_et": actual_et, "file": str(p),
+        "actual_et": actual_dt.strftime("%H:%M"),
+        "actual_at": actual_dt.isoformat(timespec="seconds"),
+        "timezone": TZ_NAME, "file": str(p),
         "file_sha256": hashlib.sha256(p.read_bytes()).hexdigest(),
         "fragment_sha256": hashlib.sha256(fragment.strip().encode()).hexdigest(),
         "slot_progress": prog,
@@ -318,7 +431,7 @@ def assemble_from_partials(date, q):
         parts.append(f"[{s['name']}]\n" + "\n".join(have.get(s["name"], [])))
     return "\n\n".join(parts)
 
-def log_answer(date, key, actual_et, answer, late=False):
+def log_answer(date, key, actual_dt, answer, late=False):
     ph, label, q, nxt = require_next(date, key, "log", late=late)
     if q.get("slots"):
         prog = slot_progress(date, q)
@@ -335,13 +448,17 @@ def log_answer(date, key, actual_et, answer, late=False):
         refuse("empty answer. Fix: log the verbatim answer, meandering included.")
     sched = nxt["scheduled"]
     late_tag = " (late)" if late else ""
-    block = f"### {q['id']} {key} — scheduled {sched}, actual {actual_et} ET{late_tag}\n{answer.strip()}\n"
+    actual_text = format_actual(actual_dt)
+    block = f"### {q['id']} {key} — scheduled {sched}, actual {actual_text}{late_tag}\n{answer.strip()}\n"
     p = append_block(date, block)
     after = next_question(date, ph)
     print(json.dumps({
         "logged": f"{q['id']} {key}" + (" (late)" if late else ""),
         "phase": ph, "date": date,
-        "scheduled": sched, "actual_et": actual_et, "file": str(p),
+        "scheduled": sched,
+        "actual_et": actual_dt.strftime("%H:%M"),
+        "actual_at": actual_dt.isoformat(timespec="seconds"),
+        "timezone": TZ_NAME, "file": str(p),
         "file_sha256": hashlib.sha256(p.read_bytes()).hexdigest(),
         "answer_sha256": hashlib.sha256(answer.strip().encode()).hexdigest(),
         "slots": slot_progress(date, q),
@@ -379,15 +496,20 @@ def nudge(date):
         print(json.dumps({"nudge": "already_sent", "date": date,
                           "next_id": nxt["next_id"], "next_key": key}))
         return
-    append_block(date, f"\n#### nudge {key} — {now_et()} ET\n")
+    sent_at = now_local()
+    append_block(date, f"\n#### nudge {key} — {format_actual(sent_at)}\n")
     print(json.dumps({"nudge": "sent", "date": date,
                       "next_id": nxt["next_id"], "next_key": key,
+                      "actual_et": sent_at.strftime("%H:%M"),
+                      "actual_at": sent_at.isoformat(timespec="seconds"),
+                      "timezone": TZ_NAME,
                       "next_question": nxt["next_question"],
                       "slot_progress": nxt.get("slot_progress")}, indent=2))
 
 if __name__ == "__main__":
     ap = Parser(description=__doc__)
-    ap.add_argument("--date", required=True, type=valid_date, help="YYYY-MM-DD ET")
+    ap.add_argument("--date", required=True, type=valid_date,
+                    help=f"YYYY-MM-DD in configured timezone ({TZ_NAME})")
     ap.add_argument("--phase", choices=[p["phase"] for p in PHASES])
     ap.add_argument("--next", action="store_true")
     ap.add_argument("--status", action="store_true")
@@ -397,8 +519,11 @@ if __name__ == "__main__":
     ap.add_argument("--nudge", action="store_true")
     ap.add_argument("--late", action="store_true",
                     help="allow out-of-order fill for a missed/skipped slot/question")
-    ap.add_argument("--slot", help="slot name for --partial (see questions.json)")
-    ap.add_argument("--actual-et", type=valid_time, help="HH:MM 24h (defaults to now ET)")
+    ap.add_argument("--slot", help="slot name for --partial (see registry.json)")
+    ap.add_argument("--actual-at", type=valid_actual_arg,
+                    help="HH:MM or ISO-8601 timestamp (defaults to now in configured timezone)")
+    ap.add_argument("--actual-et", type=valid_time,
+                    help="compatibility alias for --actual-at HH:MM in configured timezone")
     ap.add_argument("--answer-file", help="file containing the verbatim answer/fragment")
     a = ap.parse_args()
     modes = [x for x in (a.status, a.next, a.nudge, bool(a.skip), bool(a.partial), bool(a.log)) if x]
@@ -406,6 +531,9 @@ if __name__ == "__main__":
         refuse("pick exactly one of --status/--next/--nudge/--skip/--partial/--log. Fix: run one command.")
     if a.slot and not a.partial:
         refuse("--slot only applies to --partial. Fix: use --partial KEY --slot NAME --answer-file FILE.")
+    if a.actual_at and a.actual_et:
+        refuse("use one of --actual-at or --actual-et, not both. Fix: pass --actual-at TIMESTAMP.")
+    actual_arg = a.actual_at if a.actual_at else a.actual_et
     if a.status:
         print(json.dumps(status(a.date), indent=2))
     elif a.next:
@@ -417,10 +545,10 @@ if __name__ == "__main__":
     elif a.partial:
         if not (a.slot and a.answer_file):
             refuse("--partial needs --slot and --answer-file. Fix: pass both.")
-        log_partial(a.date, a.partial, a.slot, a.actual_et or now_et(),
+        log_partial(a.date, a.partial, a.slot, resolve_actual(actual_arg, a.date),
                     read_answer_file(a.answer_file), a.late)
     elif a.log:
-        log_answer(a.date, a.log, a.actual_et or now_et(),
+        log_answer(a.date, a.log, resolve_actual(actual_arg, a.date),
                    read_answer_file(a.answer_file) if a.answer_file else None, a.late)
     else:
         ap.print_help(); sys.exit(2)
