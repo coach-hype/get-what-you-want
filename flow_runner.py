@@ -29,6 +29,11 @@ Registry/config + timezone timestamps (v2.4.0): question content comes from
 registry.json, schedule and timezone come from configuration, and new answer
 headers carry timezone-aware ISO-8601 timestamps plus the configured IANA
 zone. Legacy answer files with HH:MM headers remain fully readable.
+Turn envelope + composer (dialogue remediation): every JSON output also carries
+dialogue_state and a turn_envelope with acknowledgement, progress, and one
+next_action (ask/log/phase_complete/complete). Emitted question wording is
+compared byte-for-byte against registry.json. Existing output fields remain
+unchanged during transition.
 How to use:
   flow_runner.py --date YYYY-MM-DD --next [--phase morning_excavation]
   flow_runner.py --date YYYY-MM-DD --partial KEY --slot NAME [--actual-at TIMESTAMP] --answer-file FILE [--late]
@@ -57,6 +62,7 @@ HERE = Path(__file__).resolve().parent
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 import registry as registry_mod
+import dialogue_state as dialogue_state_mod
 
 try:
     REGISTRY = registry_mod.load_registry(HERE)
@@ -294,6 +300,55 @@ def slot_progress(date, q):
             "remaining_text": ("all slots full" if not remaining else
                                "need " + " + ".join(remaining))}
 
+def build_turn_state(date, next_info, phase_scope=None, warnings=None):
+    return dialogue_state_mod.build_dialogue_state(
+        date=date,
+        timezone=TZ_NAME,
+        questions_version=REGISTRY.get("version"),
+        phases=PHASES,
+        done=logged(date),
+        next_info=next_info,
+        phase_scope=phase_scope,
+        counts=REGISTRY_COUNTS,
+        warnings=warnings if warnings is not None else validate_answers(date),
+        registry=REGISTRY,
+    )
+
+
+def attach_turn(
+    payload,
+    date,
+    *,
+    turn,
+    outcome,
+    acknowledgement,
+    next_info=None,
+    phase_scope=None,
+    slot_progress=None,
+    next_action=None,
+    next_action_type=None,
+    warnings=None,
+    state=None,
+):
+    if state is None:
+        state = build_turn_state(
+            date, next_info, phase_scope=phase_scope, warnings=warnings
+        )
+    envelope = dialogue_state_mod.compose_turn_envelope(
+        turn=turn,
+        outcome=outcome,
+        dialogue_state=state,
+        acknowledgement=acknowledgement,
+        slot_progress=slot_progress,
+        next_action=next_action,
+        next_action_type=next_action_type,
+        registry=REGISTRY,
+    )
+    payload["dialogue_state"] = state
+    payload["turn_envelope"] = envelope
+    return payload
+
+
 def status(date):
     done = logged(date)
     phases = []
@@ -308,12 +363,27 @@ def status(date):
             prog = slot_progress(date, q)
             if any(s["filled"] for s in prog["slots"]):
                 part[q["key"]] = prog
-    return {"date": date, "timezone": TZ_NAME,
-            "questions_version": REGISTRY.get("version"),
-            "counts": REGISTRY_COUNTS,
-            "phases": phases, "partials": part,
-            "warnings": validate_answers(date),
-            "next": next_question(date)}
+    payload = {"date": date, "timezone": TZ_NAME,
+               "questions_version": REGISTRY.get("version"),
+               "counts": REGISTRY_COUNTS,
+               "phases": phases, "partials": part,
+               "warnings": validate_answers(date),
+               "next": next_question(date)}
+    state = build_turn_state(
+        date, payload["next"], warnings=payload["warnings"]
+    )
+    ack = dialogue_state_mod.make_acknowledgement(
+        "status_reported",
+        f"Status for {date}: {state['completed_questions']} of "
+        f"{state['total_questions']} questions complete.",
+        completed_questions=state["completed_questions"],
+        total_questions=state["total_questions"],
+    )
+    return attach_turn(
+        payload, date, turn="status", outcome="status_reported",
+        acknowledgement=ack, warnings=payload["warnings"], state=state,
+    )
+
 
 def next_question(date, phase=None):
     done = logged(date)
@@ -409,7 +479,7 @@ def log_partial(date, key, slot, actual_dt, fragment, late=False):
     p = append_block(date, f"\n#### partial {q['id']} {key} slot={slot} — actual {actual_text}{late_tag}\n"
                            f"{fragment.strip()}\n")
     prog = slot_progress(date, q)
-    print(json.dumps({
+    receipt = {
         "partial_logged": f"{q['id']} {key} slot={slot}" + (" (late)" if late else ""),
         "phase": ph, "date": date,
         "actual_et": actual_dt.strftime("%H:%M"),
@@ -422,7 +492,26 @@ def log_partial(date, key, slot, actual_dt, fragment, late=False):
         "warnings": validate_answers(date),
         "next_step": ("--log " + key + " to complete" if prog["complete"]
                       else "ask for exactly: " + prog["remaining_text"]),
-    }, indent=2))
+    }
+    action_type = "log" if prog["complete"] else "ask"
+    action = dialogue_state_mod.question_action(
+        REGISTRY, key, scheduled=nxt["scheduled"], slot_progress=prog,
+        action_type=action_type, phase=ph, phase_label=label,
+    )
+    state = build_turn_state(date, next_question(date), warnings=receipt["warnings"])
+    ack = dialogue_state_mod.make_acknowledgement(
+        "partial_logged",
+        f"Partial recorded for {q['id']} {key} slot={slot}"
+        + (" (late)." if late else "."),
+        question_id=q["id"], question_key=key, slot=slot, late=bool(late),
+        slots_complete=bool(prog["complete"]),
+    )
+    attach_turn(
+        receipt, date, turn="partial", outcome="partial_logged",
+        acknowledgement=ack, slot_progress=prog, next_action=action,
+        warnings=receipt["warnings"], state=state,
+    )
+    print(json.dumps(receipt, indent=2))
 
 def assemble_from_partials(date, q):
     have = partials(date).get(q["key"], {})
@@ -452,7 +541,7 @@ def log_answer(date, key, actual_dt, answer, late=False):
     block = f"### {q['id']} {key} — scheduled {sched}, actual {actual_text}{late_tag}\n{answer.strip()}\n"
     p = append_block(date, block)
     after = next_question(date, ph)
-    print(json.dumps({
+    receipt = {
         "logged": f"{q['id']} {key}" + (" (late)" if late else ""),
         "phase": ph, "date": date,
         "scheduled": sched,
@@ -464,7 +553,18 @@ def log_answer(date, key, actual_dt, answer, late=False):
         "slots": slot_progress(date, q),
         "next_in_phase": after,
         "warnings": validate_answers(date),
-    }, indent=2))
+    }
+    state = build_turn_state(date, next_question(date), warnings=receipt["warnings"])
+    ack = dialogue_state_mod.make_acknowledgement(
+        "answer_logged",
+        f"Logged {q['id']} {key}" + (" (late)." if late else "."),
+        question_id=q["id"], question_key=key, late=bool(late),
+    )
+    attach_turn(
+        receipt, date, turn="log", outcome="answer_logged",
+        acknowledgement=ack, warnings=receipt["warnings"], state=state,
+    )
+    print(json.dumps(receipt, indent=2))
 
 def skip_answer(date, key):
     ph, label, q = find(key)
@@ -480,31 +580,73 @@ def skip_answer(date, key):
     warn = []
     if partials(date).get(key):
         warn.append(f"{key} skipped with existing partial fragments; backfill later with --late")
-    print(json.dumps({
+    receipt = {
         "skipped": f"{q['id']} {key}", "phase": ph, "date": date, "file": str(p),
         "next_in_phase": after,
         "warnings": warn + validate_answers(date),
-    }, indent=2))
+    }
+    state = build_turn_state(date, next_question(date), warnings=receipt["warnings"])
+    ack = dialogue_state_mod.make_acknowledgement(
+        "question_skipped",
+        f"Skipped {q['id']} {key}.",
+        question_id=q["id"], question_key=key,
+    )
+    attach_turn(
+        receipt, date, turn="skip", outcome="question_skipped",
+        acknowledgement=ack, warnings=receipt["warnings"], state=state,
+    )
+    print(json.dumps(receipt, indent=2))
 
 def nudge(date):
     nxt = next_question(date)
     if nxt["next_key"] is None:
-        print(json.dumps({"nudge": None, "message": "day complete", "date": date}))
+        payload = {"nudge": None, "message": "day complete", "date": date}
+        state = build_turn_state(date, nxt)
+        ack = dialogue_state_mod.make_acknowledgement(
+            "day_complete",
+            f"Day complete for {date} — no question to nudge.",
+        )
+        attach_turn(
+            payload, date, turn="nudge", outcome="day_complete",
+            acknowledgement=ack, state=state,
+        )
+        print(json.dumps(payload, indent=2))
         return
     key = nxt["next_key"]
+    state = build_turn_state(date, nxt)
     if any(m.group(1) == key for m in NUDGE_RE.finditer(read_answers(date))):
-        print(json.dumps({"nudge": "already_sent", "date": date,
-                          "next_id": nxt["next_id"], "next_key": key}))
+        payload = {"nudge": "already_sent", "date": date,
+                   "next_id": nxt["next_id"], "next_key": key}
+        ack = dialogue_state_mod.make_acknowledgement(
+            "nudge_already_sent",
+            f"Nudge for {nxt['next_id']} {key} was already sent today.",
+            question_id=nxt["next_id"], question_key=key,
+        )
+        attach_turn(
+            payload, date, turn="nudge", outcome="nudge_already_sent",
+            acknowledgement=ack, state=state,
+        )
+        print(json.dumps(payload, indent=2))
         return
     sent_at = now_local()
     append_block(date, f"\n#### nudge {key} — {format_actual(sent_at)}\n")
-    print(json.dumps({"nudge": "sent", "date": date,
-                      "next_id": nxt["next_id"], "next_key": key,
-                      "actual_et": sent_at.strftime("%H:%M"),
-                      "actual_at": sent_at.isoformat(timespec="seconds"),
-                      "timezone": TZ_NAME,
-                      "next_question": nxt["next_question"],
-                      "slot_progress": nxt.get("slot_progress")}, indent=2))
+    payload = {"nudge": "sent", "date": date,
+               "next_id": nxt["next_id"], "next_key": key,
+               "actual_et": sent_at.strftime("%H:%M"),
+               "actual_at": sent_at.isoformat(timespec="seconds"),
+               "timezone": TZ_NAME,
+               "next_question": nxt["next_question"],
+               "slot_progress": nxt.get("slot_progress")}
+    ack = dialogue_state_mod.make_acknowledgement(
+        "nudge_sent",
+        f"Nudge sent for {nxt['next_id']} {key}.",
+        question_id=nxt["next_id"], question_key=key,
+    )
+    attach_turn(
+        payload, date, turn="nudge", outcome="nudge_sent",
+        acknowledgement=ack, state=state,
+    )
+    print(json.dumps(payload, indent=2))
 
 if __name__ == "__main__":
     ap = Parser(description=__doc__)
@@ -537,7 +679,39 @@ if __name__ == "__main__":
     if a.status:
         print(json.dumps(status(a.date), indent=2))
     elif a.next:
-        print(json.dumps(next_question(a.date, a.phase), indent=2))
+        nxt = next_question(a.date, a.phase)
+        payload = dict(nxt)
+        state = build_turn_state(a.date, nxt, phase_scope=a.phase)
+        action = dialogue_state_mod.next_action_from_state(
+            state, registry=REGISTRY
+        )
+        if action["type"] == "ask":
+            outcome = "question_ready"
+            ack = dialogue_state_mod.make_acknowledgement(
+                "question_presented",
+                f"Next question ready: {action['id']} {action['key']} "
+                f"({action['phase']}).",
+                question_id=action["id"], question_key=action["key"],
+            )
+        elif action["type"] == "complete":
+            outcome = "day_complete"
+            ack = dialogue_state_mod.make_acknowledgement(
+                "day_complete",
+                f"Day complete for {a.date} — no questions remaining.",
+            )
+        else:
+            outcome = "phase_complete"
+            ack = dialogue_state_mod.make_acknowledgement(
+                "phase_complete",
+                f"Phase {action['phase']} is complete for {a.date}.",
+                phase=action["phase"],
+            )
+        attach_turn(
+            payload, a.date, turn="next", outcome=outcome,
+            acknowledgement=ack, phase_scope=a.phase,
+            next_action=action, state=state,
+        )
+        print(json.dumps(payload, indent=2))
     elif a.nudge:
         nudge(a.date)
     elif a.skip:

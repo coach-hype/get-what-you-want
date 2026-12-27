@@ -28,6 +28,7 @@ from baseline import measure  # noqa: E402
 CORE_CODE_FILES = [
     ROOT / "flow_runner.py",
     ROOT / "registry.py",
+    ROOT / "dialogue_state.py",
     ROOT / "baseline" / "measure.py",
 ] + sorted((ROOT / "scripts").glob("*.py"))
 
