@@ -27,7 +27,8 @@ This repository was inspired by **Dan Koe**, "How to fix your entire life in 1 d
 | Event | Effect |
 |---|---|
 | The person is speaking | Nothing is prompted over them. The wait restarts when they finish. |
-| Short noise | No effect. |
+| Short noise | The response wait keeps running. If the noise cut off a prompt, it plays again and the delivery wait starts over. |
+| A refused command | The refusal is answered. A pause stays on. |
 | The person asks to pause | Both timers stop, audio stops, and a route change starts nothing. |
 | The person resumes | The question is asked at once, with fresh limits. |
 | A new turn, such as a saved answer | Fresh timers and limits. This also ends a pause. |
@@ -46,7 +47,7 @@ dog.tick()                # every few seconds
 dog.pause(); dog.resume() # when the person asks
 ```
 
-Carry out `commands` from every result. When a result has a `notice`, speak or show its exact `text`, then call `confirm_notice(notice_id, evidence_id, text_sha256)`. The voice adapter speaks turns only, so it does not speak notices. With a fallback channel set, the watchdog sends the notice there itself. A notice keeps coming back until it is confirmed.
+Carry out `commands` from every result. When a result has a `notice`, speak or show its exact `text`, then call `confirm_notice(notice_id, evidence_id, text_sha256)`. `send` lists refusals no channel has carried yet; speak or show those too. The voice adapter speaks turns only, so it does not speak notices or refusals. With a fallback channel set, the watchdog sends both there itself. An unconfirmed notice comes back after each delivery wait, up to the delivery retry limit. `status` shows it until it is confirmed.
 
 ## Text hosts
 
@@ -54,11 +55,11 @@ Carry out `commands` from every result. When a result has a `notice`, speak or s
 python3 watchdog.py --answers-dir DIR --date DATE tick
 ```
 
-Send each text in `send`, then confirm it with `playback_confirmation.py confirm`. The other commands are `status`, `pause`, and `resume`. `--delivery-wait`, `--delivery-retries`, `--response-wait`, and `--response-retries` change the limits.
+Send each text in `send`, then confirm it with `playback_confirmation.py confirm`. Send a `notice` the same way, then confirm it with `watchdog.py confirm-notice --notice-id ID --message-id ID --text-sha256 SHA`. The other commands are `status`, `pause`, and `resume`. `--delivery-wait`, `--delivery-retries`, `--response-wait`, and `--response-retries` change the limits.
 
 ## The operations journal
 
-Timers are rebuilt on every call from `<answers_dir>/.reply-obligations/operations-DATE.jsonl` and the saved confirmations. The journal is append-only and holds ids, event names, and times. It never holds question or answer text. Each action is recorded before it is taken, so a crash still counts it. A line cut off by a crash is dropped. If the journal cannot be used, the watchdog reports the problem and prompts nothing, because it could not count its attempts.
+Timers are rebuilt on every call from `<answers_dir>/.reply-obligations/operations-DATE.jsonl` and the saved confirmations. The journal is append-only and holds ids, event names, and times. It never holds question or answer text. Each action is recorded before it is taken, so a crash still counts it. A line cut off by a crash is dropped. If the journal cannot be used, the watchdog reports the problem and starts no prompt, because it could not count its attempts or see a pause. The voice adapter can still replay a prompt that noise cut off. Moving a damaged journal aside gives fresh limits and ends a pause.
 
 ## Known limits
 

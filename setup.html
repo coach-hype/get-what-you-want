@@ -10,9 +10,9 @@
 <p><button onclick="const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([document.documentElement.outerHTML],{type:'text/html'}));a.download='get-what-you-want-setup.html';a.click()">Download this setup page</button></p>
 <h2>Hash manifest</h2>
 <p class='sched'>bundle version 2.4.0 · questions version 2.0.0 · verify an extracted copy with <code>sha256sum</code> against this table, or run <code>scripts/mirror_setup.py --check-only</code>.</p>
-<table><tr><td><strong>file</strong></td><td><strong>bytes</strong></td><td><strong>sha256</strong></td></tr><tr><td><code>SKILL.md</code></td><td>19843</td><td><code>2c8a45adfce8c008dbc9e32d73a6c01487b42281771012184fce4fe9ab3a28d7</code></td></tr><tr><td><code>registry.json</code></td><td>13726</td><td><code>bca5e987dc12356676535fa626b5ea4c3329903db6091199ea2e2bc24ecba4bc</code></td></tr><tr><td><code>config.example.json</code></td><td>2259</td><td><code>6145dc12f7e0b6f6d9310aa4427ffc0d673664276dfb6041ec15c886d7170395</code></td></tr><tr><td><code>registry.py</code></td><td>16060</td><td><code>a479b2a75873b67fbe0d7534c6cc70aa8b627651775c4ebdb642b889243b3da5</code></td></tr><tr><td><code>flow_runner.py</code></td><td>35302</td><td><code>a2807dfa110945c54a8a9ff0a64fdde6373c99cd62ae822c7590936d4bc3758f</code></td></tr><tr><td><code>dialogue_state.py</code></td><td>22825</td><td><code>09b3eac8dabe403a9ca4aa69f08fa8d559c957d0d4c6ae47280804df4898743c</code></td></tr><tr><td><code>reply_obligations.py</code></td><td>60248</td><td><code>1592f39a04b5b5735906ae39da762585c6d4d120ea3e5fec5d2ca0736260999b</code></td></tr><tr><td><code>voice_adapter.py</code></td><td>53340</td><td><code>01346768a66ffdcf998aad89509086eb75a57e17de152013f8cc2b2e6301e400</code></td></tr><tr><td><code>playback_confirmation.py</code></td><td>30335</td><td><code>38e3710577417107e9ad30e2e2b01de60994f38274507cbffa23e1c98cc54310</code></td></tr><tr><td><code>watchdog.py</code></td><td>25460</td><td><code>826a2c8cb33dd9fc497876ac75bdb665d9b9a8effc8460ea2e69e81d1434041b</code></td></tr></table>
+<table><tr><td><strong>file</strong></td><td><strong>bytes</strong></td><td><strong>sha256</strong></td></tr><tr><td><code>SKILL.md</code></td><td>19900</td><td><code>296554a1e6bf59c489c2e2fe93ddb012daf5ba5e501ed178077c8c2e36f1ad17</code></td></tr><tr><td><code>registry.json</code></td><td>13726</td><td><code>bca5e987dc12356676535fa626b5ea4c3329903db6091199ea2e2bc24ecba4bc</code></td></tr><tr><td><code>config.example.json</code></td><td>2259</td><td><code>6145dc12f7e0b6f6d9310aa4427ffc0d673664276dfb6041ec15c886d7170395</code></td></tr><tr><td><code>registry.py</code></td><td>16060</td><td><code>a479b2a75873b67fbe0d7534c6cc70aa8b627651775c4ebdb642b889243b3da5</code></td></tr><tr><td><code>flow_runner.py</code></td><td>35302</td><td><code>a2807dfa110945c54a8a9ff0a64fdde6373c99cd62ae822c7590936d4bc3758f</code></td></tr><tr><td><code>dialogue_state.py</code></td><td>22825</td><td><code>09b3eac8dabe403a9ca4aa69f08fa8d559c957d0d4c6ae47280804df4898743c</code></td></tr><tr><td><code>reply_obligations.py</code></td><td>60248</td><td><code>1592f39a04b5b5735906ae39da762585c6d4d120ea3e5fec5d2ca0736260999b</code></td></tr><tr><td><code>voice_adapter.py</code></td><td>53340</td><td><code>01346768a66ffdcf998aad89509086eb75a57e17de152013f8cc2b2e6301e400</code></td></tr><tr><td><code>playback_confirmation.py</code></td><td>30770</td><td><code>b6e392177cb0d9d2e04a4fbd1968647bb0a8ad632ca71711beac426b2ed59855</code></td></tr><tr><td><code>watchdog.py</code></td><td>27232</td><td><code>4e2b26588d6321b4be3be68c5126688d9b6863b5169d5a81f9e250988e2354de</code></td></tr></table>
 <h2>Morning excavation</h2><p class='sched'>first thing ET</p><ol><li><strong>M01 · pain_tolerate</strong><br>What is the dull, persistent dissatisfaction you have learned to tolerate?</li><li><strong>M02 · pain_complaints</strong><br>What are the three complaints you have repeated most over the past year, and what has not changed about them?<br><span class='sched'>slots: complaints (complaints repeated most over the past year, min 3, max 3); unchanged (what has not changed about them, min 1, max 1)</span></li><li><strong>M03 · pain_behavior</strong><br>For each of those complaints, what would someone watching your behavior conclude you actually want?<br><span class='sched'>slots: behavior_conclusion (what someone watching your behavior would conclude you actually want, one per complaint, min 3, max 3)</span></li><li><strong>M04 · pain_truth</strong><br>What is the truth that would be unbearable to admit to someone you deeply respect?</li><li><strong>M05 · anti_5y</strong><br>If nothing changes for five years, what does an average Tuesday look like in detail: where you wake up, your body, your first thought, the people around you, your day from nine to six, and how you feel at ten at night?<br><span class='sched'>slots: wake_up (where you wake up, min 1, max 1); body (your body, min 1, max 1); first_thought (your first thought, min 1, max 1); people (the people around you, min 1, max 1); day_nine_to_six (your day from nine to six, min 1, max 1); feeling_ten_at_night (how you feel at ten at night, min 1, max 1)</span></li><li><strong>M06 · anti_10y</strong><br>If nothing changes for ten years, what have you missed, what doors have closed, who has given up on you, and what is said about you when you are not in the room?<br><span class='sched'>slots: missed (what you have missed, min 1, max 1); doors_closed (what doors have closed, min 1, max 1); given_up (who has given up on you, min 1, max 1); said_when_absent (what is said about you when you are not in the room, min 1, max 1)</span></li><li><strong>M07 · anti_end</strong><br>At the end of your life, if you played the safe version and never broke the pattern, what did it cost you, and what did you never get to feel, try, or become?<br><span class='sched'>slots: cost (what it cost you, min 1, max 1); never_feel_try_become (what you never got to feel, try, or become, min 1, max 1)</span></li><li><strong>M08 · anti_person</strong><br>Who is already living the future you want, five, ten, or twenty years ahead of you, and how do you feel about becoming them?<br><span class='sched'>slots: person (who is already living the future you want, min 1, max 1); feeling_about_becoming (how you feel about becoming them, min 1, max 1)</span></li><li><strong>M09 · anti_identity</strong><br>What identity would you have to give up to change, and what is the social cost of no longer being that person?<br><span class='sched'>slots: identity_to_give_up (identity you would have to give up to change, min 1, max 1); social_cost (social cost of no longer being that person, min 1, max 1)</span></li><li><strong>M10 · anti_embarrassing</strong><br>What is the most embarrassing reason you have not changed?</li><li><strong>M11 · anti_protecting</strong><br>If your behavior is self-protection, what is being protected, and what does that protection cost you?<br><span class='sched'>slots: protected (what is being protected, min 1, max 1); protection_cost (what that protection costs you, min 1, max 1)</span></li><li><strong>M12 · vision_tuesday</strong><br>Practicality aside, three years from now, what does an average Tuesday look like in detail?</li><li><strong>M13 · vision_week</strong><br>What belief about yourself would make that life feel natural, in the form &#x27;I am the type of person who...&#x27;, and what is one thing you would do this week if you were already that person?<br><span class='sched'>slots: belief (belief, in the form &#x27;I am the type of person who...&#x27;, min 1, max 1); one_action_this_week (one thing you would do this week if you were already that person, min 1, max 1)</span></li></ol><h2>Daytime interrupts</h2><p class='sched'>timed ET, one at a time</p><ol><li><strong>D1100 · day_1100</strong> · 11:00 ET<br>What am I avoiding right now by doing what I&#x27;m doing?</li><li><strong>D1330 · day_1330</strong> · 13:30 ET<br>If someone filmed the last two hours, what would they conclude I want from my life?</li><li><strong>D1515 · day_1515</strong> · 15:15 ET<br>Am I moving toward the life I hate or the life I want?</li><li><strong>D1700 · day_1700</strong> · 17:00 ET<br>What&#x27;s the most important thing I&#x27;m pretending isn&#x27;t important?</li><li><strong>D1930 · day_1930</strong> · 19:30 ET<br>What did I do today out of identity protection rather than genuine desire?</li><li><strong>D2100 · day_2100</strong> · 21:00 ET<br>When did I feel most alive today? When did I feel most dead?<br><span class='sched'>slots: most_alive (when you felt most alive today, min 1, max 1); most_dead (when you felt most dead today, min 1, max 1)</span></li></ol><h2>Night-before plan</h2><p class='sched'>20:45 ET, plan_date = tomorrow ET</p><ol><li><strong>NB1 · nb_fixed</strong><br>Look at tomorrow&#x27;s calendar: what is already fixed?</li><li><strong>NB2 · nb_nonnegotiables</strong><br>What are tomorrow&#x27;s non-negotiables? (max 3)<br><span class='sched'>slots: nonnegotiable (tomorrow&#x27;s non-negotiables (max 3), min 1, max 3)</span></li><li><strong>NB3 · nb_blocks</strong><br>Where does each non-negotiable go in tomorrow&#x27;s blocks? (Muse proposes; Oliver confirms by voice)</li><li><strong>NB4 · nb_rest_first</strong><br>What rest/play/walk blocks are locked first? (Fiore Unschedule)</li></ol><h2>Evening synthesis</h2><p class='sched'>after 21:00 ET</p><ol><li><strong>EVE1 · eve_stuck</strong><br>What feels most true about why you are stuck?</li><li><strong>EVE2 · eve_enemy</strong><br>What is the enemy: the internal pattern or belief, not the circumstances or the people?</li><li><strong>EVE3 · eve_anti_sentence</strong><br>What is your anti-vision in one sentence?</li><li><strong>EVE4 · eve_vision_sentence</strong><br>What is your vision in one sentence?</li><li><strong>EVE5 · eve_lens_year</strong><br>What would have to be true in one year for you to know the pattern is broken?</li><li><strong>EVE6 · eve_lens_month</strong><br>What would have to be true in thirty days for that year to stay possible?</li><li><strong>EVE7 · eve_lens_daily</strong><br>What are the two or three actions tomorrow that the emerging version of you would do?<br><span class='sched'>slots: action (actions tomorrow that the emerging version of you would do (two or three), min 2, max 3)</span></li></ol>
-<h2>SKILL.md</h2><p class='sched'>verbatim copy · sha256 <code>2c8a45adfce8c008dbc9e32d73a6c01487b42281771012184fce4fe9ab3a28d7</code> · save as <code>SKILL.md</code></p><pre data-file="SKILL.md" data-sha256="2c8a45adfce8c008dbc9e32d73a6c01487b42281771012184fce4fe9ab3a28d7">---
+<h2>SKILL.md</h2><p class='sched'>verbatim copy · sha256 <code>296554a1e6bf59c489c2e2fe93ddb012daf5ba5e501ed178077c8c2e36f1ad17</code> · save as <code>SKILL.md</code></p><pre data-file="SKILL.md" data-sha256="296554a1e6bf59c489c2e2fe93ddb012daf5ba5e501ed178077c8c2e36f1ad17">---
 name: get-what-you-want-flow
 description: &quot;Canonical Get What You Want daily identity flow for Oliver: morning excavation, daytime interrupts, night-before plan, evening synthesis. Use when logging or asking any Get What You Want question, checking position, slot-filling partial answers, nudging, skipping, or re-mirroring setup.html/Space. Holds exact wording, keys, order, and attribution; fail-closed stdlib runner; never invents questions or times.&quot;
 ---
@@ -35,7 +35,7 @@ Adapted from **Dan Koe**, &quot;How to fix your entire life in 1 day&quot; — l
 - **Durable reply obligations + reconciliation (COA-1409):** every accepted runner input/commit and refusal records a durable receipt, obligation, and outbox entry under `.reply-obligations/` beside the answers file. The delivery gate accepts only four reply endings — `prompt` (exact question), `confirmation`, `refusal` with exactly one `Fix:`, or `explicit_close` — and creates one idempotent delivery effect. If a process dies after committing an answer, or a commit hook fires twice, `python3 reply_obligations.py --answers-dir &lt;dir&gt; reconcile` rebuilds the owed turn from receipts/answers-file commit blocks and delivers it exactly once in effect without rewriting answers; a failing primary sink falls back to a durable fallback copy. Verify with `bash scripts/check-reply-obligations.sh`; details in `docs/reply-obligations.md`.
 - **Voice endpointing + barge-in (COA-1410):** `voice_adapter.py` speaks only validated `turn_envelope` prompts via its exact question/message text, cancels playback and in-flight generation on speech onset with unique generation/epoch tokens, requeues the interrupted prompt only for sub-threshold noise, ignores stale `playback_finished` and late generation callbacks, and keeps liveness explicitly `alive: true` / `status: degraded` with a named warning when the adapter route is disabled. It never mutates or writes core dialogue state or answers files. Verify with `python3 voice_adapter.py --check` and `bash scripts/check-voice-adapter.sh`; details in `docs/voice-adapter.md`.
 - **Playback confirmation + fallback (COA-1411):** `playback_confirmation.py` counts a reply as satisfied only with proof the person received it. Outbox `delivered` is a handoff, not proof. Voice hosts drive turns through `TurnDelivery` and call `resume()` when an interruption brings no new turn. Text hosts run `owed`, send that exact text, then run `confirm` with the channel&#x27;s message id. Never confirm a send that returned no id. Details in `docs/playback-confirmation.md`.
-- **Watchdogs (COA-1412):** `watchdog.py` asks the same question again when it did not arrive (delivery) or got no answer (response), then pauses or escalates after a set number of retries. Voice hosts drive `Watchdog` and call `tick()` every few seconds. Text hosts run `tick` on a schedule, send each text in `send`, and confirm it. Pass on every `notice` word for word. When the person says pause or resume, run `pause` or `resume`. Watchdogs never log, skip, or advance. Details in `docs/watchdogs.md`.
+- **Watchdogs (COA-1412):** `watchdog.py` asks the same question again when it did not arrive (delivery) or got no answer (response), then pauses or escalates after a set number of retries. Voice hosts drive `Watchdog` and call `tick()` every few seconds. Text hosts run `tick` on a schedule, send each text in `send`, and confirm it. Pass on every `notice` word for word, then run `confirm-notice` with the channel&#x27;s message id. When the person says pause or resume, run `pause` or `resume`. Watchdogs never log, skip, or advance. Details in `docs/watchdogs.md`.
 - **Slot filling (registry v1.0.0 / questions v2.0.0):** multi-part questions carry required `slots` (name, label, min, max) in `registry.json` — M02, M03, M05, M06, M07, M08, M09, M11, M13, D2100, NB2 (1–3), EVE7 (2–3); `python3 registry.py` derives and prints the counts without hardcoding them. A slot is one required part, e.g. M02 = 3 `complaints` + 1 `unchanged`. Partial fragments are appended verbatim with `--partial &lt;key&gt; --slot &lt;name&gt; --actual-et HH:MM --answer-file &lt;file&gt;` under `#### partial` headers in the same answers file, the question stays open across turns/calls/compaction, and `--next`/`--status` print exactly what remains (&quot;need 2 more complaints + 1 more unchanged&quot;). `--log` refuses until every slot reaches its minimum, then logs the complete answer once (assembled verbatim from fragments, or `--answer-file` if given) with the hash receipt. Never log a partial as complete, never split or paraphrase a fragment to fill a slot — if one spoken answer covers several parts, file each part verbatim under its slot.
 - **One question at a time, exact wording.** Never shorthand, never invent times or order, never summarize an answer. Answers are verbatim, meandering included, with the configured schedule label and a timezone-aware ISO-8601 actual timestamp plus configured IANA zone (for example `actual 2026-12-26T07:50:00-05:00 America/New_York`). Legacy answer files carrying old fixed-zone `HH:MM` headers still parse unchanged (dual-read).
 - **Daytime interrupts may be logged even if a morning question is partial** (interleaving allowed; position still derives from the answers file).
@@ -5155,7 +5155,7 @@ def main(argv=None):
 
 if __name__ == &quot;__main__&quot;:
     sys.exit(main())
-</pre><h2>playback_confirmation.py</h2><p class='sched'>verbatim copy · sha256 <code>38e3710577417107e9ad30e2e2b01de60994f38274507cbffa23e1c98cc54310</code> · save as <code>playback_confirmation.py</code></p><pre data-file="playback_confirmation.py" data-sha256="38e3710577417107e9ad30e2e2b01de60994f38274507cbffa23e1c98cc54310">#!/usr/bin/env python3
+</pre><h2>playback_confirmation.py</h2><p class='sched'>verbatim copy · sha256 <code>b6e392177cb0d9d2e04a4fbd1968647bb0a8ad632ca71711beac426b2ed59855</code> · save as <code>playback_confirmation.py</code></p><pre data-file="playback_confirmation.py" data-sha256="b6e392177cb0d9d2e04a4fbd1968647bb0a8ad632ca71711beac426b2ed59855">#!/usr/bin/env python3
 &quot;&quot;&quot;Playback confirmation and channel fallback for Get What You Want.
 
 What this is: the rule that a reply is satisfied only when there is proof the
@@ -5733,6 +5733,18 @@ class TurnDelivery:
         &quot;&quot;&quot;Stop any prompt that is playing, queued, or held; it stays owed.&quot;&quot;&quot;
         return self._feed({&quot;type&quot;: &quot;cancel&quot;, &quot;reason&quot;: reason})[&quot;commands&quot;]
 
+    def present_refusals(self):
+        &quot;&quot;&quot;Send owed refusals only, for a person who paused the questions.&quot;&quot;&quot;
+        self._problem = None
+        sent = []
+        if self.fallback:
+            sent = [
+                self._send_fallback(item)
+                for item in self._owed()[0]
+                if item[&quot;reply_kind&quot;] == &quot;refusal&quot;
+            ]
+        return self._report([], status=&quot;refusals_only&quot;, fallback=sent or None)
+
     def retry(self, reason):
         &quot;&quot;&quot;Give up on the current attempt and deliver the owed turn again.
 
@@ -5878,7 +5890,7 @@ def main(argv=None):
 
 if __name__ == &quot;__main__&quot;:
     sys.exit(main())
-</pre><h2>watchdog.py</h2><p class='sched'>verbatim copy · sha256 <code>826a2c8cb33dd9fc497876ac75bdb665d9b9a8effc8460ea2e69e81d1434041b</code> · save as <code>watchdog.py</code></p><pre data-file="watchdog.py" data-sha256="826a2c8cb33dd9fc497876ac75bdb665d9b9a8effc8460ea2e69e81d1434041b">#!/usr/bin/env python3
+</pre><h2>watchdog.py</h2><p class='sched'>verbatim copy · sha256 <code>4e2b26588d6321b4be3be68c5126688d9b6863b5169d5a81f9e250988e2354de</code> · save as <code>watchdog.py</code></p><pre data-file="watchdog.py" data-sha256="4e2b26588d6321b4be3be68c5126688d9b6863b5169d5a81f9e250988e2354de">#!/usr/bin/env python3
 &quot;&quot;&quot;Delivery and response watchdogs for Get What You Want.
 
 What this is: two timers that make sure a turn never just goes quiet.
@@ -5902,6 +5914,8 @@ How to use:
   dog.pause() / dog.resume()    when the person asks
   python3 watchdog.py --answers-dir DIR --date DATE status
   python3 watchdog.py --answers-dir DIR --date DATE tick|pause|resume
+  python3 watchdog.py --answers-dir DIR --date DATE confirm-notice \\
+    --notice-id ID --message-id ID --text-sha256 SHA
 Next step: run `status` for the current date to see which timer is running.
 Watchdogs never log, skip, or advance a question, and never write an answers
 file. Timers are rebuilt from the append-only operations journal
@@ -6089,7 +6103,8 @@ class Watchdog:
             return entry.get(&quot;confirmation&quot;)
 
         turn_owed = bool(turn and not confirmed(turn))
-        if refusal:
+        # A pause belongs to the question, so a refused command cannot end it.
+        if turn is None:
             root = refusal[&quot;obligation_id&quot;]
         elif turn.get(&quot;mode&quot;) == pc.REPROMPT_MODE:
             root = turn[&quot;receipt_id&quot;].split(&quot;:&quot;)[1]
@@ -6154,7 +6169,6 @@ class Watchdog:
             &quot;limit&quot;: limit,
             &quot;due_at&quot;: (max(past) + wait) if past else None,
             &quot;stopped&quot;: stopped,
-            &quot;reprompts&quot;: sum(e[&quot;event&quot;] == &quot;reprompt&quot; for e in events),
             &quot;notice&quot;: self._notice(stopped, events),
         }
 
@@ -6211,11 +6225,6 @@ class Watchdog:
         }
         if view and status == &quot;waiting&quot;:
             result[&quot;due_in&quot;] = round(view[&quot;due_at&quot;] - now, 3)
-        if view and view[&quot;notice&quot;]:
-            result[&quot;notice&quot;] = {
-                key: view[&quot;notice&quot;][key]
-                for key in (&quot;notice_id&quot;, &quot;kind&quot;, &quot;text&quot;, &quot;text_sha256&quot;)
-            }
         if out:
             result[&quot;commands&quot;] = out[&quot;commands&quot;]
             result[&quot;ok&quot;], result[&quot;problem&quot;] = out[&quot;ok&quot;], out[&quot;problem&quot;]
@@ -6240,10 +6249,18 @@ class Watchdog:
                 )
 
     def _to_send(self):
+        &quot;&quot;&quot;Owed texts the host must carry: all, or with voice just refusals.&quot;&quot;&quot;
         return [
             {k: item[k] for k in (&quot;obligation_id&quot;, &quot;text&quot;, &quot;text_sha256&quot;)}
             for item in self.ledger.owed(self.date)
+            if self.delivery is None or item[&quot;reply_kind&quot;] == &quot;refusal&quot;
         ]
+
+    @staticmethod
+    def _public(notice):
+        return notice and {
+            key: notice[key] for key in (&quot;notice_id&quot;, &quot;kind&quot;, &quot;text&quot;, &quot;text_sha256&quot;)
+        }
 
     # ------------------------------------------------------------- public
     def status(self):
@@ -6253,7 +6270,10 @@ class Watchdog:
             view = self._view(now)
         except STATE_ERRORS as exc:
             return self._refused(exc)
-        return self._result(self._status(view, now), view, now)
+        return self._result(
+            self._status(view, now), view, now,
+            notice=self._public(view and view[&quot;notice&quot;]),
+        )
 
     def tick(self):
         &quot;&quot;&quot;Act if a timer has run out. Safe to call as often as you like.&quot;&quot;&quot;
@@ -6281,9 +6301,8 @@ class Watchdog:
                     &quot;redelivery&quot;, at=now, root=root, subject=view[&quot;subject&quot;]
                 )
                 return &quot;redelivered&quot;
-            number = view[&quot;reprompts&quot;] + 1
-            self.journal.append(&quot;reprompt&quot;, at=now, root=root, number=number)
-            self._record_reprompt(view, number)
+            self.journal.append(&quot;reprompt&quot;, at=now, root=root)
+            self._record_reprompt(view)
             return &quot;reprompted&quot;
         if view[&quot;phase&quot;] == &quot;delivery&quot;:
             self.journal.append(
@@ -6293,31 +6312,46 @@ class Watchdog:
         self.journal.append(&quot;paused_no_response&quot;, at=now, root=root)
         return &quot;paused&quot;
 
-    def _record_reprompt(self, view, number):
-        &quot;&quot;&quot;Owe the same question again. Same text, same place, no answer.&quot;&quot;&quot;
+    def _record_reprompt(self, view):
+        &quot;&quot;&quot;Owe the same question again. Same text, same place, no answer.
+
+        Numbered from the saved obligations, not the journal: reusing an id
+        would point at a turn already heard, and nothing would be said.
+        &quot;&quot;&quot;
         turn = view[&quot;turn&quot;]
+        prefix = f&quot;{pc.REPROMPT_MODE}:{view[&#x27;root&#x27;]}:&quot;
+        with self.store._locked():
+            saved = self.store._read_map(&quot;obligations.json&quot;).values()
+        number = 1 + max(
+            (
+                int(item[&quot;receipt_id&quot;][len(prefix):])
+                for item in saved
+                if item[&quot;receipt_id&quot;].startswith(prefix)
+            ),
+            default=0,
+        )
         commit = turn.get(&quot;commit&quot;)
         self.store.record_turn(
             date=self.date,
             mode=pc.REPROMPT_MODE,
             payload={&quot;turn_envelope&quot;: turn[&quot;reply&quot;][&quot;turn_envelope&quot;]},
-            receipt_id=f&quot;{pc.REPROMPT_MODE}:{view[&#x27;root&#x27;]}:{number}&quot;,
+            receipt_id=f&quot;{prefix}{number}&quot;,
             position=commit[&quot;block_index&quot;] if commit else turn.get(&quot;position&quot;),
         )
 
     def _act(self, status, view, now):
         if status in (&quot;paused&quot;, &quot;escalated&quot;):
-            commands = self._hold()
-            sent = self._send_notice(view, now)
-            if sent:
-                view = self._view(now)
-            return self._result(status, view, now, commands=commands)
+            return self._result(
+                status, view, now, commands=self._hold(), notice=self._offer_notice()
+            )
         if status not in (&quot;redelivered&quot;, &quot;reprompted&quot;):
             return self._result(status, view, now)
-        if self.delivery is None:
-            return self._result(status, view, now, send=self._to_send())
-        out = self.delivery.retry(f&quot;watchdog_{status}&quot;)
-        return self._result(status, view, now, out=out)
+        out = None
+        if self.delivery and status == &quot;redelivered&quot;:
+            out = self.delivery.retry(&quot;watchdog_redelivered&quot;)
+        elif self.delivery:
+            out = self.delivery.present()
+        return self._result(status, view, now, out=out, send=self._to_send())
 
     def _hold(self):
         &quot;&quot;&quot;While stopped, nothing plays. handle_event() holds route changes.&quot;&quot;&quot;
@@ -6327,38 +6361,45 @@ class Watchdog:
             return self.delivery.silence(&quot;watchdog_stopped&quot;)
         return []
 
-    def _send_notice(self, view, now):
-        &quot;&quot;&quot;Send the stop message by fallback, spaced out and limited.&quot;&quot;&quot;
-        notice = view[&quot;notice&quot;]
-        send = self.delivery and self.delivery.fallback
-        if not (notice and send) or notice[&quot;sends&quot;] &gt; self.policy.delivery_retries:
-            return False
-        last = notice[&quot;last_sent_at&quot;]
-        if last is not None and 0 &lt;= now - last &lt; self.policy.delivery_wait:
-            return False
+    def _offer_notice(self):
+        &quot;&quot;&quot;Hand out the stop message: spaced, limited, and to one caller only.
+
+        Returns it for the host to pass on, or None if it is not due again or
+        the fallback channel has just proved it arrived.
+        &quot;&quot;&quot;
         with self.journal.locked():
+            now = self.clock()
+            view = self._view(now)
+            notice = view and view[&quot;notice&quot;]
+            if not notice or notice[&quot;sends&quot;] &gt; self.policy.delivery_retries:
+                return None
+            last = notice[&quot;last_sent_at&quot;]
+            if last is not None and 0 &lt;= now - last &lt; self.policy.delivery_wait:
+                return None
             self.journal.append(
                 &quot;notice_sent&quot;, at=now, root=view[&quot;root&quot;],
                 notice_id=notice[&quot;notice_id&quot;],
             )
-        try:
-            receipt = send(
-                {
-                    &quot;idempotency_key&quot;: notice[&quot;notice_id&quot;],
-                    &quot;date&quot;: self.date,
-                    &quot;reply_kind&quot;: &quot;notice&quot;,
-                    &quot;text&quot;: notice[&quot;text&quot;],
-                    &quot;text_sha256&quot;: notice[&quot;text_sha256&quot;],
-                }
-            )
-            if isinstance(receipt, dict) and receipt.get(&quot;confirmed&quot;) is True:
-                self.confirm_notice(
-                    notice[&quot;notice_id&quot;], receipt.get(&quot;message_id&quot;),
-                    receipt.get(&quot;text_sha256&quot;),
+        if self.delivery and self.delivery.fallback:
+            try:
+                receipt = self.delivery.fallback(
+                    {
+                        &quot;idempotency_key&quot;: notice[&quot;notice_id&quot;],
+                        &quot;date&quot;: self.date,
+                        &quot;reply_kind&quot;: &quot;notice&quot;,
+                        &quot;text&quot;: notice[&quot;text&quot;],
+                        &quot;text_sha256&quot;: notice[&quot;text_sha256&quot;],
+                    }
                 )
-        except Exception:  # an unproven send stays unconfirmed, not a crash
-            pass
-        return True
+                if isinstance(receipt, dict) and receipt.get(&quot;confirmed&quot;) is True:
+                    self.confirm_notice(
+                        notice[&quot;notice_id&quot;], receipt.get(&quot;message_id&quot;),
+                        receipt.get(&quot;text_sha256&quot;),
+                    )
+                    return None
+            except Exception:  # an unproven send stays unconfirmed, not a crash
+                pass
+        return self._public(notice)
 
     def confirm_notice(self, notice_id, evidence_id, text_sha256):
         &quot;&quot;&quot;Record proof that the pause or escalation message was received.&quot;&quot;&quot;
@@ -6401,24 +6442,20 @@ class Watchdog:
         try:
             with self.journal.locked():
                 view = self._require_turn(now)
-                if view[&quot;turn&quot;] and not view[&quot;turn_owed&quot;]:
-                    number = view[&quot;reprompts&quot;] + 1
-                    self.journal.append(
-                        &quot;reprompt&quot;, at=now, root=view[&quot;root&quot;], number=number
-                    )
-                    self._record_reprompt(view, number)
+                if not view[&quot;turn_owed&quot;]:
+                    self.journal.append(&quot;reprompt&quot;, at=now, root=view[&quot;root&quot;])
+                    self._record_reprompt(view)
                 # Last, so asking again on request uses up no retry.
                 self.journal.append(&quot;resumed&quot;, at=now, root=view[&quot;root&quot;])
                 view = self._view(now)
-            if self.delivery is None:
-                return self._result(&quot;resumed&quot;, view, now, send=self._to_send())
-            return self._result(&quot;resumed&quot;, view, now, out=self.delivery.present())
+            out = self.delivery.present() if self.delivery else None
+            return self._result(&quot;resumed&quot;, view, now, out=out, send=self._to_send())
         except STATE_ERRORS as exc:
             return self._refused(exc)
 
     def _require_turn(self, now):
         view = self._view(now)
-        if view is None:
+        if view is None or view[&quot;turn&quot;] is None:
             raise WatchdogError(
                 f&quot;no turn has started for {self.date}.&quot;,
                 &quot;there is nothing to pause or resume yet.&quot;,
@@ -6433,12 +6470,20 @@ class Watchdog:
             view = self._view(now)
             status = self._status(view, now)
             if status in (&quot;paused&quot;, &quot;escalated&quot;):
-                return self._act(status, view, now)
+                result = self._act(status, view, now)
+                out = self.delivery.present_refusals()
+                result.update(
+                    delivery=out, ok=out[&quot;ok&quot;], problem=out[&quot;problem&quot;],
+                    send=self._to_send(),
+                )
+                return result
             out = self.delivery.present()
             self._note(&quot;presented&quot;)
+            return self._result(
+                out[&quot;status&quot;], self._view(now), now, out=out, send=self._to_send()
+            )
         except STATE_ERRORS as exc:
             return self._refused(exc)
-        return self._result(out[&quot;status&quot;], self._view(now), now, out=out)
 
     def handle_event(self, event):
         &quot;&quot;&quot;Pass one voice event through and journal what restarts a timer.
@@ -6454,6 +6499,7 @@ class Watchdog:
                 view = self._view(self.clock())
                 self.delivery.held = bool(view and view[&quot;stopped&quot;])
             except STATE_ERRORS as exc:
+                self.delivery.held = True  # it may be paused, so start nothing
                 problem = str(exc)
         out = self.delivery.handle_event(event)
         types = {command[&quot;type&quot;] for command in out[&quot;commands&quot;]}
@@ -6478,9 +6524,12 @@ class Watchdog:
 def main(argv=None):
     default = Policy()
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(&quot;command&quot;, choices=(&quot;status&quot;, &quot;tick&quot;, &quot;pause&quot;, &quot;resume&quot;))
+    parser.add_argument(&quot;command&quot;, choices=(&quot;status&quot;, &quot;tick&quot;, &quot;pause&quot;, &quot;resume&quot;, &quot;confirm-notice&quot;))
     parser.add_argument(&quot;--answers-dir&quot;, help=&quot;answers directory holding state&quot;)
     parser.add_argument(&quot;--date&quot;, required=True, help=&quot;YYYY-MM-DD&quot;)
+    parser.add_argument(&quot;--notice-id&quot;, help=&quot;for confirm-notice&quot;)
+    parser.add_argument(&quot;--message-id&quot;, help=&quot;id the channel returned&quot;)
+    parser.add_argument(&quot;--text-sha256&quot;, help=&quot;hash of the exact text sent&quot;)
     parser.add_argument(&quot;--delivery-wait&quot;, type=float, default=default.delivery_wait)
     parser.add_argument(&quot;--delivery-retries&quot;, type=int, default=default.delivery_retries)
     parser.add_argument(&quot;--response-wait&quot;, type=float, default=default.response_wait)
@@ -6502,7 +6551,11 @@ def main(argv=None):
                 args.response_wait, args.response_retries,
             ),
         )
-        result = getattr(dog, args.command)()
+        if args.command == &quot;confirm-notice&quot;:
+            dog.confirm_notice(args.notice_id, args.message_id, args.text_sha256)
+            result = dog.status()
+        else:
+            result = getattr(dog, args.command)()
     except (ro.ObligationError, registry_mod.RegistryError) as exc:
         print(f&quot;REFUSED: {exc}&quot;, file=sys.stderr)
         return 1
@@ -6524,8 +6577,8 @@ if __name__ == &quot;__main__&quot;:
   "attribution": "Adapted from Dan Koe, 'How to fix your entire life in 1 day', via Ariana Pineda's Instagram breakdown. Wording is an adaptation, not Dan Koe verbatim.",
   "files": {
     "SKILL.md": {
-      "sha256": "2c8a45adfce8c008dbc9e32d73a6c01487b42281771012184fce4fe9ab3a28d7",
-      "bytes": 19843
+      "sha256": "296554a1e6bf59c489c2e2fe93ddb012daf5ba5e501ed178077c8c2e36f1ad17",
+      "bytes": 19900
     },
     "registry.json": {
       "sha256": "bca5e987dc12356676535fa626b5ea4c3329903db6091199ea2e2bc24ecba4bc",
@@ -6556,12 +6609,12 @@ if __name__ == &quot;__main__&quot;:
       "bytes": 53340
     },
     "playback_confirmation.py": {
-      "sha256": "38e3710577417107e9ad30e2e2b01de60994f38274507cbffa23e1c98cc54310",
-      "bytes": 30335
+      "sha256": "b6e392177cb0d9d2e04a4fbd1968647bb0a8ad632ca71711beac426b2ed59855",
+      "bytes": 30770
     },
     "watchdog.py": {
-      "sha256": "826a2c8cb33dd9fc497876ac75bdb665d9b9a8effc8460ea2e69e81d1434041b",
-      "bytes": 25460
+      "sha256": "4e2b26588d6321b4be3be68c5126688d9b6863b5169d5a81f9e250988e2354de",
+      "bytes": 27232
     }
   }
 }</script>

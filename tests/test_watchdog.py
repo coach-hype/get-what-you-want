@@ -341,6 +341,111 @@ class UnavailableChannelTests(WatchdogTestBase):
         self.assertIsNotNone(dog.status()["notice"])
 
 
+class AuditRegressionTests(WatchdogTestBase):
+    """Each test reproduces a defect found by the independent audit."""
+
+    def bad_date_command(self):
+        """A mistyped date is refused with no date, so it applies to any day."""
+        proc = subprocess.run(
+            [sys.executable, str(ROOT / "flow_runner.py"), "--date", "2026-13-40", "--next"],
+            env=self.env, capture_output=True, text=True,
+        )
+        self.assertNotEqual(proc.returncode, 0)
+        self.stamp()
+
+    def test_re_prompt_speaks_after_the_journal_is_lost(self):
+        self.ask()
+        for lost in (False, True):
+            with self.subTest(lost=lost):
+                dog = self.dog()
+                self.hear(dog, dog.resume()["commands"])
+                self.hear(dog, self.after(dog, 301)["commands"])
+                if lost:
+                    dog.journal.path.unlink()
+                self.assertEqual(
+                    self.spoken(self.after(dog, 301)), [self.wording["pain_tolerate"]]
+                )
+
+    def test_undated_refusal_does_not_silence_two_days(self):
+        self.ask()
+        other = "2026-12-28"
+        subprocess.run(
+            [sys.executable, str(ROOT / "flow_runner.py"), "--date", other, "--next"],
+            env=self.env, check=True, capture_output=True,
+        )
+        self.bad_date_command()
+        for date in (DATE, other):
+            delivery = pc.TurnDelivery(self.store, date=date)
+            dog = wd.Watchdog(self.store, date=date, delivery=delivery,
+                              policy=FAST, clock=lambda: self.now)
+            self.hear(dog, dog.present()["commands"])
+            asked = []
+            for _ in range(8):
+                result = self.after(dog, 301)
+                if result["status"] == "reprompted":
+                    asked += self.spoken(result)
+                    self.hear(dog, result["commands"])
+            self.assertEqual(asked, [self.wording["pain_tolerate"]] * FAST.response_retries)
+
+    def test_refused_command_does_not_end_a_pause_but_is_answered(self):
+        self.ask()
+        sent = []
+        for fallback in (None, good_fallback(sent)):
+            dog = self.dog(fallback=fallback)
+            dog.present()
+            dog.pause()
+            self.bad_date_command()
+            shown = dog.present()
+            self.assertEqual((shown["status"], self.spoken(shown)), ("paused", []))
+            if fallback:
+                self.assertEqual(sent[-1]["reply_kind"], "refusal")
+                self.assertEqual(shown["send"], [])
+            else:
+                self.assertIn("Fix:", shown["send"][0]["text"])
+            result = self.after(dog, 61)
+            self.assertEqual((result["status"], result["commands"]), ("paused", []))
+
+    def test_stop_message_is_limited_and_claimed_once(self):
+        self.ask()
+        dogs = [self.dog(live=False) for _ in range(4)]
+        given = [dogs[0].pause()["notice"]]
+        for _ in range(12):
+            self.now += 61
+            given += [dog.tick()["notice"] for dog in dogs]
+        self.assertEqual(sum(n is not None for n in given), FAST.delivery_retries + 1)
+        self.assertIsNotNone(dogs[0].status()["notice"])
+
+    def test_route_change_starts_nothing_while_the_journal_is_unusable(self):
+        self.ask()
+        dog = self.dog()
+        dog.present()
+        dog.pause()
+        good = dog.journal.path.read_bytes()
+        dog.journal.path.write_bytes(b"{bad\n")
+        result = dog.handle_event(ROUTE_ON)
+        self.assertEqual(self.spoken(result), [])
+        self.assertFalse(result["ok"])
+        dog.journal.path.write_bytes(good)
+        self.assertEqual(dog.tick()["status"], "paused")
+        self.assertEqual(self.spoken(dog.resume()), [self.wording["pain_tolerate"]])
+
+    def test_re_prompt_after_silence_is_spoken_even_with_a_fallback(self):
+        self.ask()
+        sent = []
+        dog = self.dog(fallback=good_fallback(sent))
+        self.hear(dog, dog.present()["commands"])
+        self.assertEqual(
+            self.spoken(self.after(dog, 301)), [self.wording["pain_tolerate"]]
+        )
+        self.assertEqual(sent, [])
+
+    def test_resume_with_only_a_refusal_says_what_to_do(self):
+        self.bad_date_command()
+        for result in (self.dog().resume(), self.dog().pause()):
+            self.assertFalse(result["ok"])
+            self.assertEqual(result["problem"].count("Fix:"), 1)
+
+
 class JournalTests(WatchdogTestBase):
     def test_restart_keeps_timers_limits_and_pause(self):
         """A new process at every step behaves exactly like one long process."""
@@ -484,6 +589,12 @@ class CommandLineTests(WatchdogTestBase):
             json.loads(self.run_cli("pause").stdout)["notice"]["kind"], "paused_by_user"
         )
         self.assertEqual(json.loads(self.run_cli("tick").stdout)["status"], "paused")
+        notice = json.loads(self.run_cli("status").stdout)["notice"]
+        proof = ("confirm-notice", "--notice-id", notice["notice_id"],
+                 "--text-sha256", notice["text_sha256"])
+        self.assertEqual(self.run_cli(*proof).returncode, 1)
+        confirmed = json.loads(self.run_cli(*proof, "--message-id", "m1").stdout)
+        self.assertIsNone(confirmed["notice"])
         back = json.loads(self.run_cli("resume").stdout)
         self.assertEqual(back["send"][0]["text"], self.wording["pain_tolerate"])
 

@@ -22,6 +22,8 @@ How to use:
   dog.pause() / dog.resume()    when the person asks
   python3 watchdog.py --answers-dir DIR --date DATE status
   python3 watchdog.py --answers-dir DIR --date DATE tick|pause|resume
+  python3 watchdog.py --answers-dir DIR --date DATE confirm-notice \\
+    --notice-id ID --message-id ID --text-sha256 SHA
 Next step: run `status` for the current date to see which timer is running.
 Watchdogs never log, skip, or advance a question, and never write an answers
 file. Timers are rebuilt from the append-only operations journal
@@ -209,7 +211,8 @@ class Watchdog:
             return entry.get("confirmation")
 
         turn_owed = bool(turn and not confirmed(turn))
-        if refusal:
+        # A pause belongs to the question, so a refused command cannot end it.
+        if turn is None:
             root = refusal["obligation_id"]
         elif turn.get("mode") == pc.REPROMPT_MODE:
             root = turn["receipt_id"].split(":")[1]
@@ -274,7 +277,6 @@ class Watchdog:
             "limit": limit,
             "due_at": (max(past) + wait) if past else None,
             "stopped": stopped,
-            "reprompts": sum(e["event"] == "reprompt" for e in events),
             "notice": self._notice(stopped, events),
         }
 
@@ -331,11 +333,6 @@ class Watchdog:
         }
         if view and status == "waiting":
             result["due_in"] = round(view["due_at"] - now, 3)
-        if view and view["notice"]:
-            result["notice"] = {
-                key: view["notice"][key]
-                for key in ("notice_id", "kind", "text", "text_sha256")
-            }
         if out:
             result["commands"] = out["commands"]
             result["ok"], result["problem"] = out["ok"], out["problem"]
@@ -360,10 +357,18 @@ class Watchdog:
                 )
 
     def _to_send(self):
+        """Owed texts the host must carry: all, or with voice just refusals."""
         return [
             {k: item[k] for k in ("obligation_id", "text", "text_sha256")}
             for item in self.ledger.owed(self.date)
+            if self.delivery is None or item["reply_kind"] == "refusal"
         ]
+
+    @staticmethod
+    def _public(notice):
+        return notice and {
+            key: notice[key] for key in ("notice_id", "kind", "text", "text_sha256")
+        }
 
     # ------------------------------------------------------------- public
     def status(self):
@@ -373,7 +378,10 @@ class Watchdog:
             view = self._view(now)
         except STATE_ERRORS as exc:
             return self._refused(exc)
-        return self._result(self._status(view, now), view, now)
+        return self._result(
+            self._status(view, now), view, now,
+            notice=self._public(view and view["notice"]),
+        )
 
     def tick(self):
         """Act if a timer has run out. Safe to call as often as you like."""
@@ -401,9 +409,8 @@ class Watchdog:
                     "redelivery", at=now, root=root, subject=view["subject"]
                 )
                 return "redelivered"
-            number = view["reprompts"] + 1
-            self.journal.append("reprompt", at=now, root=root, number=number)
-            self._record_reprompt(view, number)
+            self.journal.append("reprompt", at=now, root=root)
+            self._record_reprompt(view)
             return "reprompted"
         if view["phase"] == "delivery":
             self.journal.append(
@@ -413,31 +420,46 @@ class Watchdog:
         self.journal.append("paused_no_response", at=now, root=root)
         return "paused"
 
-    def _record_reprompt(self, view, number):
-        """Owe the same question again. Same text, same place, no answer."""
+    def _record_reprompt(self, view):
+        """Owe the same question again. Same text, same place, no answer.
+
+        Numbered from the saved obligations, not the journal: reusing an id
+        would point at a turn already heard, and nothing would be said.
+        """
         turn = view["turn"]
+        prefix = f"{pc.REPROMPT_MODE}:{view['root']}:"
+        with self.store._locked():
+            saved = self.store._read_map("obligations.json").values()
+        number = 1 + max(
+            (
+                int(item["receipt_id"][len(prefix):])
+                for item in saved
+                if item["receipt_id"].startswith(prefix)
+            ),
+            default=0,
+        )
         commit = turn.get("commit")
         self.store.record_turn(
             date=self.date,
             mode=pc.REPROMPT_MODE,
             payload={"turn_envelope": turn["reply"]["turn_envelope"]},
-            receipt_id=f"{pc.REPROMPT_MODE}:{view['root']}:{number}",
+            receipt_id=f"{prefix}{number}",
             position=commit["block_index"] if commit else turn.get("position"),
         )
 
     def _act(self, status, view, now):
         if status in ("paused", "escalated"):
-            commands = self._hold()
-            sent = self._send_notice(view, now)
-            if sent:
-                view = self._view(now)
-            return self._result(status, view, now, commands=commands)
+            return self._result(
+                status, view, now, commands=self._hold(), notice=self._offer_notice()
+            )
         if status not in ("redelivered", "reprompted"):
             return self._result(status, view, now)
-        if self.delivery is None:
-            return self._result(status, view, now, send=self._to_send())
-        out = self.delivery.retry(f"watchdog_{status}")
-        return self._result(status, view, now, out=out)
+        out = None
+        if self.delivery and status == "redelivered":
+            out = self.delivery.retry("watchdog_redelivered")
+        elif self.delivery:
+            out = self.delivery.present()
+        return self._result(status, view, now, out=out, send=self._to_send())
 
     def _hold(self):
         """While stopped, nothing plays. handle_event() holds route changes."""
@@ -447,38 +469,45 @@ class Watchdog:
             return self.delivery.silence("watchdog_stopped")
         return []
 
-    def _send_notice(self, view, now):
-        """Send the stop message by fallback, spaced out and limited."""
-        notice = view["notice"]
-        send = self.delivery and self.delivery.fallback
-        if not (notice and send) or notice["sends"] > self.policy.delivery_retries:
-            return False
-        last = notice["last_sent_at"]
-        if last is not None and 0 <= now - last < self.policy.delivery_wait:
-            return False
+    def _offer_notice(self):
+        """Hand out the stop message: spaced, limited, and to one caller only.
+
+        Returns it for the host to pass on, or None if it is not due again or
+        the fallback channel has just proved it arrived.
+        """
         with self.journal.locked():
+            now = self.clock()
+            view = self._view(now)
+            notice = view and view["notice"]
+            if not notice or notice["sends"] > self.policy.delivery_retries:
+                return None
+            last = notice["last_sent_at"]
+            if last is not None and 0 <= now - last < self.policy.delivery_wait:
+                return None
             self.journal.append(
                 "notice_sent", at=now, root=view["root"],
                 notice_id=notice["notice_id"],
             )
-        try:
-            receipt = send(
-                {
-                    "idempotency_key": notice["notice_id"],
-                    "date": self.date,
-                    "reply_kind": "notice",
-                    "text": notice["text"],
-                    "text_sha256": notice["text_sha256"],
-                }
-            )
-            if isinstance(receipt, dict) and receipt.get("confirmed") is True:
-                self.confirm_notice(
-                    notice["notice_id"], receipt.get("message_id"),
-                    receipt.get("text_sha256"),
+        if self.delivery and self.delivery.fallback:
+            try:
+                receipt = self.delivery.fallback(
+                    {
+                        "idempotency_key": notice["notice_id"],
+                        "date": self.date,
+                        "reply_kind": "notice",
+                        "text": notice["text"],
+                        "text_sha256": notice["text_sha256"],
+                    }
                 )
-        except Exception:  # an unproven send stays unconfirmed, not a crash
-            pass
-        return True
+                if isinstance(receipt, dict) and receipt.get("confirmed") is True:
+                    self.confirm_notice(
+                        notice["notice_id"], receipt.get("message_id"),
+                        receipt.get("text_sha256"),
+                    )
+                    return None
+            except Exception:  # an unproven send stays unconfirmed, not a crash
+                pass
+        return self._public(notice)
 
     def confirm_notice(self, notice_id, evidence_id, text_sha256):
         """Record proof that the pause or escalation message was received."""
@@ -521,24 +550,20 @@ class Watchdog:
         try:
             with self.journal.locked():
                 view = self._require_turn(now)
-                if view["turn"] and not view["turn_owed"]:
-                    number = view["reprompts"] + 1
-                    self.journal.append(
-                        "reprompt", at=now, root=view["root"], number=number
-                    )
-                    self._record_reprompt(view, number)
+                if not view["turn_owed"]:
+                    self.journal.append("reprompt", at=now, root=view["root"])
+                    self._record_reprompt(view)
                 # Last, so asking again on request uses up no retry.
                 self.journal.append("resumed", at=now, root=view["root"])
                 view = self._view(now)
-            if self.delivery is None:
-                return self._result("resumed", view, now, send=self._to_send())
-            return self._result("resumed", view, now, out=self.delivery.present())
+            out = self.delivery.present() if self.delivery else None
+            return self._result("resumed", view, now, out=out, send=self._to_send())
         except STATE_ERRORS as exc:
             return self._refused(exc)
 
     def _require_turn(self, now):
         view = self._view(now)
-        if view is None:
+        if view is None or view["turn"] is None:
             raise WatchdogError(
                 f"no turn has started for {self.date}.",
                 "there is nothing to pause or resume yet.",
@@ -553,12 +578,20 @@ class Watchdog:
             view = self._view(now)
             status = self._status(view, now)
             if status in ("paused", "escalated"):
-                return self._act(status, view, now)
+                result = self._act(status, view, now)
+                out = self.delivery.present_refusals()
+                result.update(
+                    delivery=out, ok=out["ok"], problem=out["problem"],
+                    send=self._to_send(),
+                )
+                return result
             out = self.delivery.present()
             self._note("presented")
+            return self._result(
+                out["status"], self._view(now), now, out=out, send=self._to_send()
+            )
         except STATE_ERRORS as exc:
             return self._refused(exc)
-        return self._result(out["status"], self._view(now), now, out=out)
 
     def handle_event(self, event):
         """Pass one voice event through and journal what restarts a timer.
@@ -574,6 +607,7 @@ class Watchdog:
                 view = self._view(self.clock())
                 self.delivery.held = bool(view and view["stopped"])
             except STATE_ERRORS as exc:
+                self.delivery.held = True  # it may be paused, so start nothing
                 problem = str(exc)
         out = self.delivery.handle_event(event)
         types = {command["type"] for command in out["commands"]}
@@ -598,9 +632,12 @@ class Watchdog:
 def main(argv=None):
     default = Policy()
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("status", "tick", "pause", "resume"))
+    parser.add_argument("command", choices=("status", "tick", "pause", "resume", "confirm-notice"))
     parser.add_argument("--answers-dir", help="answers directory holding state")
     parser.add_argument("--date", required=True, help="YYYY-MM-DD")
+    parser.add_argument("--notice-id", help="for confirm-notice")
+    parser.add_argument("--message-id", help="id the channel returned")
+    parser.add_argument("--text-sha256", help="hash of the exact text sent")
     parser.add_argument("--delivery-wait", type=float, default=default.delivery_wait)
     parser.add_argument("--delivery-retries", type=int, default=default.delivery_retries)
     parser.add_argument("--response-wait", type=float, default=default.response_wait)
@@ -622,7 +659,11 @@ def main(argv=None):
                 args.response_wait, args.response_retries,
             ),
         )
-        result = getattr(dog, args.command)()
+        if args.command == "confirm-notice":
+            dog.confirm_notice(args.notice_id, args.message_id, args.text_sha256)
+            result = dog.status()
+        else:
+            result = getattr(dog, args.command)()
     except (ro.ObligationError, registry_mod.RegistryError) as exc:
         print(f"REFUSED: {exc}", file=sys.stderr)
         return 1

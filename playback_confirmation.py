@@ -576,6 +576,18 @@ class TurnDelivery:
         """Stop any prompt that is playing, queued, or held; it stays owed."""
         return self._feed({"type": "cancel", "reason": reason})["commands"]
 
+    def present_refusals(self):
+        """Send owed refusals only, for a person who paused the questions."""
+        self._problem = None
+        sent = []
+        if self.fallback:
+            sent = [
+                self._send_fallback(item)
+                for item in self._owed()[0]
+                if item["reply_kind"] == "refusal"
+            ]
+        return self._report([], status="refusals_only", fallback=sent or None)
+
     def retry(self, reason):
         """Give up on the current attempt and deliver the owed turn again.
 

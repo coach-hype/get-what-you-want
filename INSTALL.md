@@ -11,7 +11,7 @@ Copy this whole folder to `~/workspace/custom-skills/get-what-you-want-flow/` (o
 ```bash
 cd ~/workspace/custom-skills/get-what-you-want-flow
 sha256sum SKILL.md registry.json config.example.json registry.py flow_runner.py dialogue_state.py reply_obligations.py voice_adapter.py playback_confirmation.py watchdog.py skill.yaml
-# SKILL.md             2c8a45adfce8c008dbc9e32d73a6c01487b42281771012184fce4fe9ab3a28d7
+# SKILL.md             296554a1e6bf59c489c2e2fe93ddb012daf5ba5e501ed178077c8c2e36f1ad17
 # registry.json        bca5e987dc12356676535fa626b5ea4c3329903db6091199ea2e2bc24ecba4bc
 # config.example.json  6145dc12f7e0b6f6d9310aa4427ffc0d673664276dfb6041ec15c886d7170395
 # registry.py          a479b2a75873b67fbe0d7534c6cc70aa8b627651775c4ebdb642b889243b3da5
@@ -19,8 +19,8 @@ sha256sum SKILL.md registry.json config.example.json registry.py flow_runner.py 
 # dialogue_state.py    09b3eac8dabe403a9ca4aa69f08fa8d559c957d0d4c6ae47280804df4898743c
 # reply_obligations.py 1592f39a04b5b5735906ae39da762585c6d4d120ea3e5fec5d2ca0736260999b
 # voice_adapter.py     01346768a66ffdcf998aad89509086eb75a57e17de152013f8cc2b2e6301e400
-# playback_confirmation.py 38e3710577417107e9ad30e2e2b01de60994f38274507cbffa23e1c98cc54310
-# watchdog.py          826a2c8cb33dd9fc497876ac75bdb665d9b9a8effc8460ea2e69e81d1434041b
+# playback_confirmation.py b6e392177cb0d9d2e04a4fbd1968647bb0a8ad632ca71711beac426b2ed59855
+# watchdog.py          4e2b26588d6321b4be3be68c5126688d9b6863b5169d5a81f9e250988e2354de
 # skill.yaml           d8bdc8e279726b3dd489605499d115b4baac08e5601ff2f35e116bb7c422823a
 python3 registry.py                            # derives question/slot counts from registry.json and verifies approved totals
 python3 scripts/mirror_setup.py --check-only   # verifies setup.html embeds the canonical SSOT files byte-exact; prints "ok": true
