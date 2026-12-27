@@ -274,7 +274,7 @@ journal, one JSON object per line: `event`, `at` (UTC epoch seconds), `root`
 holds question or answer text. Events are `presented`, `progress`,
 `redelivery`, `reprompt`, `user_spoke`, `channel_available`,
 `timer_restarted`, `paused_by_user`, `paused_no_response`, `escalated`,
-`resumed`, `notice_sent`, and `notice_confirmed`. Timers and attempt counts are
+`resumed`, `notice_sent`, `notice_failed`, and `notice_confirmed`. Timers and attempt counts are
 rebuilt from it and from saved confirmations on every call. A re-prompt after
 silence is a new obligation with mode `watchdog` and receipt id
 `watchdog:<root>:<number>`, holding the same envelope and position as the turn

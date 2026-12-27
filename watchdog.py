@@ -64,6 +64,7 @@ COPY = {
         "Check the speaker or the text channel, then say resume."
     ),
 }
+MAX_NOTICE_WAIT = 3600  # seconds between tries while the channel is failing
 PAUSES = ("paused_by_user", "paused_no_response")
 # Journal events that restart whichever timer is running.
 TIMER_EVENTS = frozenset(
@@ -221,6 +222,7 @@ class Watchdog:
         events = [e for e in self.journal.read() if e["root"] == root]
         stopped = None
         delivered = {}  # obligation_id -> redeliveries since the last restart
+        last_tried = {}  # obligation_id -> time of the latest redelivery
         response_tries = 0
         for index, event in enumerate(events):
             kind = event["event"]
@@ -235,6 +237,7 @@ class Watchdog:
             elif kind == "redelivery":
                 target = event.get("subject")
                 delivered[target] = delivered.get(target, 0) + 1
+                last_tried[target] = event["at"]
             elif kind == "reprompt":
                 response_tries += 1
         # The question comes first. A refusal with no channel to carry it stays
@@ -267,8 +270,17 @@ class Watchdog:
         # A start in the future means the clock moved back. Ignore it, so a
         # clock change can never stop a timer.
         past = [start for start in starts if start <= now]
+        waiting_refusal = None
+        if refusal and not confirmed(refusal):
+            oid = refusal["obligation_id"]
+            waiting_refusal = {
+                "obligation_id": oid,
+                "tries": delivered.get(oid, 0),
+                "last_at": last_tried.get(oid, _epoch(refusal["created_at"])),
+            }
         return {
             "root": root,
+            "refusal": waiting_refusal,
             "turn": turn,
             "turn_owed": turn_owed,
             "subject": subject,
@@ -289,12 +301,15 @@ class Watchdog:
             return None
         text = COPY[stopped["event"]]
         sends = [e["at"] for e in mine if e["event"] == "notice_sent"]
+        failed = sum(e["event"] == "notice_failed" for e in mine)
         return {
             "notice_id": stopped["notice_id"],
             "kind": stopped["event"],
             "text": text,
             "text_sha256": va.sha256_text(text),
-            "sends": len(sends),
+            # A send the channel refused reached nobody, so it uses up no try.
+            "sends": len(sends) - failed,
+            "failed": failed,
             "last_sent_at": sends[-1] if sends else None,
         }
 
@@ -447,10 +462,11 @@ class Watchdog:
             position=commit["block_index"] if commit else turn.get("position"),
         )
 
-    def _act(self, status, view, now):
+    def _act(self, status, view, now, *, at_once=False):
         if status in ("paused", "escalated"):
             return self._result(
-                status, view, now, commands=self._hold(), notice=self._offer_notice()
+                status, view, now, commands=self._hold(),
+                notice=self._offer_notice(), **self._answer_refusal(at_once=at_once),
             )
         if status not in ("redelivered", "reprompted"):
             return self._result(status, view, now)
@@ -482,7 +498,11 @@ class Watchdog:
             if not notice or notice["sends"] > self.policy.delivery_retries:
                 return None
             last = notice["last_sent_at"]
-            if last is not None and 0 <= now - last < self.policy.delivery_wait:
+            wait = self.policy.delivery_wait
+            if notice["failed"]:  # slow down, but never give up unheard
+                slower = wait * 2 ** min(notice["failed"], 12)
+                wait = max(wait, min(slower, MAX_NOTICE_WAIT))
+            if last is not None and 0 <= now - last < wait:
                 return None
             self.journal.append(
                 "notice_sent", at=now, root=view["root"],
@@ -505,9 +525,38 @@ class Watchdog:
                         receipt.get("text_sha256"),
                     )
                     return None
-            except Exception:  # an unproven send stays unconfirmed, not a crash
-                pass
+            except Exception:  # the send failed or its proof was not usable
+                with self.journal.locked():
+                    self.journal.append(
+                        "notice_failed", at=now, root=view["root"],
+                        notice_id=notice["notice_id"],
+                    )
         return self._public(notice)
+
+    def _answer_refusal(self, *, at_once=False):
+        """While stopped, still answer a refused command, within the limit."""
+        with self.journal.locked():
+            now = self.clock()
+            view = self._view(now)
+            refusal = view and view["refusal"]
+            if not refusal or refusal["tries"] > self.policy.delivery_retries:
+                return {}
+            since = now - refusal["last_at"]
+            if not at_once and 0 <= since < self.policy.delivery_wait:
+                return {}
+            self.journal.append(
+                "redelivery", at=now, root=view["root"],
+                subject=refusal["obligation_id"],
+            )
+        extra = {}
+        if self.delivery:
+            out = self.delivery.present_refusals()
+            extra = {"delivery": out, "ok": out["ok"], "problem": out["problem"]}
+        refused = refusal["obligation_id"]
+        send = [
+            item for item in self._to_send() if item["obligation_id"] == refused
+        ]
+        return {**extra, "send": send}
 
     def confirm_notice(self, notice_id, evidence_id, text_sha256):
         """Record proof that the pause or escalation message was received."""
@@ -550,7 +599,7 @@ class Watchdog:
         try:
             with self.journal.locked():
                 view = self._require_turn(now)
-                if not view["turn_owed"]:
+                if view["turn"] and not view["turn_owed"]:
                     self.journal.append("reprompt", at=now, root=view["root"])
                     self._record_reprompt(view)
                 # Last, so asking again on request uses up no retry.
@@ -563,7 +612,7 @@ class Watchdog:
 
     def _require_turn(self, now):
         view = self._view(now)
-        if view is None or view["turn"] is None:
+        if view is None or not (view["turn"] or view["refusal"]):
             raise WatchdogError(
                 f"no turn has started for {self.date}.",
                 "there is nothing to pause or resume yet.",
@@ -578,13 +627,7 @@ class Watchdog:
             view = self._view(now)
             status = self._status(view, now)
             if status in ("paused", "escalated"):
-                result = self._act(status, view, now)
-                out = self.delivery.present_refusals()
-                result.update(
-                    delivery=out, ok=out["ok"], problem=out["problem"],
-                    send=self._to_send(),
-                )
-                return result
+                return self._act(status, view, now, at_once=True)
             out = self.delivery.present()
             self._note("presented")
             return self._result(
@@ -593,6 +636,15 @@ class Watchdog:
         except STATE_ERRORS as exc:
             return self._refused(exc)
 
+    def _could_start(self, event):
+        """True if this event could make a waiting prompt start or play."""
+        adapter = self.delivery.adapter.snapshot()
+        if not adapter["active_prompt_id"] or not isinstance(event, dict):
+            return False
+        if event.get("type") == "audio_frame":
+            return adapter["user_speaking"] and event.get("speech") is False
+        return event.get("type") in ("generation_complete", "speech_stop", "cancel")
+
     def handle_event(self, event):
         """Pass one voice event through and journal what restarts a timer.
 
@@ -600,16 +652,22 @@ class Watchdog:
         """
         kind = event.get("type") if isinstance(event, dict) else None
         problem = None
-        if kind == "set_route":
+        held = []
+        if kind == "set_route" or self._could_start(event):
             try:
-                if event.get("enabled"):
+                if kind == "set_route" and event.get("enabled"):
                     self._note("channel_available")
                 view = self._view(self.clock())
                 self.delivery.held = bool(view and view["stopped"])
+                if self.delivery.held:
+                    held = self._hold()
             except STATE_ERRORS as exc:
-                self.delivery.held = True  # it may be paused, so start nothing
                 problem = str(exc)
+                if kind == "set_route":  # it may be paused, so start nothing
+                    self.delivery.held = True
+                    held = self._hold()
         out = self.delivery.handle_event(event)
+        out["commands"] = held + out["commands"]
         types = {command["type"] for command in out["commands"]}
         if kind == "audio_frame" and not types and not problem:
             return self._result("event_handled", None, 0, out=out)

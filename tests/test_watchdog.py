@@ -327,7 +327,8 @@ class UnavailableChannelTests(WatchdogTestBase):
         dog.handle_event(ROUTE_OFF)
         for _ in range(50):
             self.after(dog, 61)
-        self.assertLessEqual(calls.count("notice"), FAST.delivery_retries + 1)
+        # 50 minutes of failures: tries thin out instead of stopping.
+        self.assertLessEqual(calls.count("notice"), 6)
         self.assertLessEqual(calls.count("prompt"), FAST.delivery_retries + 1)
         self.assertIsNotNone(dog.status()["notice"])
 
@@ -439,11 +440,107 @@ class AuditRegressionTests(WatchdogTestBase):
         )
         self.assertEqual(sent, [])
 
-    def test_resume_with_only_a_refusal_says_what_to_do(self):
+    def test_resume_with_only_a_refusal_repeats_it_then_says_what_to_do(self):
         self.bad_date_command()
+        dog = self.dog(live=False)
+        for _ in range(FAST.delivery_retries):
+            self.after(dog, 61)
+        self.assertEqual(self.after(dog, 61)["status"], "escalated")
+        [refusal] = dog.resume()["send"]
+        self.ledger.confirm(
+            refusal["obligation_id"], channel="text", evidence_id="m1",
+            text_sha256=refusal["text_sha256"],
+        )
         for result in (self.dog().resume(), self.dog().pause()):
             self.assertFalse(result["ok"])
             self.assertEqual(result["problem"].count("Fix:"), 1)
+
+
+    def test_long_outage_still_ends_with_the_stop_message(self):
+        self.ask()
+        working, sent = [False], []
+
+        def channel(request):
+            if not working[0]:
+                raise OSError("synthetic outage")
+            return good_fallback(sent)(request)
+
+        dog = self.dog(fallback=channel)
+        dog.handle_event(ROUTE_OFF)
+        for _ in range(300):
+            self.after(dog, 61)
+        self.assertEqual(sent, [])
+        working[0] = True
+        for _ in range(120):
+            self.after(dog, 61)
+        self.assertEqual([m["text"] for m in sent], [wd.COPY["escalated"]])
+        self.assertIsNone(dog.status()["notice"])
+
+    def test_tick_answers_a_refusal_while_stopped(self):
+        self.ask()
+        for stop in ("pause", "escalate"):
+            for live in (False, True):
+                with self.subTest(stop=stop, live=live):
+                    dog = self.dog(live=live)
+                    dog.resume()
+                    if stop == "pause":
+                        dog.pause()
+                    else:
+                        for _ in range(3):
+                            self.after(dog, 61)
+                    self.bad_date_command()
+                    seen = [self.after(dog, 61) for _ in range(10)]
+                    self.assertEqual(len({r["status"] for r in seen}), 1)
+                    texts = [item["text"] for r in seen for item in r["send"]]
+                    self.assertEqual(len(texts), FAST.delivery_retries + 1)
+                    self.assertTrue(all("Fix:" in text for text in texts))
+
+    def test_waiting_prompt_never_starts_during_another_hosts_pause(self):
+        def queued_by_route(dog):
+            dog.handle_event(ROUTE_OFF)
+            dog.present()
+            return [ROUTE_ON]
+
+        def queued_by_speech(dog):
+            dog.handle_event(SPEECH)
+            dog.present()
+            return [SILENCE]
+
+        def cut_off_by_noise(dog):
+            dog.present()
+            dog.handle_event(NOISE)
+            return [SILENCE]
+
+        def generating(dog):
+            gid = dog.present()["commands"][0]["generation_id"]
+            return [{"type": "generation_complete", "generation_id": gid}]
+
+        for wait in (queued_by_route, queued_by_speech, cut_off_by_noise, generating):
+            with self.subTest(wait.__name__):
+                self.setUp()
+                self.ask()
+                dog = self.dog()
+                events = wait(dog)
+                self.dog(live=False).pause()
+                for event in events:
+                    types = {c["type"] for c in dog.handle_event(event)["commands"]}
+                    self.assertFalse(types & {"start_generation", "play"}, types)
+                self.assertEqual(
+                    self.spoken(dog.resume()), [self.wording["pain_tolerate"]]
+                )
+
+    def test_queued_prompt_waits_while_the_journal_is_unusable(self):
+        self.ask()
+        dog = self.dog()
+        dog.handle_event(ROUTE_OFF)
+        dog.present()
+        good = dog.journal.path.read_bytes()
+        dog.journal.path.write_bytes(b"{bad\n")
+        self.assertEqual(self.spoken(dog.handle_event(ROUTE_ON)), [])
+        dog.journal.path.write_bytes(good)
+        self.assertEqual(
+            self.spoken(self.after(dog, 61)), [self.wording["pain_tolerate"]]
+        )
 
 
 class JournalTests(WatchdogTestBase):
