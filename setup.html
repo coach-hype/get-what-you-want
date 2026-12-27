@@ -6,13 +6,13 @@
 <p><strong>Why it exists:</strong> LLM turns are stateless and context dilutes, so agents improvise questions. This system holds state in files: one questions single-source-of-truth, an append-only answers file, and a fail-closed runner.</p>
 <p><strong>Attribution:</strong> adapted from Dan Koe, “How to fix your entire life in 1 day” (<a href="https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1">letter</a> · <a href="https://x.com/thedankoe/status/2010751592346030461">X</a>), via Ariana Pineda’s <a href="https://www.instagram.com/share/BAgcXOvWs7">Instagram breakdown</a>. Wording below is an adaptation, not Dan Koe verbatim.</p>
 <p><strong>Logging (one leg):</strong> the answers file written by <code>flow_runner.py</code>, confirmed by its hash receipt, is the sole source of truth. Space mirror <code>fix-your-life-in-1-day</code> is optional and may lag; it never blocks logging. No Dropbox state patch is part of logging.</p>
-<p><strong>How to use it:</strong> 1) Save the 7 blocks at the bottom as <code>SKILL.md</code>, <code>registry.json</code>, <code>config.example.json</code>, <code>registry.py</code>, <code>flow_runner.py</code>, <code>dialogue_state.py</code>, <code>reply_obligations.py</code> in one folder (keep the bundle's <code>scripts/</code> and <code>INSTALL.md</code> too when sharing the full skill; this page embeds the canonical SSOT files). 2) Point your agent at <code>SKILL.md</code>. 3) Each session it runs <code>flow_runner.py --date YYYY-MM-DD --next</code>, asks only that exact question, and logs your verbatim answer (multi-part questions: <code>--partial</code> per required slot until all slots fill, then <code>--log</code>; missed question: <code>--nudge</code> once, <code>--skip</code>, backfill with <code>--late</code>). <strong>Next step:</strong> run <code>python3 flow_runner.py --date $(TZ=America/New_York date +%F) --next</code> and answer the exact question it prints.</p>
+<p><strong>How to use it:</strong> 1) Save the 8 blocks at the bottom as <code>SKILL.md</code>, <code>registry.json</code>, <code>config.example.json</code>, <code>registry.py</code>, <code>flow_runner.py</code>, <code>dialogue_state.py</code>, <code>reply_obligations.py</code>, <code>voice_adapter.py</code> in one folder (keep the bundle's <code>scripts/</code> and <code>INSTALL.md</code> too when sharing the full skill; this page embeds the canonical SSOT files). 2) Point your agent at <code>SKILL.md</code>. 3) Each session it runs <code>flow_runner.py --date YYYY-MM-DD --next</code>, asks only that exact question, and logs your verbatim answer (multi-part questions: <code>--partial</code> per required slot until all slots fill, then <code>--log</code>; missed question: <code>--nudge</code> once, <code>--skip</code>, backfill with <code>--late</code>). <strong>Next step:</strong> run <code>python3 flow_runner.py --date $(TZ=America/New_York date +%F) --next</code> and answer the exact question it prints.</p>
 <p><button onclick="const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([document.documentElement.outerHTML],{type:'text/html'}));a.download='get-what-you-want-setup.html';a.click()">Download this setup page</button></p>
 <h2>Hash manifest</h2>
 <p class='sched'>bundle version 2.4.0 · questions version 2.0.0 · verify an extracted copy with <code>sha256sum</code> against this table, or run <code>scripts/mirror_setup.py --check-only</code>.</p>
-<table><tr><td><strong>file</strong></td><td><strong>bytes</strong></td><td><strong>sha256</strong></td></tr><tr><td><code>SKILL.md</code></td><td>17635</td><td><code>601cd959aaca2d380dcf04cf0068c725561318979f9688fee46ed19bf9cef3b8</code></td></tr><tr><td><code>registry.json</code></td><td>13726</td><td><code>bca5e987dc12356676535fa626b5ea4c3329903db6091199ea2e2bc24ecba4bc</code></td></tr><tr><td><code>config.example.json</code></td><td>2259</td><td><code>6145dc12f7e0b6f6d9310aa4427ffc0d673664276dfb6041ec15c886d7170395</code></td></tr><tr><td><code>registry.py</code></td><td>16060</td><td><code>a479b2a75873b67fbe0d7534c6cc70aa8b627651775c4ebdb642b889243b3da5</code></td></tr><tr><td><code>flow_runner.py</code></td><td>34700</td><td><code>de63c1bb6bb3967015d331c5a10047f35272d27701d512405adb43ef7d365c46</code></td></tr><tr><td><code>dialogue_state.py</code></td><td>22825</td><td><code>09b3eac8dabe403a9ca4aa69f08fa8d559c957d0d4c6ae47280804df4898743c</code></td></tr><tr><td><code>reply_obligations.py</code></td><td>56497</td><td><code>24619e3fd99988b60149d2bc3c8ca5d2f33b7bb94b9c75310040fde28e56017d</code></td></tr></table>
+<table><tr><td><strong>file</strong></td><td><strong>bytes</strong></td><td><strong>sha256</strong></td></tr><tr><td><code>SKILL.md</code></td><td>18510</td><td><code>e739aa6e1493576052fe2be85d435f739d7bfadd963e218fc1819a95e20ad07b</code></td></tr><tr><td><code>registry.json</code></td><td>13726</td><td><code>bca5e987dc12356676535fa626b5ea4c3329903db6091199ea2e2bc24ecba4bc</code></td></tr><tr><td><code>config.example.json</code></td><td>2259</td><td><code>6145dc12f7e0b6f6d9310aa4427ffc0d673664276dfb6041ec15c886d7170395</code></td></tr><tr><td><code>registry.py</code></td><td>16060</td><td><code>a479b2a75873b67fbe0d7534c6cc70aa8b627651775c4ebdb642b889243b3da5</code></td></tr><tr><td><code>flow_runner.py</code></td><td>34700</td><td><code>de63c1bb6bb3967015d331c5a10047f35272d27701d512405adb43ef7d365c46</code></td></tr><tr><td><code>dialogue_state.py</code></td><td>22825</td><td><code>09b3eac8dabe403a9ca4aa69f08fa8d559c957d0d4c6ae47280804df4898743c</code></td></tr><tr><td><code>reply_obligations.py</code></td><td>56497</td><td><code>24619e3fd99988b60149d2bc3c8ca5d2f33b7bb94b9c75310040fde28e56017d</code></td></tr><tr><td><code>voice_adapter.py</code></td><td>53087</td><td><code>feefd1bf56511afa5b29711398e7507893509ab1081d39e993e9fb2d09618132</code></td></tr></table>
 <h2>Morning excavation</h2><p class='sched'>first thing ET</p><ol><li><strong>M01 · pain_tolerate</strong><br>What is the dull, persistent dissatisfaction you have learned to tolerate?</li><li><strong>M02 · pain_complaints</strong><br>What are the three complaints you have repeated most over the past year, and what has not changed about them?<br><span class='sched'>slots: complaints (complaints repeated most over the past year, min 3, max 3); unchanged (what has not changed about them, min 1, max 1)</span></li><li><strong>M03 · pain_behavior</strong><br>For each of those complaints, what would someone watching your behavior conclude you actually want?<br><span class='sched'>slots: behavior_conclusion (what someone watching your behavior would conclude you actually want, one per complaint, min 3, max 3)</span></li><li><strong>M04 · pain_truth</strong><br>What is the truth that would be unbearable to admit to someone you deeply respect?</li><li><strong>M05 · anti_5y</strong><br>If nothing changes for five years, what does an average Tuesday look like in detail: where you wake up, your body, your first thought, the people around you, your day from nine to six, and how you feel at ten at night?<br><span class='sched'>slots: wake_up (where you wake up, min 1, max 1); body (your body, min 1, max 1); first_thought (your first thought, min 1, max 1); people (the people around you, min 1, max 1); day_nine_to_six (your day from nine to six, min 1, max 1); feeling_ten_at_night (how you feel at ten at night, min 1, max 1)</span></li><li><strong>M06 · anti_10y</strong><br>If nothing changes for ten years, what have you missed, what doors have closed, who has given up on you, and what is said about you when you are not in the room?<br><span class='sched'>slots: missed (what you have missed, min 1, max 1); doors_closed (what doors have closed, min 1, max 1); given_up (who has given up on you, min 1, max 1); said_when_absent (what is said about you when you are not in the room, min 1, max 1)</span></li><li><strong>M07 · anti_end</strong><br>At the end of your life, if you played the safe version and never broke the pattern, what did it cost you, and what did you never get to feel, try, or become?<br><span class='sched'>slots: cost (what it cost you, min 1, max 1); never_feel_try_become (what you never got to feel, try, or become, min 1, max 1)</span></li><li><strong>M08 · anti_person</strong><br>Who is already living the future you want, five, ten, or twenty years ahead of you, and how do you feel about becoming them?<br><span class='sched'>slots: person (who is already living the future you want, min 1, max 1); feeling_about_becoming (how you feel about becoming them, min 1, max 1)</span></li><li><strong>M09 · anti_identity</strong><br>What identity would you have to give up to change, and what is the social cost of no longer being that person?<br><span class='sched'>slots: identity_to_give_up (identity you would have to give up to change, min 1, max 1); social_cost (social cost of no longer being that person, min 1, max 1)</span></li><li><strong>M10 · anti_embarrassing</strong><br>What is the most embarrassing reason you have not changed?</li><li><strong>M11 · anti_protecting</strong><br>If your behavior is self-protection, what is being protected, and what does that protection cost you?<br><span class='sched'>slots: protected (what is being protected, min 1, max 1); protection_cost (what that protection costs you, min 1, max 1)</span></li><li><strong>M12 · vision_tuesday</strong><br>Practicality aside, three years from now, what does an average Tuesday look like in detail?</li><li><strong>M13 · vision_week</strong><br>What belief about yourself would make that life feel natural, in the form &#x27;I am the type of person who...&#x27;, and what is one thing you would do this week if you were already that person?<br><span class='sched'>slots: belief (belief, in the form &#x27;I am the type of person who...&#x27;, min 1, max 1); one_action_this_week (one thing you would do this week if you were already that person, min 1, max 1)</span></li></ol><h2>Daytime interrupts</h2><p class='sched'>timed ET, one at a time</p><ol><li><strong>D1100 · day_1100</strong> · 11:00 ET<br>What am I avoiding right now by doing what I&#x27;m doing?</li><li><strong>D1330 · day_1330</strong> · 13:30 ET<br>If someone filmed the last two hours, what would they conclude I want from my life?</li><li><strong>D1515 · day_1515</strong> · 15:15 ET<br>Am I moving toward the life I hate or the life I want?</li><li><strong>D1700 · day_1700</strong> · 17:00 ET<br>What&#x27;s the most important thing I&#x27;m pretending isn&#x27;t important?</li><li><strong>D1930 · day_1930</strong> · 19:30 ET<br>What did I do today out of identity protection rather than genuine desire?</li><li><strong>D2100 · day_2100</strong> · 21:00 ET<br>When did I feel most alive today? When did I feel most dead?<br><span class='sched'>slots: most_alive (when you felt most alive today, min 1, max 1); most_dead (when you felt most dead today, min 1, max 1)</span></li></ol><h2>Night-before plan</h2><p class='sched'>20:45 ET, plan_date = tomorrow ET</p><ol><li><strong>NB1 · nb_fixed</strong><br>Look at tomorrow&#x27;s calendar: what is already fixed?</li><li><strong>NB2 · nb_nonnegotiables</strong><br>What are tomorrow&#x27;s non-negotiables? (max 3)<br><span class='sched'>slots: nonnegotiable (tomorrow&#x27;s non-negotiables (max 3), min 1, max 3)</span></li><li><strong>NB3 · nb_blocks</strong><br>Where does each non-negotiable go in tomorrow&#x27;s blocks? (Muse proposes; Oliver confirms by voice)</li><li><strong>NB4 · nb_rest_first</strong><br>What rest/play/walk blocks are locked first? (Fiore Unschedule)</li></ol><h2>Evening synthesis</h2><p class='sched'>after 21:00 ET</p><ol><li><strong>EVE1 · eve_stuck</strong><br>What feels most true about why you are stuck?</li><li><strong>EVE2 · eve_enemy</strong><br>What is the enemy: the internal pattern or belief, not the circumstances or the people?</li><li><strong>EVE3 · eve_anti_sentence</strong><br>What is your anti-vision in one sentence?</li><li><strong>EVE4 · eve_vision_sentence</strong><br>What is your vision in one sentence?</li><li><strong>EVE5 · eve_lens_year</strong><br>What would have to be true in one year for you to know the pattern is broken?</li><li><strong>EVE6 · eve_lens_month</strong><br>What would have to be true in thirty days for that year to stay possible?</li><li><strong>EVE7 · eve_lens_daily</strong><br>What are the two or three actions tomorrow that the emerging version of you would do?<br><span class='sched'>slots: action (actions tomorrow that the emerging version of you would do (two or three), min 2, max 3)</span></li></ol>
-<h2>SKILL.md</h2><p class='sched'>verbatim copy · sha256 <code>601cd959aaca2d380dcf04cf0068c725561318979f9688fee46ed19bf9cef3b8</code> · save as <code>SKILL.md</code></p><pre data-file="SKILL.md" data-sha256="601cd959aaca2d380dcf04cf0068c725561318979f9688fee46ed19bf9cef3b8">---
+<h2>SKILL.md</h2><p class='sched'>verbatim copy · sha256 <code>e739aa6e1493576052fe2be85d435f739d7bfadd963e218fc1819a95e20ad07b</code> · save as <code>SKILL.md</code></p><pre data-file="SKILL.md" data-sha256="e739aa6e1493576052fe2be85d435f739d7bfadd963e218fc1819a95e20ad07b">---
 name: get-what-you-want-flow
 description: &quot;Canonical Get What You Want daily identity flow for Oliver: morning excavation, daytime interrupts, night-before plan, evening synthesis. Use when logging or asking any Get What You Want question, checking position, slot-filling partial answers, nudging, skipping, or re-mirroring setup.html/Space. Holds exact wording, keys, order, and attribution; fail-closed stdlib runner; never invents questions or times.&quot;
 ---
@@ -33,6 +33,7 @@ Adapted from **Dan Koe**, &quot;How to fix your entire life in 1 day&quot; — l
 - **Fail-closed runner:** `flow_runner.py` refuses out-of-order, duplicate, unknown-key, and empty logging, and its error says what failed, why, and the one fix. It prints a receipt (file + answer SHA-256, next question) after every log.
 - **Turn envelope + dialogue state (COA-1408):** every JSON output from `flow_runner.py` keeps its existing fields and adds `dialogue_state` plus a `turn_envelope` carrying `acknowledgement`, `progress`, and exactly one `next_action` (`ask`, `log`, `phase_complete`, or `complete`). The composer builds question actions from `registry.json` and rejects any wording that is not byte-for-byte the canonical question. Verify with `bash scripts/check-dialogue-envelope.sh`; details in `docs/dialogue-turn-envelope.md`.
 - **Durable reply obligations + reconciliation (COA-1409):** every accepted runner input/commit and refusal records a durable receipt, obligation, and outbox entry under `.reply-obligations/` beside the answers file. The delivery gate accepts only four reply endings — `prompt` (exact question), `confirmation`, `refusal` with exactly one `Fix:`, or `explicit_close` — and creates one idempotent delivery effect. If a process dies after committing an answer, or a commit hook fires twice, `python3 reply_obligations.py --answers-dir &lt;dir&gt; reconcile` rebuilds the owed turn from receipts/answers-file commit blocks and delivers it exactly once in effect without rewriting answers; a failing primary sink falls back to a durable fallback copy. Verify with `bash scripts/check-reply-obligations.sh`; details in `docs/reply-obligations.md`.
+- **Voice endpointing + barge-in (COA-1410):** `voice_adapter.py` speaks only validated `turn_envelope` prompts via its exact question/message text, cancels playback and in-flight generation on speech onset with unique generation/epoch tokens, requeues the interrupted prompt only for sub-threshold noise, ignores stale `playback_finished` and late generation callbacks, and keeps liveness explicitly `alive: true` / `status: degraded` with a named warning when the adapter route is disabled. It never mutates or writes core dialogue state or answers files. Verify with `python3 voice_adapter.py --check` and `bash scripts/check-voice-adapter.sh`; details in `docs/voice-adapter.md`.
 - **Slot filling (registry v1.0.0 / questions v2.0.0):** multi-part questions carry required `slots` (name, label, min, max) in `registry.json` — M02, M03, M05, M06, M07, M08, M09, M11, M13, D2100, NB2 (1–3), EVE7 (2–3); `python3 registry.py` derives and prints the counts without hardcoding them. A slot is one required part, e.g. M02 = 3 `complaints` + 1 `unchanged`. Partial fragments are appended verbatim with `--partial &lt;key&gt; --slot &lt;name&gt; --actual-et HH:MM --answer-file &lt;file&gt;` under `#### partial` headers in the same answers file, the question stays open across turns/calls/compaction, and `--next`/`--status` print exactly what remains (&quot;need 2 more complaints + 1 more unchanged&quot;). `--log` refuses until every slot reaches its minimum, then logs the complete answer once (assembled verbatim from fragments, or `--answer-file` if given) with the hash receipt. Never log a partial as complete, never split or paraphrase a fragment to fill a slot — if one spoken answer covers several parts, file each part verbatim under its slot.
 - **One question at a time, exact wording.** Never shorthand, never invent times or order, never summarize an answer. Answers are verbatim, meandering included, with the configured schedule label and a timezone-aware ISO-8601 actual timestamp plus configured IANA zone (for example `actual 2026-12-26T07:50:00-05:00 America/New_York`). Legacy answer files carrying old fixed-zone `HH:MM` headers still parse unchanged (dual-read).
 - **Daytime interrupts may be logged even if a morning question is partial** (interleaving allowed; position still derives from the answers file).
@@ -105,7 +106,8 @@ It reads `config.json` (else `config.example.json`), validates schedule times an
 
 ## Scripts (one command each)
 - `scripts/install_scheduler.py` — dry-run scheduler spec from config; `--write-spec PATH` is the only write; never silently installs.
-- `scripts/mirror_setup.py` — regenerate `setup.html` embedded copies from the canonical SSOT files (SKILL.md, registry.json, config.example.json, registry.py, flow_runner.py, dialogue_state.py, reply_obligations.py) with a version + SHA-256 manifest, verify byte-exact; `--check-only` verifies without writing.
+- `scripts/mirror_setup.py` — regenerate `setup.html` embedded copies from the canonical SSOT files (SKILL.md, registry.json, config.example.json, registry.py, flow_runner.py, dialogue_state.py, reply_obligations.py, voice_adapter.py) with a version + SHA-256 manifest, verify byte-exact; `--check-only` verifies without writing.
+- `scripts/check-voice-adapter.sh` — full COA-1410 acceptance verification (barge-in matrix zero stale plays + resume, liveness when route disabled, voice adapter tests).
   Run after any change to those files and before sharing.
 
 ## Product bundle (v2.4.0)
@@ -3784,6 +3786,1267 @@ def main(argv=None):
 
 if __name__ == &quot;__main__&quot;:
     sys.exit(main())
+</pre><h2>voice_adapter.py</h2><p class='sched'>verbatim copy · sha256 <code>feefd1bf56511afa5b29711398e7507893509ab1081d39e993e9fb2d09618132</code> · save as <code>voice_adapter.py</code></p><pre data-file="voice_adapter.py" data-sha256="feefd1bf56511afa5b29711398e7507893509ab1081d39e993e9fb2d09618132">#!/usr/bin/env python3
+&quot;&quot;&quot;Voice endpointing, playback lifecycle, and barge-in handling for Get What You Want.
+
+What this is: a deterministic, stdlib-only voice I/O adapter state machine that
+takes the canonical turn envelopes emitted by flow_runner.py / dialogue_state.py
+and decides when a prompt may be generated, played, cancelled, or requeued. It
+also owns endpointing (speech onset -&gt; silence threshold) and a liveness report.
+
+Why it exists: voice playback can outlive the user&#x27;s turn. Without endpoint
+tracking and barge-in generation guards, a prompt that was already playing (or
+still generating) can start playing after the user has started speaking, or a
+late generation/playback callback for an old prompt can overwrite the new turn.
+This adapter guarantees:
+  - speech onset immediately cancels playback and invalidates in-flight
+    generation tokens, so a stale prompt never starts playing after real speech;
+  - a short noise burst below min_speech_ms cancels and requeues the interrupted
+    prompt with a fresh generation token, then resumes it cleanly;
+  - playback_finished and generation_complete callbacks from cancelled or
+    superseded tokens are ignored, never reviving stale audio;
+  - disabling the adapter route stops playback but liveness stays explicitly
+    reported (alive true, status degraded, named warning), never silently off;
+  - the core dialogue state (dialogue_state / turn_envelope / answers files) is
+    read-only here: envelopes are deep-copied, hashed, validated, and never
+    mutated or persisted by this module.
+
+How to use:
+  from voice_adapter import VoiceAdapter
+  adapter = VoiceAdapter()
+  result = adapter.handle_event({&quot;type&quot;: &quot;turn&quot;, &quot;envelope&quot;: envelope})
+  for command in result[&quot;commands&quot;]:
+      ...  # start_generation / play / cancel_playback / cancel_generation / requeue
+  python3 voice_adapter.py --check    run the barge-in matrix and print JSON
+  python3 voice_adapter.py --matrix   print the full barge-in matrix report
+Portable: Python 3 stdlib only.
+&quot;&quot;&quot;
+from __future__ import annotations
+
+import argparse
+import copy
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
+import dialogue_state as dialogue_state_mod  # noqa: E402
+import registry as registry_mod  # noqa: E402
+
+VOICE_ADAPTER_VERSION = &quot;1.0.0&quot;
+DEFAULT_ENDPOINT_SILENCE_MS = 800
+DEFAULT_MIN_SPEECH_MS = 120
+TERMINAL_PROMPT_STATES = frozenset({&quot;played&quot;, &quot;cancelled&quot;})
+ACTIVE_PROMPT_STATES = frozenset({&quot;queued&quot;, &quot;generating&quot;, &quot;ready&quot;, &quot;playing&quot;})
+
+
+class VoiceAdapterError(Exception):
+    &quot;&quot;&quot;Fail-closed error naming what failed, why, and the one fix.&quot;&quot;&quot;
+
+    def __init__(self, message, why, fix):
+        super().__init__(f&quot;{message} Why: {why} Fix: {fix}&quot;)
+        self.message = message
+        self.why = why
+        self.fix = fix
+
+
+def canonical_json(obj):
+    return json.dumps(obj, sort_keys=True, separators=(&quot;,&quot;, &quot;:&quot;), ensure_ascii=False)
+
+
+def sha256_json(obj):
+    return hashlib.sha256(canonical_json(obj).encode(&quot;utf-8&quot;)).hexdigest()
+
+
+def sha256_text(text):
+    return hashlib.sha256(text.encode(&quot;utf-8&quot;)).hexdigest()
+
+
+def prompt_text_from_envelope(envelope):
+    &quot;&quot;&quot;Return the exact spoken prompt text carried by a turn envelope.
+
+    Question wording is never paraphrased: ask/log actions use the exact
+    registry question string; close actions use the envelope&#x27;s message.
+    &quot;&quot;&quot;
+    action = envelope.get(&quot;next_action&quot;) if isinstance(envelope, dict) else None
+    if not isinstance(action, dict):
+        raise VoiceAdapterError(
+            &quot;turn envelope has no next_action object.&quot;,
+            &quot;the voice adapter only speaks validated canonical turn envelopes.&quot;,
+            &quot;pass payload[&#x27;turn_envelope&#x27;] from flow_runner.py.&quot;,
+        )
+    question = action.get(&quot;question&quot;)
+    if action.get(&quot;type&quot;) in (&quot;ask&quot;, &quot;log&quot;) and isinstance(question, str) and question.strip():
+        return question
+    message = action.get(&quot;message&quot;)
+    if isinstance(message, str) and message.strip():
+        return message
+    ack = envelope.get(&quot;acknowledgement&quot;)
+    if isinstance(ack, dict):
+        ack_message = ack.get(&quot;message&quot;)
+        if isinstance(ack_message, str) and ack_message.strip():
+            return ack_message
+    raise VoiceAdapterError(
+        &quot;turn envelope carries no speakable prompt text.&quot;,
+        &quot;every voice prompt must come from the validated envelope, never invented.&quot;,
+        &quot;compose the turn with dialogue_state.compose_turn_envelope().&quot;,
+    )
+
+
+class VoiceAdapter:
+    &quot;&quot;&quot;Deterministic voice prompt lifecycle with endpointing and barge-in.&quot;&quot;&quot;
+
+    def __init__(
+        self,
+        *,
+        registry=None,
+        endpoint_silence_ms=DEFAULT_ENDPOINT_SILENCE_MS,
+        min_speech_ms=DEFAULT_MIN_SPEECH_MS,
+        route_enabled=True,
+        route_disabled_reason=None,
+    ):
+        if not isinstance(endpoint_silence_ms, int) or endpoint_silence_ms &lt;= 0:
+            raise VoiceAdapterError(
+                f&quot;invalid endpoint_silence_ms {endpoint_silence_ms!r}.&quot;,
+                &quot;endpointing needs a positive silence threshold in milliseconds.&quot;,
+                &quot;pass an integer &gt; 0 such as 800.&quot;,
+            )
+        if not isinstance(min_speech_ms, int) or min_speech_ms &lt;= 0:
+            raise VoiceAdapterError(
+                f&quot;invalid min_speech_ms {min_speech_ms!r}.&quot;,
+                &quot;barge-in needs a positive minimum speech duration in milliseconds.&quot;,
+                &quot;pass an integer &gt; 0 such as 120.&quot;,
+            )
+        self.registry = registry if registry is not None else registry_mod.load_registry(HERE)
+        self.endpoint_silence_ms = endpoint_silence_ms
+        self.min_speech_ms = min_speech_ms
+        self._prompts = {}
+        self._prompt_order = []
+        self._prompt_counter = 0
+        self._utterance_counter = 0
+        self._event_counter = 0
+        self._epoch = 0
+        self._active_id = None
+        self._playing_id = None
+        self._generating_id = None
+        self._interrupted_id = None
+        self._user_speaking = False
+        self._speech_ms = 0
+        self._silence_ms = 0
+        self._route_enabled = bool(route_enabled)
+        self._route_disabled_reason = None
+        self._liveness_enabled = True
+        self._liveness_warning = None
+        self._last_heartbeat = None
+        if not self._route_enabled:
+            self._disable_route_state(route_disabled_reason or &quot;route_disabled_at_start&quot;)
+        self._command_log = []
+        self._utterances = []
+        self._stale_generations_dropped = 0
+        self._stale_playback_finished_ignored = 0
+        self._superseded_prompts = 0
+
+    # ------------------------------------------------------------------ state
+    def _disable_route_state(self, reason):
+        self._route_disabled_reason = str(reason or &quot;route_disabled&quot;)
+        self._liveness_warning = (
+            &quot;adapter_route_disabled: voice prompt routing is disabled &quot;
+            f&quot;({self._route_disabled_reason}); liveness remains active&quot;
+        )
+
+    def _enable_route_state(self):
+        self._route_disabled_reason = None
+        self._liveness_warning = None
+
+    def prompt(self, prompt_id):
+        return self._prompts.get(prompt_id)
+
+    def prompts(self):
+        return self._prompts
+
+    def liveness(self):
+        &quot;&quot;&quot;Always-on liveness report; route disable is explicit, never silent.&quot;&quot;&quot;
+        playback = None
+        if self._playing_id:
+            rec = self._prompts[self._playing_id]
+            playback = {
+                &quot;prompt_id&quot;: rec[&quot;prompt_id&quot;],
+                &quot;generation_id&quot;: rec[&quot;generation_id&quot;],
+                &quot;status&quot;: rec[&quot;status&quot;],
+            }
+        elif self._generating_id:
+            rec = self._prompts[self._generating_id]
+            playback = {
+                &quot;prompt_id&quot;: rec[&quot;prompt_id&quot;],
+                &quot;generation_id&quot;: rec[&quot;generation_id&quot;],
+                &quot;status&quot;: rec[&quot;status&quot;],
+            }
+        elif self._active_id:
+            rec = self._prompts[self._active_id]
+            playback = {
+                &quot;prompt_id&quot;: rec[&quot;prompt_id&quot;],
+                &quot;generation_id&quot;: rec[&quot;generation_id&quot;],
+                &quot;status&quot;: rec[&quot;status&quot;],
+            }
+        return {
+            &quot;alive&quot;: True,
+            &quot;liveness_enabled&quot;: True,
+            &quot;status&quot;: &quot;ok&quot; if self._route_enabled else &quot;degraded&quot;,
+            &quot;route_enabled&quot;: self._route_enabled,
+            &quot;route_state&quot;: &quot;enabled&quot; if self._route_enabled else &quot;disabled&quot;,
+            &quot;route_disabled_reason&quot;: self._route_disabled_reason,
+            &quot;warning&quot;: self._liveness_warning,
+            &quot;last_heartbeat&quot;: self._last_heartbeat,
+            &quot;adapter_version&quot;: VOICE_ADAPTER_VERSION,
+            &quot;user_speaking&quot;: self._user_speaking,
+            &quot;active_prompt&quot;: playback,
+            &quot;endpoint_silence_ms&quot;: self.endpoint_silence_ms,
+            &quot;min_speech_ms&quot;: self.min_speech_ms,
+        }
+
+    def snapshot(self):
+        return {
+            &quot;adapter_version&quot;: VOICE_ADAPTER_VERSION,
+            &quot;route_enabled&quot;: self._route_enabled,
+            &quot;epoch&quot;: self._epoch,
+            &quot;active_prompt_id&quot;: self._active_id,
+            &quot;playing_prompt_id&quot;: self._playing_id,
+            &quot;generating_prompt_id&quot;: self._generating_id,
+            &quot;user_speaking&quot;: self._user_speaking,
+            &quot;speech_ms&quot;: self._speech_ms,
+            &quot;silence_ms&quot;: self._silence_ms,
+            &quot;prompts&quot;: copy.deepcopy(self._prompts),
+            &quot;utterances&quot;: copy.deepcopy(self._utterances),
+            &quot;stale_generations_dropped&quot;: self._stale_generations_dropped,
+            &quot;stale_playback_finished_ignored&quot;: self._stale_playback_finished_ignored,
+            &quot;superseded_prompts&quot;: self._superseded_prompts,
+            &quot;liveness&quot;: self.liveness(),
+        }
+
+    # -------------------------------------------------------------- commands
+    def _emit(self, commands, command):
+        commands.append(command)
+        self._command_log.append(copy.deepcopy(command))
+
+    def _advance_epoch(self):
+        self._epoch += 1
+        return self._epoch
+
+    def _cancel_active(self, reason, commands, *, requeue=False):
+        &quot;&quot;&quot;Cancel current playing/generating/queued work with one clear epoch.&quot;&quot;&quot;
+        old_epoch = self._epoch
+        new_epoch = self._advance_epoch()
+        cancelled_id = None
+        if self._playing_id:
+            rec = self._prompts[self._playing_id]
+            if rec[&quot;status&quot;] == &quot;playing&quot;:
+                rec[&quot;status&quot;] = &quot;cancelled&quot;
+                rec[&quot;cancelled_reason&quot;] = reason
+                rec[&quot;cancelled_event&quot;] = self._event_counter
+                cancelled_id = rec[&quot;prompt_id&quot;]
+                self._emit(
+                    commands,
+                    {
+                        &quot;type&quot;: &quot;cancel_playback&quot;,
+                        &quot;prompt_id&quot;: rec[&quot;prompt_id&quot;],
+                        &quot;generation_id&quot;: rec[&quot;generation_id&quot;],
+                        &quot;reason&quot;: reason,
+                        &quot;epoch&quot;: new_epoch,
+                        &quot;cancelled_epoch&quot;: old_epoch,
+                    },
+                )
+            self._playing_id = None
+        if self._generating_id:
+            rec = self._prompts[self._generating_id]
+            if rec[&quot;status&quot;] == &quot;generating&quot;:
+                rec[&quot;status&quot;] = &quot;cancelled&quot;
+                rec[&quot;cancelled_reason&quot;] = reason
+                rec[&quot;cancelled_event&quot;] = self._event_counter
+                cancelled_id = rec[&quot;prompt_id&quot;]
+                self._emit(
+                    commands,
+                    {
+                        &quot;type&quot;: &quot;cancel_generation&quot;,
+                        &quot;prompt_id&quot;: rec[&quot;prompt_id&quot;],
+                        &quot;generation_id&quot;: rec[&quot;generation_id&quot;],
+                        &quot;reason&quot;: reason,
+                        &quot;epoch&quot;: new_epoch,
+                        &quot;cancelled_epoch&quot;: old_epoch,
+                    },
+                )
+            self._generating_id = None
+        if self._active_id:
+            rec = self._prompts[self._active_id]
+            if rec[&quot;status&quot;] == &quot;queued&quot;:
+                rec[&quot;status&quot;] = &quot;cancelled&quot;
+                rec[&quot;cancelled_reason&quot;] = reason
+                rec[&quot;cancelled_event&quot;] = self._event_counter
+                cancelled_id = cancelled_id or rec[&quot;prompt_id&quot;]
+        if requeue and cancelled_id:
+            rec = self._prompts[cancelled_id]
+            rec[&quot;status&quot;] = &quot;queued&quot;
+            rec[&quot;cancelled_reason&quot;] = None
+            rec[&quot;epoch&quot;] = new_epoch
+            rec[&quot;requeued_count&quot;] = rec.get(&quot;requeued_count&quot;, 0) + 1
+            self._active_id = cancelled_id
+            self._emit(
+                commands,
+                {
+                    &quot;type&quot;: &quot;requeue&quot;,
+                    &quot;prompt_id&quot;: cancelled_id,
+                    &quot;reason&quot;: reason,
+                    &quot;epoch&quot;: new_epoch,
+                },
+            )
+        else:
+            self._active_id = None
+        return cancelled_id
+
+    def _start_generation(self, prompt_id, commands):
+        rec = self._prompts[prompt_id]
+        if rec[&quot;status&quot;] != &quot;queued&quot;:
+            return None
+        if not self._route_enabled or self._user_speaking:
+            return None
+        rec[&quot;generation_count&quot;] = rec.get(&quot;generation_count&quot;, 0) + 1
+        gid = f&quot;gen-{rec[&#x27;prompt_seq&#x27;]:04d}-{rec[&#x27;generation_count&#x27;]}&quot;
+        rec[&quot;generation_id&quot;] = gid
+        rec[&quot;generation_ids&quot;].append(gid)
+        rec[&quot;status&quot;] = &quot;generating&quot;
+        rec[&quot;epoch&quot;] = self._epoch
+        rec[&quot;generating_event&quot;] = self._event_counter
+        self._generating_id = prompt_id
+        self._emit(
+            commands,
+            {
+                &quot;type&quot;: &quot;start_generation&quot;,
+                &quot;prompt_id&quot;: prompt_id,
+                &quot;generation_id&quot;: gid,
+                &quot;epoch&quot;: self._epoch,
+                &quot;text&quot;: rec[&quot;text&quot;],
+                &quot;text_sha256&quot;: rec[&quot;text_sha256&quot;],
+                &quot;dialogue_state_sha256&quot;: rec[&quot;dialogue_state_sha256&quot;],
+            },
+        )
+        return gid
+
+    def _maybe_start_queued(self, commands):
+        if not self._route_enabled or self._user_speaking or not self._active_id:
+            return None
+        rec = self._prompts[self._active_id]
+        if rec[&quot;status&quot;] == &quot;queued&quot;:
+            return self._start_generation(self._active_id, commands)
+        return None
+
+    # --------------------------------------------------------------- events
+    def submit_turn(self, envelope):
+        return self.handle_event({&quot;type&quot;: &quot;turn&quot;, &quot;envelope&quot;: envelope})
+
+    def disable_route(self, reason=&quot;route_disabled_by_operator&quot;):
+        return self.handle_event({&quot;type&quot;: &quot;set_route&quot;, &quot;enabled&quot;: False, &quot;reason&quot;: reason})
+
+    def enable_route(self):
+        return self.handle_event({&quot;type&quot;: &quot;set_route&quot;, &quot;enabled&quot;: True})
+
+    def handle_event(self, event):
+        if not isinstance(event, dict):
+            raise VoiceAdapterError(
+                &quot;voice event must be a JSON object.&quot;,
+                &quot;the adapter consumes structured voice events deterministically.&quot;,
+                &quot;pass an event dict with a type field.&quot;,
+            )
+        event_type = event.get(&quot;type&quot;)
+        if not isinstance(event_type, str) or not event_type.strip():
+            raise VoiceAdapterError(
+                &quot;voice event is missing a type.&quot;,
+                &quot;every voice event must declare what happened.&quot;,
+                &quot;use one of: turn, generation_complete, playback_finished, &quot;
+                &quot;audio_frame, speech_start, speech_stop, cancel, set_route, heartbeat.&quot;,
+            )
+        self._event_counter += 1
+        commands = []
+        payload = {}
+        if event_type == &quot;turn&quot;:
+            payload = self._on_turn(event, commands)
+        elif event_type == &quot;generation_complete&quot;:
+            payload = self._on_generation_complete(event, commands)
+        elif event_type == &quot;playback_finished&quot;:
+            payload = self._on_playback_finished(event, commands)
+        elif event_type == &quot;audio_frame&quot;:
+            payload = self._on_audio_frame(event, commands)
+        elif event_type == &quot;speech_start&quot;:
+            duration_ms = event.get(&quot;duration_ms&quot;, self.min_speech_ms)
+            payload = self._on_audio_frame(
+                {&quot;type&quot;: &quot;audio_frame&quot;, &quot;speech&quot;: True, &quot;duration_ms&quot;: duration_ms},
+                commands,
+            )
+        elif event_type == &quot;speech_stop&quot;:
+            duration_ms = event.get(&quot;silence_ms&quot;, self.endpoint_silence_ms)
+            payload = self._on_audio_frame(
+                {&quot;type&quot;: &quot;audio_frame&quot;, &quot;speech&quot;: False, &quot;duration_ms&quot;: duration_ms},
+                commands,
+            )
+        elif event_type == &quot;cancel&quot;:
+            payload = self._on_cancel(event, commands)
+        elif event_type == &quot;set_route&quot;:
+            payload = self._on_set_route(event, commands)
+        elif event_type == &quot;heartbeat&quot;:
+            self._last_heartbeat = event.get(&quot;timestamp_ms&quot;, self._event_counter)
+            payload = {&quot;heartbeat&quot;: True, &quot;liveness&quot;: self.liveness()}
+        else:
+            raise VoiceAdapterError(
+                f&quot;unknown voice event type {event_type!r}.&quot;,
+                &quot;the adapter fails closed on unknown events rather than guessing.&quot;,
+                &quot;use one of: turn, generation_complete, playback_finished, &quot;
+                &quot;audio_frame, speech_start, speech_stop, cancel, set_route, heartbeat.&quot;,
+            )
+        return {
+            &quot;ok&quot;: True,
+            &quot;event_index&quot;: self._event_counter,
+            &quot;event_type&quot;: event_type,
+            &quot;commands&quot;: commands,
+            &quot;payload&quot;: payload,
+            &quot;liveness&quot;: self.liveness(),
+            &quot;state&quot;: self.snapshot(),
+        }
+
+    def _on_turn(self, event, commands):
+        envelope = event.get(&quot;envelope&quot;)
+        if not isinstance(envelope, dict):
+            raise VoiceAdapterError(
+                &quot;turn event has no envelope object.&quot;,
+                &quot;the voice adapter only speaks validated canonical turn envelopes.&quot;,
+                &quot;pass {&#x27;type&#x27;: &#x27;turn&#x27;, &#x27;envelope&#x27;: payload[&#x27;turn_envelope&#x27;]}.&quot;,
+            )
+        try:
+            dialogue_state_mod.validate_turn_envelope(
+                envelope, registry=self.registry
+            )
+        except dialogue_state_mod.DialogueStateError as exc:
+            raise VoiceAdapterError(
+                f&quot;turn envelope failed validation: {exc.message}&quot;,
+                exc.why,
+                exc.fix,
+            )
+        # Deep-copy the envelope so the adapter can never mutate core dialogue
+        # state held by the caller or a runner payload.
+        copied = copy.deepcopy(envelope)
+        text = prompt_text_from_envelope(copied)
+        envelope_sha = sha256_json(copied)
+        state_sha = sha256_json(copied[&quot;dialogue_state&quot;])
+        action = copied[&quot;next_action&quot;]
+
+        # A new canonical turn supersedes any older active work (cancel and
+        # requeue the newest prompt only). Old tokens become stale.
+        if self._active_id:
+            self._cancel_active(&quot;superseded&quot;, commands, requeue=False)
+            self._superseded_prompts += 1
+        else:
+            self._advance_epoch()
+        self._interrupted_id = None
+
+        self._prompt_counter += 1
+        prompt_id = f&quot;prompt-{self._prompt_counter:04d}&quot;
+        rec = {
+            &quot;prompt_id&quot;: prompt_id,
+            &quot;prompt_seq&quot;: self._prompt_counter,
+            &quot;turn&quot;: copied.get(&quot;turn&quot;),
+            &quot;outcome&quot;: copied.get(&quot;outcome&quot;),
+            &quot;next_action_type&quot;: action.get(&quot;type&quot;),
+            &quot;next_action_key&quot;: action.get(&quot;key&quot;),
+            &quot;question_id&quot;: action.get(&quot;id&quot;),
+            &quot;text&quot;: text,
+            &quot;text_sha256&quot;: sha256_text(text),
+            &quot;envelope_sha256&quot;: envelope_sha,
+            &quot;dialogue_state_sha256&quot;: state_sha,
+            &quot;status&quot;: &quot;queued&quot;,
+            &quot;generation_id&quot;: None,
+            &quot;generation_ids&quot;: [],
+            &quot;generation_count&quot;: 0,
+            &quot;epoch&quot;: self._epoch,
+            &quot;created_event&quot;: self._event_counter,
+            &quot;submitted_during_speech&quot;: self._user_speaking,
+            &quot;cancelled_reason&quot;: None,
+            &quot;requeued_count&quot;: 0,
+            &quot;play_count&quot;: 0,
+            &quot;played_event&quot;: None,
+        }
+        self._prompts[prompt_id] = rec
+        self._prompt_order.append(prompt_id)
+        self._active_id = prompt_id
+        if self._route_enabled and not self._user_speaking:
+            self._start_generation(prompt_id, commands)
+        return {
+            &quot;prompt_id&quot;: prompt_id,
+            &quot;text&quot;: text,
+            &quot;dialogue_state_sha256&quot;: state_sha,
+            &quot;queued_during_speech&quot;: bool(self._user_speaking),
+            &quot;route_enabled&quot;: self._route_enabled,
+        }
+
+    def _find_generation(self, generation_id, prompt_id=None):
+        if prompt_id and prompt_id in self._prompts:
+            rec = self._prompts[prompt_id]
+            if generation_id in rec.get(&quot;generation_ids&quot;, []):
+                return rec
+        for pid in reversed(self._prompt_order):
+            rec = self._prompts[pid]
+            if generation_id in rec.get(&quot;generation_ids&quot;, []):
+                return rec
+            if rec.get(&quot;generation_id&quot;) == generation_id:
+                return rec
+        return None
+
+    def _on_generation_complete(self, event, commands):
+        generation_id = event.get(&quot;generation_id&quot;)
+        if not isinstance(generation_id, str) or not generation_id.strip():
+            raise VoiceAdapterError(
+                &quot;generation_complete event is missing generation_id.&quot;,
+                &quot;stale-generation protection binds audio to its exact token.&quot;,
+                &quot;pass the generation_id returned by start_generation.&quot;,
+            )
+        rec = self._find_generation(generation_id, event.get(&quot;prompt_id&quot;))
+        current = (
+            rec is not None
+            and self._generating_id == rec[&quot;prompt_id&quot;]
+            and rec[&quot;status&quot;] == &quot;generating&quot;
+            and rec.get(&quot;generation_id&quot;) == generation_id
+            and rec.get(&quot;epoch&quot;) == self._epoch
+            and self._route_enabled
+            and not self._user_speaking
+        )
+        if not current:
+            self._stale_generations_dropped += 1
+            if (
+                rec is not None
+                and rec[&quot;status&quot;] == &quot;generating&quot;
+                and rec.get(&quot;generation_id&quot;) == generation_id
+            ):
+                rec[&quot;status&quot;] = &quot;cancelled&quot;
+                rec[&quot;cancelled_reason&quot;] = rec.get(&quot;cancelled_reason&quot;) or &quot;stale_generation&quot;
+            return {
+                &quot;played&quot;: False,
+                &quot;dropped&quot;: True,
+                &quot;reason&quot;: &quot;stale_or_cancelled_generation&quot;,
+                &quot;generation_id&quot;: generation_id,
+                &quot;prompt_id&quot;: rec[&quot;prompt_id&quot;] if rec else event.get(&quot;prompt_id&quot;),
+            }
+        rec[&quot;status&quot;] = &quot;playing&quot;
+        rec[&quot;play_count&quot;] = rec.get(&quot;play_count&quot;, 0) + 1
+        rec[&quot;playing_event&quot;] = self._event_counter
+        rec[&quot;audio_id&quot;] = event.get(&quot;audio_id&quot;)
+        self._generating_id = None
+        self._playing_id = rec[&quot;prompt_id&quot;]
+        self._emit(
+            commands,
+            {
+                &quot;type&quot;: &quot;play&quot;,
+                &quot;prompt_id&quot;: rec[&quot;prompt_id&quot;],
+                &quot;generation_id&quot;: generation_id,
+                &quot;epoch&quot;: self._epoch,
+                &quot;text&quot;: rec[&quot;text&quot;],
+                &quot;text_sha256&quot;: rec[&quot;text_sha256&quot;],
+                &quot;audio_id&quot;: event.get(&quot;audio_id&quot;),
+            },
+        )
+        return {
+            &quot;played&quot;: True,
+            &quot;dropped&quot;: False,
+            &quot;prompt_id&quot;: rec[&quot;prompt_id&quot;],
+            &quot;generation_id&quot;: generation_id,
+        }
+
+    def _on_playback_finished(self, event, commands):
+        generation_id = event.get(&quot;generation_id&quot;)
+        prompt_id = event.get(&quot;prompt_id&quot;)
+        if not isinstance(generation_id, str) or not generation_id.strip():
+            raise VoiceAdapterError(
+                &quot;playback_finished event is missing generation_id.&quot;,
+                &quot;playback completion must name the exact generation that finished.&quot;,
+                &quot;pass the generation_id from the play command.&quot;,
+            )
+        rec = self._prompts.get(self._playing_id) if self._playing_id else None
+        current = (
+            rec is not None
+            and rec[&quot;status&quot;] == &quot;playing&quot;
+            and rec.get(&quot;generation_id&quot;) == generation_id
+            and (prompt_id is None or rec[&quot;prompt_id&quot;] == prompt_id)
+            and rec.get(&quot;epoch&quot;) == self._epoch
+        )
+        if not current:
+            self._stale_playback_finished_ignored += 1
+            return {
+                &quot;completed&quot;: False,
+                &quot;ignored&quot;: True,
+                &quot;reason&quot;: &quot;stale_or_cancelled_playback_token&quot;,
+                &quot;generation_id&quot;: generation_id,
+                &quot;prompt_id&quot;: prompt_id,
+            }
+        rec[&quot;status&quot;] = &quot;played&quot;
+        rec[&quot;played_event&quot;] = self._event_counter
+        self._playing_id = None
+        if self._active_id == rec[&quot;prompt_id&quot;]:
+            self._active_id = None
+        return {
+            &quot;completed&quot;: True,
+            &quot;ignored&quot;: False,
+            &quot;prompt_id&quot;: rec[&quot;prompt_id&quot;],
+            &quot;generation_id&quot;: generation_id,
+        }
+
+    def _on_cancel(self, event, commands):
+        reason = event.get(&quot;reason&quot;) or &quot;cancel_requested&quot;
+        requeue = bool(event.get(&quot;requeue&quot;))
+        cancelled_id = self._cancel_active(str(reason), commands, requeue=requeue)
+        self._interrupted_id = None
+        if requeue:
+            self._maybe_start_queued(commands)
+        return {
+            &quot;cancelled_prompt_id&quot;: cancelled_id,
+            &quot;requeue&quot;: requeue,
+            &quot;reason&quot;: reason,
+        }
+
+    def _on_set_route(self, event, commands):
+        enabled = bool(event.get(&quot;enabled&quot;))
+        if enabled:
+            self._route_enabled = True
+            self._enable_route_state()
+            self._emit(
+                commands,
+                {
+                    &quot;type&quot;: &quot;route_enabled&quot;,
+                    &quot;liveness_alive&quot;: True,
+                    &quot;liveness_status&quot;: &quot;ok&quot;,
+                },
+            )
+            self._maybe_start_queued(commands)
+        else:
+            reason = event.get(&quot;reason&quot;) or &quot;route_disabled_by_operator&quot;
+            self._route_enabled = False
+            self._disable_route_state(reason)
+            if self._playing_id or self._generating_id:
+                self._cancel_active(&quot;route_disabled&quot;, commands, requeue=False)
+            elif self._active_id:
+                rec = self._prompts[self._active_id]
+                if rec[&quot;status&quot;] == &quot;queued&quot;:
+                    rec[&quot;held_by_route&quot;] = True
+            self._emit(
+                commands,
+                {
+                    &quot;type&quot;: &quot;route_disabled&quot;,
+                    &quot;reason&quot;: self._route_disabled_reason,
+                    &quot;liveness_alive&quot;: True,
+                    &quot;liveness_status&quot;: &quot;degraded&quot;,
+                    &quot;warning&quot;: self._liveness_warning,
+                },
+            )
+        return {&quot;enabled&quot;: self._route_enabled, &quot;liveness&quot;: self.liveness()}
+
+    def _on_audio_frame(self, event, commands):
+        speech = event.get(&quot;speech&quot;)
+        if not isinstance(speech, bool):
+            raise VoiceAdapterError(
+                &quot;audio_frame event needs a boolean speech flag.&quot;,
+                &quot;endpointing needs explicit voice-activity frames.&quot;,
+                &quot;pass {&#x27;type&#x27;: &#x27;audio_frame&#x27;, &#x27;speech&#x27;: true|false, &#x27;duration_ms&#x27;: 20}.&quot;,
+            )
+        duration_ms = event.get(&quot;duration_ms&quot;, 20)
+        if not isinstance(duration_ms, int) or duration_ms &lt;= 0:
+            raise VoiceAdapterError(
+                f&quot;invalid audio frame duration_ms {duration_ms!r}.&quot;,
+                &quot;endpointing accumulates positive millisecond frame durations.&quot;,
+                &quot;pass a positive integer duration_ms such as 20.&quot;,
+            )
+        if speech:
+            if not self._user_speaking:
+                self._user_speaking = True
+                self._speech_ms = 0
+                self._silence_ms = 0
+                self._begin_barge_in(commands)
+            self._speech_ms += duration_ms
+            self._silence_ms = 0
+        else:
+            if not self._user_speaking:
+                return {&quot;speech&quot;: False, &quot;ignored&quot;: True}
+            self._silence_ms += duration_ms
+            if self._silence_ms &gt;= self.endpoint_silence_ms:
+                return self._finish_endpoint(commands)
+        return {
+            &quot;speech&quot;: speech,
+            &quot;user_speaking&quot;: self._user_speaking,
+            &quot;speech_ms&quot;: self._speech_ms,
+            &quot;silence_ms&quot;: self._silence_ms,
+        }
+
+    def _begin_barge_in(self, commands):
+        interrupted = None
+        if self._playing_id:
+            interrupted = self._playing_id
+        elif self._generating_id:
+            interrupted = self._generating_id
+        if interrupted:
+            self._cancel_active(&quot;barge_in&quot;, commands, requeue=False)
+            self._interrupted_id = interrupted
+            # Keep the interrupted prompt addressable so a sub-threshold noise
+            # burst can requeue it with a fresh generation token.
+            self._active_id = interrupted
+        else:
+            # Idle or route-held prompt: no playback/generation to cancel, but
+            # advance epoch so late callbacks from earlier prompts stay stale.
+            self._advance_epoch()
+
+    def _finish_endpoint(self, commands):
+        speech_ms = self._speech_ms
+        silence_ms = self._silence_ms
+        self._user_speaking = False
+        self._speech_ms = 0
+        self._silence_ms = 0
+        if speech_ms &gt;= self.min_speech_ms:
+            self._utterance_counter += 1
+            utterance_id = f&quot;utt-{self._utterance_counter:04d}&quot;
+            interrupted = self._interrupted_id
+            self._interrupted_id = None
+            utterance = {
+                &quot;utterance_id&quot;: utterance_id,
+                &quot;speech_ms&quot;: speech_ms,
+                &quot;endpoint_silence_ms&quot;: silence_ms,
+                &quot;event_index&quot;: self._event_counter,
+                &quot;cancelled_prompt_id&quot;: interrupted,
+            }
+            self._utterances.append(utterance)
+            self._emit(
+                commands,
+                {
+                    &quot;type&quot;: &quot;endpoint&quot;,
+                    &quot;utterance_id&quot;: utterance_id,
+                    &quot;speech_ms&quot;: speech_ms,
+                    &quot;endpoint_silence_ms&quot;: silence_ms,
+                    &quot;cancelled_prompt_id&quot;: interrupted,
+                    &quot;epoch&quot;: self._epoch,
+                },
+            )
+            # The interrupted prompt stays cancelled: it predates real speech.
+            # Only a canonical turn submitted during speech may start now.
+            if interrupted and self._active_id == interrupted:
+                self._active_id = None
+            self._maybe_start_queued(commands)
+            return dict(utterance, endpoint_emitted=True, resumed=False)
+        # Below min_speech_ms: false barge-in / noise. Cancel-and-requeue the
+        # interrupted prompt with a fresh generation token, unless a newer turn
+        # was submitted during the noise and superseded it.
+        interrupted = self._interrupted_id
+        self._interrupted_id = None
+        requeued_id = None
+        if interrupted and self._active_id == interrupted:
+            rec = self._prompts[interrupted]
+            if rec[&quot;status&quot;] == &quot;cancelled&quot; and rec.get(&quot;cancelled_reason&quot;) == &quot;barge_in&quot;:
+                rec[&quot;status&quot;] = &quot;queued&quot;
+                rec[&quot;cancelled_reason&quot;] = None
+                rec[&quot;requeued_count&quot;] = rec.get(&quot;requeued_count&quot;, 0) + 1
+                rec[&quot;epoch&quot;] = self._epoch
+                requeued_id = interrupted
+                self._active_id = interrupted
+                self._emit(
+                    commands,
+                    {
+                        &quot;type&quot;: &quot;requeue&quot;,
+                        &quot;prompt_id&quot;: interrupted,
+                        &quot;reason&quot;: &quot;false_barge_in_below_min_speech&quot;,
+                        &quot;speech_ms&quot;: speech_ms,
+                        &quot;epoch&quot;: self._epoch,
+                    },
+                )
+        started = self._maybe_start_queued(commands)
+        return {
+            &quot;endpoint_emitted&quot;: False,
+            &quot;signal&quot;: &quot;noise_below_min_speech&quot;,
+            &quot;speech_ms&quot;: speech_ms,
+            &quot;endpoint_silence_ms&quot;: silence_ms,
+            &quot;requeued_prompt_id&quot;: requeued_id,
+            &quot;resumed&quot;: bool(requeued_id and started),
+        }
+
+
+# ---------------------------------------------------------------- matrix
+def _synthetic_envelope(registry, key, *, turn=&quot;next&quot;, outcome=&quot;question_ready&quot;):
+    phases = copy.deepcopy(registry[&quot;phases&quot;])
+    target = None
+    phase_info = None
+    for phase in phases:
+        for question in phase.get(&quot;questions&quot;, []):
+            if question[&quot;key&quot;] == key:
+                target = question
+                phase_info = phase
+                break
+        if target:
+            break
+    if target is None:
+        raise KeyError(key)
+    next_info = {
+        &quot;next_key&quot;: target[&quot;key&quot;],
+        &quot;next_id&quot;: target[&quot;id&quot;],
+        &quot;phase&quot;: phase_info[&quot;phase&quot;],
+        &quot;phase_label&quot;: phase_info.get(&quot;label&quot;, phase_info[&quot;phase&quot;]),
+        &quot;next_question&quot;: target[&quot;question&quot;],
+        &quot;scheduled&quot;: &quot;first thing (matrix)&quot;,
+    }
+    state = dialogue_state_mod.build_dialogue_state(
+        date=&quot;2026-12-27&quot;,
+        timezone=&quot;UTC&quot;,
+        questions_version=registry.get(&quot;version&quot;),
+        phases=phases,
+        done={},
+        next_info=next_info,
+        registry=registry,
+    )
+    ack = dialogue_state_mod.make_acknowledgement(
+        &quot;question_presented&quot;,
+        f&quot;Next question ready: {target[&#x27;id&#x27;]} {target[&#x27;key&#x27;]}.&quot;,
+        question_id=target[&quot;id&quot;],
+        question_key=target[&quot;key&quot;],
+    )
+    return dialogue_state_mod.compose_turn_envelope(
+        turn=turn,
+        outcome=outcome,
+        dialogue_state=state,
+        acknowledgement=ack,
+        registry=registry,
+    )
+
+
+class _MatrixCase:
+    &quot;&quot;&quot;Tracks commands and independently flags stale plays and core mutations.&quot;&quot;&quot;
+
+    def __init__(self, name, registry, **adapter_kwargs):
+        self.name = name
+        self.registry = registry
+        self.adapter = VoiceAdapter(registry=registry, **adapter_kwargs)
+        self.stale_prompts = set()
+        self.stale_plays = []
+        self.plays = []
+        self.endpoints = []
+        self.requeues = []
+        self.cancels = []
+        self.commands = []
+        self.core_state_checks = []
+        self.events = []
+
+    def feed(self, event):
+        before = None
+        if event.get(&quot;type&quot;) == &quot;turn&quot;:
+            envelope = event[&quot;envelope&quot;]
+            before = copy.deepcopy(envelope)
+            before_hash = sha256_json(envelope[&quot;dialogue_state&quot;])
+        result = self.adapter.handle_event(event)
+        if before is not None:
+            unchanged = (
+                event[&quot;envelope&quot;] == before
+                and sha256_json(event[&quot;envelope&quot;][&quot;dialogue_state&quot;]) == before_hash
+                and result[&quot;payload&quot;][&quot;dialogue_state_sha256&quot;] == before_hash
+            )
+            self.core_state_checks.append(unchanged)
+        for cmd in result[&quot;commands&quot;]:
+            self.commands.append(cmd)
+            if cmd[&quot;type&quot;] == &quot;play&quot;:
+                rec = self.adapter.prompt(cmd[&quot;prompt_id&quot;])
+                self.plays.append(cmd)
+                stale = (
+                    cmd[&quot;prompt_id&quot;] in self.stale_prompts
+                    or rec is None
+                    or rec[&quot;status&quot;] != &quot;playing&quot;
+                    or rec.get(&quot;generation_id&quot;) != cmd[&quot;generation_id&quot;]
+                    or rec.get(&quot;epoch&quot;) != cmd[&quot;epoch&quot;]
+                )
+                if stale:
+                    self.stale_plays.append(cmd)
+            elif cmd[&quot;type&quot;] == &quot;endpoint&quot;:
+                self.endpoints.append(cmd)
+                for pid, rec in self.adapter.prompts().items():
+                    if rec[&quot;status&quot;] == &quot;cancelled&quot; and rec.get(&quot;cancelled_reason&quot;) == &quot;barge_in&quot;:
+                        self.stale_prompts.add(pid)
+            elif cmd[&quot;type&quot;] == &quot;requeue&quot;:
+                self.requeues.append(cmd)
+            elif cmd[&quot;type&quot;] in (&quot;cancel_playback&quot;, &quot;cancel_generation&quot;):
+                self.cancels.append(cmd)
+        self.events.append(
+            {
+                &quot;event&quot;: event.get(&quot;type&quot;),
+                &quot;commands&quot;: [c[&quot;type&quot;] for c in result[&quot;commands&quot;]],
+            }
+        )
+        return result
+
+    def feed_frames(self, *, speech_frames, silence_frames, frame_ms=20):
+        results = []
+        for _ in range(speech_frames):
+            results.append(
+                self.feed({&quot;type&quot;: &quot;audio_frame&quot;, &quot;speech&quot;: True, &quot;duration_ms&quot;: frame_ms})
+            )
+        for _ in range(silence_frames):
+            results.append(
+                self.feed({&quot;type&quot;: &quot;audio_frame&quot;, &quot;speech&quot;: False, &quot;duration_ms&quot;: frame_ms})
+            )
+        return results
+
+    def complete_generation(self, generation_id, audio_id=&quot;audio&quot;):
+        return self.feed(
+            {
+                &quot;type&quot;: &quot;generation_complete&quot;,
+                &quot;generation_id&quot;: generation_id,
+                &quot;audio_id&quot;: audio_id,
+            }
+        )
+
+    def finish_playback(self, generation_id, prompt_id=None):
+        event = {&quot;type&quot;: &quot;playback_finished&quot;, &quot;generation_id&quot;: generation_id}
+        if prompt_id is not None:
+            event[&quot;prompt_id&quot;] = prompt_id
+        return self.feed(event)
+
+
+def run_barge_in_matrix():
+    &quot;&quot;&quot;Run the deterministic barge-in / endpointing / liveness test matrix.&quot;&quot;&quot;
+    registry = registry_mod.load_registry(HERE)
+    env = {
+        &quot;pain_tolerate&quot;: _synthetic_envelope(registry, &quot;pain_tolerate&quot;),
+        &quot;pain_complaints&quot;: _synthetic_envelope(registry, &quot;pain_complaints&quot;),
+        &quot;pain_behavior&quot;: _synthetic_envelope(registry, &quot;pain_behavior&quot;),
+    }
+    cases = []
+
+    def record(name, case, passed, *, resume_ok=None, details=None):
+        core_ok = bool(case.core_state_checks) and all(case.core_state_checks)
+        cases.append(
+            {
+                &quot;name&quot;: name,
+                &quot;passed&quot;: bool(passed and not case.stale_plays and core_ok),
+                &quot;stale_plays&quot;: len(case.stale_plays),
+                &quot;play_count&quot;: len(case.plays),
+                &quot;endpoint_count&quot;: len(case.endpoints),
+                &quot;resume_ok&quot;: resume_ok,
+                &quot;core_dialogue_state_untouched&quot;: core_ok,
+                &quot;commands&quot;: [c[&quot;type&quot;] for c in case.commands],
+                &quot;details&quot;: details or {},
+            }
+        )
+
+    # 1. Normal prompt lifecycle: generate -&gt; play -&gt; playback_finished.
+    case = _MatrixCase(&quot;normal_playback_finishes&quot;, registry)
+    case.feed({&quot;type&quot;: &quot;turn&quot;, &quot;envelope&quot;: env[&quot;pain_tolerate&quot;]})
+    gid = case.adapter.prompt(&quot;prompt-0001&quot;)[&quot;generation_id&quot;]
+    case.complete_generation(gid)
+    done = case.finish_playback(gid)
+    passed = (
+        len(case.plays) == 1
+        and done[&quot;payload&quot;][&quot;completed&quot;] is True
+        and case.adapter.prompt(&quot;prompt-0001&quot;)[&quot;status&quot;] == &quot;played&quot;
+    )
+    record(&quot;normal_playback_finishes&quot;, case, passed, resume_ok=True)
+
+    # 2. Real speech during playback cancels playback; stale tokens never play.
+    case = _MatrixCase(&quot;barge_in_during_playback&quot;, registry)
+    case.feed({&quot;type&quot;: &quot;turn&quot;, &quot;envelope&quot;: env[&quot;pain_tolerate&quot;]})
+    gid1 = case.adapter.prompt(&quot;prompt-0001&quot;)[&quot;generation_id&quot;]
+    case.complete_generation(gid1)
+    case.feed_frames(speech_frames=8, silence_frames=40)  # 160ms speech, 800ms silence
+    after_barge_stale = case.complete_generation(gid1, audio_id=&quot;late-audio&quot;)
+    stale_finished = case.finish_playback(gid1)
+    case.feed({&quot;type&quot;: &quot;turn&quot;, &quot;envelope&quot;: env[&quot;pain_complaints&quot;]})
+    p2 = case.adapter.prompt(&quot;prompt-0002&quot;)
+    gid2 = p2[&quot;generation_id&quot;]
+    case.complete_generation(gid2)
+    case.finish_playback(gid2)
+    rec_old = case.adapter.prompt(&quot;prompt-0001&quot;)
+    passed = (
+        any(c[&quot;type&quot;] == &quot;cancel_playback&quot; and c[&quot;prompt_id&quot;] == &quot;prompt-0001&quot; for c in case.cancels)
+        and len(case.endpoints) == 1
+        and rec_old[&quot;status&quot;] == &quot;cancelled&quot;
+        and rec_old[&quot;play_count&quot;] == 1
+        and after_barge_stale[&quot;payload&quot;][&quot;dropped&quot;] is True
+        and stale_finished[&quot;payload&quot;][&quot;ignored&quot;] is True
+        and case.adapter.prompt(&quot;prompt-0002&quot;)[&quot;status&quot;] == &quot;played&quot;
+        and len(case.plays) == 2
+        and [p[&quot;prompt_id&quot;] for p in case.plays] == [&quot;prompt-0001&quot;, &quot;prompt-0002&quot;]
+    )
+    record(&quot;barge_in_during_playback&quot;, case, passed, resume_ok=True)
+
+    # 3. Real speech during generation cancels generation and drops late audio.
+    case = _MatrixCase(&quot;barge_in_during_generation&quot;, registry)
+    case.feed({&quot;type&quot;: &quot;turn&quot;, &quot;envelope&quot;: env[&quot;pain_tolerate&quot;]})
+    gid1 = case.adapter.prompt(&quot;prompt-0001&quot;)[&quot;generation_id&quot;]
+    case.feed_frames(speech_frames=7, silence_frames=40)
+    late = case.complete_generation(gid1, audio_id=&quot;late-generation-audio&quot;)
+    case.feed({&quot;type&quot;: &quot;turn&quot;, &quot;envelope&quot;: env[&quot;pain_complaints&quot;]})
+    gid2 = case.adapter.prompt(&quot;prompt-0002&quot;)[&quot;generation_id&quot;]
+    case.complete_generation(gid2)
+    case.finish_playback(gid2)
+    passed = (
+        any(c[&quot;type&quot;] == &quot;cancel_generation&quot; and c[&quot;prompt_id&quot;] == &quot;prompt-0001&quot; for c in case.cancels)
+        and late[&quot;payload&quot;][&quot;dropped&quot;] is True
+        and len(case.endpoints) == 1
+        and [p[&quot;prompt_id&quot;] for p in case.plays] == [&quot;prompt-0002&quot;]
+        and case.adapter.prompt(&quot;prompt-0001&quot;)[&quot;status&quot;] == &quot;cancelled&quot;
+        and case.adapter.prompt(&quot;prompt-0002&quot;)[&quot;status&quot;] == &quot;played&quot;
+    )
+    record(&quot;barge_in_during_generation&quot;, case, passed, resume_ok=True)
+
+    # 4. Short noise below min_speech_ms cancels and requeues, then resumes.
+    case = _MatrixCase(&quot;short_noise_requeues_and_resumes&quot;, registry)
+    case.feed({&quot;type&quot;: &quot;turn&quot;, &quot;envelope&quot;: env[&quot;pain_tolerate&quot;]})
+    p1 = case.adapter.prompt(&quot;prompt-0001&quot;)
+    gid1 = p1[&quot;generation_id&quot;]
+    case.complete_generation(gid1)
+    case.feed_frames(speech_frames=3, silence_frames=40)  # 60ms &lt; 120ms threshold
+    p1_after = case.adapter.prompt(&quot;prompt-0001&quot;)
+    gid2 = p1_after[&quot;generation_id&quot;]
+    stale_finished = case.finish_playback(gid1)
+    stale_complete = case.complete_generation(gid1, audio_id=&quot;stale-old-gen&quot;)
+    case.complete_generation(gid2, audio_id=&quot;fresh-gen&quot;)
+    done = case.finish_playback(gid2)
+    passed = (
+        any(c[&quot;type&quot;] == &quot;cancel_playback&quot; for c in case.cancels)
+        and len(case.endpoints) == 0
+        and any(c[&quot;type&quot;] == &quot;requeue&quot; and c[&quot;prompt_id&quot;] == &quot;prompt-0001&quot; for c in case.requeues)
+        and gid2 != gid1
+        and stale_finished[&quot;payload&quot;][&quot;ignored&quot;] is True
+        and stale_complete[&quot;payload&quot;][&quot;dropped&quot;] is True
+        and done[&quot;payload&quot;][&quot;completed&quot;] is True
+        and p1_after[&quot;status&quot;] == &quot;played&quot;
+        and p1_after[&quot;requeued_count&quot;] == 1
+        and [p[&quot;generation_id&quot;] for p in case.plays] == [gid1, gid2]
+    )
+    record(&quot;short_noise_requeues_and_resumes&quot;, case, passed, resume_ok=True)
+
+    # 5. New canonical turn supersedes a playing prompt with a fresh generation.
+    case = _MatrixCase(&quot;new_turn_supersedes_playing&quot;, registry)
+    case.feed({&quot;type&quot;: &quot;turn&quot;, &quot;envelope&quot;: env[&quot;pain_tolerate&quot;]})
+    gid1 = case.adapter.prompt(&quot;prompt-0001&quot;)[&quot;generation_id&quot;]
+    case.complete_generation(gid1)
+    case.feed({&quot;type&quot;: &quot;turn&quot;, &quot;envelope&quot;: env[&quot;pain_complaints&quot;]})
+    gid2 = case.adapter.prompt(&quot;prompt-0002&quot;)[&quot;generation_id&quot;]
+    stale_finished = case.finish_playback(gid1)
+    case.complete_generation(gid2)
+    case.finish_playback(gid2)
+    passed = (
+        any(c[&quot;type&quot;] == &quot;cancel_playback&quot; and c[&quot;prompt_id&quot;] == &quot;prompt-0001&quot; for c in case.cancels)
+        and stale_finished[&quot;payload&quot;][&quot;ignored&quot;] is True
+        and [p[&quot;prompt_id&quot;] for p in case.plays] == [&quot;prompt-0001&quot;, &quot;prompt-0002&quot;]
+        and case.adapter.prompt(&quot;prompt-0001&quot;)[&quot;status&quot;] == &quot;cancelled&quot;
+        and case.adapter.prompt(&quot;prompt-0002&quot;)[&quot;status&quot;] == &quot;played&quot;
+    )
+    record(&quot;new_turn_supersedes_playing&quot;, case, passed, resume_ok=True)
+
+    # 6. New turn submitted during real speech waits for endpoint, then plays.
+    case = _MatrixCase(&quot;new_turn_during_speech_waits_for_endpoint&quot;, registry)
+    case.feed({&quot;type&quot;: &quot;turn&quot;, &quot;envelope&quot;: env[&quot;pain_tolerate&quot;]})
+    gid1 = case.adapter.prompt(&quot;prompt-0001&quot;)[&quot;generation_id&quot;]
+    case.complete_generation(gid1)
+    for _ in range(8):
+        case.feed({&quot;type&quot;: &quot;audio_frame&quot;, &quot;speech&quot;: True, &quot;duration_ms&quot;: 20})
+    during = case.feed({&quot;type&quot;: &quot;turn&quot;, &quot;envelope&quot;: env[&quot;pain_complaints&quot;]})
+    p2_during = case.adapter.prompt(&quot;prompt-0002&quot;)
+    p2_during_status = p2_during[&quot;status&quot;]
+    p2_during_during_speech = p2_during[&quot;submitted_during_speech&quot;]
+    for _ in range(40):
+        res = case.feed({&quot;type&quot;: &quot;audio_frame&quot;, &quot;speech&quot;: False, &quot;duration_ms&quot;: 20})
+    gid2 = case.adapter.prompt(&quot;prompt-0002&quot;)[&quot;generation_id&quot;]
+    case.complete_generation(gid2)
+    case.finish_playback(gid2)
+    passed = (
+        during[&quot;commands&quot;] == []
+        and p2_during_status == &quot;queued&quot;
+        and p2_during_during_speech is True
+        and [c[&quot;type&quot;] for c in res[&quot;commands&quot;]] == [&quot;endpoint&quot;, &quot;start_generation&quot;]
+        and [p[&quot;prompt_id&quot;] for p in case.plays] == [&quot;prompt-0001&quot;, &quot;prompt-0002&quot;]
+        and case.adapter.prompt(&quot;prompt-0001&quot;)[&quot;status&quot;] == &quot;cancelled&quot;
+        and case.adapter.prompt(&quot;prompt-0002&quot;)[&quot;status&quot;] == &quot;played&quot;
+    )
+    record(&quot;new_turn_during_speech_waits_for_endpoint&quot;, case, passed, resume_ok=True)
+
+    # 7. Noise barge-in with a new turn superseding: old prompt is not requeued.
+    case = _MatrixCase(&quot;noise_barge_in_with_new_turn_no_old_requeue&quot;, registry)
+    case.feed({&quot;type&quot;: &quot;turn&quot;, &quot;envelope&quot;: env[&quot;pain_tolerate&quot;]})
+    gid1 = case.adapter.prompt(&quot;prompt-0001&quot;)[&quot;generation_id&quot;]
+    case.complete_generation(gid1)
+    for _ in range(3):
+        case.feed({&quot;type&quot;: &quot;audio_frame&quot;, &quot;speech&quot;: True, &quot;duration_ms&quot;: 20})
+    case.feed({&quot;type&quot;: &quot;turn&quot;, &quot;envelope&quot;: env[&quot;pain_complaints&quot;]})
+    for _ in range(40):
+        res = case.feed({&quot;type&quot;: &quot;audio_frame&quot;, &quot;speech&quot;: False, &quot;duration_ms&quot;: 20})
+    gid2 = case.adapter.prompt(&quot;prompt-0002&quot;)[&quot;generation_id&quot;]
+    case.complete_generation(gid2)
+    case.finish_playback(gid2)
+    passed = (
+        len(case.requeues) == 0
+        and len(case.endpoints) == 0
+        and case.adapter.prompt(&quot;prompt-0001&quot;)[&quot;status&quot;] == &quot;cancelled&quot;
+        and [p[&quot;prompt_id&quot;] for p in case.plays] == [&quot;prompt-0001&quot;, &quot;prompt-0002&quot;]
+        and case.adapter.prompt(&quot;prompt-0002&quot;)[&quot;status&quot;] == &quot;played&quot;
+        and any(c[&quot;type&quot;] == &quot;start_generation&quot; and c[&quot;prompt_id&quot;] == &quot;prompt-0002&quot; for c in res[&quot;commands&quot;])
+    )
+    record(&quot;noise_barge_in_with_new_turn_no_old_requeue&quot;, case, passed, resume_ok=True)
+
+    # 8. Multiple rapid real barge-ins across three turns: zero stale plays.
+    case = _MatrixCase(&quot;rapid_multiple_barge_ins&quot;, registry)
+    case.feed({&quot;type&quot;: &quot;turn&quot;, &quot;envelope&quot;: env[&quot;pain_tolerate&quot;]})
+    gid1 = case.adapter.prompt(&quot;prompt-0001&quot;)[&quot;generation_id&quot;]
+    case.complete_generation(gid1)
+    case.feed_frames(speech_frames=8, silence_frames=40)
+    case.feed({&quot;type&quot;: &quot;turn&quot;, &quot;envelope&quot;: env[&quot;pain_complaints&quot;]})
+    gid2 = case.adapter.prompt(&quot;prompt-0002&quot;)[&quot;generation_id&quot;]
+    case.complete_generation(gid2)
+    case.feed_frames(speech_frames=8, silence_frames=40)
+    case.feed({&quot;type&quot;: &quot;turn&quot;, &quot;envelope&quot;: env[&quot;pain_behavior&quot;]})
+    gid3 = case.adapter.prompt(&quot;prompt-0003&quot;)[&quot;generation_id&quot;]
+    case.complete_generation(gid3)
+    case.finish_playback(gid3)
+    passed = (
+        [p[&quot;prompt_id&quot;] for p in case.plays] == [&quot;prompt-0001&quot;, &quot;prompt-0002&quot;, &quot;prompt-0003&quot;]
+        and len(case.endpoints) == 2
+        and case.adapter.prompt(&quot;prompt-0001&quot;)[&quot;status&quot;] == &quot;cancelled&quot;
+        and case.adapter.prompt(&quot;prompt-0002&quot;)[&quot;status&quot;] == &quot;cancelled&quot;
+        and case.adapter.prompt(&quot;prompt-0003&quot;)[&quot;status&quot;] == &quot;played&quot;
+    )
+    record(&quot;rapid_multiple_barge_ins&quot;, case, passed, resume_ok=True)
+
+    # 9. Stale playback_finished from old prompt cannot complete the new prompt.
+    case = _MatrixCase(&quot;stale_playback_finished_ignored&quot;, registry)
+    case.feed({&quot;type&quot;: &quot;turn&quot;, &quot;envelope&quot;: env[&quot;pain_tolerate&quot;]})
+    gid1 = case.adapter.prompt(&quot;prompt-0001&quot;)[&quot;generation_id&quot;]
+    case.complete_generation(gid1)
+    case.feed({&quot;type&quot;: &quot;turn&quot;, &quot;envelope&quot;: env[&quot;pain_complaints&quot;]})
+    gid2 = case.adapter.prompt(&quot;prompt-0002&quot;)[&quot;generation_id&quot;]
+    case.complete_generation(gid2)
+    stale = case.finish_playback(gid1)
+    still_playing = case.adapter.prompt(&quot;prompt-0002&quot;)[&quot;status&quot;]
+    finished = case.finish_playback(gid2)
+    passed = (
+        stale[&quot;payload&quot;][&quot;ignored&quot;] is True
+        and still_playing == &quot;playing&quot;
+        and finished[&quot;payload&quot;][&quot;completed&quot;] is True
+        and case.adapter.prompt(&quot;prompt-0002&quot;)[&quot;status&quot;] == &quot;played&quot;
+    )
+    record(&quot;stale_playback_finished_ignored&quot;, case, passed, resume_ok=True)
+
+    # 10. Route disabled: liveness stays alive and explicit; enable resumes queued.
+    case = _MatrixCase(&quot;route_disabled_liveness_and_resume&quot;, registry)
+    off = case.adapter.disable_route(&quot;voice_route_off&quot;)
+    beat = case.feed({&quot;type&quot;: &quot;heartbeat&quot;, &quot;timestamp_ms&quot;: 12345})
+    queued = case.feed({&quot;type&quot;: &quot;turn&quot;, &quot;envelope&quot;: env[&quot;pain_tolerate&quot;]})
+    liveness_off = queued[&quot;liveness&quot;]
+    live = case.adapter.liveness()
+    on = case.adapter.enable_route()
+    rec = case.adapter.prompt(&quot;prompt-0001&quot;)
+    gid = rec[&quot;generation_id&quot;]
+    case.complete_generation(gid)
+    done = case.finish_playback(gid)
+    passed = (
+        off[&quot;liveness&quot;][&quot;alive&quot;] is True
+        and off[&quot;liveness&quot;][&quot;status&quot;] == &quot;degraded&quot;
+        and off[&quot;liveness&quot;][&quot;route_enabled&quot;] is False
+        and bool(off[&quot;liveness&quot;][&quot;warning&quot;])
+        and off[&quot;liveness&quot;][&quot;liveness_enabled&quot;] is True
+        and beat[&quot;payload&quot;][&quot;liveness&quot;][&quot;alive&quot;] is True
+        and beat[&quot;payload&quot;][&quot;liveness&quot;][&quot;status&quot;] == &quot;degraded&quot;
+        and queued[&quot;commands&quot;] == []
+        and liveness_off[&quot;alive&quot;] is True
+        and liveness_off[&quot;liveness_enabled&quot;] is True
+        and liveness_off[&quot;status&quot;] == &quot;degraded&quot;
+        and bool(liveness_off[&quot;warning&quot;])
+        and live[&quot;alive&quot;] is True
+        and on[&quot;liveness&quot;][&quot;alive&quot;] is True
+        and on[&quot;liveness&quot;][&quot;status&quot;] == &quot;ok&quot;
+        and on[&quot;liveness&quot;][&quot;route_enabled&quot;] is True
+        and any(c[&quot;type&quot;] == &quot;start_generation&quot; for c in on[&quot;commands&quot;])
+        and done[&quot;payload&quot;][&quot;completed&quot;] is True
+        and rec[&quot;status&quot;] == &quot;played&quot;
+    )
+    record(
+        &quot;route_disabled_liveness_and_resume&quot;,
+        case,
+        passed,
+        resume_ok=True,
+        details={
+            &quot;route_disabled_warning&quot;: off[&quot;liveness&quot;][&quot;warning&quot;],
+            &quot;liveness_alive_when_disabled&quot;: off[&quot;liveness&quot;][&quot;alive&quot;],
+            &quot;heartbeat_alive_when_disabled&quot;: beat[&quot;payload&quot;][&quot;liveness&quot;][&quot;alive&quot;],
+        },
+    )
+
+    total_stale = sum(c[&quot;stale_plays&quot;] for c in cases)
+    all_passed = all(c[&quot;passed&quot;] for c in cases)
+    core_ok = all(c[&quot;core_dialogue_state_untouched&quot;] for c in cases)
+    resume_ok = all(
+        c[&quot;resume_ok&quot;] is True for c in cases if c[&quot;resume_ok&quot;] is not None
+    )
+    return {
+        &quot;ok&quot;: bool(all_passed and total_stale == 0 and core_ok and resume_ok),
+        &quot;adapter_version&quot;: VOICE_ADAPTER_VERSION,
+        &quot;case_count&quot;: len(cases),
+        &quot;cases_passed&quot;: sum(1 for c in cases if c[&quot;passed&quot;]),
+        &quot;stale_plays&quot;: total_stale,
+        &quot;resume_ok&quot;: resume_ok,
+        &quot;core_dialogue_state_untouched&quot;: core_ok,
+        &quot;zero_stale_plays&quot;: total_stale == 0,
+        &quot;cases&quot;: cases,
+    }
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        &quot;--check&quot;,
+        action=&quot;store_true&quot;,
+        help=&quot;run the built-in barge-in matrix and print a compact JSON report&quot;,
+    )
+    parser.add_argument(
+        &quot;--matrix&quot;,
+        action=&quot;store_true&quot;,
+        help=&quot;print the full barge-in matrix report&quot;,
+    )
+    args = parser.parse_args(argv)
+    try:
+        report = run_barge_in_matrix()
+    except (VoiceAdapterError, registry_mod.RegistryError, dialogue_state_mod.DialogueStateError) as exc:
+        print(f&quot;REFUSED: {exc}&quot;, file=sys.stderr)
+        return 1
+    if args.matrix:
+        print(json.dumps(report, indent=2))
+    else:
+        print(
+            json.dumps(
+                {
+                    &quot;ok&quot;: report[&quot;ok&quot;],
+                    &quot;adapter_version&quot;: report[&quot;adapter_version&quot;],
+                    &quot;case_count&quot;: report[&quot;case_count&quot;],
+                    &quot;cases_passed&quot;: report[&quot;cases_passed&quot;],
+                    &quot;stale_plays&quot;: report[&quot;stale_plays&quot;],
+                    &quot;zero_stale_plays&quot;: report[&quot;zero_stale_plays&quot;],
+                    &quot;resume_ok&quot;: report[&quot;resume_ok&quot;],
+                    &quot;core_dialogue_state_untouched&quot;: report[&quot;core_dialogue_state_untouched&quot;],
+                    &quot;cases&quot;: [
+                        {
+                            &quot;name&quot;: c[&quot;name&quot;],
+                            &quot;passed&quot;: c[&quot;passed&quot;],
+                            &quot;stale_plays&quot;: c[&quot;stale_plays&quot;],
+                            &quot;play_count&quot;: c[&quot;play_count&quot;],
+                            &quot;resume_ok&quot;: c[&quot;resume_ok&quot;],
+                        }
+                        for c in report[&quot;cases&quot;]
+                    ],
+                },
+                indent=2,
+            )
+        )
+    return 0 if report[&quot;ok&quot;] else 1
+
+
+if __name__ == &quot;__main__&quot;:
+    sys.exit(main())
 </pre>
 <script type="application/json" id="bundle-manifest">{
   "bundle": "get-what-you-want-flow",
@@ -3793,8 +5056,8 @@ if __name__ == &quot;__main__&quot;:
   "attribution": "Adapted from Dan Koe, 'How to fix your entire life in 1 day', via Ariana Pineda's Instagram breakdown. Wording is an adaptation, not Dan Koe verbatim.",
   "files": {
     "SKILL.md": {
-      "sha256": "601cd959aaca2d380dcf04cf0068c725561318979f9688fee46ed19bf9cef3b8",
-      "bytes": 17635
+      "sha256": "e739aa6e1493576052fe2be85d435f739d7bfadd963e218fc1819a95e20ad07b",
+      "bytes": 18510
     },
     "registry.json": {
       "sha256": "bca5e987dc12356676535fa626b5ea4c3329903db6091199ea2e2bc24ecba4bc",
@@ -3819,6 +5082,10 @@ if __name__ == &quot;__main__&quot;:
     "reply_obligations.py": {
       "sha256": "24619e3fd99988b60149d2bc3c8ca5d2f33b7bb94b9c75310040fde28e56017d",
       "bytes": 56497
+    },
+    "voice_adapter.py": {
+      "sha256": "feefd1bf56511afa5b29711398e7507893509ab1081d39e993e9fb2d09618132",
+      "bytes": 53087
     }
   }
 }</script>

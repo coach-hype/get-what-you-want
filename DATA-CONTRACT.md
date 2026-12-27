@@ -228,3 +228,20 @@ effects. A failing primary sink falls back to a durable fallback copy. Verify
 with `python3 -m unittest tests.test_reply_obligations -v` and
 `bash scripts/check-reply-obligations.sh`; details in
 `docs/reply-obligations.md`.
+
+## 10. Voice endpointing and barge-in adapter (COA-1410)
+
+`voice_adapter.py` is a deterministic voice I/O state machine for canonical
+`turn_envelope` prompts. It performs endpointing (`min_speech_ms` speech then
+`endpoint_silence_ms` silence), cancels playback and in-flight generation on
+speech onset via unique `generation_id` tokens and epochs, requeues the
+interrupted prompt with a fresh token only for sub-threshold noise, ignores
+stale `playback_finished`/`generation_complete` tokens, and reports explicit
+liveness when the adapter route is disabled (`alive: true`,
+`liveness_enabled: true`, `status: degraded`, named warning, working
+heartbeat). The adapter treats `turn_envelope`, `dialogue_state`, and answers
+files as read-only and never writes files; the barge-in matrix reports zero
+stale plays and correct resume behavior. Verify with
+`python3 voice_adapter.py --check`, `python3 -m unittest
+tests.test_voice_adapter -v`, and `bash scripts/check-voice-adapter.sh`;
+details in `docs/voice-adapter.md`.
