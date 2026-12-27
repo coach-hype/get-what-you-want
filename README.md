@@ -60,8 +60,10 @@ Answers are private and local. The shareable artifact is the empty system — th
 - `flow_runner.py` — the fail-closed Python runner that holds position and logs answers verbatim.
 - `setup.html` — self-contained shareable setup page with byte-exact embedded copies of the core files.
 - `config.example.json` — example configuration to copy to `config.json`.
-- `scripts/` — setup mirror, scheduler spec generator, and worker isolation check.
+- `scripts/` — setup mirror, scheduler spec generator, worker isolation check, and baseline acceptance check.
 - `docs/worker-isolation.md` — the worker isolation rule and how to verify it.
+- `baseline/` — synthetic dialogue fixtures, event fields, and reproducible turn/dead-air baseline metrics (COA-1405).
+- `tests/` — synthetic-only baseline acceptance tests.
 - `BUILD-YOUR-SPACE.md`, `SPACE-SPEC.md`, `DATA-CONTRACT.md`, `space-src/` — specification and source for building the companion Space UI.
 - `skill.yaml` — skill metadata.
 
@@ -69,4 +71,4 @@ Answers are private and local. The shareable artifact is the empty system — th
 
 This repository was seeded and published in **Phase R** (ticket **COA-1404**) under epic **COA-1403**.
 
-Epic COA-1403 covers the Get What You Want system. Phase R (COA-1404) covers seeding this repository from the bundle, adding worker isolation, and publishing this README front page.
+Epic COA-1403 covers the Get What You Want system. Phase R (COA-1404) covers seeding this repository from the bundle, adding worker isolation, and publishing this README front page. COA-1405 adds the synthetic dialogue baseline fixtures, event fields, and turn/dead-air metric definitions under `baseline/`.
