@@ -6,13 +6,13 @@
 <p><strong>Why it exists:</strong> LLM turns are stateless and context dilutes, so agents improvise questions. This system holds state in files: one questions single-source-of-truth, an append-only answers file, and a fail-closed runner.</p>
 <p><strong>Attribution:</strong> adapted from Dan Koe, “How to fix your entire life in 1 day” (<a href="https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1">letter</a> · <a href="https://x.com/thedankoe/status/2010751592346030461">X</a>), via Ariana Pineda’s <a href="https://www.instagram.com/share/BAgcXOvWs7">Instagram breakdown</a>. Wording below is an adaptation, not Dan Koe verbatim.</p>
 <p><strong>Logging (one leg):</strong> the answers file written by <code>flow_runner.py</code>, confirmed by its hash receipt, is the sole source of truth. Space mirror <code>fix-your-life-in-1-day</code> is optional and may lag; it never blocks logging. No Dropbox state patch is part of logging.</p>
-<p><strong>How to use it:</strong> 1) Save the 8 blocks at the bottom as <code>SKILL.md</code>, <code>registry.json</code>, <code>config.example.json</code>, <code>registry.py</code>, <code>flow_runner.py</code>, <code>dialogue_state.py</code>, <code>reply_obligations.py</code>, <code>voice_adapter.py</code> in one folder (keep the bundle's <code>scripts/</code> and <code>INSTALL.md</code> too when sharing the full skill; this page embeds the canonical SSOT files). 2) Point your agent at <code>SKILL.md</code>. 3) Each session it runs <code>flow_runner.py --date YYYY-MM-DD --next</code>, asks only that exact question, and logs your verbatim answer (multi-part questions: <code>--partial</code> per required slot until all slots fill, then <code>--log</code>; missed question: <code>--nudge</code> once, <code>--skip</code>, backfill with <code>--late</code>). <strong>Next step:</strong> run <code>python3 flow_runner.py --date $(TZ=America/New_York date +%F) --next</code> and answer the exact question it prints.</p>
+<p><strong>How to use it:</strong> 1) Save the 9 blocks at the bottom as <code>SKILL.md</code>, <code>registry.json</code>, <code>config.example.json</code>, <code>registry.py</code>, <code>flow_runner.py</code>, <code>dialogue_state.py</code>, <code>reply_obligations.py</code>, <code>voice_adapter.py</code>, <code>playback_confirmation.py</code> in one folder (keep the bundle's <code>scripts/</code> and <code>INSTALL.md</code> too when sharing the full skill; this page embeds the canonical SSOT files). 2) Point your agent at <code>SKILL.md</code>. 3) Each session it runs <code>flow_runner.py --date YYYY-MM-DD --next</code>, asks only that exact question, and logs your verbatim answer (multi-part questions: <code>--partial</code> per required slot until all slots fill, then <code>--log</code>; missed question: <code>--nudge</code> once, <code>--skip</code>, backfill with <code>--late</code>). <strong>Next step:</strong> run <code>python3 flow_runner.py --date $(TZ=America/New_York date +%F) --next</code> and answer the exact question it prints.</p>
 <p><button onclick="const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([document.documentElement.outerHTML],{type:'text/html'}));a.download='get-what-you-want-setup.html';a.click()">Download this setup page</button></p>
 <h2>Hash manifest</h2>
 <p class='sched'>bundle version 2.4.0 · questions version 2.0.0 · verify an extracted copy with <code>sha256sum</code> against this table, or run <code>scripts/mirror_setup.py --check-only</code>.</p>
-<table><tr><td><strong>file</strong></td><td><strong>bytes</strong></td><td><strong>sha256</strong></td></tr><tr><td><code>SKILL.md</code></td><td>18510</td><td><code>e739aa6e1493576052fe2be85d435f739d7bfadd963e218fc1819a95e20ad07b</code></td></tr><tr><td><code>registry.json</code></td><td>13726</td><td><code>bca5e987dc12356676535fa626b5ea4c3329903db6091199ea2e2bc24ecba4bc</code></td></tr><tr><td><code>config.example.json</code></td><td>2259</td><td><code>6145dc12f7e0b6f6d9310aa4427ffc0d673664276dfb6041ec15c886d7170395</code></td></tr><tr><td><code>registry.py</code></td><td>16060</td><td><code>a479b2a75873b67fbe0d7534c6cc70aa8b627651775c4ebdb642b889243b3da5</code></td></tr><tr><td><code>flow_runner.py</code></td><td>34700</td><td><code>de63c1bb6bb3967015d331c5a10047f35272d27701d512405adb43ef7d365c46</code></td></tr><tr><td><code>dialogue_state.py</code></td><td>22825</td><td><code>09b3eac8dabe403a9ca4aa69f08fa8d559c957d0d4c6ae47280804df4898743c</code></td></tr><tr><td><code>reply_obligations.py</code></td><td>56497</td><td><code>24619e3fd99988b60149d2bc3c8ca5d2f33b7bb94b9c75310040fde28e56017d</code></td></tr><tr><td><code>voice_adapter.py</code></td><td>53087</td><td><code>feefd1bf56511afa5b29711398e7507893509ab1081d39e993e9fb2d09618132</code></td></tr></table>
+<table><tr><td><strong>file</strong></td><td><strong>bytes</strong></td><td><strong>sha256</strong></td></tr><tr><td><code>SKILL.md</code></td><td>19166</td><td><code>8179af0d35928a8da3e1dd91b5f041fbe66a04165dfa85ecb3acabe0ef3181d8</code></td></tr><tr><td><code>registry.json</code></td><td>13726</td><td><code>bca5e987dc12356676535fa626b5ea4c3329903db6091199ea2e2bc24ecba4bc</code></td></tr><tr><td><code>config.example.json</code></td><td>2259</td><td><code>6145dc12f7e0b6f6d9310aa4427ffc0d673664276dfb6041ec15c886d7170395</code></td></tr><tr><td><code>registry.py</code></td><td>16060</td><td><code>a479b2a75873b67fbe0d7534c6cc70aa8b627651775c4ebdb642b889243b3da5</code></td></tr><tr><td><code>flow_runner.py</code></td><td>34838</td><td><code>44f9c24e8924ec3bd706a485a464cedd52eca3dbacf76028d7ac979646691c79</code></td></tr><tr><td><code>dialogue_state.py</code></td><td>22825</td><td><code>09b3eac8dabe403a9ca4aa69f08fa8d559c957d0d4c6ae47280804df4898743c</code></td></tr><tr><td><code>reply_obligations.py</code></td><td>58131</td><td><code>8124632503c49b60bc88ad590d64e50f0d4b506d8230610ab92cb15e6eac055e</code></td></tr><tr><td><code>voice_adapter.py</code></td><td>53340</td><td><code>01346768a66ffdcf998aad89509086eb75a57e17de152013f8cc2b2e6301e400</code></td></tr><tr><td><code>playback_confirmation.py</code></td><td>22440</td><td><code>8f0716bae1cc6ddf4945f118a6a9e9b9221ece0936e3597b87454f16224a68c8</code></td></tr></table>
 <h2>Morning excavation</h2><p class='sched'>first thing ET</p><ol><li><strong>M01 · pain_tolerate</strong><br>What is the dull, persistent dissatisfaction you have learned to tolerate?</li><li><strong>M02 · pain_complaints</strong><br>What are the three complaints you have repeated most over the past year, and what has not changed about them?<br><span class='sched'>slots: complaints (complaints repeated most over the past year, min 3, max 3); unchanged (what has not changed about them, min 1, max 1)</span></li><li><strong>M03 · pain_behavior</strong><br>For each of those complaints, what would someone watching your behavior conclude you actually want?<br><span class='sched'>slots: behavior_conclusion (what someone watching your behavior would conclude you actually want, one per complaint, min 3, max 3)</span></li><li><strong>M04 · pain_truth</strong><br>What is the truth that would be unbearable to admit to someone you deeply respect?</li><li><strong>M05 · anti_5y</strong><br>If nothing changes for five years, what does an average Tuesday look like in detail: where you wake up, your body, your first thought, the people around you, your day from nine to six, and how you feel at ten at night?<br><span class='sched'>slots: wake_up (where you wake up, min 1, max 1); body (your body, min 1, max 1); first_thought (your first thought, min 1, max 1); people (the people around you, min 1, max 1); day_nine_to_six (your day from nine to six, min 1, max 1); feeling_ten_at_night (how you feel at ten at night, min 1, max 1)</span></li><li><strong>M06 · anti_10y</strong><br>If nothing changes for ten years, what have you missed, what doors have closed, who has given up on you, and what is said about you when you are not in the room?<br><span class='sched'>slots: missed (what you have missed, min 1, max 1); doors_closed (what doors have closed, min 1, max 1); given_up (who has given up on you, min 1, max 1); said_when_absent (what is said about you when you are not in the room, min 1, max 1)</span></li><li><strong>M07 · anti_end</strong><br>At the end of your life, if you played the safe version and never broke the pattern, what did it cost you, and what did you never get to feel, try, or become?<br><span class='sched'>slots: cost (what it cost you, min 1, max 1); never_feel_try_become (what you never got to feel, try, or become, min 1, max 1)</span></li><li><strong>M08 · anti_person</strong><br>Who is already living the future you want, five, ten, or twenty years ahead of you, and how do you feel about becoming them?<br><span class='sched'>slots: person (who is already living the future you want, min 1, max 1); feeling_about_becoming (how you feel about becoming them, min 1, max 1)</span></li><li><strong>M09 · anti_identity</strong><br>What identity would you have to give up to change, and what is the social cost of no longer being that person?<br><span class='sched'>slots: identity_to_give_up (identity you would have to give up to change, min 1, max 1); social_cost (social cost of no longer being that person, min 1, max 1)</span></li><li><strong>M10 · anti_embarrassing</strong><br>What is the most embarrassing reason you have not changed?</li><li><strong>M11 · anti_protecting</strong><br>If your behavior is self-protection, what is being protected, and what does that protection cost you?<br><span class='sched'>slots: protected (what is being protected, min 1, max 1); protection_cost (what that protection costs you, min 1, max 1)</span></li><li><strong>M12 · vision_tuesday</strong><br>Practicality aside, three years from now, what does an average Tuesday look like in detail?</li><li><strong>M13 · vision_week</strong><br>What belief about yourself would make that life feel natural, in the form &#x27;I am the type of person who...&#x27;, and what is one thing you would do this week if you were already that person?<br><span class='sched'>slots: belief (belief, in the form &#x27;I am the type of person who...&#x27;, min 1, max 1); one_action_this_week (one thing you would do this week if you were already that person, min 1, max 1)</span></li></ol><h2>Daytime interrupts</h2><p class='sched'>timed ET, one at a time</p><ol><li><strong>D1100 · day_1100</strong> · 11:00 ET<br>What am I avoiding right now by doing what I&#x27;m doing?</li><li><strong>D1330 · day_1330</strong> · 13:30 ET<br>If someone filmed the last two hours, what would they conclude I want from my life?</li><li><strong>D1515 · day_1515</strong> · 15:15 ET<br>Am I moving toward the life I hate or the life I want?</li><li><strong>D1700 · day_1700</strong> · 17:00 ET<br>What&#x27;s the most important thing I&#x27;m pretending isn&#x27;t important?</li><li><strong>D1930 · day_1930</strong> · 19:30 ET<br>What did I do today out of identity protection rather than genuine desire?</li><li><strong>D2100 · day_2100</strong> · 21:00 ET<br>When did I feel most alive today? When did I feel most dead?<br><span class='sched'>slots: most_alive (when you felt most alive today, min 1, max 1); most_dead (when you felt most dead today, min 1, max 1)</span></li></ol><h2>Night-before plan</h2><p class='sched'>20:45 ET, plan_date = tomorrow ET</p><ol><li><strong>NB1 · nb_fixed</strong><br>Look at tomorrow&#x27;s calendar: what is already fixed?</li><li><strong>NB2 · nb_nonnegotiables</strong><br>What are tomorrow&#x27;s non-negotiables? (max 3)<br><span class='sched'>slots: nonnegotiable (tomorrow&#x27;s non-negotiables (max 3), min 1, max 3)</span></li><li><strong>NB3 · nb_blocks</strong><br>Where does each non-negotiable go in tomorrow&#x27;s blocks? (Muse proposes; Oliver confirms by voice)</li><li><strong>NB4 · nb_rest_first</strong><br>What rest/play/walk blocks are locked first? (Fiore Unschedule)</li></ol><h2>Evening synthesis</h2><p class='sched'>after 21:00 ET</p><ol><li><strong>EVE1 · eve_stuck</strong><br>What feels most true about why you are stuck?</li><li><strong>EVE2 · eve_enemy</strong><br>What is the enemy: the internal pattern or belief, not the circumstances or the people?</li><li><strong>EVE3 · eve_anti_sentence</strong><br>What is your anti-vision in one sentence?</li><li><strong>EVE4 · eve_vision_sentence</strong><br>What is your vision in one sentence?</li><li><strong>EVE5 · eve_lens_year</strong><br>What would have to be true in one year for you to know the pattern is broken?</li><li><strong>EVE6 · eve_lens_month</strong><br>What would have to be true in thirty days for that year to stay possible?</li><li><strong>EVE7 · eve_lens_daily</strong><br>What are the two or three actions tomorrow that the emerging version of you would do?<br><span class='sched'>slots: action (actions tomorrow that the emerging version of you would do (two or three), min 2, max 3)</span></li></ol>
-<h2>SKILL.md</h2><p class='sched'>verbatim copy · sha256 <code>e739aa6e1493576052fe2be85d435f739d7bfadd963e218fc1819a95e20ad07b</code> · save as <code>SKILL.md</code></p><pre data-file="SKILL.md" data-sha256="e739aa6e1493576052fe2be85d435f739d7bfadd963e218fc1819a95e20ad07b">---
+<h2>SKILL.md</h2><p class='sched'>verbatim copy · sha256 <code>8179af0d35928a8da3e1dd91b5f041fbe66a04165dfa85ecb3acabe0ef3181d8</code> · save as <code>SKILL.md</code></p><pre data-file="SKILL.md" data-sha256="8179af0d35928a8da3e1dd91b5f041fbe66a04165dfa85ecb3acabe0ef3181d8">---
 name: get-what-you-want-flow
 description: &quot;Canonical Get What You Want daily identity flow for Oliver: morning excavation, daytime interrupts, night-before plan, evening synthesis. Use when logging or asking any Get What You Want question, checking position, slot-filling partial answers, nudging, skipping, or re-mirroring setup.html/Space. Holds exact wording, keys, order, and attribution; fail-closed stdlib runner; never invents questions or times.&quot;
 ---
@@ -34,6 +34,7 @@ Adapted from **Dan Koe**, &quot;How to fix your entire life in 1 day&quot; — l
 - **Turn envelope + dialogue state (COA-1408):** every JSON output from `flow_runner.py` keeps its existing fields and adds `dialogue_state` plus a `turn_envelope` carrying `acknowledgement`, `progress`, and exactly one `next_action` (`ask`, `log`, `phase_complete`, or `complete`). The composer builds question actions from `registry.json` and rejects any wording that is not byte-for-byte the canonical question. Verify with `bash scripts/check-dialogue-envelope.sh`; details in `docs/dialogue-turn-envelope.md`.
 - **Durable reply obligations + reconciliation (COA-1409):** every accepted runner input/commit and refusal records a durable receipt, obligation, and outbox entry under `.reply-obligations/` beside the answers file. The delivery gate accepts only four reply endings — `prompt` (exact question), `confirmation`, `refusal` with exactly one `Fix:`, or `explicit_close` — and creates one idempotent delivery effect. If a process dies after committing an answer, or a commit hook fires twice, `python3 reply_obligations.py --answers-dir &lt;dir&gt; reconcile` rebuilds the owed turn from receipts/answers-file commit blocks and delivers it exactly once in effect without rewriting answers; a failing primary sink falls back to a durable fallback copy. Verify with `bash scripts/check-reply-obligations.sh`; details in `docs/reply-obligations.md`.
 - **Voice endpointing + barge-in (COA-1410):** `voice_adapter.py` speaks only validated `turn_envelope` prompts via its exact question/message text, cancels playback and in-flight generation on speech onset with unique generation/epoch tokens, requeues the interrupted prompt only for sub-threshold noise, ignores stale `playback_finished` and late generation callbacks, and keeps liveness explicitly `alive: true` / `status: degraded` with a named warning when the adapter route is disabled. It never mutates or writes core dialogue state or answers files. Verify with `python3 voice_adapter.py --check` and `bash scripts/check-voice-adapter.sh`; details in `docs/voice-adapter.md`.
+- **Playback confirmation + fallback (COA-1411):** `playback_confirmation.py` counts a reply as satisfied only with proof the person received it. Outbox `delivered` is a handoff, not proof. Voice hosts drive turns through `TurnDelivery` and call `resume()` when an interruption brings no new turn. Text hosts run `owed`, send that exact text, then run `confirm` with the channel&#x27;s message id. Never confirm a send that returned no id. Details in `docs/playback-confirmation.md`.
 - **Slot filling (registry v1.0.0 / questions v2.0.0):** multi-part questions carry required `slots` (name, label, min, max) in `registry.json` — M02, M03, M05, M06, M07, M08, M09, M11, M13, D2100, NB2 (1–3), EVE7 (2–3); `python3 registry.py` derives and prints the counts without hardcoding them. A slot is one required part, e.g. M02 = 3 `complaints` + 1 `unchanged`. Partial fragments are appended verbatim with `--partial &lt;key&gt; --slot &lt;name&gt; --actual-et HH:MM --answer-file &lt;file&gt;` under `#### partial` headers in the same answers file, the question stays open across turns/calls/compaction, and `--next`/`--status` print exactly what remains (&quot;need 2 more complaints + 1 more unchanged&quot;). `--log` refuses until every slot reaches its minimum, then logs the complete answer once (assembled verbatim from fragments, or `--answer-file` if given) with the hash receipt. Never log a partial as complete, never split or paraphrase a fragment to fill a slot — if one spoken answer covers several parts, file each part verbatim under its slot.
 - **One question at a time, exact wording.** Never shorthand, never invent times or order, never summarize an answer. Answers are verbatim, meandering included, with the configured schedule label and a timezone-aware ISO-8601 actual timestamp plus configured IANA zone (for example `actual 2026-12-26T07:50:00-05:00 America/New_York`). Legacy answer files carrying old fixed-zone `HH:MM` headers still parse unchanged (dual-read).
 - **Daytime interrupts may be logged even if a morning question is partial** (interleaving allowed; position still derives from the answers file).
@@ -106,8 +107,9 @@ It reads `config.json` (else `config.example.json`), validates schedule times an
 
 ## Scripts (one command each)
 - `scripts/install_scheduler.py` — dry-run scheduler spec from config; `--write-spec PATH` is the only write; never silently installs.
-- `scripts/mirror_setup.py` — regenerate `setup.html` embedded copies from the canonical SSOT files (SKILL.md, registry.json, config.example.json, registry.py, flow_runner.py, dialogue_state.py, reply_obligations.py, voice_adapter.py) with a version + SHA-256 manifest, verify byte-exact; `--check-only` verifies without writing.
+- `scripts/mirror_setup.py` — regenerate `setup.html` embedded copies from the canonical SSOT files (SKILL.md, registry.json, config.example.json, registry.py, flow_runner.py, dialogue_state.py, reply_obligations.py, voice_adapter.py, playback_confirmation.py) with a version + SHA-256 manifest, verify byte-exact; `--check-only` verifies without writing.
 - `scripts/check-voice-adapter.sh` — full COA-1410 acceptance verification (barge-in matrix zero stale plays + resume, liveness when route disabled, voice adapter tests).
+- `scripts/check-playback-confirmation.sh` — full COA-1411 acceptance verification (no turn satisfied without proof, owed turn kept after a cancel).
   Run after any change to those files and before sharing.
 
 ## Product bundle (v2.4.0)
@@ -960,7 +962,7 @@ def main(argv=None):
 
 if __name__ == &quot;__main__&quot;:
     sys.exit(main())
-</pre><h2>flow_runner.py</h2><p class='sched'>verbatim copy · sha256 <code>de63c1bb6bb3967015d331c5a10047f35272d27701d512405adb43ef7d365c46</code> · save as <code>flow_runner.py</code></p><pre data-file="flow_runner.py" data-sha256="de63c1bb6bb3967015d331c5a10047f35272d27701d512405adb43ef7d365c46">#!/usr/bin/env python3
+</pre><h2>flow_runner.py</h2><p class='sched'>verbatim copy · sha256 <code>44f9c24e8924ec3bd706a485a464cedd52eca3dbacf76028d7ac979646691c79</code> · save as <code>flow_runner.py</code></p><pre data-file="flow_runner.py" data-sha256="44f9c24e8924ec3bd706a485a464cedd52eca3dbacf76028d7ac979646691c79">#!/usr/bin/env python3
 &quot;&quot;&quot;Get What You Want flow runner — deterministic session state machine.
 
 What this is: the only way to ask/log Get What You Want questions.
@@ -1064,11 +1066,14 @@ TZ_NAME = SCHEDULE[&quot;timezone&quot;]
 TZ = ZoneInfo(TZ_NAME)
 TZ_LABEL = SCHEDULE[&quot;timezone_label&quot;]
 
+# Set once arguments parse, so a refusal is owed on the day it belongs to.
+ACTIVE_DATE = None
+
 def _record_refusal_obligation(final_text):
     &quot;&quot;&quot;Best-effort durable refusal; the refusal line itself still prints.&quot;&quot;&quot;
     try:
         store = reply_obligations_mod.ObligationStore(ANSWERS_DIR)
-        reply_obligations_mod.record_refusal(store, final_text)
+        reply_obligations_mod.record_refusal(store, final_text, date=ACTIVE_DATE)
     except (OSError, reply_obligations_mod.ObligationError):
         pass
 
@@ -1705,6 +1710,7 @@ if __name__ == &quot;__main__&quot;:
                     help=&quot;compatibility alias for --actual-at HH:MM in configured timezone&quot;)
     ap.add_argument(&quot;--answer-file&quot;, help=&quot;file containing the verbatim answer/fragment&quot;)
     a = ap.parse_args()
+    ACTIVE_DATE = a.date
     modes = [x for x in (a.status, a.next, a.nudge, bool(a.skip), bool(a.partial), bool(a.log)) if x]
     if len(modes) != 1:
         refuse(&quot;pick exactly one of --status/--next/--nudge/--skip/--partial/--log. Fix: run one command.&quot;)
@@ -2354,7 +2360,7 @@ def main(argv=None):
 
 if __name__ == &quot;__main__&quot;:
     sys.exit(main())
-</pre><h2>reply_obligations.py</h2><p class='sched'>verbatim copy · sha256 <code>24619e3fd99988b60149d2bc3c8ca5d2f33b7bb94b9c75310040fde28e56017d</code> · save as <code>reply_obligations.py</code></p><pre data-file="reply_obligations.py" data-sha256="24619e3fd99988b60149d2bc3c8ca5d2f33b7bb94b9c75310040fde28e56017d">#!/usr/bin/env python3
+</pre><h2>reply_obligations.py</h2><p class='sched'>verbatim copy · sha256 <code>8124632503c49b60bc88ad590d64e50f0d4b506d8230610ab92cb15e6eac055e</code> · save as <code>reply_obligations.py</code></p><pre data-file="reply_obligations.py" data-sha256="8124632503c49b60bc88ad590d64e50f0d4b506d8230610ab92cb15e6eac055e">#!/usr/bin/env python3
 &quot;&quot;&quot;Durable reply obligations, outbox, reconciler, and delivery gate.
 
 What this is: the durable guarantee that every accepted Get What You Want
@@ -2406,6 +2412,7 @@ import registry as registry_mod  # noqa: E402
 REPLY_OBLIGATION_VERSION = &quot;1.0.0&quot;
 STATE_DIR_NAME = &quot;.reply-obligations&quot;
 STATE_DIR_ENV = &quot;GET_WHAT_YOU_WANT_OBLIGATIONS_DIR&quot;
+CONFIRMATIONS_FILE = &quot;confirmations.json&quot;
 REPLY_KINDS = (&quot;prompt&quot;, &quot;confirmation&quot;, &quot;refusal&quot;, &quot;explicit_close&quot;)
 CONFIRMATION_OUTCOMES = frozenset(
     {
@@ -3141,6 +3148,32 @@ class ObligationStore:
         self._write_json(target, payload)
         return target
 
+    def _answers_position(self, date):
+        &quot;&quot;&quot;Count of commit blocks in the date&#x27;s answers file (0 when absent).&quot;&quot;&quot;
+        path = self.answers_dir / f&quot;answers-{date}.md&quot;
+        if not date or not path.exists():
+            return 0
+        _date, _blocks, candidates = answer_commit_candidates(path)
+        return len(candidates)
+
+    def _stamp_order(self, receipts, receipt):
+        &quot;&quot;&quot;Give a new receipt its durable order.
+
+        `position` is the answers-file block count the reply was built from, so
+        a commit recovered late never outranks replies to later commits.
+        `sequence` orders replies that share a position.
+        &quot;&quot;&quot;
+        commit = receipt.get(&quot;commit&quot;)
+        receipt[&quot;position&quot;] = (
+            commit[&quot;block_index&quot;]
+            if commit
+            else self._answers_position(receipt.get(&quot;date&quot;))
+        )
+        receipt[&quot;sequence&quot;] = 1 + max(
+            (int(item.get(&quot;sequence&quot;) or 0) for item in receipts.values()),
+            default=0,
+        )
+
     def _reply_from_receipt(self, receipt):
         oid = obligation_id_for(receipt[&quot;receipt_id&quot;])
         kind = receipt[&quot;reply_kind&quot;]
@@ -3368,6 +3401,7 @@ class ObligationStore:
                 }
                 # Validate the reply through the same gate before persisting.
                 self._reply_from_receipt(receipt)
+                self._stamp_order(receipts, receipt)
                 receipts[rid] = receipt
                 receipts_changed = True
             receipt = receipts[rid]
@@ -3430,6 +3464,7 @@ class ObligationStore:
                     &quot;recovered&quot;: False,
                 }
                 self._reply_from_receipt(receipt)
+                self._stamp_order(receipts, receipt)
                 receipts[rid] = receipt
                 receipts_changed = True
             receipt = receipts[rid]
@@ -3543,6 +3578,7 @@ class ObligationStore:
                         },
                     }
                     self._reply_from_receipt(receipt)
+                    self._stamp_order(receipts, receipt)
                     receipts[rid] = receipt
                     receipts_changed = True
                     receipts_recovered += 1
@@ -3693,6 +3729,7 @@ class ObligationStore:
             obligations = self._read_map(&quot;obligations.json&quot;)
             outbox = self._read_map(&quot;outbox.json&quot;)
             effects = self._effects()
+            confirmations = self._read_map(CONFIRMATIONS_FILE)
             return {
                 &quot;ok&quot;: True,
                 &quot;reply_obligation_version&quot;: REPLY_OBLIGATION_VERSION,
@@ -3704,6 +3741,13 @@ class ObligationStore:
                 ],
                 &quot;outbox&quot;: [outbox[key] for key in sorted(outbox)],
                 &quot;effects&quot;: effects,
+                # &quot;delivered&quot; above means handed to the durable outbox. Only a
+                # confirmation listed here means the person received the turn.
+                &quot;satisfied_obligation_ids&quot;: sorted(
+                    oid
+                    for oid, entry in confirmations.items()
+                    if entry.get(&quot;confirmation&quot;)
+                ),
             }
 
 
@@ -3786,7 +3830,7 @@ def main(argv=None):
 
 if __name__ == &quot;__main__&quot;:
     sys.exit(main())
-</pre><h2>voice_adapter.py</h2><p class='sched'>verbatim copy · sha256 <code>feefd1bf56511afa5b29711398e7507893509ab1081d39e993e9fb2d09618132</code> · save as <code>voice_adapter.py</code></p><pre data-file="voice_adapter.py" data-sha256="feefd1bf56511afa5b29711398e7507893509ab1081d39e993e9fb2d09618132">#!/usr/bin/env python3
+</pre><h2>voice_adapter.py</h2><p class='sched'>verbatim copy · sha256 <code>01346768a66ffdcf998aad89509086eb75a57e17de152013f8cc2b2e6301e400</code> · save as <code>voice_adapter.py</code></p><pre data-file="voice_adapter.py" data-sha256="01346768a66ffdcf998aad89509086eb75a57e17de152013f8cc2b2e6301e400">#!/usr/bin/env python3
 &quot;&quot;&quot;Voice endpointing, playback lifecycle, and barge-in handling for Get What You Want.
 
 What this is: a deterministic, stdlib-only voice I/O adapter state machine that
@@ -3907,6 +3951,7 @@ class VoiceAdapter:
         min_speech_ms=DEFAULT_MIN_SPEECH_MS,
         route_enabled=True,
         route_disabled_reason=None,
+        generation_prefix=&quot;&quot;,
     ):
         if not isinstance(endpoint_silence_ms, int) or endpoint_silence_ms &lt;= 0:
             raise VoiceAdapterError(
@@ -3923,6 +3968,9 @@ class VoiceAdapter:
         self.registry = registry if registry is not None else registry_mod.load_registry(HERE)
         self.endpoint_silence_ms = endpoint_silence_ms
         self.min_speech_ms = min_speech_ms
+        # A per-session prefix keeps a late callback from a previous process
+        # from matching a generation id issued by this one.
+        self.generation_prefix = str(generation_prefix or &quot;&quot;)
         self._prompts = {}
         self._prompt_order = []
         self._prompt_counter = 0
@@ -4112,7 +4160,7 @@ class VoiceAdapter:
         if not self._route_enabled or self._user_speaking:
             return None
         rec[&quot;generation_count&quot;] = rec.get(&quot;generation_count&quot;, 0) + 1
-        gid = f&quot;gen-{rec[&#x27;prompt_seq&#x27;]:04d}-{rec[&#x27;generation_count&#x27;]}&quot;
+        gid = f&quot;{self.generation_prefix}gen-{rec[&#x27;prompt_seq&#x27;]:04d}-{rec[&#x27;generation_count&#x27;]}&quot;
         rec[&quot;generation_id&quot;] = gid
         rec[&quot;generation_ids&quot;].append(gid)
         rec[&quot;status&quot;] = &quot;generating&quot;
@@ -5047,6 +5095,536 @@ def main(argv=None):
 
 if __name__ == &quot;__main__&quot;:
     sys.exit(main())
+</pre><h2>playback_confirmation.py</h2><p class='sched'>verbatim copy · sha256 <code>8f0716bae1cc6ddf4945f118a6a9e9b9221ece0936e3597b87454f16224a68c8</code> · save as <code>playback_confirmation.py</code></p><pre data-file="playback_confirmation.py" data-sha256="8f0716bae1cc6ddf4945f118a6a9e9b9221ece0936e3597b87454f16224a68c8">#!/usr/bin/env python3
+&quot;&quot;&quot;Playback confirmation and channel fallback for Get What You Want.
+
+What this is: the rule that a reply is satisfied only when there is proof the
+person received it. Proof is one of two things:
+  - voice: a playback_finished event for the exact generation that was playing
+  - fallback: a channel receipt naming the exact text that was sent
+Everything else (handed to the outbox, generated, started playing, cancelled,
+sent without a receipt, failed) leaves the turn owed.
+
+Why it exists: reply_obligations.py marks a reply &quot;delivered&quot; when it reaches
+the durable outbox. That is a handoff, not proof. A prompt cut off by speech, a
+dead speaker, or a failed text send would otherwise look finished, and the
+person would be left in silence after a save.
+
+Benefits: an interrupted turn is never lost, a restart picks up the same owed
+turn, and a satisfied turn is never repeated.
+
+How to use:
+  from playback_confirmation import TurnDelivery
+  delivery = TurnDelivery(store, date=&quot;2026-12-27&quot;, fallback=send_text)
+  delivery.present()                 speak (or send) what is owed
+  delivery.handle_event(event)       pass every voice event through here
+  delivery.resume()                  re-present the owed turn after a cancel
+  python3 playback_confirmation.py --answers-dir DIR --date DATE owed
+  python3 playback_confirmation.py --answers-dir DIR --date DATE confirm \\
+    --obligation-id ID --channel NAME --message-id ID --text-sha256 SHA
+Next step: run `owed` for the current date to see what still needs proof.
+State lives in &lt;answers_dir&gt;/.reply-obligations/confirmations.json. Answers
+files are only ever read. Portable: Python 3 stdlib only.
+&quot;&quot;&quot;
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+import uuid
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
+import registry as registry_mod  # noqa: E402
+import reply_obligations as ro  # noqa: E402
+import voice_adapter as va  # noqa: E402
+
+PLAYBACK_CONFIRMATION_VERSION = &quot;1.0.0&quot;
+VOICE_CHANNEL = &quot;voice&quot;
+
+
+class ConfirmationError(ro.ObligationError):
+    &quot;&quot;&quot;Fail-closed error naming what failed, why, and the one fix.&quot;&quot;&quot;
+
+
+def reply_text(reply):
+    &quot;&quot;&quot;Exact text owed to the person; question wording is never altered.&quot;&quot;&quot;
+    if reply[&quot;reply_kind&quot;] == &quot;refusal&quot;:
+        return reply[&quot;refusal&quot;][&quot;one_line&quot;]
+    return va.prompt_text_from_envelope(reply[&quot;turn_envelope&quot;])
+
+
+class ConfirmationLedger:
+    &quot;&quot;&quot;Durable delivery attempts and confirmations for reply obligations.&quot;&quot;&quot;
+
+    def __init__(self, store):
+        self.store = store
+
+    def _entry(self, ledger, obligation_id):
+        return ledger.setdefault(
+            obligation_id,
+            {
+                &quot;obligation_id&quot;: obligation_id,
+                &quot;attempts&quot;: [],
+                &quot;confirmation&quot;: None,
+            },
+        )
+
+    def _obligation(self, obligation_id):
+        obligation = self.store._read_map(&quot;obligations.json&quot;).get(obligation_id)
+        if obligation is None:
+            raise ConfirmationError(
+                f&quot;unknown obligation {obligation_id!r}.&quot;,
+                &quot;only a recorded reply can be attempted or confirmed.&quot;,
+                &quot;use an obligation_id printed by the owed command.&quot;,
+            )
+        return obligation
+
+    def owed(self, date):
+        &quot;&quot;&quot;Return unsatisfied current replies for a date, in speaking order.
+
+        A newer turn replaces older turns, because it carries the current
+        position. A refusal never replaces an owed question: both stay owed,
+        refusal first.
+        &quot;&quot;&quot;
+        with self.store._locked():
+            receipts = self.store._read_map(&quot;receipts.json&quot;)
+            obligations = self.store._read_map(&quot;obligations.json&quot;)
+            ledger = self.store._read_map(ro.CONFIRMATIONS_FILE)
+
+        def order(receipt):
+            commit = receipt.get(&quot;commit&quot;) or {}
+            position = receipt.get(&quot;position&quot;, commit.get(&quot;block_index&quot;, 0))
+            return (position or 0, receipt.get(&quot;sequence&quot;) or 0)
+
+        turns = []
+        refusals = []
+        for obligation_id, obligation in obligations.items():
+            receipt = receipts.get(obligation[&quot;receipt_id&quot;])
+            if receipt is None or receipt.get(&quot;date&quot;) not in (date, None):
+                continue
+            row = (order(receipt), receipt, obligation_id, obligation)
+            if obligation[&quot;reply_kind&quot;] == &quot;refusal&quot;:
+                refusals.append(row)
+            elif receipt.get(&quot;date&quot;) == date:
+                turns.append(row)
+        turn = max(turns, key=lambda row: row[0]) if turns else None
+        latest_turn_sequence = max(
+            (row[1].get(&quot;sequence&quot;) or 0 for row in turns), default=0
+        )
+        refusal = (
+            max(refusals, key=lambda row: row[1].get(&quot;sequence&quot;) or 0)
+            if refusals
+            else None
+        )
+        if refusal and (refusal[1].get(&quot;sequence&quot;) or 0) &lt; latest_turn_sequence:
+            refusal = None
+        items = []
+        for row in (refusal, turn):
+            if row is None:
+                continue
+            _order, receipt, obligation_id, obligation = row
+            entry = ledger.get(obligation_id) or {}
+            if entry.get(&quot;confirmation&quot;):
+                continue
+            text = reply_text(obligation[&quot;reply&quot;])
+            items.append(
+                {
+                    &quot;obligation_id&quot;: obligation_id,
+                    &quot;receipt_id&quot;: receipt[&quot;receipt_id&quot;],
+                    &quot;date&quot;: receipt.get(&quot;date&quot;),
+                    &quot;reply_kind&quot;: obligation[&quot;reply_kind&quot;],
+                    &quot;text&quot;: text,
+                    &quot;text_sha256&quot;: va.sha256_text(text),
+                    &quot;attempts&quot;: len(entry.get(&quot;attempts&quot;) or []),
+                    &quot;reply&quot;: obligation[&quot;reply&quot;],
+                }
+            )
+        return items
+
+    def is_satisfied(self, obligation_id):
+        with self.store._locked():
+            entry = self.store._read_map(ro.CONFIRMATIONS_FILE).get(obligation_id)
+        return bool(entry and entry.get(&quot;confirmation&quot;))
+
+    def entry(self, obligation_id):
+        with self.store._locked():
+            return self.store._read_map(ro.CONFIRMATIONS_FILE).get(obligation_id)
+
+    def mark_attempt(self, obligation_id, attempt_id, channel, status, reason=None):
+        &quot;&quot;&quot;Create or advance one delivery attempt. Never satisfies the turn.&quot;&quot;&quot;
+        with self.store._locked():
+            self._obligation(obligation_id)
+            ledger = self.store._read_map(ro.CONFIRMATIONS_FILE)
+            entry = self._entry(ledger, obligation_id)
+            attempt = next(
+                (a for a in entry[&quot;attempts&quot;] if a[&quot;attempt_id&quot;] == attempt_id),
+                None,
+            )
+            if attempt is None:
+                attempt = {
+                    &quot;attempt_id&quot;: attempt_id,
+                    &quot;channel&quot;: channel,
+                    &quot;started_at&quot;: ro.utc_now(),
+                }
+                entry[&quot;attempts&quot;].append(attempt)
+            attempt[&quot;status&quot;] = status
+            attempt[&quot;reason&quot;] = reason
+            attempt[&quot;updated_at&quot;] = ro.utc_now()
+            self.store._save_map(ro.CONFIRMATIONS_FILE, ledger)
+
+    def confirm(self, obligation_id, *, channel, evidence_id, text_sha256):
+        &quot;&quot;&quot;Satisfy one obligation from proof of receipt, exactly once.
+
+        Voice proof must name an attempt that is playing right now. Fallback
+        proof must carry a channel message id. Both must name the exact text.
+        &quot;&quot;&quot;
+        if not isinstance(channel, str) or not channel.strip():
+            raise ConfirmationError(
+                &quot;confirmation names no channel.&quot;,
+                &quot;proof of receipt must say where the person received the turn.&quot;,
+                &quot;pass the channel name, such as text.&quot;,
+            )
+        if not isinstance(evidence_id, str) or not evidence_id.strip():
+            raise ConfirmationError(
+                &quot;confirmation has no message id or generation id.&quot;,
+                &quot;a send without a receipt is not proof the person received it.&quot;,
+                &quot;pass the id the channel returned for this message.&quot;,
+            )
+        with self.store._locked():
+            obligation = self._obligation(obligation_id)
+            expected = va.sha256_text(reply_text(obligation[&quot;reply&quot;]))
+            if text_sha256 != expected:
+                raise ConfirmationError(
+                    f&quot;confirmed text does not match obligation {obligation_id}.&quot;,
+                    &quot;exact wording is owed, so other text cannot satisfy it.&quot;,
+                    &quot;send the exact text printed by the owed command and &quot;
+                    &quot;confirm with its text_sha256.&quot;,
+                )
+            ledger = self.store._read_map(ro.CONFIRMATIONS_FILE)
+            entry = self._entry(ledger, obligation_id)
+            if entry[&quot;confirmation&quot;]:
+                return {&quot;satisfied&quot;: True, &quot;duplicate&quot;: True, **entry[&quot;confirmation&quot;]}
+            attempt = next(
+                (a for a in entry[&quot;attempts&quot;] if a[&quot;attempt_id&quot;] == evidence_id),
+                None,
+            )
+            if channel == VOICE_CHANNEL:
+                if (
+                    attempt is None
+                    or attempt[&quot;channel&quot;] != VOICE_CHANNEL
+                    or attempt[&quot;status&quot;] != &quot;playing&quot;
+                ):
+                    raise ConfirmationError(
+                        f&quot;no playing voice attempt {evidence_id!r}.&quot;,
+                        &quot;only audio that was playing can finish playing.&quot;,
+                        &quot;resume the owed turn and wait for its playback_finished &quot;
+                        &quot;event.&quot;,
+                    )
+                attempt[&quot;status&quot;] = &quot;confirmed&quot;
+                attempt[&quot;updated_at&quot;] = ro.utc_now()
+            entry[&quot;confirmation&quot;] = {
+                &quot;channel&quot;: channel,
+                &quot;evidence_id&quot;: evidence_id,
+                &quot;text_sha256&quot;: expected,
+                &quot;confirmed_at&quot;: ro.utc_now(),
+            }
+            self.store._save_map(ro.CONFIRMATIONS_FILE, ledger)
+            return {&quot;satisfied&quot;: True, &quot;duplicate&quot;: False, **entry[&quot;confirmation&quot;]}
+
+
+class TurnDelivery:
+    &quot;&quot;&quot;Drive owed turns through voice, with a confirmed fallback channel.
+
+    `fallback` is a callable taking {&quot;idempotency_key&quot;, &quot;date&quot;, &quot;reply_kind&quot;,
+    &quot;text&quot;, &quot;text_sha256&quot;} and returning a receipt {&quot;confirmed&quot;: True,
+    &quot;message_id&quot;: str, &quot;text_sha256&quot;: str, &quot;channel&quot;: optional str}. Any other
+    return value, or an exception, leaves the turn owed.
+    &quot;&quot;&quot;
+
+    def __init__(self, store, *, date, adapter=None, fallback=None):
+        self.store = store
+        self.date = date
+        self.ledger = ConfirmationLedger(store)
+        self.adapter = adapter or va.VoiceAdapter(
+            registry=store.registry(),
+            generation_prefix=f&quot;{uuid.uuid4().hex[:12]}-&quot;,
+        )
+        self.fallback = fallback
+        self._bound = {}  # prompt_id -&gt; obligation_id
+
+    # ------------------------------------------------------------- helpers
+    def _voice_obligation(self):
+        &quot;&quot;&quot;Obligation the voice adapter is still working on, if any.&quot;&quot;&quot;
+        state = self.adapter.snapshot()
+        prompt_id = state[&quot;active_prompt_id&quot;]
+        if not prompt_id:
+            return None
+        if state[&quot;prompts&quot;][prompt_id][&quot;status&quot;] not in va.ACTIVE_PROMPT_STATES:
+            return None
+        return self._bound.get(prompt_id)
+
+    def _feed(self, event, obligation_id=None):
+        &quot;&quot;&quot;Send one event to the adapter and record what it did to attempts.&quot;&quot;&quot;
+        result = self.adapter.handle_event(event)
+        if event[&quot;type&quot;] == &quot;turn&quot;:
+            self._bound[result[&quot;payload&quot;][&quot;prompt_id&quot;]] = obligation_id
+        statuses = {
+            &quot;start_generation&quot;: &quot;generating&quot;,
+            &quot;play&quot;: &quot;playing&quot;,
+            &quot;cancel_playback&quot;: &quot;cancelled&quot;,
+            &quot;cancel_generation&quot;: &quot;cancelled&quot;,
+        }
+        for command in result[&quot;commands&quot;]:
+            status = statuses.get(command[&quot;type&quot;])
+            owner = self._bound.get(command.get(&quot;prompt_id&quot;))
+            if status and owner:
+                self.ledger.mark_attempt(
+                    owner,
+                    command[&quot;generation_id&quot;],
+                    VOICE_CHANNEL,
+                    status,
+                    command.get(&quot;reason&quot;),
+                )
+        return result
+
+    def _report(self, commands, **extra):
+        owed = self.ledger.owed(self.date)
+        return {
+            &quot;ok&quot;: True,
+            &quot;commands&quot;: commands,
+            &quot;confirmed&quot;: None,
+            &quot;fallback&quot;: None,
+            &quot;owed_obligation_ids&quot;: [item[&quot;obligation_id&quot;] for item in owed],
+            &quot;satisfied&quot;: not owed,
+            **extra,
+        }
+
+    def _send_fallback(self, item):
+        &quot;&quot;&quot;Try the fallback channel once; satisfied only by a valid receipt.&quot;&quot;&quot;
+        obligation_id = item[&quot;obligation_id&quot;]
+        if self.fallback is None:
+            return {
+                &quot;obligation_id&quot;: obligation_id,
+                &quot;confirmed&quot;: False,
+                &quot;reason&quot;: &quot;no_fallback_channel&quot;,
+            }
+        attempt_id = f&quot;fallback-{uuid.uuid4().hex}&quot;
+        channel = &quot;fallback&quot;
+        self.ledger.mark_attempt(obligation_id, attempt_id, channel, &quot;sent&quot;)
+        try:
+            receipt = self.fallback(
+                {
+                    &quot;idempotency_key&quot;: obligation_id,
+                    &quot;date&quot;: self.date,
+                    &quot;reply_kind&quot;: item[&quot;reply_kind&quot;],
+                    &quot;text&quot;: item[&quot;text&quot;],
+                    &quot;text_sha256&quot;: item[&quot;text_sha256&quot;],
+                }
+            )
+            if not isinstance(receipt, dict) or receipt.get(&quot;confirmed&quot;) is not True:
+                raise ConfirmationError(
+                    &quot;fallback channel returned no confirmation.&quot;,
+                    &quot;a send without a receipt is not proof of receipt.&quot;,
+                    &quot;return confirmed: true with the channel&#x27;s message_id.&quot;,
+                )
+            channel = receipt.get(&quot;channel&quot;) or channel
+            if channel == VOICE_CHANNEL:
+                raise ConfirmationError(
+                    &quot;fallback channel called itself voice.&quot;,
+                    &quot;voice is confirmed only by playback_finished.&quot;,
+                    &quot;name the fallback channel, such as text.&quot;,
+                )
+            confirmation = self.ledger.confirm(
+                obligation_id,
+                channel=channel,
+                evidence_id=receipt.get(&quot;message_id&quot;),
+                text_sha256=receipt.get(&quot;text_sha256&quot;),
+            )
+        except Exception as exc:  # an unproven send must stay owed, not crash
+            self.ledger.mark_attempt(
+                obligation_id,
+                attempt_id,
+                &quot;fallback&quot;,
+                &quot;unconfirmed&quot;,
+                f&quot;{type(exc).__name__}: {exc}&quot;,
+            )
+            return {
+                &quot;obligation_id&quot;: obligation_id,
+                &quot;confirmed&quot;: False,
+                &quot;reason&quot;: f&quot;{type(exc).__name__}: {exc}&quot;,
+            }
+        self.ledger.mark_attempt(obligation_id, attempt_id, &quot;fallback&quot;, &quot;confirmed&quot;)
+        return {
+            &quot;obligation_id&quot;: obligation_id,
+            &quot;confirmed&quot;: True,
+            &quot;confirmation&quot;: confirmation,
+        }
+
+    def _fallback_all(self, commands):
+        &quot;&quot;&quot;Send every owed reply to the fallback channel, then quiet voice.&quot;&quot;&quot;
+        results = [self._send_fallback(item) for item in self.ledger.owed(self.date)]
+        confirmed = {r[&quot;obligation_id&quot;] for r in results if r[&quot;confirmed&quot;]}
+        if self._voice_obligation() in confirmed:
+            commands += self._feed(
+                {&quot;type&quot;: &quot;cancel&quot;, &quot;reason&quot;: &quot;satisfied_by_fallback&quot;}
+            )[&quot;commands&quot;]
+        return results
+
+    # -------------------------------------------------------------- public
+    def present(self):
+        &quot;&quot;&quot;Present what is owed: by voice when possible, else by fallback.&quot;&quot;&quot;
+        owed = self.ledger.owed(self.date)
+        if not owed:
+            return self._report([], status=&quot;nothing_owed&quot;)
+        commands = []
+        fallback = []
+        turn = next((i for i in owed if i[&quot;reply_kind&quot;] != &quot;refusal&quot;), None)
+        if not self.adapter.liveness()[&quot;route_enabled&quot;]:
+            fallback = self._fallback_all(commands)
+        else:
+            # The voice adapter speaks turn envelopes only, so a refusal goes
+            # to the fallback channel and stays owed if there is none.
+            fallback = [
+                self._send_fallback(i) for i in owed if i[&quot;reply_kind&quot;] == &quot;refusal&quot;
+            ]
+        if turn and not self.ledger.is_satisfied(turn[&quot;obligation_id&quot;]):
+            if self._voice_obligation() == turn[&quot;obligation_id&quot;]:
+                return self._report(commands, status=&quot;in_progress&quot;, fallback=fallback)
+            commands += self._feed(
+                {&quot;type&quot;: &quot;turn&quot;, &quot;envelope&quot;: turn[&quot;reply&quot;][&quot;turn_envelope&quot;]},
+                turn[&quot;obligation_id&quot;],
+            )[&quot;commands&quot;]
+        # Never claim a presentation nobody could have received.
+        waiting = not commands and not any(r[&quot;confirmed&quot;] for r in fallback)
+        return self._report(
+            commands,
+            status=&quot;waiting_for_channel&quot; if waiting else &quot;presented&quot;,
+            fallback=fallback or None,
+        )
+
+    def resume(self):
+        &quot;&quot;&quot;Re-present the owed turn after a cancel, interruption, or restart.
+
+        A prompt cut off by real speech is not replayed on its own, because the
+        speech may be the answer. The host calls resume() when no new turn came.
+        &quot;&quot;&quot;
+        return self.present()
+
+    def handle_event(self, event):
+        &quot;&quot;&quot;Pass one voice event through and settle confirmations from it.
+
+        Accepts every voice_adapter event plus generation_failed and
+        playback_failed ({&quot;generation_id&quot;, optional &quot;reason&quot;}).
+        &quot;&quot;&quot;
+        event_type = event.get(&quot;type&quot;) if isinstance(event, dict) else None
+        if event_type == &quot;turn&quot;:
+            raise ConfirmationError(
+                &quot;turn events cannot be fed directly.&quot;,
+                &quot;a turn with no recorded obligation could never be confirmed.&quot;,
+                &quot;record the turn with reply_obligations, then call present().&quot;,
+            )
+        if event_type in (&quot;generation_failed&quot;, &quot;playback_failed&quot;):
+            return self._on_failure(event)
+
+        result = self._feed(event)
+        commands = list(result[&quot;commands&quot;])
+        payload = result[&quot;payload&quot;]
+        confirmed = None
+        if event_type == &quot;playback_finished&quot; and payload.get(&quot;completed&quot;):
+            obligation_id = self._bound.get(payload[&quot;prompt_id&quot;])
+            if obligation_id:
+                confirmed = self.ledger.confirm(
+                    obligation_id,
+                    channel=VOICE_CHANNEL,
+                    evidence_id=payload[&quot;generation_id&quot;],
+                    text_sha256=self.adapter.prompt(payload[&quot;prompt_id&quot;])[
+                        &quot;text_sha256&quot;
+                    ],
+                )
+        fallback = None
+        if event_type == &quot;set_route&quot;:
+            if not event.get(&quot;enabled&quot;):
+                fallback = self._fallback_all(commands)
+            elif self._voice_obligation() is None and self.ledger.owed(self.date):
+                resumed = self.present()
+                commands += resumed[&quot;commands&quot;]
+                fallback = resumed[&quot;fallback&quot;]
+        return self._report(
+            commands,
+            status=&quot;event_handled&quot;,
+            confirmed=confirmed,
+            fallback=fallback,
+            adapter=result,
+        )
+
+    def _on_failure(self, event):
+        &quot;&quot;&quot;A voice failure cancels that audio and tries the fallback channel.&quot;&quot;&quot;
+        generation_id = event.get(&quot;generation_id&quot;)
+        state = self.adapter.snapshot()
+        prompt = state[&quot;prompts&quot;].get(state[&quot;active_prompt_id&quot;] or &quot;&quot;)
+        if (
+            not generation_id
+            or prompt is None
+            or prompt[&quot;generation_id&quot;] != generation_id
+            or prompt[&quot;status&quot;] not in (&quot;generating&quot;, &quot;playing&quot;)
+        ):
+            return self._report([], status=&quot;stale_failure_ignored&quot;)
+        reason = f&quot;{event[&#x27;type&#x27;]}: {event.get(&#x27;reason&#x27;) or &#x27;no reason given&#x27;}&quot;
+        commands = list(self._feed({&quot;type&quot;: &quot;cancel&quot;, &quot;reason&quot;: reason})[&quot;commands&quot;])
+        fallback = self._fallback_all(commands)
+        return self._report(commands, status=&quot;voice_failed&quot;, fallback=fallback)
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(&quot;command&quot;, choices=(&quot;owed&quot;, &quot;confirm&quot;))
+    parser.add_argument(&quot;--answers-dir&quot;, help=&quot;answers directory holding state&quot;)
+    parser.add_argument(&quot;--date&quot;, required=True, help=&quot;YYYY-MM-DD&quot;)
+    parser.add_argument(&quot;--obligation-id&quot;)
+    parser.add_argument(&quot;--channel&quot;, help=&quot;fallback channel name, such as text&quot;)
+    parser.add_argument(&quot;--message-id&quot;, help=&quot;id the channel returned&quot;)
+    parser.add_argument(&quot;--text-sha256&quot;, help=&quot;hash of the exact text sent&quot;)
+    args = parser.parse_args(argv)
+    try:
+        answers_dir = ro.resolve_answers_dir(args.answers_dir)
+        if not answers_dir.exists():
+            raise ConfirmationError(
+                f&quot;answers directory does not exist: {answers_dir}.&quot;,
+                &quot;owed turns live beside the answers file.&quot;,
+                &quot;pass the real answers directory or create it first.&quot;,
+            )
+        ledger = ConfirmationLedger(ro.ObligationStore(answers_dir))
+        if args.command == &quot;owed&quot;:
+            owed = ledger.owed(args.date)
+            result = {&quot;ok&quot;: True, &quot;satisfied&quot;: not owed, &quot;owed&quot;: owed}
+        else:
+            if args.channel == VOICE_CHANNEL:
+                raise ConfirmationError(
+                    &quot;voice cannot be confirmed from the command line.&quot;,
+                    &quot;voice is confirmed only by a live playback_finished event.&quot;,
+                    &quot;pass playback events to TurnDelivery.handle_event().&quot;,
+                )
+            result = {
+                &quot;ok&quot;: True,
+                **ledger.confirm(
+                    args.obligation_id,
+                    channel=args.channel,
+                    evidence_id=args.message_id,
+                    text_sha256=args.text_sha256,
+                ),
+            }
+    except (ro.ObligationError, registry_mod.RegistryError) as exc:
+        print(f&quot;REFUSED: {exc}&quot;, file=sys.stderr)
+        return 1
+    print(json.dumps(result, indent=2, ensure_ascii=False))
+    return 0
+
+
+if __name__ == &quot;__main__&quot;:
+    sys.exit(main())
 </pre>
 <script type="application/json" id="bundle-manifest">{
   "bundle": "get-what-you-want-flow",
@@ -5056,8 +5634,8 @@ if __name__ == &quot;__main__&quot;:
   "attribution": "Adapted from Dan Koe, 'How to fix your entire life in 1 day', via Ariana Pineda's Instagram breakdown. Wording is an adaptation, not Dan Koe verbatim.",
   "files": {
     "SKILL.md": {
-      "sha256": "e739aa6e1493576052fe2be85d435f739d7bfadd963e218fc1819a95e20ad07b",
-      "bytes": 18510
+      "sha256": "8179af0d35928a8da3e1dd91b5f041fbe66a04165dfa85ecb3acabe0ef3181d8",
+      "bytes": 19166
     },
     "registry.json": {
       "sha256": "bca5e987dc12356676535fa626b5ea4c3329903db6091199ea2e2bc24ecba4bc",
@@ -5072,20 +5650,24 @@ if __name__ == &quot;__main__&quot;:
       "bytes": 16060
     },
     "flow_runner.py": {
-      "sha256": "de63c1bb6bb3967015d331c5a10047f35272d27701d512405adb43ef7d365c46",
-      "bytes": 34700
+      "sha256": "44f9c24e8924ec3bd706a485a464cedd52eca3dbacf76028d7ac979646691c79",
+      "bytes": 34838
     },
     "dialogue_state.py": {
       "sha256": "09b3eac8dabe403a9ca4aa69f08fa8d559c957d0d4c6ae47280804df4898743c",
       "bytes": 22825
     },
     "reply_obligations.py": {
-      "sha256": "24619e3fd99988b60149d2bc3c8ca5d2f33b7bb94b9c75310040fde28e56017d",
-      "bytes": 56497
+      "sha256": "8124632503c49b60bc88ad590d64e50f0d4b506d8230610ab92cb15e6eac055e",
+      "bytes": 58131
     },
     "voice_adapter.py": {
-      "sha256": "feefd1bf56511afa5b29711398e7507893509ab1081d39e993e9fb2d09618132",
-      "bytes": 53087
+      "sha256": "01346768a66ffdcf998aad89509086eb75a57e17de152013f8cc2b2e6301e400",
+      "bytes": 53340
+    },
+    "playback_confirmation.py": {
+      "sha256": "8f0716bae1cc6ddf4945f118a6a9e9b9221ece0936e3597b87454f16224a68c8",
+      "bytes": 22440
     }
   }
 }</script>

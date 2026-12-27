@@ -50,6 +50,7 @@ import registry as registry_mod  # noqa: E402
 REPLY_OBLIGATION_VERSION = "1.0.0"
 STATE_DIR_NAME = ".reply-obligations"
 STATE_DIR_ENV = "GET_WHAT_YOU_WANT_OBLIGATIONS_DIR"
+CONFIRMATIONS_FILE = "confirmations.json"
 REPLY_KINDS = ("prompt", "confirmation", "refusal", "explicit_close")
 CONFIRMATION_OUTCOMES = frozenset(
     {
@@ -785,6 +786,32 @@ class ObligationStore:
         self._write_json(target, payload)
         return target
 
+    def _answers_position(self, date):
+        """Count of commit blocks in the date's answers file (0 when absent)."""
+        path = self.answers_dir / f"answers-{date}.md"
+        if not date or not path.exists():
+            return 0
+        _date, _blocks, candidates = answer_commit_candidates(path)
+        return len(candidates)
+
+    def _stamp_order(self, receipts, receipt):
+        """Give a new receipt its durable order.
+
+        `position` is the answers-file block count the reply was built from, so
+        a commit recovered late never outranks replies to later commits.
+        `sequence` orders replies that share a position.
+        """
+        commit = receipt.get("commit")
+        receipt["position"] = (
+            commit["block_index"]
+            if commit
+            else self._answers_position(receipt.get("date"))
+        )
+        receipt["sequence"] = 1 + max(
+            (int(item.get("sequence") or 0) for item in receipts.values()),
+            default=0,
+        )
+
     def _reply_from_receipt(self, receipt):
         oid = obligation_id_for(receipt["receipt_id"])
         kind = receipt["reply_kind"]
@@ -1012,6 +1039,7 @@ class ObligationStore:
                 }
                 # Validate the reply through the same gate before persisting.
                 self._reply_from_receipt(receipt)
+                self._stamp_order(receipts, receipt)
                 receipts[rid] = receipt
                 receipts_changed = True
             receipt = receipts[rid]
@@ -1074,6 +1102,7 @@ class ObligationStore:
                     "recovered": False,
                 }
                 self._reply_from_receipt(receipt)
+                self._stamp_order(receipts, receipt)
                 receipts[rid] = receipt
                 receipts_changed = True
             receipt = receipts[rid]
@@ -1187,6 +1216,7 @@ class ObligationStore:
                         },
                     }
                     self._reply_from_receipt(receipt)
+                    self._stamp_order(receipts, receipt)
                     receipts[rid] = receipt
                     receipts_changed = True
                     receipts_recovered += 1
@@ -1337,6 +1367,7 @@ class ObligationStore:
             obligations = self._read_map("obligations.json")
             outbox = self._read_map("outbox.json")
             effects = self._effects()
+            confirmations = self._read_map(CONFIRMATIONS_FILE)
             return {
                 "ok": True,
                 "reply_obligation_version": REPLY_OBLIGATION_VERSION,
@@ -1348,6 +1379,13 @@ class ObligationStore:
                 ],
                 "outbox": [outbox[key] for key in sorted(outbox)],
                 "effects": effects,
+                # "delivered" above means handed to the durable outbox. Only a
+                # confirmation listed here means the person received the turn.
+                "satisfied_obligation_ids": sorted(
+                    oid
+                    for oid, entry in confirmations.items()
+                    if entry.get("confirmation")
+                ),
             }
 
 
