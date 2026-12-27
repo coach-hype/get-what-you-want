@@ -182,3 +182,16 @@ data-read tool was available to this subagent (only `artifact.restore` was
 loaded). Treat 110 / ID 118 as parent-provided, unverified here. Any rebuild or
 migration must preserve existing rows and IDs; the upsert-in-place semantics
 above are what keep IDs stable.
+
+## 7. Space mirror contract (COA-1407)
+
+`space_mirror.py` derives the Space mirror contract from `registry.json` and
+checks key drift against `space-src/data.ts` and `space-src/analysis.ts`.
+Canonical keys are read from the registry (30); the Space page uses 27 fields
+(26 shared registry page keys + Space-only `eve_constraints`), the 4
+night-before keys are chat-only, and the legacy aliases in §4 remain read-only.
+The mirror is optional, may lag, is never authoritative, never advances flow
+position, and hashes every payload with the effective answer hash
+`sha256(answer.strip().encode("utf-8"))` (the runner receipt's
+`answer_sha256`). Verify with `python3 space_mirror.py --check` and
+`bash scripts/check-space-mirror.sh`; details in `docs/space-mirror-contract.md`.
