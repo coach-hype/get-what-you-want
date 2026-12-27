@@ -1,9 +1,18 @@
 # Dialogue baseline (COA-1405)
 
-What this is: the reproducible "before" measurement for the Get What You Want
-dialogue remediation lane. It defines the baseline event fields, synthetic
-fixtures, and turn/dead-air metrics for the current flow (answers-file format
-and `questions.json` schedule) before any dialogue behavior changes.
+> **What this is:** the reproducible "before" measurement for the Get What You Want dialogue remediation lane — synthetic fixtures, event fields, and turn/dead-air metrics for the current flow before any dialogue behavior changes.
+> **Why it exists:** remediation needs a fixed, measurable starting point, and the baseline must be reproducible without ever touching live answers.
+> **Benefits:** deterministic turn and dead-air metrics from synthetic fixtures only; one command verifies unit tests, snapshot reproducibility, and worker isolation; the committed snapshot is the canonical reference for later comparison.
+> **How to use it:** run `bash scripts/check-baseline.sh` from the repo root for the full acceptance check, or reproduce metrics directly with `python3 baseline/measure.py --fixtures baseline/fixtures --check baseline/expected/baseline-metrics.json`.
+> **Next step:** run `bash scripts/check-baseline.sh` from the repo root and confirm it exits 0.
+
+## Attribution — inspired by Dan Koe, via Ariana Pineda
+
+Adapted from **Dan Koe**, "How to fix your entire life in 1 day" — [letter version](https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1) and [X version](https://x.com/thedankoe/status/2010751592346030461) — via **Ariana Pineda's** Instagram breakdown, [Watch the breakdown](https://www.instagram.com/share/BAgcXOvWs7).
+
+This directory defines the baseline event fields, synthetic fixtures, and
+turn/dead-air metrics for the current flow (answers-file format and
+`questions.json` schedule) before any dialogue behavior changes.
 
 All fixtures are synthetic. `baseline/measure.py` reads only `questions.json`
 (the wording/order SSOT) and the fixture paths given on the command line. It
