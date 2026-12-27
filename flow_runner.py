@@ -63,6 +63,7 @@ if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 import registry as registry_mod
 import dialogue_state as dialogue_state_mod
+import reply_obligations as reply_obligations_mod
 
 try:
     REGISTRY = registry_mod.load_registry(HERE)
@@ -101,12 +102,22 @@ TZ_NAME = SCHEDULE["timezone"]
 TZ = ZoneInfo(TZ_NAME)
 TZ_LABEL = SCHEDULE["timezone_label"]
 
+def _record_refusal_obligation(final_text):
+    """Best-effort durable refusal; the refusal line itself still prints."""
+    try:
+        store = reply_obligations_mod.ObligationStore(ANSWERS_DIR)
+        reply_obligations_mod.record_refusal(store, final_text)
+    except (OSError, reply_obligations_mod.ObligationError):
+        pass
+
 def refuse(msg):
     if "Why:" not in msg:
         head, _, fix = msg.partition("Fix:")
         msg = (f"{head.strip()} Why: the runner fails closed so answers stay verbatim and in order. "
                f"Fix:{fix}" if fix else f"{msg} Why: the runner fails closed so answers stay verbatim and in order.")
-    sys.exit(f"REFUSED: {msg}")
+    final = f"REFUSED: {msg}"
+    _record_refusal_obligation(final)
+    sys.exit(final)
 
 def now_local():
     return datetime.now(TZ).replace(microsecond=0)
@@ -166,10 +177,12 @@ def parse_logged_rest(rest):
 
 class Parser(argparse.ArgumentParser):
     def error(self, message):
-        self.exit(1, f"REFUSED: invalid arguments ({message}). "
-                     f"Why: the runner needs a real --date (YYYY-MM-DD), valid "
-                     f"--actual-at/--actual-et time, and exactly one mode flag. "
-                     f"Fix: correct the named argument and re-run; --help shows the shape.\n")
+        final = (f"REFUSED: invalid arguments ({message}). "
+                 f"Why: the runner needs a real --date (YYYY-MM-DD), valid "
+                 f"--actual-at/--actual-et time, and exactly one mode flag. "
+                 f"Fix: correct the named argument and re-run; --help shows the shape.")
+        _record_refusal_obligation(final)
+        self.exit(1, final + "\n")
 
 def valid_date(s):
     if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", s):
@@ -349,6 +362,36 @@ def attach_turn(
     return payload
 
 
+def record_reply_obligation(
+    payload,
+    date,
+    mode,
+    *,
+    request=None,
+    commit_path=None,
+    sink=None,
+):
+    """Persist the durable reply obligation and deliver it through the gate."""
+    store = reply_obligations_mod.ObligationStore(ANSWERS_DIR)
+    commit = None
+    receipt_id = None
+    if commit_path is not None:
+        commit = reply_obligations_mod.latest_commit_identity(
+            commit_path, date
+        )
+        receipt_id = commit["receipt_id"]
+    return reply_obligations_mod.record_turn(
+        store,
+        date=date,
+        mode=mode,
+        payload=payload,
+        receipt_id=receipt_id,
+        commit=commit,
+        request=request,
+        sink=sink,
+    )
+
+
 def status(date):
     done = logged(date)
     phases = []
@@ -379,10 +422,14 @@ def status(date):
         completed_questions=state["completed_questions"],
         total_questions=state["total_questions"],
     )
-    return attach_turn(
+    attach_turn(
         payload, date, turn="status", outcome="status_reported",
         acknowledgement=ack, warnings=payload["warnings"], state=state,
     )
+    record_reply_obligation(
+        payload, date, "status", request={"mode": "status", "date": date}
+    )
+    return payload
 
 
 def next_question(date, phase=None):
@@ -511,6 +558,11 @@ def log_partial(date, key, slot, actual_dt, fragment, late=False):
         acknowledgement=ack, slot_progress=prog, next_action=action,
         warnings=receipt["warnings"], state=state,
     )
+    record_reply_obligation(
+        receipt, date, "partial", commit_path=p,
+        request={"mode": "partial", "date": date, "key": key, "slot": slot,
+                 "late": bool(late)},
+    )
     print(json.dumps(receipt, indent=2))
 
 def assemble_from_partials(date, q):
@@ -564,6 +616,11 @@ def log_answer(date, key, actual_dt, answer, late=False):
         receipt, date, turn="log", outcome="answer_logged",
         acknowledgement=ack, warnings=receipt["warnings"], state=state,
     )
+    record_reply_obligation(
+        receipt, date, "log", commit_path=p,
+        request={"mode": "log", "date": date, "key": key,
+                 "late": bool(late)},
+    )
     print(json.dumps(receipt, indent=2))
 
 def skip_answer(date, key):
@@ -595,6 +652,10 @@ def skip_answer(date, key):
         receipt, date, turn="skip", outcome="question_skipped",
         acknowledgement=ack, warnings=receipt["warnings"], state=state,
     )
+    record_reply_obligation(
+        receipt, date, "skip", commit_path=p,
+        request={"mode": "skip", "date": date, "key": key},
+    )
     print(json.dumps(receipt, indent=2))
 
 def nudge(date):
@@ -609,6 +670,10 @@ def nudge(date):
         attach_turn(
             payload, date, turn="nudge", outcome="day_complete",
             acknowledgement=ack, state=state,
+        )
+        record_reply_obligation(
+            payload, date, "nudge",
+            request={"mode": "nudge", "date": date},
         )
         print(json.dumps(payload, indent=2))
         return
@@ -626,10 +691,16 @@ def nudge(date):
             payload, date, turn="nudge", outcome="nudge_already_sent",
             acknowledgement=ack, state=state,
         )
+        record_reply_obligation(
+            payload, date, "nudge",
+            request={"mode": "nudge", "date": date},
+        )
         print(json.dumps(payload, indent=2))
         return
     sent_at = now_local()
-    append_block(date, f"\n#### nudge {key} — {format_actual(sent_at)}\n")
+    block_path = append_block(
+        date, f"\n#### nudge {key} — {format_actual(sent_at)}\n"
+    )
     payload = {"nudge": "sent", "date": date,
                "next_id": nxt["next_id"], "next_key": key,
                "actual_et": sent_at.strftime("%H:%M"),
@@ -645,6 +716,10 @@ def nudge(date):
     attach_turn(
         payload, date, turn="nudge", outcome="nudge_sent",
         acknowledgement=ack, state=state,
+    )
+    record_reply_obligation(
+        payload, date, "nudge", commit_path=block_path,
+        request={"mode": "nudge", "date": date, "key": key},
     )
     print(json.dumps(payload, indent=2))
 
@@ -710,6 +785,10 @@ if __name__ == "__main__":
             payload, a.date, turn="next", outcome=outcome,
             acknowledgement=ack, phase_scope=a.phase,
             next_action=action, state=state,
+        )
+        record_reply_obligation(
+            payload, a.date, "next",
+            request={"mode": "next", "date": a.date, "phase": a.phase},
         )
         print(json.dumps(payload, indent=2))
     elif a.nudge:
