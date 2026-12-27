@@ -20,7 +20,9 @@ This repository was inspired by **Dan Koe**, "How to fix your entire life in 1 d
 | satisfied | Proof of receipt is recorded in `confirmations.json`. It never goes back to owed. |
 | replaced | A newer turn exists. It carries the current position, so the older turn is no longer owed. It is not marked satisfied. |
 
-A refusal never replaces an owed question. Both stay owed and the refusal goes first.
+- A refusal never replaces an owed question. Both stay owed and the refusal goes first. A later turn answers the refusal.
+- A saved answer whose reply was never recorded, such as after a crash, is recovered before anything is reported. It is owed, never satisfied.
+- A voice prompt that is held, queued, or waiting to replay is cancelled once its turn is satisfied or replaced.
 
 ## What counts as proof
 
@@ -45,7 +47,7 @@ result = delivery.resume()           # after an interruption with no new turn
 - Two extra events are accepted: `generation_failed` and `playback_failed`, each with a `generation_id` and optional `reason`. They cancel that audio and try the fallback.
 - Turning the voice route off tries the fallback at once. Turning it back on brings back a turn that is still owed.
 - Real speech does not replay the question by itself, because the speech may be the answer. Call `resume()` when no new turn came.
-- Each session has its own generation id prefix, so a late callback from an earlier process cannot confirm a new prompt.
+- Each `TurnDelivery` adds its own generation id prefix, even to an adapter you pass in, so a late callback from an earlier process cannot confirm a new prompt.
 
 ## Text hosts
 
@@ -60,6 +62,7 @@ python3 playback_confirmation.py --answers-dir DIR --date DATE confirm \
 ## Known limits
 
 - A receipt proves the channel accepted the message or the audio finished. It cannot prove the person was listening.
-- The voice adapter speaks turn envelopes only. A refusal goes to the fallback channel. With no fallback the refusal stays owed and the result says `waiting_for_channel`.
+- The voice adapter speaks turn envelopes only. A refusal goes to the fallback channel. With no fallback the refusal stays owed.
+- With the voice route off and no working fallback, `present()` says `waiting_for_channel` and the turn stays owed.
 - A fallback that sends but returns no receipt may be sent again. Channels should drop repeats using `idempotency_key`.
 - Nothing here runs on a timer. Repeated attempts and silence handling belong to COA-1412.

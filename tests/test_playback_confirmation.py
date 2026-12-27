@@ -397,6 +397,165 @@ class FallbackTests(DeliveryTestBase):
         self.assertTrue(json.loads(self.cli("owed").stdout)["satisfied"])
 
 
+class AuditRegressionTests(DeliveryTestBase):
+    """Each test reproduces a defect found by the independent audit."""
+
+    def confirm_by_text(self):
+        [item] = self.ledger.owed(DATE)
+        self.ledger.confirm(
+            item["obligation_id"], channel="text", evidence_id="m1",
+            text_sha256=item["text_sha256"],
+        )
+
+    def lose(self, *receipt_ids):
+        """Drop recorded replies, as a crash right after a save would."""
+        for name in ("receipts.json", "obligations.json", "outbox.json"):
+            data = self.store._read_map(name)
+            for rid in receipt_ids:
+                data.pop(rid if name == "receipts.json" else ro.obligation_id_for(rid))
+            self.store._save_map(name, data)
+
+    def commit_ids(self):
+        return sorted(
+            r for r in self.store._read_map("receipts.json") if r.startswith("commit:")
+        )
+
+    def assert_never_spoken_again(self, hold, release):
+        for name, settle in {
+            "satisfied": self.confirm_by_text,
+            "replaced": lambda: self.log("pain_tolerate"),
+        }.items():
+            with self.subTest(name):
+                self.setUp()
+                self.runner("--next")
+                delivery = self.delivery()
+                hold(delivery)
+                settle()
+                spoken = [
+                    c["text"] for event in release
+                    for c in delivery.handle_event(event)["commands"]
+                    if c["type"] in ("start_generation", "play")
+                ]
+                self.assertNotIn(self.wording["pain_tolerate"], spoken)
+                following = delivery.present()
+                if name == "satisfied":
+                    self.assertEqual(following["status"], "nothing_owed")
+                else:
+                    self.assertFalse(following["satisfied"])
+
+    def test_prompt_held_by_route_is_not_spoken_once_settled(self):
+        def hold(delivery):
+            delivery.handle_event({"type": "set_route", "enabled": False})
+            delivery.present()
+
+        self.assert_never_spoken_again(hold, [{"type": "set_route", "enabled": True}])
+
+    def test_prompt_interrupted_by_noise_is_not_replayed_once_settled(self):
+        def hold(delivery):
+            delivery.present()
+            delivery.handle_event(NOISE)
+
+        self.assert_never_spoken_again(hold, [SILENCE])
+
+    def test_prompt_queued_during_speech_is_not_spoken_once_settled(self):
+        def hold(delivery):
+            delivery.handle_event(SPEECH)
+            delivery.present()
+
+        self.assert_never_spoken_again(hold, [SILENCE])
+
+    def test_settled_prompt_is_not_requeued_by_cancel(self):
+        self.assert_never_spoken_again(
+            lambda d: d.present(), [{"type": "cancel", "requeue": True}]
+        )
+
+    def test_saved_answer_with_no_recorded_reply_is_owed(self):
+        self.log("pain_tolerate")
+        self.lose(*self.commit_ids())
+        owed = json.loads(self.cli("owed").stdout)
+        self.assertFalse(owed["satisfied"])
+        self.assertEqual(owed["owed"][0]["text"], self.wording["pain_complaints"])
+        self.lose(*self.commit_ids())
+        self.assertEqual(
+            self.delivery().present()["commands"][0]["text"],
+            self.wording["pain_complaints"],
+        )
+
+    def test_late_recovery_does_not_reopen_a_satisfied_question(self):
+        self.log("pain_tolerate")
+        lost = self.commit_ids()
+        self.runner("--next")
+        self.confirm_by_text()
+        self.lose(*lost)
+        self.assertEqual(self.ledger.owed(DATE), [])
+        self.assertEqual(self.commit_ids(), lost)
+
+    def test_unreadable_answers_file_still_refuses_cleanly(self):
+        (self.answers / f"answers-{DATE}.md").write_bytes(b"\xff\xfe bad")
+        proc = self.runner("--next", "--slot", "x", ok=False)
+        self.assertIn("REFUSED", proc.stderr)
+        self.assertNotIn("Traceback", proc.stderr)
+        kinds = [o["reply_kind"] for o in self.store.snapshot()["obligations"]]
+        self.assertEqual(kinds, ["refusal"])
+        owed = self.cli("owed")
+        self.assertEqual(owed.returncode, 1)
+        self.assertNotIn("Traceback", owed.stderr)
+
+    def test_any_spelling_of_voice_is_refused_without_playback(self):
+        self.runner("--next")
+        [item] = self.ledger.owed(DATE)
+        for channel in ("voice", "Voice", "voice ", " VOICE"):
+            with self.subTest(channel):
+                proc = self.cli(
+                    "confirm", "--obligation-id", item["obligation_id"],
+                    "--channel", channel, "--message-id", "m1",
+                    "--text-sha256", item["text_sha256"],
+                )
+                self.assertEqual(proc.returncode, 1)
+        self.assertEqual(len(self.owed_ids()), 1)
+
+    def test_injected_adapters_never_share_generation_ids(self):
+        self.runner("--next")
+        ids = []
+        for _ in range(2):
+            delivery = self.delivery(adapter=va.VoiceAdapter(registry=self.registry))
+            ids.append(self.play(delivery, delivery.present()["commands"]))
+        self.finish(delivery, ids[0])
+        self.assertEqual(len(self.owed_ids()), 1)
+
+    def test_state_written_before_ordering_existed(self):
+        self.log("pain_tolerate")
+        self.runner("--log", "vision_week", ok=False)
+        self.runner("--next")
+        receipts = self.store._read_map("receipts.json")
+        ranked = sorted(receipts.values(), key=lambda r: r["sequence"])
+        for index, receipt in enumerate(ranked):
+            receipt.pop("sequence")
+            receipt.pop("position", None)
+            receipt["recorded_at"] = f"2026-12-27T10:00:0{index}Z"
+            if receipt["reply_kind"] == "refusal":
+                receipt["date"] = None
+        self.store._save_map("receipts.json", receipts)
+        [item] = self.ledger.owed(DATE)
+        self.assertEqual(item["receipt_id"], ranked[-1]["receipt_id"])
+        self.assertEqual(self.ledger.owed("2026-12-28"), [])
+
+    def test_recovered_commit_does_not_drop_an_owed_refusal(self):
+        self.log("pain_tolerate")
+        self.runner("--log", "vision_week", ok=False)
+        self.lose(*self.commit_ids())
+        refusal, following = self.ledger.owed(DATE)
+        self.assertEqual(refusal["reply_kind"], "refusal")
+        self.assertEqual(following["text"], self.wording["pain_complaints"])
+
+    def test_waiting_status_is_stable_while_no_channel_exists(self):
+        self.runner("--next")
+        delivery = self.delivery()
+        delivery.handle_event({"type": "set_route", "enabled": False})
+        for _ in range(3):
+            self.assertEqual(delivery.present()["status"], "waiting_for_channel")
+
+
 class NoSatisfiedWithoutConfirmationTests(DeliveryTestBase):
     def test_random_event_orders_never_satisfy_without_proof(self):
         """Judge satisfaction from an outside record of what really happened."""

@@ -212,7 +212,7 @@ def answer_commit_candidates(path):
     date = match.group(1)
     try:
         text = path.read_text(encoding="utf-8")
-    except OSError as exc:
+    except (OSError, UnicodeDecodeError) as exc:
         raise ObligationError(
             f"cannot read answers file {path} (error: {exc}).",
             "obligations rebuild from answers-file commit receipts and "
@@ -799,18 +799,35 @@ class ObligationStore:
 
         `position` is the answers-file block count the reply was built from, so
         a commit recovered late never outranks replies to later commits.
-        `sequence` orders replies that share a position.
+        `sequence` orders replies that share a position. A refusal answers no
+        position, so it gets none and never needs a readable answers file.
         """
         commit = receipt.get("commit")
-        receipt["position"] = (
-            commit["block_index"]
-            if commit
-            else self._answers_position(receipt.get("date"))
-        )
+        if commit:
+            receipt["position"] = commit["block_index"]
+        elif receipt["reply_kind"] != "refusal":
+            receipt["position"] = self._answers_position(receipt.get("date"))
         receipt["sequence"] = 1 + max(
             (int(item.get("sequence") or 0) for item in receipts.values()),
             default=0,
         )
+
+    def recover_unrecorded(self, date):
+        """Reconcile a date if its answers file has a commit with no receipt.
+
+        Without this, an answer saved just before a crash would look like
+        nothing is owed.
+        """
+        path = self.answers_dir / f"answers-{date}.md"
+        if not path.exists():
+            return False
+        _date, _blocks, candidates = answer_commit_candidates(path)
+        with self._locked():
+            receipts = self._read_map("receipts.json")
+        if all(item["receipt_id"] in receipts for item in candidates):
+            return False
+        self.reconcile(date=date)
+        return True
 
     def _reply_from_receipt(self, receipt):
         oid = obligation_id_for(receipt["receipt_id"])

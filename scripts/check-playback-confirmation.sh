@@ -33,8 +33,7 @@ fi
 "${PC[@]}" owed | python3 -c 'import json,sys; assert json.load(sys.stdin)["satisfied"] is True'
 echo "PASS: unproven send stayed owed; proven send satisfied the turn"
 
-echo "[3/3] Existing repository acceptance checks"
-bash "$ROOT/scripts/check-voice-adapter.sh"
-bash "$ROOT/scripts/check-reply-obligations.sh"
+echo "[3/3] Registry, full test suite, baseline, and setup mirror checks"
+bash "$ROOT/scripts/check-registry-config.sh"
 
 echo "PASS: COA-1411 playback confirmation and channel fallback acceptance checks"

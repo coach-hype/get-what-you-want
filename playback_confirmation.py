@@ -59,6 +59,17 @@ def reply_text(reply):
     return va.prompt_text_from_envelope(reply["turn_envelope"])
 
 
+def is_voice(channel):
+    """True for any spelling of the voice channel, such as "Voice "."""
+    return isinstance(channel, str) and channel.strip().casefold() == VOICE_CHANNEL
+
+
+def recorded_order(receipt):
+    """Order receipts were recorded in; receipts with no sequence are older."""
+    sequence = receipt.get("sequence")
+    return (1, sequence, "") if sequence else (0, 0, receipt.get("recorded_at") or "")
+
+
 class ConfirmationLedger:
     """Durable delivery attempts and confirmations for reply obligations."""
 
@@ -90,45 +101,69 @@ class ConfirmationLedger:
 
         A newer turn replaces older turns, because it carries the current
         position. A refusal never replaces an owed question: both stay owed,
-        refusal first.
+        refusal first. A saved answer with no recorded reply is recovered
+        first, so a crash right after a save never looks like nothing is owed.
         """
+        self.store.recover_unrecorded(date)
         with self.store._locked():
             receipts = self.store._read_map("receipts.json")
             obligations = self.store._read_map("obligations.json")
             ledger = self.store._read_map(ro.CONFIRMATIONS_FILE)
 
-        def order(receipt):
-            commit = receipt.get("commit") or {}
-            position = receipt.get("position", commit.get("block_index", 0))
-            return (position or 0, receipt.get("sequence") or 0)
-
         turns = []
         refusals = []
         for obligation_id, obligation in obligations.items():
             receipt = receipts.get(obligation["receipt_id"])
-            if receipt is None or receipt.get("date") not in (date, None):
+            if receipt is None:
                 continue
-            row = (order(receipt), receipt, obligation_id, obligation)
-            if obligation["reply_kind"] == "refusal":
-                refusals.append(row)
-            elif receipt.get("date") == date:
+            row = (receipt, obligation_id, obligation)
+            if obligation["reply_kind"] != "refusal":
                 turns.append(row)
-        turn = max(turns, key=lambda row: row[0]) if turns else None
-        latest_turn_sequence = max(
-            (row[1].get("sequence") or 0 for row in turns), default=0
+            elif receipt.get("date") in (date, None):
+                refusals.append(row)
+
+        def position(receipt):
+            """(answers position, input after commit, recorded order)."""
+            commit = receipt.get("commit")
+            if commit:
+                return (commit["block_index"], 0, recorded_order(receipt))
+            place = receipt.get("position")
+            if place is None:  # written before receipts carried a position
+                place = max(
+                    (
+                        row[0]["commit"]["block_index"]
+                        for row in turns
+                        if row[0].get("commit")
+                        and row[0].get("date") == receipt.get("date")
+                        and not row[0].get("recovered")
+                        and recorded_order(row[0]) <= recorded_order(receipt)
+                    ),
+                    default=0,
+                )
+            return (place, 1, recorded_order(receipt))
+
+        turn = max(
+            (row for row in turns if row[0].get("date") == date),
+            key=lambda row: position(row[0]),
+            default=None,
         )
-        refusal = (
-            max(refusals, key=lambda row: row[1].get("sequence") or 0)
-            if refusals
-            else None
+        refusal = max(
+            refusals, key=lambda row: recorded_order(row[0]), default=None
         )
-        if refusal and (refusal[1].get("sequence") or 0) < latest_turn_sequence:
+        # A later turn answers a refusal. A recovered commit does not count:
+        # it was recorded late, so it says nothing about what came after.
+        if refusal and any(
+            recorded_order(row[0]) > recorded_order(refusal[0])
+            for row in turns
+            if not row[0].get("recovered")
+            and refusal[0].get("date") in (row[0].get("date"), None)
+        ):
             refusal = None
         items = []
         for row in (refusal, turn):
             if row is None:
                 continue
-            _order, receipt, obligation_id, obligation = row
+            receipt, obligation_id, obligation = row
             entry = ledger.get(obligation_id) or {}
             if entry.get("confirmation"):
                 continue
@@ -196,6 +231,7 @@ class ConfirmationLedger:
                 "a send without a receipt is not proof the person received it.",
                 "pass the id the channel returned for this message.",
             )
+        channel = VOICE_CHANNEL if is_voice(channel) else channel.strip()
         with self.store._locked():
             obligation = self._obligation(obligation_id)
             expected = va.sha256_text(reply_text(obligation["reply"]))
@@ -251,9 +287,11 @@ class TurnDelivery:
         self.store = store
         self.date = date
         self.ledger = ConfirmationLedger(store)
-        self.adapter = adapter or va.VoiceAdapter(
-            registry=store.registry(),
-            generation_prefix=f"{uuid.uuid4().hex[:12]}-",
+        self.adapter = adapter or va.VoiceAdapter(registry=store.registry())
+        # Unique per session, even for an adapter the host passed in, so a late
+        # callback from an earlier session cannot match a new prompt.
+        self.adapter.generation_prefix = (
+            f"{uuid.uuid4().hex[:12]}-{self.adapter.generation_prefix}"
         )
         self.fallback = fallback
         self._bound = {}  # prompt_id -> obligation_id
@@ -292,6 +330,19 @@ class TurnDelivery:
                     command.get("reason"),
                 )
         return result
+
+    def _drop_unowed(self):
+        """Cancel a voice prompt whose turn is satisfied or replaced.
+
+        Covers a prompt that is held, queued, or waiting to replay after noise,
+        so it can never be spoken once it is no longer owed.
+        """
+        obligation_id = self._bound.get(self.adapter.snapshot()["active_prompt_id"])
+        if obligation_id is None or obligation_id in {
+            item["obligation_id"] for item in self.ledger.owed(self.date)
+        }:
+            return []
+        return self._feed({"type": "cancel", "reason": "no_longer_owed"})["commands"]
 
     def _report(self, commands, **extra):
         owed = self.ledger.owed(self.date)
@@ -334,7 +385,7 @@ class TurnDelivery:
                     "return confirmed: true with the channel's message_id.",
                 )
             channel = receipt.get("channel") or channel
-            if channel == VOICE_CHANNEL:
+            if is_voice(channel):
                 raise ConfirmationError(
                     "fallback channel called itself voice.",
                     "voice is confirmed only by playback_finished.",
@@ -369,20 +420,16 @@ class TurnDelivery:
     def _fallback_all(self, commands):
         """Send every owed reply to the fallback channel, then quiet voice."""
         results = [self._send_fallback(item) for item in self.ledger.owed(self.date)]
-        confirmed = {r["obligation_id"] for r in results if r["confirmed"]}
-        if self._voice_obligation() in confirmed:
-            commands += self._feed(
-                {"type": "cancel", "reason": "satisfied_by_fallback"}
-            )["commands"]
+        commands += self._drop_unowed()
         return results
 
     # -------------------------------------------------------------- public
     def present(self):
         """Present what is owed: by voice when possible, else by fallback."""
+        commands = self._drop_unowed()
         owed = self.ledger.owed(self.date)
         if not owed:
-            return self._report([], status="nothing_owed")
-        commands = []
+            return self._report(commands, status="nothing_owed")
         fallback = []
         turn = next((i for i in owed if i["reply_kind"] != "refusal"), None)
         if not self.adapter.liveness()["route_enabled"]:
@@ -395,7 +442,12 @@ class TurnDelivery:
             ]
         if turn and not self.ledger.is_satisfied(turn["obligation_id"]):
             if self._voice_obligation() == turn["obligation_id"]:
-                return self._report(commands, status="in_progress", fallback=fallback)
+                held = not self.adapter.liveness()["route_enabled"]
+                return self._report(
+                    commands,
+                    status="waiting_for_channel" if held else "in_progress",
+                    fallback=fallback or None,
+                )
             commands += self._feed(
                 {"type": "turn", "envelope": turn["reply"]["turn_envelope"]},
                 turn["obligation_id"],
@@ -432,8 +484,10 @@ class TurnDelivery:
         if event_type in ("generation_failed", "playback_failed"):
             return self._on_failure(event)
 
+        # A finished playback starts nothing, and its proof is still true.
+        dropped = [] if event_type == "playback_finished" else self._drop_unowed()
         result = self._feed(event)
-        commands = list(result["commands"])
+        commands = dropped + result["commands"]
         payload = result["payload"]
         confirmed = None
         if event_type == "playback_finished" and payload.get("completed"):
@@ -504,7 +558,7 @@ def main(argv=None):
             owed = ledger.owed(args.date)
             result = {"ok": True, "satisfied": not owed, "owed": owed}
         else:
-            if args.channel == VOICE_CHANNEL:
+            if is_voice(args.channel):
                 raise ConfirmationError(
                     "voice cannot be confirmed from the command line.",
                     "voice is confirmed only by a live playback_finished event.",
