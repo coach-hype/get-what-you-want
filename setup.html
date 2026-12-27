@@ -10,7 +10,7 @@
 <p><button onclick="const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([document.documentElement.outerHTML],{type:'text/html'}));a.download='get-what-you-want-setup.html';a.click()">Download this setup page</button></p>
 <h2>Hash manifest</h2>
 <p class='sched'>bundle version 2.4.0 · questions version 2.0.0 · verify an extracted copy with <code>sha256sum</code> against this table, or run <code>scripts/mirror_setup.py --check-only</code>.</p>
-<table><tr><td><strong>file</strong></td><td><strong>bytes</strong></td><td><strong>sha256</strong></td></tr><tr><td><code>SKILL.md</code></td><td>19900</td><td><code>296554a1e6bf59c489c2e2fe93ddb012daf5ba5e501ed178077c8c2e36f1ad17</code></td></tr><tr><td><code>registry.json</code></td><td>13726</td><td><code>bca5e987dc12356676535fa626b5ea4c3329903db6091199ea2e2bc24ecba4bc</code></td></tr><tr><td><code>config.example.json</code></td><td>2259</td><td><code>6145dc12f7e0b6f6d9310aa4427ffc0d673664276dfb6041ec15c886d7170395</code></td></tr><tr><td><code>registry.py</code></td><td>16060</td><td><code>a479b2a75873b67fbe0d7534c6cc70aa8b627651775c4ebdb642b889243b3da5</code></td></tr><tr><td><code>flow_runner.py</code></td><td>35302</td><td><code>a2807dfa110945c54a8a9ff0a64fdde6373c99cd62ae822c7590936d4bc3758f</code></td></tr><tr><td><code>dialogue_state.py</code></td><td>22825</td><td><code>09b3eac8dabe403a9ca4aa69f08fa8d559c957d0d4c6ae47280804df4898743c</code></td></tr><tr><td><code>reply_obligations.py</code></td><td>60248</td><td><code>1592f39a04b5b5735906ae39da762585c6d4d120ea3e5fec5d2ca0736260999b</code></td></tr><tr><td><code>voice_adapter.py</code></td><td>53340</td><td><code>01346768a66ffdcf998aad89509086eb75a57e17de152013f8cc2b2e6301e400</code></td></tr><tr><td><code>playback_confirmation.py</code></td><td>30770</td><td><code>b6e392177cb0d9d2e04a4fbd1968647bb0a8ad632ca71711beac426b2ed59855</code></td></tr><tr><td><code>watchdog.py</code></td><td>30091</td><td><code>5aa095bd47a081bd9910dcc8aa632302b4c92e49e4d1c58d45958d1c47216c84</code></td></tr></table>
+<table><tr><td><strong>file</strong></td><td><strong>bytes</strong></td><td><strong>sha256</strong></td></tr><tr><td><code>SKILL.md</code></td><td>19900</td><td><code>296554a1e6bf59c489c2e2fe93ddb012daf5ba5e501ed178077c8c2e36f1ad17</code></td></tr><tr><td><code>registry.json</code></td><td>13726</td><td><code>bca5e987dc12356676535fa626b5ea4c3329903db6091199ea2e2bc24ecba4bc</code></td></tr><tr><td><code>config.example.json</code></td><td>2259</td><td><code>6145dc12f7e0b6f6d9310aa4427ffc0d673664276dfb6041ec15c886d7170395</code></td></tr><tr><td><code>registry.py</code></td><td>16060</td><td><code>a479b2a75873b67fbe0d7534c6cc70aa8b627651775c4ebdb642b889243b3da5</code></td></tr><tr><td><code>flow_runner.py</code></td><td>35302</td><td><code>a2807dfa110945c54a8a9ff0a64fdde6373c99cd62ae822c7590936d4bc3758f</code></td></tr><tr><td><code>dialogue_state.py</code></td><td>22825</td><td><code>09b3eac8dabe403a9ca4aa69f08fa8d559c957d0d4c6ae47280804df4898743c</code></td></tr><tr><td><code>reply_obligations.py</code></td><td>60248</td><td><code>1592f39a04b5b5735906ae39da762585c6d4d120ea3e5fec5d2ca0736260999b</code></td></tr><tr><td><code>voice_adapter.py</code></td><td>53340</td><td><code>01346768a66ffdcf998aad89509086eb75a57e17de152013f8cc2b2e6301e400</code></td></tr><tr><td><code>playback_confirmation.py</code></td><td>30930</td><td><code>f3c458bd7715dfe66ac2803526b46268fa9b1c33815c0b7969299b34acd9dc24</code></td></tr><tr><td><code>watchdog.py</code></td><td>31219</td><td><code>8edbbfd98a4f2bbc72de2c27754515a0f3e6386fdb4154a72d0d6de0addbe941</code></td></tr></table>
 <h2>Morning excavation</h2><p class='sched'>first thing ET</p><ol><li><strong>M01 · pain_tolerate</strong><br>What is the dull, persistent dissatisfaction you have learned to tolerate?</li><li><strong>M02 · pain_complaints</strong><br>What are the three complaints you have repeated most over the past year, and what has not changed about them?<br><span class='sched'>slots: complaints (complaints repeated most over the past year, min 3, max 3); unchanged (what has not changed about them, min 1, max 1)</span></li><li><strong>M03 · pain_behavior</strong><br>For each of those complaints, what would someone watching your behavior conclude you actually want?<br><span class='sched'>slots: behavior_conclusion (what someone watching your behavior would conclude you actually want, one per complaint, min 3, max 3)</span></li><li><strong>M04 · pain_truth</strong><br>What is the truth that would be unbearable to admit to someone you deeply respect?</li><li><strong>M05 · anti_5y</strong><br>If nothing changes for five years, what does an average Tuesday look like in detail: where you wake up, your body, your first thought, the people around you, your day from nine to six, and how you feel at ten at night?<br><span class='sched'>slots: wake_up (where you wake up, min 1, max 1); body (your body, min 1, max 1); first_thought (your first thought, min 1, max 1); people (the people around you, min 1, max 1); day_nine_to_six (your day from nine to six, min 1, max 1); feeling_ten_at_night (how you feel at ten at night, min 1, max 1)</span></li><li><strong>M06 · anti_10y</strong><br>If nothing changes for ten years, what have you missed, what doors have closed, who has given up on you, and what is said about you when you are not in the room?<br><span class='sched'>slots: missed (what you have missed, min 1, max 1); doors_closed (what doors have closed, min 1, max 1); given_up (who has given up on you, min 1, max 1); said_when_absent (what is said about you when you are not in the room, min 1, max 1)</span></li><li><strong>M07 · anti_end</strong><br>At the end of your life, if you played the safe version and never broke the pattern, what did it cost you, and what did you never get to feel, try, or become?<br><span class='sched'>slots: cost (what it cost you, min 1, max 1); never_feel_try_become (what you never got to feel, try, or become, min 1, max 1)</span></li><li><strong>M08 · anti_person</strong><br>Who is already living the future you want, five, ten, or twenty years ahead of you, and how do you feel about becoming them?<br><span class='sched'>slots: person (who is already living the future you want, min 1, max 1); feeling_about_becoming (how you feel about becoming them, min 1, max 1)</span></li><li><strong>M09 · anti_identity</strong><br>What identity would you have to give up to change, and what is the social cost of no longer being that person?<br><span class='sched'>slots: identity_to_give_up (identity you would have to give up to change, min 1, max 1); social_cost (social cost of no longer being that person, min 1, max 1)</span></li><li><strong>M10 · anti_embarrassing</strong><br>What is the most embarrassing reason you have not changed?</li><li><strong>M11 · anti_protecting</strong><br>If your behavior is self-protection, what is being protected, and what does that protection cost you?<br><span class='sched'>slots: protected (what is being protected, min 1, max 1); protection_cost (what that protection costs you, min 1, max 1)</span></li><li><strong>M12 · vision_tuesday</strong><br>Practicality aside, three years from now, what does an average Tuesday look like in detail?</li><li><strong>M13 · vision_week</strong><br>What belief about yourself would make that life feel natural, in the form &#x27;I am the type of person who...&#x27;, and what is one thing you would do this week if you were already that person?<br><span class='sched'>slots: belief (belief, in the form &#x27;I am the type of person who...&#x27;, min 1, max 1); one_action_this_week (one thing you would do this week if you were already that person, min 1, max 1)</span></li></ol><h2>Daytime interrupts</h2><p class='sched'>timed ET, one at a time</p><ol><li><strong>D1100 · day_1100</strong> · 11:00 ET<br>What am I avoiding right now by doing what I&#x27;m doing?</li><li><strong>D1330 · day_1330</strong> · 13:30 ET<br>If someone filmed the last two hours, what would they conclude I want from my life?</li><li><strong>D1515 · day_1515</strong> · 15:15 ET<br>Am I moving toward the life I hate or the life I want?</li><li><strong>D1700 · day_1700</strong> · 17:00 ET<br>What&#x27;s the most important thing I&#x27;m pretending isn&#x27;t important?</li><li><strong>D1930 · day_1930</strong> · 19:30 ET<br>What did I do today out of identity protection rather than genuine desire?</li><li><strong>D2100 · day_2100</strong> · 21:00 ET<br>When did I feel most alive today? When did I feel most dead?<br><span class='sched'>slots: most_alive (when you felt most alive today, min 1, max 1); most_dead (when you felt most dead today, min 1, max 1)</span></li></ol><h2>Night-before plan</h2><p class='sched'>20:45 ET, plan_date = tomorrow ET</p><ol><li><strong>NB1 · nb_fixed</strong><br>Look at tomorrow&#x27;s calendar: what is already fixed?</li><li><strong>NB2 · nb_nonnegotiables</strong><br>What are tomorrow&#x27;s non-negotiables? (max 3)<br><span class='sched'>slots: nonnegotiable (tomorrow&#x27;s non-negotiables (max 3), min 1, max 3)</span></li><li><strong>NB3 · nb_blocks</strong><br>Where does each non-negotiable go in tomorrow&#x27;s blocks? (Muse proposes; Oliver confirms by voice)</li><li><strong>NB4 · nb_rest_first</strong><br>What rest/play/walk blocks are locked first? (Fiore Unschedule)</li></ol><h2>Evening synthesis</h2><p class='sched'>after 21:00 ET</p><ol><li><strong>EVE1 · eve_stuck</strong><br>What feels most true about why you are stuck?</li><li><strong>EVE2 · eve_enemy</strong><br>What is the enemy: the internal pattern or belief, not the circumstances or the people?</li><li><strong>EVE3 · eve_anti_sentence</strong><br>What is your anti-vision in one sentence?</li><li><strong>EVE4 · eve_vision_sentence</strong><br>What is your vision in one sentence?</li><li><strong>EVE5 · eve_lens_year</strong><br>What would have to be true in one year for you to know the pattern is broken?</li><li><strong>EVE6 · eve_lens_month</strong><br>What would have to be true in thirty days for that year to stay possible?</li><li><strong>EVE7 · eve_lens_daily</strong><br>What are the two or three actions tomorrow that the emerging version of you would do?<br><span class='sched'>slots: action (actions tomorrow that the emerging version of you would do (two or three), min 2, max 3)</span></li></ol>
 <h2>SKILL.md</h2><p class='sched'>verbatim copy · sha256 <code>296554a1e6bf59c489c2e2fe93ddb012daf5ba5e501ed178077c8c2e36f1ad17</code> · save as <code>SKILL.md</code></p><pre data-file="SKILL.md" data-sha256="296554a1e6bf59c489c2e2fe93ddb012daf5ba5e501ed178077c8c2e36f1ad17">---
 name: get-what-you-want-flow
@@ -5155,7 +5155,7 @@ def main(argv=None):
 
 if __name__ == &quot;__main__&quot;:
     sys.exit(main())
-</pre><h2>playback_confirmation.py</h2><p class='sched'>verbatim copy · sha256 <code>b6e392177cb0d9d2e04a4fbd1968647bb0a8ad632ca71711beac426b2ed59855</code> · save as <code>playback_confirmation.py</code></p><pre data-file="playback_confirmation.py" data-sha256="b6e392177cb0d9d2e04a4fbd1968647bb0a8ad632ca71711beac426b2ed59855">#!/usr/bin/env python3
+</pre><h2>playback_confirmation.py</h2><p class='sched'>verbatim copy · sha256 <code>f3c458bd7715dfe66ac2803526b46268fa9b1c33815c0b7969299b34acd9dc24</code> · save as <code>playback_confirmation.py</code></p><pre data-file="playback_confirmation.py" data-sha256="f3c458bd7715dfe66ac2803526b46268fa9b1c33815c0b7969299b34acd9dc24">#!/usr/bin/env python3
 &quot;&quot;&quot;Playback confirmation and channel fallback for Get What You Want.
 
 What this is: the rule that a reply is satisfied only when there is proof the
@@ -5500,7 +5500,7 @@ class TurnDelivery:
         self.fallback = fallback
         self._bound = {}  # prompt_id -&gt; obligation_id
         self._problem = None  # first state failure in the current call
-        self.held = False  # while paused, a route change presents nothing
+        self.held = False  # while paused, no event sends or starts a turn
 
     # ------------------------------------------------------------- helpers
     def _voice_obligation(self):
@@ -5623,6 +5623,7 @@ class TurnDelivery:
                 &quot;confirmed&quot;: False,
                 &quot;reason&quot;: &quot;attempt_not_saved&quot;,
             }
+        failed = True  # until the channel answers, nobody has been reached
         try:
             receipt = self.fallback(
                 {
@@ -5633,6 +5634,7 @@ class TurnDelivery:
                     &quot;text_sha256&quot;: item[&quot;text_sha256&quot;],
                 }
             )
+            failed = False
             if not isinstance(receipt, dict) or receipt.get(&quot;confirmed&quot;) is not True:
                 raise ConfirmationError(
                     &quot;fallback channel returned no confirmation.&quot;,
@@ -5663,6 +5665,7 @@ class TurnDelivery:
             return {
                 &quot;obligation_id&quot;: obligation_id,
                 &quot;confirmed&quot;: False,
+                &quot;failed&quot;: failed,
                 &quot;reason&quot;: f&quot;{type(exc).__name__}: {exc}&quot;,
             }
         self._mark(obligation_id, attempt_id, &quot;fallback&quot;, &quot;confirmed&quot;)
@@ -5839,7 +5842,7 @@ class TurnDelivery:
             return self._report([], status=&quot;stale_failure_ignored&quot;)
         reason = f&quot;{event[&#x27;type&#x27;]}: {event.get(&#x27;reason&#x27;) or &#x27;no reason given&#x27;}&quot;
         commands = list(self._feed({&quot;type&quot;: &quot;cancel&quot;, &quot;reason&quot;: reason})[&quot;commands&quot;])
-        fallback = self._fallback_all(commands)
+        fallback = None if self.held else self._fallback_all(commands)
         return self._report(commands, status=&quot;voice_failed&quot;, fallback=fallback)
 
 
@@ -5890,7 +5893,7 @@ def main(argv=None):
 
 if __name__ == &quot;__main__&quot;:
     sys.exit(main())
-</pre><h2>watchdog.py</h2><p class='sched'>verbatim copy · sha256 <code>5aa095bd47a081bd9910dcc8aa632302b4c92e49e4d1c58d45958d1c47216c84</code> · save as <code>watchdog.py</code></p><pre data-file="watchdog.py" data-sha256="5aa095bd47a081bd9910dcc8aa632302b4c92e49e4d1c58d45958d1c47216c84">#!/usr/bin/env python3
+</pre><h2>watchdog.py</h2><p class='sched'>verbatim copy · sha256 <code>8edbbfd98a4f2bbc72de2c27754515a0f3e6386fdb4154a72d0d6de0addbe941</code> · save as <code>watchdog.py</code></p><pre data-file="watchdog.py" data-sha256="8edbbfd98a4f2bbc72de2c27754515a0f3e6386fdb4154a72d0d6de0addbe941">#!/usr/bin/env python3
 &quot;&quot;&quot;Delivery and response watchdogs for Get What You Want.
 
 What this is: two timers that make sure a turn never just goes quiet.
@@ -5956,7 +5959,7 @@ COPY = {
         &quot;Check the speaker or the text channel, then say resume.&quot;
     ),
 }
-MAX_NOTICE_WAIT = 3600  # seconds between tries while the channel is failing
+MAX_OUTAGE_WAIT = 3600  # seconds between tries while the channel is failing
 PAUSES = (&quot;paused_by_user&quot;, &quot;paused_no_response&quot;)
 # Journal events that restart whichever timer is running.
 TIMER_EVENTS = frozenset(
@@ -6114,6 +6117,7 @@ class Watchdog:
         events = [e for e in self.journal.read() if e[&quot;root&quot;] == root]
         stopped = None
         delivered = {}  # obligation_id -&gt; redeliveries since the last restart
+        failed = {}  # obligation_id -&gt; redeliveries the channel could not take
         last_tried = {}  # obligation_id -&gt; time of the latest redelivery
         response_tries = 0
         for index, event in enumerate(events):
@@ -6121,15 +6125,18 @@ class Watchdog:
             if kind in PAUSES or kind == &quot;escalated&quot;:
                 stopped = {**event, &quot;notice_id&quot;: f&quot;{root}:{index}&quot;}
             elif kind == &quot;resumed&quot;:
-                stopped, delivered, response_tries = None, {}, 0
+                stopped, delivered, failed, response_tries = None, {}, {}, 0
             elif kind == &quot;channel_available&quot;:
-                delivered = {}
+                delivered, failed = {}, {}
                 if stopped and stopped[&quot;event&quot;] == &quot;escalated&quot;:
                     stopped = None
             elif kind == &quot;redelivery&quot;:
                 target = event.get(&quot;subject&quot;)
                 delivered[target] = delivered.get(target, 0) + 1
                 last_tried[target] = event[&quot;at&quot;]
+            elif kind == &quot;redelivery_failed&quot;:
+                target = event.get(&quot;subject&quot;)
+                failed[target] = failed.get(target, 0) + 1
             elif kind == &quot;reprompt&quot;:
                 response_tries += 1
         # The question comes first. A refusal with no channel to carry it stays
@@ -6167,7 +6174,9 @@ class Watchdog:
             oid = refusal[&quot;obligation_id&quot;]
             waiting_refusal = {
                 &quot;obligation_id&quot;: oid,
-                &quot;tries&quot;: delivered.get(oid, 0),
+                # As with a stop message, a failed send uses up no try.
+                &quot;tries&quot;: delivered.get(oid, 0) - failed.get(oid, 0),
+                &quot;failed&quot;: failed.get(oid, 0),
                 &quot;last_at&quot;: last_tried.get(oid, _epoch(refusal[&quot;created_at&quot;])),
             }
         return {
@@ -6365,6 +6374,7 @@ class Watchdog:
         out = None
         if self.delivery and status == &quot;redelivered&quot;:
             out = self.delivery.retry(&quot;watchdog_redelivered&quot;)
+            self._note_failed(out, view[&quot;subject&quot;])
         elif self.delivery:
             out = self.delivery.present()
         return self._result(status, view, now, out=out, send=self._to_send())
@@ -6376,6 +6386,20 @@ class Watchdog:
         if self.delivery.adapter.snapshot()[&quot;active_prompt_id&quot;]:
             return self.delivery.silence(&quot;watchdog_stopped&quot;)
         return []
+
+    def _wait(self, failed):
+        &quot;&quot;&quot;Wait before the next try: longer after each failure, never forever.&quot;&quot;&quot;
+        wait = self.policy.delivery_wait
+        if not failed:
+            return wait
+        return max(wait, min(wait * 2 ** min(failed, 12), MAX_OUTAGE_WAIT))
+
+    def _note_failed(self, out, subject):
+        &quot;&quot;&quot;Journal that the channel itself failed for a redelivery.&quot;&quot;&quot;
+        for sent in out[&quot;fallback&quot;] or []:
+            if sent.get(&quot;failed&quot;) and sent[&quot;obligation_id&quot;] == subject:
+                self._note(&quot;redelivery_failed&quot;, subject=subject)
+                return
 
     def _offer_notice(self):
         &quot;&quot;&quot;Hand out the stop message: spaced, limited, and to one caller only.
@@ -6390,11 +6414,7 @@ class Watchdog:
             if not notice or notice[&quot;sends&quot;] &gt; self.policy.delivery_retries:
                 return None
             last = notice[&quot;last_sent_at&quot;]
-            wait = self.policy.delivery_wait
-            if notice[&quot;failed&quot;]:  # slow down, but never give up unheard
-                slower = wait * 2 ** min(notice[&quot;failed&quot;], 12)
-                wait = max(wait, min(slower, MAX_NOTICE_WAIT))
-            if last is not None and 0 &lt;= now - last &lt; wait:
+            if last is not None and 0 &lt;= now - last &lt; self._wait(notice[&quot;failed&quot;]):
                 return None
             self.journal.append(
                 &quot;notice_sent&quot;, at=now, root=view[&quot;root&quot;],
@@ -6411,18 +6431,22 @@ class Watchdog:
                         &quot;text_sha256&quot;: notice[&quot;text_sha256&quot;],
                     }
                 )
-                if isinstance(receipt, dict) and receipt.get(&quot;confirmed&quot;) is True:
-                    self.confirm_notice(
-                        notice[&quot;notice_id&quot;], receipt.get(&quot;message_id&quot;),
-                        receipt.get(&quot;text_sha256&quot;),
-                    )
-                    return None
-            except Exception:  # the send failed or its proof was not usable
+            except Exception:  # the channel failed, so nobody was reached
                 with self.journal.locked():
                     self.journal.append(
                         &quot;notice_failed&quot;, at=now, root=view[&quot;root&quot;],
                         notice_id=notice[&quot;notice_id&quot;],
                     )
+                return self._public(notice)
+            if isinstance(receipt, dict) and receipt.get(&quot;confirmed&quot;) is True:
+                try:
+                    self.confirm_notice(
+                        notice[&quot;notice_id&quot;], receipt.get(&quot;message_id&quot;),
+                        receipt.get(&quot;text_sha256&quot;),
+                    )
+                    return None
+                except WatchdogError:
+                    pass  # it answered with unusable proof: a used-up try
         return self._public(notice)
 
     def _answer_refusal(self, *, at_once=False):
@@ -6434,7 +6458,7 @@ class Watchdog:
             if not refusal or refusal[&quot;tries&quot;] &gt; self.policy.delivery_retries:
                 return {}
             since = now - refusal[&quot;last_at&quot;]
-            if not at_once and 0 &lt;= since &lt; self.policy.delivery_wait:
+            if not at_once and 0 &lt;= since &lt; self._wait(refusal[&quot;failed&quot;]):
                 return {}
             self.journal.append(
                 &quot;redelivery&quot;, at=now, root=view[&quot;root&quot;],
@@ -6443,6 +6467,7 @@ class Watchdog:
         extra = {}
         if self.delivery:
             out = self.delivery.present_refusals()
+            self._note_failed(out, refusal[&quot;obligation_id&quot;])
             extra = {&quot;delivery&quot;: out, &quot;ok&quot;: out[&quot;ok&quot;], &quot;problem&quot;: out[&quot;problem&quot;]}
         refused = refusal[&quot;obligation_id&quot;]
         send = [
@@ -6529,13 +6554,16 @@ class Watchdog:
             return self._refused(exc)
 
     def _could_start(self, event):
-        &quot;&quot;&quot;True if this event could make a waiting prompt start or play.&quot;&quot;&quot;
+        &quot;&quot;&quot;True if this event could start, play, or send a waiting prompt.&quot;&quot;&quot;
         adapter = self.delivery.adapter.snapshot()
         if not adapter[&quot;active_prompt_id&quot;] or not isinstance(event, dict):
             return False
         if event.get(&quot;type&quot;) == &quot;audio_frame&quot;:
             return adapter[&quot;user_speaking&quot;] and event.get(&quot;speech&quot;) is False
-        return event.get(&quot;type&quot;) in (&quot;generation_complete&quot;, &quot;speech_stop&quot;, &quot;cancel&quot;)
+        return event.get(&quot;type&quot;) in (
+            &quot;generation_complete&quot;, &quot;speech_stop&quot;, &quot;cancel&quot;,
+            &quot;generation_failed&quot;, &quot;playback_failed&quot;,
+        )
 
     def handle_event(self, event):
         &quot;&quot;&quot;Pass one voice event through and journal what restarts a timer.
@@ -6555,8 +6583,8 @@ class Watchdog:
                     held = self._hold()
             except STATE_ERRORS as exc:
                 problem = str(exc)
-                if kind == &quot;set_route&quot;:  # it may be paused, so start nothing
-                    self.delivery.held = True
+                self.delivery.held = True  # it may be paused, so send nothing
+                if kind == &quot;set_route&quot;:
                     held = self._hold()
         out = self.delivery.handle_event(event)
         out[&quot;commands&quot;] = held + out[&quot;commands&quot;]
@@ -6667,12 +6695,12 @@ if __name__ == &quot;__main__&quot;:
       "bytes": 53340
     },
     "playback_confirmation.py": {
-      "sha256": "b6e392177cb0d9d2e04a4fbd1968647bb0a8ad632ca71711beac426b2ed59855",
-      "bytes": 30770
+      "sha256": "f3c458bd7715dfe66ac2803526b46268fa9b1c33815c0b7969299b34acd9dc24",
+      "bytes": 30930
     },
     "watchdog.py": {
-      "sha256": "5aa095bd47a081bd9910dcc8aa632302b4c92e49e4d1c58d45958d1c47216c84",
-      "bytes": 30091
+      "sha256": "8edbbfd98a4f2bbc72de2c27754515a0f3e6386fdb4154a72d0d6de0addbe941",
+      "bytes": 31219
     }
   }
 }</script>

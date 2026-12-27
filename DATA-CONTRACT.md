@@ -272,7 +272,7 @@ Verify with
 journal, one JSON object per line: `event`, `at` (UTC epoch seconds), `root`
 (the turn being watched), and ids such as `subject` or `notice_id`. It never
 holds question or answer text. Events are `presented`, `progress`,
-`redelivery`, `reprompt`, `user_spoke`, `channel_available`,
+`redelivery`, `redelivery_failed`, `reprompt`, `user_spoke`, `channel_available`,
 `timer_restarted`, `paused_by_user`, `paused_no_response`, `escalated`,
 `resumed`, `notice_sent`, `notice_failed`, and `notice_confirmed`. Timers and attempt counts are
 rebuilt from it and from saved confirmations on every call. A re-prompt after

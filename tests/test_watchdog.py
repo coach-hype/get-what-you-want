@@ -529,6 +529,87 @@ class AuditRegressionTests(WatchdogTestBase):
                     self.spoken(dog.resume()), [self.wording["pain_tolerate"]]
                 )
 
+    def test_voice_failure_during_another_hosts_pause_sends_nothing(self):
+        for kind in ("generation_failed", "playback_failed"):
+            for stop in ("pause", "damage"):
+                with self.subTest(kind=kind, stop=stop):
+                    self.setUp()
+                    self.ask()
+                    sent = []
+                    dog = self.dog(fallback=good_fallback(sent))
+                    gid = dog.present()["commands"][0]["generation_id"]
+                    if kind == "playback_failed":
+                        dog.handle_event({"type": "generation_complete", "generation_id": gid})
+                    good = dog.journal.path.read_bytes()
+                    if stop == "pause":
+                        self.dog(live=False).pause()
+                    else:
+                        dog.journal.path.write_bytes(b"{bad\n")
+                    dog.handle_event({"type": kind, "generation_id": gid})
+                    self.assertEqual(sent, [])
+                    if stop == "damage":
+                        dog.journal.path.write_bytes(good)
+                        self.after(dog, 61)
+                        self.assertEqual(
+                            [m["text"] for m in sent], [self.wording["pain_tolerate"]]
+                        )
+
+    def test_refusal_still_arrives_after_an_outage(self):
+        """Refused before or during a stop; the channel comes back much later."""
+        for refused_first in (True, False):
+            with self.subTest(refused_first=refused_first):
+                self.setUp()
+                self.ask()
+                working, sent = [False], []
+
+                def channel(request, working=working, sent=sent):
+                    if not working[0]:
+                        raise OSError("synthetic outage")
+                    return good_fallback(sent)(request)
+
+                dog = self.dog(fallback=channel)
+                self.hear(dog, dog.present()["commands"])
+                if refused_first:
+                    self.bad_date_command()
+                    for _ in range(FAST.delivery_retries + 1):
+                        self.after(dog, 61)
+                dog.pause()
+                if not refused_first:
+                    self.bad_date_command()
+                for _ in range(200):
+                    self.after(dog, 61)
+                working[0] = True
+                for _ in range(120):
+                    self.after(dog, 61)
+                self.assertEqual(
+                    sorted(m["reply_kind"] for m in sent), ["notice", "refusal"]
+                )
+
+    def test_channel_with_unusable_proof_stays_within_the_limit(self):
+        proofs = (
+            None, True, {"confirmed": False},
+            {"confirmed": True, "message_id": "m1", "text_sha256": "0" * 64},
+            {"confirmed": True, "message_id": None},
+        )
+        for proof in proofs:
+            with self.subTest(proof):
+                self.setUp()
+                self.ask()
+                sent = []
+                dog = self.dog(
+                    fallback=lambda r, sent=sent, proof=proof: (sent.append(r["reply_kind"]), proof)[1]
+                )
+                self.hear(dog, dog.present()["commands"])
+                dog.pause()
+                self.bad_date_command()
+                for _ in range(100):
+                    self.now += 61
+                    dog.tick()
+                limit = FAST.delivery_retries + 1
+                self.assertEqual(
+                    (sent.count("notice"), sent.count("refusal")), (limit, limit)
+                )
+
     def test_queued_prompt_waits_while_the_journal_is_unusable(self):
         self.ask()
         dog = self.dog()

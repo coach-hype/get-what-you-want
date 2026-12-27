@@ -47,7 +47,7 @@ dog.tick()                # every few seconds
 dog.pause(); dog.resume() # when the person asks
 ```
 
-Carry out `commands` from every result. When a result has a `notice`, speak or show its exact `text`, then call `confirm_notice(notice_id, evidence_id, text_sha256)`. `send` lists refusals no channel has carried yet; speak or show those too. The voice adapter speaks turns only, so it does not speak notices or refusals. With a fallback channel set, the watchdog sends both there itself. An unconfirmed notice comes back after each delivery wait, up to the delivery retry limit. If the fallback channel fails with an error, the watchdog keeps trying, more and more slowly, at most an hour apart by default, so a long outage still ends with the message. `status` shows it until it is confirmed.
+Carry out `commands` from every result. When a result has a `notice`, speak or show its exact `text`, then call `confirm_notice(notice_id, evidence_id, text_sha256)`. `send` lists refusals no channel has carried yet; speak or show those too. The voice adapter speaks turns only, so it does not speak notices or refusals. With a fallback channel set, the watchdog sends both there itself. An unconfirmed notice comes back after each delivery wait, up to the delivery retry limit. If the fallback channel fails with an error, the watchdog keeps trying the notice, and any refusal owed during a stop, more and more slowly. Tries are at most an hour apart by default, so a long outage still ends with the message. A channel that answers without usable proof uses up a retry. `status` shows it until it is confirmed.
 
 ## Text hosts
 
@@ -59,7 +59,7 @@ Send each text in `send`, then confirm it with `playback_confirmation.py confirm
 
 ## The operations journal
 
-Timers are rebuilt on every call from `<answers_dir>/.reply-obligations/operations-DATE.jsonl` and the saved confirmations. The journal is append-only and holds ids, event names, and times. It never holds question or answer text. Each action is recorded before it is taken, so a crash still counts it. A line cut off by a crash is dropped. If the journal cannot be used, the watchdog reports the problem and starts no prompt, because it could not count its attempts or see a pause. A prompt already handed to the voice adapter can still play when the person stops talking. Moving a damaged journal aside gives fresh limits and ends a pause.
+Timers are rebuilt on every call from `<answers_dir>/.reply-obligations/operations-DATE.jsonl` and the saved confirmations. The journal is append-only and holds ids, event names, and times. It never holds question or answer text. Each action is recorded before it is taken, so a crash still counts it. A line cut off by a crash is dropped. If the journal cannot be used, the watchdog reports the problem and starts no prompt, because it could not count its attempts or see a pause. A prompt already handed to the voice adapter can still play. Moving a damaged journal aside gives fresh limits and ends a pause.
 
 ## Known limits
 

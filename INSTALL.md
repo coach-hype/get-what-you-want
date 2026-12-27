@@ -19,8 +19,8 @@ sha256sum SKILL.md registry.json config.example.json registry.py flow_runner.py 
 # dialogue_state.py    09b3eac8dabe403a9ca4aa69f08fa8d559c957d0d4c6ae47280804df4898743c
 # reply_obligations.py 1592f39a04b5b5735906ae39da762585c6d4d120ea3e5fec5d2ca0736260999b
 # voice_adapter.py     01346768a66ffdcf998aad89509086eb75a57e17de152013f8cc2b2e6301e400
-# playback_confirmation.py b6e392177cb0d9d2e04a4fbd1968647bb0a8ad632ca71711beac426b2ed59855
-# watchdog.py          5aa095bd47a081bd9910dcc8aa632302b4c92e49e4d1c58d45958d1c47216c84
+# playback_confirmation.py f3c458bd7715dfe66ac2803526b46268fa9b1c33815c0b7969299b34acd9dc24
+# watchdog.py          8edbbfd98a4f2bbc72de2c27754515a0f3e6386fdb4154a72d0d6de0addbe941
 # skill.yaml           d8bdc8e279726b3dd489605499d115b4baac08e5601ff2f35e116bb7c422823a
 python3 registry.py                            # derives question/slot counts from registry.json and verifies approved totals
 python3 scripts/mirror_setup.py --check-only   # verifies setup.html embeds the canonical SSOT files byte-exact; prints "ok": true

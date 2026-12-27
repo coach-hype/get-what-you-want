@@ -64,7 +64,7 @@ COPY = {
         "Check the speaker or the text channel, then say resume."
     ),
 }
-MAX_NOTICE_WAIT = 3600  # seconds between tries while the channel is failing
+MAX_OUTAGE_WAIT = 3600  # seconds between tries while the channel is failing
 PAUSES = ("paused_by_user", "paused_no_response")
 # Journal events that restart whichever timer is running.
 TIMER_EVENTS = frozenset(
@@ -222,6 +222,7 @@ class Watchdog:
         events = [e for e in self.journal.read() if e["root"] == root]
         stopped = None
         delivered = {}  # obligation_id -> redeliveries since the last restart
+        failed = {}  # obligation_id -> redeliveries the channel could not take
         last_tried = {}  # obligation_id -> time of the latest redelivery
         response_tries = 0
         for index, event in enumerate(events):
@@ -229,15 +230,18 @@ class Watchdog:
             if kind in PAUSES or kind == "escalated":
                 stopped = {**event, "notice_id": f"{root}:{index}"}
             elif kind == "resumed":
-                stopped, delivered, response_tries = None, {}, 0
+                stopped, delivered, failed, response_tries = None, {}, {}, 0
             elif kind == "channel_available":
-                delivered = {}
+                delivered, failed = {}, {}
                 if stopped and stopped["event"] == "escalated":
                     stopped = None
             elif kind == "redelivery":
                 target = event.get("subject")
                 delivered[target] = delivered.get(target, 0) + 1
                 last_tried[target] = event["at"]
+            elif kind == "redelivery_failed":
+                target = event.get("subject")
+                failed[target] = failed.get(target, 0) + 1
             elif kind == "reprompt":
                 response_tries += 1
         # The question comes first. A refusal with no channel to carry it stays
@@ -275,7 +279,9 @@ class Watchdog:
             oid = refusal["obligation_id"]
             waiting_refusal = {
                 "obligation_id": oid,
-                "tries": delivered.get(oid, 0),
+                # As with a stop message, a failed send uses up no try.
+                "tries": delivered.get(oid, 0) - failed.get(oid, 0),
+                "failed": failed.get(oid, 0),
                 "last_at": last_tried.get(oid, _epoch(refusal["created_at"])),
             }
         return {
@@ -473,6 +479,7 @@ class Watchdog:
         out = None
         if self.delivery and status == "redelivered":
             out = self.delivery.retry("watchdog_redelivered")
+            self._note_failed(out, view["subject"])
         elif self.delivery:
             out = self.delivery.present()
         return self._result(status, view, now, out=out, send=self._to_send())
@@ -484,6 +491,20 @@ class Watchdog:
         if self.delivery.adapter.snapshot()["active_prompt_id"]:
             return self.delivery.silence("watchdog_stopped")
         return []
+
+    def _wait(self, failed):
+        """Wait before the next try: longer after each failure, never forever."""
+        wait = self.policy.delivery_wait
+        if not failed:
+            return wait
+        return max(wait, min(wait * 2 ** min(failed, 12), MAX_OUTAGE_WAIT))
+
+    def _note_failed(self, out, subject):
+        """Journal that the channel itself failed for a redelivery."""
+        for sent in out["fallback"] or []:
+            if sent.get("failed") and sent["obligation_id"] == subject:
+                self._note("redelivery_failed", subject=subject)
+                return
 
     def _offer_notice(self):
         """Hand out the stop message: spaced, limited, and to one caller only.
@@ -498,11 +519,7 @@ class Watchdog:
             if not notice or notice["sends"] > self.policy.delivery_retries:
                 return None
             last = notice["last_sent_at"]
-            wait = self.policy.delivery_wait
-            if notice["failed"]:  # slow down, but never give up unheard
-                slower = wait * 2 ** min(notice["failed"], 12)
-                wait = max(wait, min(slower, MAX_NOTICE_WAIT))
-            if last is not None and 0 <= now - last < wait:
+            if last is not None and 0 <= now - last < self._wait(notice["failed"]):
                 return None
             self.journal.append(
                 "notice_sent", at=now, root=view["root"],
@@ -519,18 +536,22 @@ class Watchdog:
                         "text_sha256": notice["text_sha256"],
                     }
                 )
-                if isinstance(receipt, dict) and receipt.get("confirmed") is True:
-                    self.confirm_notice(
-                        notice["notice_id"], receipt.get("message_id"),
-                        receipt.get("text_sha256"),
-                    )
-                    return None
-            except Exception:  # the send failed or its proof was not usable
+            except Exception:  # the channel failed, so nobody was reached
                 with self.journal.locked():
                     self.journal.append(
                         "notice_failed", at=now, root=view["root"],
                         notice_id=notice["notice_id"],
                     )
+                return self._public(notice)
+            if isinstance(receipt, dict) and receipt.get("confirmed") is True:
+                try:
+                    self.confirm_notice(
+                        notice["notice_id"], receipt.get("message_id"),
+                        receipt.get("text_sha256"),
+                    )
+                    return None
+                except WatchdogError:
+                    pass  # it answered with unusable proof: a used-up try
         return self._public(notice)
 
     def _answer_refusal(self, *, at_once=False):
@@ -542,7 +563,7 @@ class Watchdog:
             if not refusal or refusal["tries"] > self.policy.delivery_retries:
                 return {}
             since = now - refusal["last_at"]
-            if not at_once and 0 <= since < self.policy.delivery_wait:
+            if not at_once and 0 <= since < self._wait(refusal["failed"]):
                 return {}
             self.journal.append(
                 "redelivery", at=now, root=view["root"],
@@ -551,6 +572,7 @@ class Watchdog:
         extra = {}
         if self.delivery:
             out = self.delivery.present_refusals()
+            self._note_failed(out, refusal["obligation_id"])
             extra = {"delivery": out, "ok": out["ok"], "problem": out["problem"]}
         refused = refusal["obligation_id"]
         send = [
@@ -637,13 +659,16 @@ class Watchdog:
             return self._refused(exc)
 
     def _could_start(self, event):
-        """True if this event could make a waiting prompt start or play."""
+        """True if this event could start, play, or send a waiting prompt."""
         adapter = self.delivery.adapter.snapshot()
         if not adapter["active_prompt_id"] or not isinstance(event, dict):
             return False
         if event.get("type") == "audio_frame":
             return adapter["user_speaking"] and event.get("speech") is False
-        return event.get("type") in ("generation_complete", "speech_stop", "cancel")
+        return event.get("type") in (
+            "generation_complete", "speech_stop", "cancel",
+            "generation_failed", "playback_failed",
+        )
 
     def handle_event(self, event):
         """Pass one voice event through and journal what restarts a timer.
@@ -663,8 +688,8 @@ class Watchdog:
                     held = self._hold()
             except STATE_ERRORS as exc:
                 problem = str(exc)
-                if kind == "set_route":  # it may be paused, so start nothing
-                    self.delivery.held = True
+                self.delivery.held = True  # it may be paused, so send nothing
+                if kind == "set_route":
                     held = self._hold()
         out = self.delivery.handle_event(event)
         out["commands"] = held + out["commands"]

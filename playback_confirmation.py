@@ -343,7 +343,7 @@ class TurnDelivery:
         self.fallback = fallback
         self._bound = {}  # prompt_id -> obligation_id
         self._problem = None  # first state failure in the current call
-        self.held = False  # while paused, a route change presents nothing
+        self.held = False  # while paused, no event sends or starts a turn
 
     # ------------------------------------------------------------- helpers
     def _voice_obligation(self):
@@ -466,6 +466,7 @@ class TurnDelivery:
                 "confirmed": False,
                 "reason": "attempt_not_saved",
             }
+        failed = True  # until the channel answers, nobody has been reached
         try:
             receipt = self.fallback(
                 {
@@ -476,6 +477,7 @@ class TurnDelivery:
                     "text_sha256": item["text_sha256"],
                 }
             )
+            failed = False
             if not isinstance(receipt, dict) or receipt.get("confirmed") is not True:
                 raise ConfirmationError(
                     "fallback channel returned no confirmation.",
@@ -506,6 +508,7 @@ class TurnDelivery:
             return {
                 "obligation_id": obligation_id,
                 "confirmed": False,
+                "failed": failed,
                 "reason": f"{type(exc).__name__}: {exc}",
             }
         self._mark(obligation_id, attempt_id, "fallback", "confirmed")
@@ -682,7 +685,7 @@ class TurnDelivery:
             return self._report([], status="stale_failure_ignored")
         reason = f"{event['type']}: {event.get('reason') or 'no reason given'}"
         commands = list(self._feed({"type": "cancel", "reason": reason})["commands"])
-        fallback = self._fallback_all(commands)
+        fallback = None if self.held else self._fallback_all(commands)
         return self._report(commands, status="voice_failed", fallback=fallback)
 
 
