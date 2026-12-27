@@ -48,6 +48,7 @@ SSOT_FILES = [
     "flow_runner.py",
     "dialogue_state.py",
     "reply_obligations.py",
+    "voice_adapter.py",
 ]
 BUNDLE_VERSION = "2.4.0"
 PRE_RE = re.compile(
