@@ -786,15 +786,19 @@ class ObligationStore:
         self._write_json(target, payload)
         return target
 
-    def _answers_position(self, date):
-        """Count of commit blocks in the date's answers file (0 when absent)."""
+    def answers_position(self, date):
+        """Block index of the last commit in the date's answers file, or 0.
+
+        Uses the commit's own index, not a count, because a heading line inside
+        an answer also takes an index.
+        """
         path = self.answers_dir / f"answers-{date}.md"
         if not date or not path.exists():
             return 0
         _date, _blocks, candidates = answer_commit_candidates(path)
-        return len(candidates)
+        return candidates[-1]["block_index"] if candidates else 0
 
-    def _stamp_order(self, receipts, receipt):
+    def _stamp_order(self, receipts, receipt, position=None):
         """Give a new receipt its durable order.
 
         `position` is the answers-file block count the reply was built from, so
@@ -806,25 +810,35 @@ class ObligationStore:
         if commit:
             receipt["position"] = commit["block_index"]
         elif receipt["reply_kind"] != "refusal":
-            receipt["position"] = self._answers_position(receipt.get("date"))
+            receipt["position"] = (
+                self.answers_position(receipt.get("date"))
+                if position is None
+                else position
+            )
         receipt["sequence"] = 1 + max(
             (int(item.get("sequence") or 0) for item in receipts.values()),
             default=0,
         )
 
     def recover_unrecorded(self, date):
-        """Reconcile a date if its answers file has a commit with no receipt.
+        """Reconcile a date if a crash left a commit or receipt half recorded.
 
         Without this, an answer saved just before a crash would look like
-        nothing is owed.
+        nothing is owed. Covers a commit with no receipt and a receipt with no
+        obligation.
         """
         path = self.answers_dir / f"answers-{date}.md"
-        if not path.exists():
-            return False
-        _date, _blocks, candidates = answer_commit_candidates(path)
+        candidates = answer_commit_candidates(path)[2] if path.exists() else []
         with self._locked():
             receipts = self._read_map("receipts.json")
-        if all(item["receipt_id"] in receipts for item in candidates):
+            obligations = self._read_map("obligations.json")
+        expected = {item["receipt_id"] for item in candidates} | {
+            rid for rid, item in receipts.items() if item.get("date") in (date, None)
+        }
+        if all(
+            rid in receipts and obligation_id_for(rid) in obligations
+            for rid in expected
+        ):
             return False
         self.reconcile(date=date)
         return True
@@ -1011,8 +1025,13 @@ class ObligationStore:
         commit=None,
         request=None,
         sink=None,
+        position=None,
     ):
-        """Persist a turn receipt/obligation/outbox entry and deliver once."""
+        """Persist a turn receipt/obligation/outbox entry and deliver once.
+
+        `position` is the answers position read before the reply was built. A
+        commit that lands in between then correctly outranks this reply.
+        """
         if not isinstance(payload, dict) or not isinstance(
             payload.get("turn_envelope"), dict
         ):
@@ -1056,7 +1075,7 @@ class ObligationStore:
                 }
                 # Validate the reply through the same gate before persisting.
                 self._reply_from_receipt(receipt)
-                self._stamp_order(receipts, receipt)
+                self._stamp_order(receipts, receipt, position)
                 receipts[rid] = receipt
                 receipts_changed = True
             receipt = receipts[rid]
@@ -1416,6 +1435,7 @@ def record_turn(
     commit=None,
     request=None,
     sink=None,
+    position=None,
 ):
     """Module-level hook so runner/test failpoints can wrap recording."""
     return store.record_turn(
@@ -1426,6 +1446,7 @@ def record_turn(
         commit=commit,
         request=request,
         sink=sink,
+        position=position,
     )
 
 

@@ -556,6 +556,68 @@ class AuditRegressionTests(DeliveryTestBase):
             self.assertEqual(delivery.present()["status"], "waiting_for_channel")
 
 
+    def test_crash_between_state_writes_keeps_the_turn_owed(self):
+        """Kill after each possible state write; the turn must stay owed."""
+        for missing in (
+            ("obligations.json", "outbox.json"),
+            ("outbox.json",),
+        ):
+            for mode in ("next", "log"):
+                with self.subTest(missing=missing, mode=mode):
+                    self.setUp()
+                    if mode == "log":
+                        self.runner("--next")
+                        self.confirm_by_text()
+                    before = {n: self.store._read_map(n) for n in missing}
+                    if mode == "log":
+                        self.log("pain_tolerate")
+                    else:
+                        self.runner("--next")
+                    for name, data in before.items():
+                        self.store._save_map(name, data)
+                    [item] = self.ledger.owed(DATE)
+                    key = "pain_complaints" if mode == "log" else "pain_tolerate"
+                    self.assertEqual(item["text"], self.wording[key])
+
+    def test_heading_inside_an_answer_does_not_hide_later_turns(self):
+        self.log("pain_tolerate", "one\n### a heading I dictated\ntwo")
+        self.runner("--skip", "pain_complaints")
+        self.confirm_by_text()
+        self.runner("--next")
+        self.assertEqual(self.ledger.owed(DATE)[0]["text"], self.wording["pain_behavior"])
+
+    def test_reply_built_before_a_commit_does_not_outrank_it(self):
+        payload = json.loads(self.runner("--next").stdout)
+        position = self.store.answers_position(DATE)
+        self.log("pain_tolerate")
+        self.store.record_turn(
+            date=DATE, mode="next", payload=payload, position=position
+        )
+        self.assertEqual(self.ledger.owed(DATE)[0]["text"], self.wording["pain_complaints"])
+
+    def test_unreadable_answers_never_block_barge_in_or_look_satisfied(self):
+        self.runner("--next")
+        delivery = self.delivery()
+        self.play(delivery, delivery.present()["commands"])
+        (self.answers / f"answers-{DATE}.md").write_bytes(b"\xff\xfe bad")
+        out = delivery.handle_event(SPEECH)
+        self.assertIn("cancel_playback", [c["type"] for c in out["commands"]])
+        self.assertFalse(out["ok"])
+        self.assertFalse(out["satisfied"])
+        self.assertEqual(out["problem"].count("Fix:"), 1)
+        shown = delivery.present()
+        self.assertEqual(shown["status"], "cannot_read_state")
+        self.assertFalse(shown["satisfied"])
+
+    def test_impossible_dates_are_refused(self):
+        for date in ("2026-13-99", "2026-1-2", "20261227", "", None):
+            with self.subTest(date):
+                with self.assertRaises(pc.ConfirmationError):
+                    self.ledger.owed(date)
+                with self.assertRaises(pc.ConfirmationError):
+                    pc.TurnDelivery(self.store, date=date)
+
+
 class NoSatisfiedWithoutConfirmationTests(DeliveryTestBase):
     def test_random_event_orders_never_satisfy_without_proof(self):
         """Judge satisfaction from an outside record of what really happened."""

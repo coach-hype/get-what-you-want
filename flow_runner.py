@@ -104,6 +104,9 @@ TZ_LABEL = SCHEDULE["timezone_label"]
 
 # Set once arguments parse, so a refusal is owed on the day it belongs to.
 ACTIVE_DATE = None
+# Answers position read before the reply is built, so a commit made by another
+# process in between outranks this reply instead of being hidden by it.
+INPUT_POSITION = None
 
 def _record_refusal_obligation(final_text):
     """Best-effort durable refusal; the refusal line itself still prints."""
@@ -392,6 +395,7 @@ def record_reply_obligation(
         commit=commit,
         request=request,
         sink=sink,
+        position=INPUT_POSITION,
     )
 
 
@@ -747,6 +751,12 @@ if __name__ == "__main__":
     ap.add_argument("--answer-file", help="file containing the verbatim answer/fragment")
     a = ap.parse_args()
     ACTIVE_DATE = a.date
+    try:
+        INPUT_POSITION = reply_obligations_mod.ObligationStore(
+            ANSWERS_DIR
+        ).answers_position(a.date)
+    except reply_obligations_mod.ObligationError:
+        pass  # the mode below reads the same file and refuses with one fix
     modes = [x for x in (a.status, a.next, a.nudge, bool(a.skip), bool(a.partial), bool(a.log)) if x]
     if len(modes) != 1:
         refuse("pick exactly one of --status/--next/--nudge/--skip/--partial/--log. Fix: run one command.")

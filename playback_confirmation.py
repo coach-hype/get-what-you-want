@@ -35,6 +35,7 @@ import argparse
 import json
 import sys
 import uuid
+from datetime import datetime
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -62,6 +63,20 @@ def reply_text(reply):
 def is_voice(channel):
     """True for any spelling of the voice channel, such as "Voice "."""
     return isinstance(channel, str) and channel.strip().casefold() == VOICE_CHANNEL
+
+
+def require_date(date):
+    """Refuse a date that does not exist, so it never looks satisfied."""
+    try:
+        if datetime.strptime(date, "%Y-%m-%d").strftime("%Y-%m-%d") == date:
+            return date
+    except (TypeError, ValueError):
+        pass
+    raise ConfirmationError(
+        f"invalid date {date!r}.",
+        "a date that does not exist has no turns, so it would look finished.",
+        "pass a real date as YYYY-MM-DD.",
+    )
 
 
 def recorded_order(receipt):
@@ -104,7 +119,7 @@ class ConfirmationLedger:
         refusal first. A saved answer with no recorded reply is recovered
         first, so a crash right after a save never looks like nothing is owed.
         """
-        self.store.recover_unrecorded(date)
+        self.store.recover_unrecorded(require_date(date))
         with self.store._locked():
             receipts = self.store._read_map("receipts.json")
             obligations = self.store._read_map("obligations.json")
@@ -285,7 +300,7 @@ class TurnDelivery:
 
     def __init__(self, store, *, date, adapter=None, fallback=None):
         self.store = store
-        self.date = date
+        self.date = require_date(date)
         self.ledger = ConfirmationLedger(store)
         self.adapter = adapter or va.VoiceAdapter(registry=store.registry())
         # Unique per session, even for an adapter the host passed in, so a late
@@ -331,6 +346,17 @@ class TurnDelivery:
                 )
         return result
 
+    def _owed(self):
+        """Return (owed items, problem). A problem never means satisfied.
+
+        Unreadable state must not raise here: the voice adapter still has to
+        get its event, or audio would keep playing over the person.
+        """
+        try:
+            return self.ledger.owed(self.date), None
+        except ro.ObligationError as exc:
+            return [], str(exc)
+
     def _drop_unowed(self):
         """Cancel a voice prompt whose turn is satisfied or replaced.
 
@@ -338,21 +364,23 @@ class TurnDelivery:
         so it can never be spoken once it is no longer owed.
         """
         obligation_id = self._bound.get(self.adapter.snapshot()["active_prompt_id"])
-        if obligation_id is None or obligation_id in {
-            item["obligation_id"] for item in self.ledger.owed(self.date)
-        }:
+        if obligation_id is None:
+            return []
+        owed, problem = self._owed()
+        if problem or obligation_id in {item["obligation_id"] for item in owed}:
             return []
         return self._feed({"type": "cancel", "reason": "no_longer_owed"})["commands"]
 
     def _report(self, commands, **extra):
-        owed = self.ledger.owed(self.date)
+        owed, problem = self._owed()
         return {
-            "ok": True,
+            "ok": problem is None,
+            "problem": problem,
             "commands": commands,
             "confirmed": None,
             "fallback": None,
             "owed_obligation_ids": [item["obligation_id"] for item in owed],
-            "satisfied": not owed,
+            "satisfied": not owed and problem is None,
             **extra,
         }
 
@@ -419,7 +447,7 @@ class TurnDelivery:
 
     def _fallback_all(self, commands):
         """Send every owed reply to the fallback channel, then quiet voice."""
-        results = [self._send_fallback(item) for item in self.ledger.owed(self.date)]
+        results = [self._send_fallback(item) for item in self._owed()[0]]
         commands += self._drop_unowed()
         return results
 
@@ -427,7 +455,9 @@ class TurnDelivery:
     def present(self):
         """Present what is owed: by voice when possible, else by fallback."""
         commands = self._drop_unowed()
-        owed = self.ledger.owed(self.date)
+        owed, problem = self._owed()
+        if problem:
+            return self._report(commands, status="cannot_read_state")
         if not owed:
             return self._report(commands, status="nothing_owed")
         fallback = []
@@ -505,7 +535,7 @@ class TurnDelivery:
         if event_type == "set_route":
             if not event.get("enabled"):
                 fallback = self._fallback_all(commands)
-            elif self._voice_obligation() is None and self.ledger.owed(self.date):
+            elif self._voice_obligation() is None and self._owed()[0]:
                 resumed = self.present()
                 commands += resumed["commands"]
                 fallback = resumed["fallback"]

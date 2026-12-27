@@ -254,11 +254,11 @@ directory maps each `obligation_id` to its delivery `attempts` and one
 `confirmation` (`channel`, `evidence_id`, `text_sha256`, `confirmed_at`), or
 `null` while owed. Voice proof is `playback_finished` for the generation that
 is playing. Fallback proof is a receipt with a message id for the exact text.
-Receipts gain `sequence`, and all but refusals gain `position` (answers-file
-block count). At one position a commit comes before later input, so a commit
+Receipts gain `sequence`, and all but refusals gain `position` (block index
+of the last answers-file commit read before the reply was built). At one position a commit comes before later input, so a commit
 recovered late never outranks the current question. Older receipts without
 these fields fall back to `recorded_at`, which is exact to one second. A
-commit with no receipt is reconciled before owed turns are reported. Answers
+commit with no receipt, or a receipt with no obligation, is reconciled before owed turns are reported. Answers
 files are only read. Verify with
 `bash scripts/check-playback-confirmation.sh`; details in
 `docs/playback-confirmation.md`.

@@ -21,7 +21,7 @@ This repository was inspired by **Dan Koe**, "How to fix your entire life in 1 d
 | replaced | A newer turn exists. It carries the current position, so the older turn is no longer owed. It is not marked satisfied. |
 
 - A refusal never replaces an owed question. Both stay owed and the refusal goes first. A later turn answers the refusal.
-- A saved answer whose reply was never recorded, such as after a crash, is recovered before anything is reported. It is owed, never satisfied.
+- A saved answer whose reply was not recorded, or only partly recorded, such as after a crash, is recovered before anything is reported. It is owed, never satisfied.
 - A voice prompt that is held, queued, or waiting to replay is cancelled once its turn is satisfied or replaced.
 
 ## What counts as proof
@@ -43,7 +43,8 @@ result = delivery.handle_event(event)  # pass every voice event here
 result = delivery.resume()           # after an interruption with no new turn
 ```
 
-- Every result lists `commands`, `confirmed`, `fallback`, `owed_obligation_ids`, and `satisfied`.
+- Every result lists `ok`, `problem`, `commands`, `confirmed`, `fallback`, `owed_obligation_ids`, and `satisfied`.
+- If the saved state cannot be read, `ok` is false, `problem` says why with one fix, and nothing is reported as satisfied. Voice commands still come back, so speech can always stop the audio.
 - Two extra events are accepted: `generation_failed` and `playback_failed`, each with a `generation_id` and optional `reason`. They cancel that audio and try the fallback.
 - Turning the voice route off tries the fallback at once. Turning it back on brings back a turn that is still owed.
 - Real speech does not replay the question by itself, because the speech may be the answer. Call `resume()` when no new turn came.
