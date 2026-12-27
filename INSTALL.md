@@ -2,7 +2,7 @@
 
 > **What this is:** a portable daily identity flow — morning excavation (13), daytime interrupts (6), night-before plan (4), evening synthesis (7); 30 exact questions, one at a time, answers logged verbatim. Bundle v2.4.0, questions v2.0.0.
 > **Why it exists:** LLM turns are stateless and context dilutes, so agents improvise questions and lose position. State lives in files: `registry.json` (canonical wording/order/slots; `questions.json` compatibility symlink), configuration (`config.json` / `config.example.json` for timezone and schedule), a fail-closed stdlib runner, an append-only answers file.
-> **Attribution (keep everywhere):** adapted from Dan Koe, "How to fix your entire life in 1 day" (https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1 · https://x.com/thedankoe/status/2010751592346030461), via Ariana Pineda's Instagram breakdown (https://www.instagram.com/share/BAgcXOvWs7). Wording is an adaptation, not Dan Koe verbatim.
+> **Attribution (keep everywhere):** this repository was inspired by Dan Koe's framework via Ariana Pineda's Instagram breakdown; adapted from Dan Koe, "How to fix your entire life in 1 day" (https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1 · https://x.com/thedankoe/status/2010751592346030461), via Ariana Pineda's Instagram breakdown (https://www.instagram.com/share/BAgcXOvWs7). Wording is an adaptation, not Dan Koe verbatim.
 
 ## 1. Place the bundle and verify it
 
@@ -11,7 +11,7 @@ Copy this whole folder to `~/workspace/custom-skills/get-what-you-want-flow/` (o
 ```bash
 cd ~/workspace/custom-skills/get-what-you-want-flow
 sha256sum SKILL.md registry.json config.example.json registry.py flow_runner.py dialogue_state.py reply_obligations.py voice_adapter.py playback_confirmation.py watchdog.py repair_amend.py meta_router.py skill.yaml
-# SKILL.md             3a53d4d1c7b3afb7236092e4d9592d214f6b042e08019c9ff1373a34a51ce8dc
+# SKILL.md             f47d14c492eb05d99168e12a55bf5e7c93d0c4563786c425fe4bd65879ddaaa5
 # registry.json        bca5e987dc12356676535fa626b5ea4c3329903db6091199ea2e2bc24ecba4bc
 # config.example.json  6145dc12f7e0b6f6d9310aa4427ffc0d673664276dfb6041ec15c886d7170395
 # registry.py          a479b2a75873b67fbe0d7534c6cc70aa8b627651775c4ebdb642b889243b3da5
@@ -58,6 +58,6 @@ Then create the entries yourself from the spec: one Muse scheduled job per `trig
 
 Read `SKILL.md` in full; it is canonical for wording, slots, skips, and failures. The rules that must not drift: ask only the exact question `--next` prints, one at a time; log answers verbatim (`--partial` per slot for multi-part questions until all slots fill, then `--log`); the answers file plus the runner's hash receipt is the **sole source of truth**; a Space mirror is optional, may lag, and never blocks logging or advances position; no Dropbox `state_patch` is part of logging. Missed question: `--nudge` once, `--skip` to move on, `--late` to backfill. Answers are private — share only the empty system, never someone's answers.
 
-After any change to `SKILL.md`, `registry.json`, `config.example.json`, `registry.py`, `flow_runner.py`, `dialogue_state.py`, `reply_obligations.py`, `voice_adapter.py`, `playback_confirmation.py`, or `watchdog.py`, run `python3 scripts/mirror_setup.py` to regenerate `setup.html` and re-verify byte-exact before sharing.
+After any change to `SKILL.md`, `registry.json`, `config.example.json`, `registry.py`, `flow_runner.py`, `dialogue_state.py`, `reply_obligations.py`, `voice_adapter.py`, `playback_confirmation.py`, `watchdog.py`, `repair_amend.py`, or `meta_router.py`, run `python3 scripts/mirror_setup.py` to regenerate `setup.html` and re-verify byte-exact before sharing.
 
 **Next step:** finish step 2, run the step 3 smoke test, and ask M01 exactly as printed.
