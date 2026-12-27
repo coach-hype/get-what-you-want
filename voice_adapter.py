@@ -119,6 +119,7 @@ class VoiceAdapter:
         min_speech_ms=DEFAULT_MIN_SPEECH_MS,
         route_enabled=True,
         route_disabled_reason=None,
+        generation_prefix="",
     ):
         if not isinstance(endpoint_silence_ms, int) or endpoint_silence_ms <= 0:
             raise VoiceAdapterError(
@@ -135,6 +136,9 @@ class VoiceAdapter:
         self.registry = registry if registry is not None else registry_mod.load_registry(HERE)
         self.endpoint_silence_ms = endpoint_silence_ms
         self.min_speech_ms = min_speech_ms
+        # A per-session prefix keeps a late callback from a previous process
+        # from matching a generation id issued by this one.
+        self.generation_prefix = str(generation_prefix or "")
         self._prompts = {}
         self._prompt_order = []
         self._prompt_counter = 0
@@ -324,7 +328,7 @@ class VoiceAdapter:
         if not self._route_enabled or self._user_speaking:
             return None
         rec["generation_count"] = rec.get("generation_count", 0) + 1
-        gid = f"gen-{rec['prompt_seq']:04d}-{rec['generation_count']}"
+        gid = f"{self.generation_prefix}gen-{rec['prompt_seq']:04d}-{rec['generation_count']}"
         rec["generation_id"] = gid
         rec["generation_ids"].append(gid)
         rec["status"] = "generating"

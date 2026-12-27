@@ -50,6 +50,7 @@ import registry as registry_mod  # noqa: E402
 REPLY_OBLIGATION_VERSION = "1.0.0"
 STATE_DIR_NAME = ".reply-obligations"
 STATE_DIR_ENV = "GET_WHAT_YOU_WANT_OBLIGATIONS_DIR"
+CONFIRMATIONS_FILE = "confirmations.json"
 REPLY_KINDS = ("prompt", "confirmation", "refusal", "explicit_close")
 CONFIRMATION_OUTCOMES = frozenset(
     {
@@ -211,7 +212,7 @@ def answer_commit_candidates(path):
     date = match.group(1)
     try:
         text = path.read_text(encoding="utf-8")
-    except OSError as exc:
+    except (OSError, UnicodeDecodeError) as exc:
         raise ObligationError(
             f"cannot read answers file {path} (error: {exc}).",
             "obligations rebuild from answers-file commit receipts and "
@@ -692,16 +693,18 @@ class ObligationStore:
             return {}
         try:
             data = json.loads(path.read_text(encoding="utf-8"))
-        except (OSError, json.JSONDecodeError) as exc:
+        except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
             raise ObligationError(
                 f"cannot read obligation state {path} (error: {exc}).",
                 "a corrupt obligation ledger cannot safely deliver replies.",
                 "repair or remove the corrupt state file and re-run reconcile "
                 "so obligations rebuild from receipts.",
             )
-        if not isinstance(data, dict):
+        if not isinstance(data, dict) or not all(
+            isinstance(record, dict) for record in data.values()
+        ):
             raise ObligationError(
-                f"obligation state {path} is not a JSON object.",
+                f"obligation state {path} is not a JSON object of records.",
                 "durable state files map ids to records.",
                 "repair or remove the corrupt state file and re-run reconcile.",
             )
@@ -785,6 +788,67 @@ class ObligationStore:
         self._write_json(target, payload)
         return target
 
+    def answers_position(self, date):
+        """Block index of the last commit in the date's answers file, or 0.
+
+        Uses the commit's own index, not a count, because a heading line inside
+        an answer also takes an index.
+        """
+        path = self.answers_dir / f"answers-{date}.md"
+        if not date or not path.exists():
+            return 0
+        _date, _blocks, candidates = answer_commit_candidates(path)
+        return candidates[-1]["block_index"] if candidates else 0
+
+    def _stamp_order(self, receipts, obligations, receipt, position=None):
+        """Give a new receipt its durable order.
+
+        `position` is the answers-file block count the reply was built from, so
+        a commit recovered late never outranks replies to later commits.
+        `sequence` orders replies that share a position. A refusal answers no
+        position, so it gets none and never needs a readable answers file.
+        """
+        commit = receipt.get("commit")
+        if commit:
+            receipt["position"] = commit["block_index"]
+        elif receipt["reply_kind"] != "refusal":
+            receipt["position"] = (
+                self.answers_position(receipt.get("date"))
+                if position is None
+                else position
+            )
+        receipt["sequence"] = 1 + max(
+            (
+                int(item.get("sequence") or 0)
+                for records in (receipts, obligations)
+                for item in records.values()
+            ),
+            default=0,
+        )
+
+    def recover_unrecorded(self, date):
+        """Reconcile a date if a crash left a commit or receipt half recorded.
+
+        Without this, an answer saved just before a crash would look like
+        nothing is owed. Covers a commit with no receipt and a receipt with no
+        obligation.
+        """
+        path = self.answers_dir / f"answers-{date}.md"
+        candidates = answer_commit_candidates(path)[2] if path.exists() else []
+        with self._locked():
+            receipts = self._read_map("receipts.json")
+            obligations = self._read_map("obligations.json")
+        expected = {item["receipt_id"] for item in candidates} | {
+            rid for rid, item in receipts.items() if item.get("date") in (date, None)
+        }
+        if all(
+            rid in receipts and obligation_id_for(rid) in obligations
+            for rid in expected
+        ):
+            return False
+        self.reconcile(date=date)
+        return True
+
     def _reply_from_receipt(self, receipt):
         oid = obligation_id_for(receipt["receipt_id"])
         kind = receipt["reply_kind"]
@@ -825,6 +889,10 @@ class ObligationStore:
                 "recovered": bool(receipt.get("recovered")),
                 "commit": copy.deepcopy(receipt.get("commit")),
                 "created_at": receipt.get("recorded_at") or now,
+                # Order is kept here too, so losing receipts.json cannot hide
+                # an owed turn.
+                "position": receipt.get("position"),
+                "sequence": receipt.get("sequence"),
                 "status": "delivered" if effect else "owed",
                 "delivered_at": effect.get("delivered_at") if effect else None,
                 "reply": reply,
@@ -967,8 +1035,13 @@ class ObligationStore:
         commit=None,
         request=None,
         sink=None,
+        position=None,
     ):
-        """Persist a turn receipt/obligation/outbox entry and deliver once."""
+        """Persist a turn receipt/obligation/outbox entry and deliver once.
+
+        `position` is the answers position read before the reply was built. A
+        commit that lands in between then correctly outranks this reply.
+        """
         if not isinstance(payload, dict) or not isinstance(
             payload.get("turn_envelope"), dict
         ):
@@ -1012,6 +1085,7 @@ class ObligationStore:
                 }
                 # Validate the reply through the same gate before persisting.
                 self._reply_from_receipt(receipt)
+                self._stamp_order(receipts, obligations, receipt, position)
                 receipts[rid] = receipt
                 receipts_changed = True
             receipt = receipts[rid]
@@ -1074,6 +1148,7 @@ class ObligationStore:
                     "recovered": False,
                 }
                 self._reply_from_receipt(receipt)
+                self._stamp_order(receipts, obligations, receipt)
                 receipts[rid] = receipt
                 receipts_changed = True
             receipt = receipts[rid]
@@ -1187,6 +1262,7 @@ class ObligationStore:
                         },
                     }
                     self._reply_from_receipt(receipt)
+                    self._stamp_order(receipts, obligations, receipt)
                     receipts[rid] = receipt
                     receipts_changed = True
                     receipts_recovered += 1
@@ -1337,6 +1413,7 @@ class ObligationStore:
             obligations = self._read_map("obligations.json")
             outbox = self._read_map("outbox.json")
             effects = self._effects()
+            confirmations = self._read_map(CONFIRMATIONS_FILE)
             return {
                 "ok": True,
                 "reply_obligation_version": REPLY_OBLIGATION_VERSION,
@@ -1348,6 +1425,13 @@ class ObligationStore:
                 ],
                 "outbox": [outbox[key] for key in sorted(outbox)],
                 "effects": effects,
+                # "delivered" above means handed to the durable outbox. Only a
+                # confirmation listed here means the person received the turn.
+                "satisfied_obligation_ids": sorted(
+                    oid
+                    for oid, entry in confirmations.items()
+                    if entry.get("confirmation")
+                ),
             }
 
 
@@ -1361,6 +1445,7 @@ def record_turn(
     commit=None,
     request=None,
     sink=None,
+    position=None,
 ):
     """Module-level hook so runner/test failpoints can wrap recording."""
     return store.record_turn(
@@ -1371,6 +1456,7 @@ def record_turn(
         commit=commit,
         request=request,
         sink=sink,
+        position=position,
     )
 
 

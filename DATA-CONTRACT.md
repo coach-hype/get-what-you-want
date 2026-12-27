@@ -245,3 +245,23 @@ stale plays and correct resume behavior. Verify with
 `python3 voice_adapter.py --check`, `python3 -m unittest
 tests.test_voice_adapter -v`, and `bash scripts/check-voice-adapter.sh`;
 details in `docs/voice-adapter.md`.
+
+## 11. Playback confirmation and channel fallback (COA-1411)
+
+`playback_confirmation.py` separates handed off (`delivered` in the outbox)
+from received (satisfied). `confirmations.json` in the obligation state
+directory maps each `obligation_id` to its delivery `attempts` and one
+`confirmation` (`channel`, `evidence_id`, `text_sha256`, `confirmed_at`), or
+`null` while owed. Voice proof is `playback_finished` for the generation that
+is playing. Fallback proof is a receipt with a message id for the exact text.
+Receipts and obligations gain `sequence`, and all but refusals gain `position`
+(block index of the last answers-file commit read before the reply was built).
+Owed turns are ordered from the obligation, so losing `receipts.json` cannot
+hide one. At one position a commit comes before later input, so a commit
+recovered late never outranks the current question. Older records without these
+fields fall back to their recorded time, which is exact to one second. A commit
+with no receipt, or a receipt with no obligation, is reconciled before owed
+turns are reported. Answers files are only read.
+Verify with
+`bash scripts/check-playback-confirmation.sh`; details in
+`docs/playback-confirmation.md`.

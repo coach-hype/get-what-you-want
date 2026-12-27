@@ -10,15 +10,16 @@ Copy this whole folder to `~/workspace/custom-skills/get-what-you-want-flow/` (o
 
 ```bash
 cd ~/workspace/custom-skills/get-what-you-want-flow
-sha256sum SKILL.md registry.json config.example.json registry.py flow_runner.py dialogue_state.py reply_obligations.py voice_adapter.py skill.yaml
-# SKILL.md             e739aa6e1493576052fe2be85d435f739d7bfadd963e218fc1819a95e20ad07b
+sha256sum SKILL.md registry.json config.example.json registry.py flow_runner.py dialogue_state.py reply_obligations.py voice_adapter.py playback_confirmation.py skill.yaml
+# SKILL.md             8179af0d35928a8da3e1dd91b5f041fbe66a04165dfa85ecb3acabe0ef3181d8
 # registry.json        bca5e987dc12356676535fa626b5ea4c3329903db6091199ea2e2bc24ecba4bc
 # config.example.json  6145dc12f7e0b6f6d9310aa4427ffc0d673664276dfb6041ec15c886d7170395
 # registry.py          a479b2a75873b67fbe0d7534c6cc70aa8b627651775c4ebdb642b889243b3da5
-# flow_runner.py       de63c1bb6bb3967015d331c5a10047f35272d27701d512405adb43ef7d365c46
+# flow_runner.py       a2807dfa110945c54a8a9ff0a64fdde6373c99cd62ae822c7590936d4bc3758f
 # dialogue_state.py    09b3eac8dabe403a9ca4aa69f08fa8d559c957d0d4c6ae47280804df4898743c
-# reply_obligations.py 24619e3fd99988b60149d2bc3c8ca5d2f33b7bb94b9c75310040fde28e56017d
-# voice_adapter.py     feefd1bf56511afa5b29711398e7507893509ab1081d39e993e9fb2d09618132
+# reply_obligations.py 1592f39a04b5b5735906ae39da762585c6d4d120ea3e5fec5d2ca0736260999b
+# voice_adapter.py     01346768a66ffdcf998aad89509086eb75a57e17de152013f8cc2b2e6301e400
+# playback_confirmation.py 729085a0894166139b6ed9042b729d645c3bf39f18c251d4c4b13735460edb2e
 # skill.yaml           d8bdc8e279726b3dd489605499d115b4baac08e5601ff2f35e116bb7c422823a
 python3 registry.py                            # derives question/slot counts from registry.json and verifies approved totals
 python3 scripts/mirror_setup.py --check-only   # verifies setup.html embeds the canonical SSOT files byte-exact; prints "ok": true
@@ -54,6 +55,6 @@ Then create the entries yourself from the spec: one Muse scheduled job per `trig
 
 Read `SKILL.md` in full; it is canonical for wording, slots, skips, and failures. The rules that must not drift: ask only the exact question `--next` prints, one at a time; log answers verbatim (`--partial` per slot for multi-part questions until all slots fill, then `--log`); the answers file plus the runner's hash receipt is the **sole source of truth**; a Space mirror is optional, may lag, and never blocks logging or advances position; no Dropbox `state_patch` is part of logging. Missed question: `--nudge` once, `--skip` to move on, `--late` to backfill. Answers are private — share only the empty system, never someone's answers.
 
-After any change to `SKILL.md`, `registry.json`, `config.example.json`, `registry.py`, `flow_runner.py`, `dialogue_state.py`, `reply_obligations.py`, or `voice_adapter.py`, run `python3 scripts/mirror_setup.py` to regenerate `setup.html` and re-verify byte-exact before sharing.
+After any change to `SKILL.md`, `registry.json`, `config.example.json`, `registry.py`, `flow_runner.py`, `dialogue_state.py`, `reply_obligations.py`, `voice_adapter.py`, or `playback_confirmation.py`, run `python3 scripts/mirror_setup.py` to regenerate `setup.html` and re-verify byte-exact before sharing.
 
 **Next step:** finish step 2, run the step 3 smoke test, and ask M01 exactly as printed.

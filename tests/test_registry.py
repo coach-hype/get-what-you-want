@@ -31,6 +31,7 @@ CORE_CODE_FILES = [
     ROOT / "dialogue_state.py",
     ROOT / "reply_obligations.py",
     ROOT / "voice_adapter.py",
+    ROOT / "playback_confirmation.py",
     ROOT / "baseline" / "measure.py",
 ] + sorted((ROOT / "scripts").glob("*.py"))
 

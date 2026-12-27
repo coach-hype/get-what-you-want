@@ -49,6 +49,7 @@ SSOT_FILES = [
     "dialogue_state.py",
     "reply_obligations.py",
     "voice_adapter.py",
+    "playback_confirmation.py",
 ]
 BUNDLE_VERSION = "2.4.0"
 PRE_RE = re.compile(
