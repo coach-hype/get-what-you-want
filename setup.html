@@ -6,13 +6,13 @@
 <p><strong>Why it exists:</strong> LLM turns are stateless and context dilutes, so agents improvise questions. This system holds state in files: one questions single-source-of-truth, an append-only answers file, and a fail-closed runner.</p>
 <p><strong>Attribution:</strong> adapted from Dan Koe, “How to fix your entire life in 1 day” (<a href="https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1">letter</a> · <a href="https://x.com/thedankoe/status/2010751592346030461">X</a>), via Ariana Pineda’s <a href="https://www.instagram.com/share/BAgcXOvWs7">Instagram breakdown</a>. Wording below is an adaptation, not Dan Koe verbatim.</p>
 <p><strong>Logging (one leg):</strong> the answers file written by <code>flow_runner.py</code>, confirmed by its hash receipt, is the sole source of truth. Space mirror <code>fix-your-life-in-1-day</code> is optional and may lag; it never blocks logging. No Dropbox state patch is part of logging.</p>
-<p><strong>How to use it:</strong> 1) Save the 10 blocks at the bottom as <code>SKILL.md</code>, <code>registry.json</code>, <code>config.example.json</code>, <code>registry.py</code>, <code>flow_runner.py</code>, <code>dialogue_state.py</code>, <code>reply_obligations.py</code>, <code>voice_adapter.py</code>, <code>playback_confirmation.py</code>, <code>watchdog.py</code> in one folder (keep the bundle's <code>scripts/</code> and <code>INSTALL.md</code> too when sharing the full skill; this page embeds the canonical SSOT files). 2) Point your agent at <code>SKILL.md</code>. 3) Each session it runs <code>flow_runner.py --date YYYY-MM-DD --next</code>, asks only that exact question, and logs your verbatim answer (multi-part questions: <code>--partial</code> per required slot until all slots fill, then <code>--log</code>; missed question: <code>--nudge</code> once, <code>--skip</code>, backfill with <code>--late</code>). <strong>Next step:</strong> run <code>python3 flow_runner.py --date $(TZ=America/New_York date +%F) --next</code> and answer the exact question it prints.</p>
+<p><strong>How to use it:</strong> 1) Save the 11 blocks at the bottom as <code>SKILL.md</code>, <code>registry.json</code>, <code>config.example.json</code>, <code>registry.py</code>, <code>flow_runner.py</code>, <code>dialogue_state.py</code>, <code>reply_obligations.py</code>, <code>voice_adapter.py</code>, <code>playback_confirmation.py</code>, <code>watchdog.py</code>, <code>repair_amend.py</code> in one folder (keep the bundle's <code>scripts/</code> and <code>INSTALL.md</code> too when sharing the full skill; this page embeds the canonical SSOT files). 2) Point your agent at <code>SKILL.md</code>. 3) Each session it runs <code>flow_runner.py --date YYYY-MM-DD --next</code>, asks only that exact question, and logs your verbatim answer (multi-part questions: <code>--partial</code> per required slot until all slots fill, then <code>--log</code>; missed question: <code>--nudge</code> once, <code>--skip</code>, backfill with <code>--late</code>). <strong>Next step:</strong> run <code>python3 flow_runner.py --date $(TZ=America/New_York date +%F) --next</code> and answer the exact question it prints.</p>
 <p><button onclick="const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([document.documentElement.outerHTML],{type:'text/html'}));a.download='get-what-you-want-setup.html';a.click()">Download this setup page</button></p>
 <h2>Hash manifest</h2>
 <p class='sched'>bundle version 2.4.0 · questions version 2.0.0 · verify an extracted copy with <code>sha256sum</code> against this table, or run <code>scripts/mirror_setup.py --check-only</code>.</p>
-<table><tr><td><strong>file</strong></td><td><strong>bytes</strong></td><td><strong>sha256</strong></td></tr><tr><td><code>SKILL.md</code></td><td>19900</td><td><code>296554a1e6bf59c489c2e2fe93ddb012daf5ba5e501ed178077c8c2e36f1ad17</code></td></tr><tr><td><code>registry.json</code></td><td>13726</td><td><code>bca5e987dc12356676535fa626b5ea4c3329903db6091199ea2e2bc24ecba4bc</code></td></tr><tr><td><code>config.example.json</code></td><td>2259</td><td><code>6145dc12f7e0b6f6d9310aa4427ffc0d673664276dfb6041ec15c886d7170395</code></td></tr><tr><td><code>registry.py</code></td><td>16060</td><td><code>a479b2a75873b67fbe0d7534c6cc70aa8b627651775c4ebdb642b889243b3da5</code></td></tr><tr><td><code>flow_runner.py</code></td><td>35302</td><td><code>a2807dfa110945c54a8a9ff0a64fdde6373c99cd62ae822c7590936d4bc3758f</code></td></tr><tr><td><code>dialogue_state.py</code></td><td>22825</td><td><code>09b3eac8dabe403a9ca4aa69f08fa8d559c957d0d4c6ae47280804df4898743c</code></td></tr><tr><td><code>reply_obligations.py</code></td><td>60248</td><td><code>1592f39a04b5b5735906ae39da762585c6d4d120ea3e5fec5d2ca0736260999b</code></td></tr><tr><td><code>voice_adapter.py</code></td><td>53340</td><td><code>01346768a66ffdcf998aad89509086eb75a57e17de152013f8cc2b2e6301e400</code></td></tr><tr><td><code>playback_confirmation.py</code></td><td>30930</td><td><code>f3c458bd7715dfe66ac2803526b46268fa9b1c33815c0b7969299b34acd9dc24</code></td></tr><tr><td><code>watchdog.py</code></td><td>31219</td><td><code>8edbbfd98a4f2bbc72de2c27754515a0f3e6386fdb4154a72d0d6de0addbe941</code></td></tr></table>
+<table><tr><td><strong>file</strong></td><td><strong>bytes</strong></td><td><strong>sha256</strong></td></tr><tr><td><code>SKILL.md</code></td><td>20608</td><td><code>143da365138119bd53ef2300a14e5fdb69d714695a0c7a4510b19be0fbdc43bc</code></td></tr><tr><td><code>registry.json</code></td><td>13726</td><td><code>bca5e987dc12356676535fa626b5ea4c3329903db6091199ea2e2bc24ecba4bc</code></td></tr><tr><td><code>config.example.json</code></td><td>2259</td><td><code>6145dc12f7e0b6f6d9310aa4427ffc0d673664276dfb6041ec15c886d7170395</code></td></tr><tr><td><code>registry.py</code></td><td>16060</td><td><code>a479b2a75873b67fbe0d7534c6cc70aa8b627651775c4ebdb642b889243b3da5</code></td></tr><tr><td><code>flow_runner.py</code></td><td>35302</td><td><code>a2807dfa110945c54a8a9ff0a64fdde6373c99cd62ae822c7590936d4bc3758f</code></td></tr><tr><td><code>dialogue_state.py</code></td><td>22825</td><td><code>09b3eac8dabe403a9ca4aa69f08fa8d559c957d0d4c6ae47280804df4898743c</code></td></tr><tr><td><code>reply_obligations.py</code></td><td>60621</td><td><code>6ff1d949d2369182f9671f664bd0cd4551565336dd765b76541ed4bd78535363</code></td></tr><tr><td><code>voice_adapter.py</code></td><td>53340</td><td><code>01346768a66ffdcf998aad89509086eb75a57e17de152013f8cc2b2e6301e400</code></td></tr><tr><td><code>playback_confirmation.py</code></td><td>30930</td><td><code>f3c458bd7715dfe66ac2803526b46268fa9b1c33815c0b7969299b34acd9dc24</code></td></tr><tr><td><code>watchdog.py</code></td><td>31219</td><td><code>8edbbfd98a4f2bbc72de2c27754515a0f3e6386fdb4154a72d0d6de0addbe941</code></td></tr><tr><td><code>repair_amend.py</code></td><td>41134</td><td><code>06fbda5234d6d52d8c61d765ea67117dc150a3e486569aa76307740b969b3951</code></td></tr></table>
 <h2>Morning excavation</h2><p class='sched'>first thing ET</p><ol><li><strong>M01 · pain_tolerate</strong><br>What is the dull, persistent dissatisfaction you have learned to tolerate?</li><li><strong>M02 · pain_complaints</strong><br>What are the three complaints you have repeated most over the past year, and what has not changed about them?<br><span class='sched'>slots: complaints (complaints repeated most over the past year, min 3, max 3); unchanged (what has not changed about them, min 1, max 1)</span></li><li><strong>M03 · pain_behavior</strong><br>For each of those complaints, what would someone watching your behavior conclude you actually want?<br><span class='sched'>slots: behavior_conclusion (what someone watching your behavior would conclude you actually want, one per complaint, min 3, max 3)</span></li><li><strong>M04 · pain_truth</strong><br>What is the truth that would be unbearable to admit to someone you deeply respect?</li><li><strong>M05 · anti_5y</strong><br>If nothing changes for five years, what does an average Tuesday look like in detail: where you wake up, your body, your first thought, the people around you, your day from nine to six, and how you feel at ten at night?<br><span class='sched'>slots: wake_up (where you wake up, min 1, max 1); body (your body, min 1, max 1); first_thought (your first thought, min 1, max 1); people (the people around you, min 1, max 1); day_nine_to_six (your day from nine to six, min 1, max 1); feeling_ten_at_night (how you feel at ten at night, min 1, max 1)</span></li><li><strong>M06 · anti_10y</strong><br>If nothing changes for ten years, what have you missed, what doors have closed, who has given up on you, and what is said about you when you are not in the room?<br><span class='sched'>slots: missed (what you have missed, min 1, max 1); doors_closed (what doors have closed, min 1, max 1); given_up (who has given up on you, min 1, max 1); said_when_absent (what is said about you when you are not in the room, min 1, max 1)</span></li><li><strong>M07 · anti_end</strong><br>At the end of your life, if you played the safe version and never broke the pattern, what did it cost you, and what did you never get to feel, try, or become?<br><span class='sched'>slots: cost (what it cost you, min 1, max 1); never_feel_try_become (what you never got to feel, try, or become, min 1, max 1)</span></li><li><strong>M08 · anti_person</strong><br>Who is already living the future you want, five, ten, or twenty years ahead of you, and how do you feel about becoming them?<br><span class='sched'>slots: person (who is already living the future you want, min 1, max 1); feeling_about_becoming (how you feel about becoming them, min 1, max 1)</span></li><li><strong>M09 · anti_identity</strong><br>What identity would you have to give up to change, and what is the social cost of no longer being that person?<br><span class='sched'>slots: identity_to_give_up (identity you would have to give up to change, min 1, max 1); social_cost (social cost of no longer being that person, min 1, max 1)</span></li><li><strong>M10 · anti_embarrassing</strong><br>What is the most embarrassing reason you have not changed?</li><li><strong>M11 · anti_protecting</strong><br>If your behavior is self-protection, what is being protected, and what does that protection cost you?<br><span class='sched'>slots: protected (what is being protected, min 1, max 1); protection_cost (what that protection costs you, min 1, max 1)</span></li><li><strong>M12 · vision_tuesday</strong><br>Practicality aside, three years from now, what does an average Tuesday look like in detail?</li><li><strong>M13 · vision_week</strong><br>What belief about yourself would make that life feel natural, in the form &#x27;I am the type of person who...&#x27;, and what is one thing you would do this week if you were already that person?<br><span class='sched'>slots: belief (belief, in the form &#x27;I am the type of person who...&#x27;, min 1, max 1); one_action_this_week (one thing you would do this week if you were already that person, min 1, max 1)</span></li></ol><h2>Daytime interrupts</h2><p class='sched'>timed ET, one at a time</p><ol><li><strong>D1100 · day_1100</strong> · 11:00 ET<br>What am I avoiding right now by doing what I&#x27;m doing?</li><li><strong>D1330 · day_1330</strong> · 13:30 ET<br>If someone filmed the last two hours, what would they conclude I want from my life?</li><li><strong>D1515 · day_1515</strong> · 15:15 ET<br>Am I moving toward the life I hate or the life I want?</li><li><strong>D1700 · day_1700</strong> · 17:00 ET<br>What&#x27;s the most important thing I&#x27;m pretending isn&#x27;t important?</li><li><strong>D1930 · day_1930</strong> · 19:30 ET<br>What did I do today out of identity protection rather than genuine desire?</li><li><strong>D2100 · day_2100</strong> · 21:00 ET<br>When did I feel most alive today? When did I feel most dead?<br><span class='sched'>slots: most_alive (when you felt most alive today, min 1, max 1); most_dead (when you felt most dead today, min 1, max 1)</span></li></ol><h2>Night-before plan</h2><p class='sched'>20:45 ET, plan_date = tomorrow ET</p><ol><li><strong>NB1 · nb_fixed</strong><br>Look at tomorrow&#x27;s calendar: what is already fixed?</li><li><strong>NB2 · nb_nonnegotiables</strong><br>What are tomorrow&#x27;s non-negotiables? (max 3)<br><span class='sched'>slots: nonnegotiable (tomorrow&#x27;s non-negotiables (max 3), min 1, max 3)</span></li><li><strong>NB3 · nb_blocks</strong><br>Where does each non-negotiable go in tomorrow&#x27;s blocks? (Muse proposes; Oliver confirms by voice)</li><li><strong>NB4 · nb_rest_first</strong><br>What rest/play/walk blocks are locked first? (Fiore Unschedule)</li></ol><h2>Evening synthesis</h2><p class='sched'>after 21:00 ET</p><ol><li><strong>EVE1 · eve_stuck</strong><br>What feels most true about why you are stuck?</li><li><strong>EVE2 · eve_enemy</strong><br>What is the enemy: the internal pattern or belief, not the circumstances or the people?</li><li><strong>EVE3 · eve_anti_sentence</strong><br>What is your anti-vision in one sentence?</li><li><strong>EVE4 · eve_vision_sentence</strong><br>What is your vision in one sentence?</li><li><strong>EVE5 · eve_lens_year</strong><br>What would have to be true in one year for you to know the pattern is broken?</li><li><strong>EVE6 · eve_lens_month</strong><br>What would have to be true in thirty days for that year to stay possible?</li><li><strong>EVE7 · eve_lens_daily</strong><br>What are the two or three actions tomorrow that the emerging version of you would do?<br><span class='sched'>slots: action (actions tomorrow that the emerging version of you would do (two or three), min 2, max 3)</span></li></ol>
-<h2>SKILL.md</h2><p class='sched'>verbatim copy · sha256 <code>296554a1e6bf59c489c2e2fe93ddb012daf5ba5e501ed178077c8c2e36f1ad17</code> · save as <code>SKILL.md</code></p><pre data-file="SKILL.md" data-sha256="296554a1e6bf59c489c2e2fe93ddb012daf5ba5e501ed178077c8c2e36f1ad17">---
+<h2>SKILL.md</h2><p class='sched'>verbatim copy · sha256 <code>143da365138119bd53ef2300a14e5fdb69d714695a0c7a4510b19be0fbdc43bc</code> · save as <code>SKILL.md</code></p><pre data-file="SKILL.md" data-sha256="143da365138119bd53ef2300a14e5fdb69d714695a0c7a4510b19be0fbdc43bc">---
 name: get-what-you-want-flow
 description: &quot;Canonical Get What You Want daily identity flow for Oliver: morning excavation, daytime interrupts, night-before plan, evening synthesis. Use when logging or asking any Get What You Want question, checking position, slot-filling partial answers, nudging, skipping, or re-mirroring setup.html/Space. Holds exact wording, keys, order, and attribution; fail-closed stdlib runner; never invents questions or times.&quot;
 ---
@@ -35,6 +35,7 @@ Adapted from **Dan Koe**, &quot;How to fix your entire life in 1 day&quot; — l
 - **Durable reply obligations + reconciliation (COA-1409):** every accepted runner input/commit and refusal records a durable receipt, obligation, and outbox entry under `.reply-obligations/` beside the answers file. The delivery gate accepts only four reply endings — `prompt` (exact question), `confirmation`, `refusal` with exactly one `Fix:`, or `explicit_close` — and creates one idempotent delivery effect. If a process dies after committing an answer, or a commit hook fires twice, `python3 reply_obligations.py --answers-dir &lt;dir&gt; reconcile` rebuilds the owed turn from receipts/answers-file commit blocks and delivers it exactly once in effect without rewriting answers; a failing primary sink falls back to a durable fallback copy. Verify with `bash scripts/check-reply-obligations.sh`; details in `docs/reply-obligations.md`.
 - **Voice endpointing + barge-in (COA-1410):** `voice_adapter.py` speaks only validated `turn_envelope` prompts via its exact question/message text, cancels playback and in-flight generation on speech onset with unique generation/epoch tokens, requeues the interrupted prompt only for sub-threshold noise, ignores stale `playback_finished` and late generation callbacks, and keeps liveness explicitly `alive: true` / `status: degraded` with a named warning when the adapter route is disabled. It never mutates or writes core dialogue state or answers files. Verify with `python3 voice_adapter.py --check` and `bash scripts/check-voice-adapter.sh`; details in `docs/voice-adapter.md`.
 - **Playback confirmation + fallback (COA-1411):** `playback_confirmation.py` counts a reply as satisfied only with proof the person received it. Outbox `delivered` is a handoff, not proof. Voice hosts drive turns through `TurnDelivery` and call `resume()` when an interruption brings no new turn. Text hosts run `owed`, send that exact text, then run `confirm` with the channel&#x27;s message id. Never confirm a send that returned no id. Details in `docs/playback-confirmation.md`.
+- **Repair, overflow, amendments (COA-1413):** `repair_amend.py` holds stacked overflow verbatim without writing answers or moving position, applies a capture only to the current exact question after `--confirm`, and appends amendment records for corrections. Amendments never rewrite history or change position; `effective` replays original plus amendments into one effective answer with `original_sha256` and `effective_sha256`. Invalid amendments refuse with one fix and write nothing. Details in `docs/repair-amend.md`.
 - **Watchdogs (COA-1412):** `watchdog.py` asks the same question again when it did not arrive (delivery) or got no answer (response), then pauses or escalates after a set number of retries. Voice hosts drive `Watchdog` and call `tick()` every few seconds. Text hosts run `tick` on a schedule, send each text in `send`, and confirm it. Pass on every `notice` word for word, then run `confirm-notice` with the channel&#x27;s message id. When the person says pause or resume, run `pause` or `resume`. Watchdogs never log, skip, or advance. Details in `docs/watchdogs.md`.
 - **Slot filling (registry v1.0.0 / questions v2.0.0):** multi-part questions carry required `slots` (name, label, min, max) in `registry.json` — M02, M03, M05, M06, M07, M08, M09, M11, M13, D2100, NB2 (1–3), EVE7 (2–3); `python3 registry.py` derives and prints the counts without hardcoding them. A slot is one required part, e.g. M02 = 3 `complaints` + 1 `unchanged`. Partial fragments are appended verbatim with `--partial &lt;key&gt; --slot &lt;name&gt; --actual-et HH:MM --answer-file &lt;file&gt;` under `#### partial` headers in the same answers file, the question stays open across turns/calls/compaction, and `--next`/`--status` print exactly what remains (&quot;need 2 more complaints + 1 more unchanged&quot;). `--log` refuses until every slot reaches its minimum, then logs the complete answer once (assembled verbatim from fragments, or `--answer-file` if given) with the hash receipt. Never log a partial as complete, never split or paraphrase a fragment to fill a slot — if one spoken answer covers several parts, file each part verbatim under its slot.
 - **One question at a time, exact wording.** Never shorthand, never invent times or order, never summarize an answer. Answers are verbatim, meandering included, with the configured schedule label and a timezone-aware ISO-8601 actual timestamp plus configured IANA zone (for example `actual 2026-12-26T07:50:00-05:00 America/New_York`). Legacy answer files carrying old fixed-zone `HH:MM` headers still parse unchanged (dual-read).
@@ -108,10 +109,11 @@ It reads `config.json` (else `config.example.json`), validates schedule times an
 
 ## Scripts (one command each)
 - `scripts/install_scheduler.py` — dry-run scheduler spec from config; `--write-spec PATH` is the only write; never silently installs.
-- `scripts/mirror_setup.py` — regenerate `setup.html` embedded copies from the canonical SSOT files (SKILL.md, registry.json, config.example.json, registry.py, flow_runner.py, dialogue_state.py, reply_obligations.py, voice_adapter.py, playback_confirmation.py, watchdog.py) with a version + SHA-256 manifest, verify byte-exact; `--check-only` verifies without writing.
+- `scripts/mirror_setup.py` — regenerate `setup.html` embedded copies from the canonical SSOT files (SKILL.md, registry.json, config.example.json, registry.py, flow_runner.py, dialogue_state.py, reply_obligations.py, voice_adapter.py, playback_confirmation.py, watchdog.py, repair_amend.py) with a version + SHA-256 manifest, verify byte-exact; `--check-only` verifies without writing.
 - `scripts/check-voice-adapter.sh` — full COA-1410 acceptance verification (barge-in matrix zero stale plays + resume, liveness when route disabled, voice adapter tests).
 - `scripts/check-playback-confirmation.sh` — full COA-1411 acceptance verification (no turn satisfied without proof, owed turn kept after a cancel).
 - `scripts/check-watchdogs.sh` — full COA-1412 acceptance verification (silent, speaking, paused, and unavailable-channel cases; no answer state written).
+- `scripts/check-repair-amend.sh` — full COA-1413 acceptance verification (incomplete, stacked, late, and amendment scenarios preserve original bytes and position).
   Run after any change to those files and before sharing.
 
 ## Product bundle (v2.4.0)
@@ -2372,7 +2374,7 @@ def main(argv=None):
 
 if __name__ == &quot;__main__&quot;:
     sys.exit(main())
-</pre><h2>reply_obligations.py</h2><p class='sched'>verbatim copy · sha256 <code>1592f39a04b5b5735906ae39da762585c6d4d120ea3e5fec5d2ca0736260999b</code> · save as <code>reply_obligations.py</code></p><pre data-file="reply_obligations.py" data-sha256="1592f39a04b5b5735906ae39da762585c6d4d120ea3e5fec5d2ca0736260999b">#!/usr/bin/env python3
+</pre><h2>reply_obligations.py</h2><p class='sched'>verbatim copy · sha256 <code>6ff1d949d2369182f9671f664bd0cd4551565336dd765b76541ed4bd78535363</code> · save as <code>reply_obligations.py</code></p><pre data-file="reply_obligations.py" data-sha256="6ff1d949d2369182f9671f664bd0cd4551565336dd765b76541ed4bd78535363">#!/usr/bin/env python3
 &quot;&quot;&quot;Durable reply obligations, outbox, reconciler, and delivery gate.
 
 What this is: the durable guarantee that every accepted Get What You Want
@@ -2438,7 +2440,7 @@ CLOSE_ACTION_TYPES = frozenset({&quot;complete&quot;, &quot;phase_complete&quot;
 QUESTION_ACTION_TYPES = frozenset({&quot;ask&quot;, &quot;log&quot;})
 
 ANSWER_FILE_RE = re.compile(r&quot;^answers-(\d{4}-\d{2}-\d{2})\.md$&quot;)
-BLOCK_SPLIT_RE = re.compile(r&quot;(?m)(?=^### |^#### partial |^#### nudge )&quot;)
+BLOCK_SPLIT_RE = re.compile(r&quot;(?m)(?=^### |^#### partial |^#### nudge |^#### amendment )&quot;)
 LOG_HEADER_RE = re.compile(r&quot;^### (\S+) (\S+) — (.+)$&quot;)
 PARTIAL_HEADER_RE = re.compile(
     r&quot;^#### partial (\S+) (\S+) slot=(\S+) — actual (.+?)(?:\s+\(late\))?$&quot;
@@ -2496,6 +2498,7 @@ def parse_answer_blocks(text):
             first_line.startswith(&quot;### &quot;)
             or first_line.startswith(&quot;#### partial &quot;)
             or first_line.startswith(&quot;#### nudge &quot;)
+            or first_line.startswith(&quot;#### amendment &quot;)
         ):
             continue
         blocks.append(_parse_block(part, len(blocks) + 1))
@@ -2508,6 +2511,11 @@ def _parse_block(raw, block_index):
     # deterministic receipt identity.
     raw = raw.rstrip(&quot;\n&quot;) + &quot;\n&quot;
     first_line, _, body = raw.partition(&quot;\n&quot;)
+    if first_line.startswith(&quot;#### amendment &quot;):
+        # Amendments are append-only records that change effective answer
+        # text, not commits, position, or obligations. They stay out of the
+        # commit-block list so earlier block hashes and receipt ids stay stable.
+        return None
     if first_line.startswith(&quot;#### partial &quot;):
         match = PARTIAL_HEADER_RE.match(first_line.rstrip())
         if not match:
@@ -6654,6 +6662,1016 @@ def main(argv=None):
 
 if __name__ == &quot;__main__&quot;:
     sys.exit(main())
+</pre><h2>repair_amend.py</h2><p class='sched'>verbatim copy · sha256 <code>06fbda5234d6d52d8c61d765ea67117dc150a3e486569aa76307740b969b3951</code> · save as <code>repair_amend.py</code></p><pre data-file="repair_amend.py" data-sha256="06fbda5234d6d52d8c61d765ea67117dc150a3e486569aa76307740b969b3951">#!/usr/bin/env python3
+&quot;&quot;&quot;Repair, overflow capture, and append-only amendment records.
+
+What this is: a fail-closed record keeper for incomplete answers, stacked
+overflow text, late additions, and corrections to an already logged answer.
+Original answer bytes are never rewritten; an amendment is a new appended
+record that names the exact target block and hash it replaces in effect.
+
+Why it exists: answers are verbatim and append-only, but people add a missing
+part, keep talking past the end of a question, or correct a word later. Those
+moments must not be solved by editing history, filling future questions, or
+dropping the current place.
+
+Benefits: every repair keeps the original bytes, leaves flow position
+untouched, and replays to one effective answer. Invalid amendments refuse with
+one fix and write nothing. Overflow capture is held outside the answers file
+until the person confirms it and the runner accepts it in order.
+
+How to use:
+  python3 repair_amend.py --answers-dir DIR --date DATE effective [--key KEY]
+  python3 repair_amend.py --answers-dir DIR --date DATE position
+  python3 repair_amend.py --answers-dir DIR --date DATE repair-report
+  python3 repair_amend.py --answers-dir DIR --date DATE amend \\
+    --key KEY --answer-file FILE --reason TEXT --actor NAME [--slot SLOT] \\
+    [--target-block N] [--target-sha256 SHA]
+  python3 repair_amend.py --answers-dir DIR --date DATE capture \\
+    --source-key KEY --answer-file FILE [--target-hint KEY] [--actor NAME]
+  python3 repair_amend.py --answers-dir DIR --date DATE captures
+  python3 repair_amend.py --answers-dir DIR --date DATE apply-capture \\
+    --capture-id ID --key KEY --confirm
+Next step: run `effective` to verify the replay, then run the runner for the
+current question. Portable: Python 3 stdlib only.
+Attribution: adapted from Dan Koe, &quot;How to fix your entire life in 1 day&quot;;
+see registry.json _about.
+&quot;&quot;&quot;
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+import uuid
+from datetime import datetime, timezone
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
+import registry as registry_mod  # noqa: E402
+import reply_obligations as ro  # noqa: E402
+
+REPAIR_AMEND_VERSION = &quot;1.0.0&quot;
+DATE_RE = re.compile(r&quot;^\d{4}-\d{2}-\d{2}$&quot;)
+AMEND_HEADER_RE = re.compile(r&quot;^#### amendment (\S+) (\S+) — (\{.*\})$&quot;)
+CAPTURE_EVENT = &quot;capture&quot;
+
+
+class RepairError(ro.ObligationError):
+    &quot;&quot;&quot;Fail-closed error naming what failed, why, and the one fix.&quot;&quot;&quot;
+
+
+def utc_now():
+    return datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+
+
+def sha256_text(text):
+    return hashlib.sha256(text.encode(&quot;utf-8&quot;)).hexdigest()
+
+
+def require_date(date):
+    if not isinstance(date, str) or not DATE_RE.match(date):
+        raise RepairError(
+            f&quot;invalid date {date!r}.&quot;,
+            &quot;dates name one answers file as YYYY-MM-DD.&quot;,
+            &quot;pass --date YYYY-MM-DD.&quot;,
+        )
+    try:
+        datetime.strptime(date, &quot;%Y-%m-%d&quot;)
+    except ValueError as exc:
+        raise RepairError(
+            f&quot;invalid date {date!r}: {exc}.&quot;,
+            &quot;dates name one real answers file as YYYY-MM-DD.&quot;,
+            &quot;pass --date YYYY-MM-DD with a real calendar date.&quot;,
+        ) from exc
+    return date
+
+
+def _answers_path(answers_dir, date):
+    return Path(answers_dir).expanduser() / f&quot;answers-{require_date(date)}.md&quot;
+
+
+def _read_answers(answers_dir, date):
+    path = _answers_path(answers_dir, date)
+    if not path.exists():
+        raise RepairError(
+            f&quot;answers file not found: {path}.&quot;,
+            &quot;repair and amendment records attach to a real answers file.&quot;,
+            f&quot;run flow_runner.py --date {date} --next first, or pass the real answers directory.&quot;,
+        )
+    try:
+        return path, path.read_text(encoding=&quot;utf-8&quot;)
+    except (OSError, UnicodeDecodeError) as exc:
+        raise RepairError(
+            f&quot;cannot read answers file {path} (error: {exc}).&quot;,
+            &quot;repair never guesses bytes it cannot read verbatim.&quot;,
+            &quot;check permissions on the answers directory and retry.&quot;,
+        ) from exc
+
+
+def _question_map():
+    registry = registry_mod.load_registry(HERE)
+    out = {}
+    order = []
+    for phase in registry[&quot;phases&quot;]:
+        for question in phase[&quot;questions&quot;]:
+            out[question[&quot;key&quot;]] = {
+                &quot;id&quot;: question[&quot;id&quot;],
+                &quot;key&quot;: question[&quot;key&quot;],
+                &quot;phase&quot;: phase[&quot;phase&quot;],
+                &quot;slots&quot;: question.get(&quot;slots&quot;) or [],
+            }
+            order.append(question[&quot;key&quot;])
+    return out, order
+
+
+def _require_question(key, *, hint=None):
+    questions, _order = _question_map()
+    if key not in questions:
+        suffix = f&quot; ({hint}: {&#x27;, &#x27;.join(list(questions)[:5])}...)&quot; if hint else &quot;&quot;
+        raise RepairError(
+            f&quot;unknown question key {key!r}{suffix}.&quot;,
+            &quot;repairs and amendments may only address canonical registry questions.&quot;,
+            &quot;use a key from registry.json; run flow_runner.py --status for next_key.&quot;,
+        )
+    return questions[key]
+
+
+def _parse_amendments(text):
+    &quot;&quot;&quot;Read appended amendment blocks in file order. Never edits them.&quot;&quot;&quot;
+    amendments = []
+    headers = list(re.finditer(r&quot;(?m)^#{3,4} .*$&quot;, text))
+    for order, header_match in enumerate(
+        [m for m in headers if m.group(0).startswith(&quot;#### amendment &quot;)], 1
+    ):
+        start = header_match.start()
+        next_headers = [m.start() for m in headers if m.start() &gt; start]
+        next_start = next_headers[0] if next_headers else len(text)
+        chunk = text[start:next_start]
+        first_line, sep, body = chunk.partition(&quot;\n&quot;)
+        if not sep:
+            raise RepairError(
+                f&quot;malformed amendment block at line {text[:start].count(chr(10)) + 1}.&quot;,
+                &quot;every amendment needs one metadata header and verbatim body text.&quot;,
+                &quot;restore the answers file from backup and re-apply the amendment.&quot;,
+            )
+        match = AMEND_HEADER_RE.match(first_line.rstrip(&quot;\r&quot;))
+        if not match:
+            raise RepairError(
+                f&quot;malformed amendment header: {first_line[:80]!r}.&quot;,
+                &quot;every amendment header carries question id, key, and JSON metadata.&quot;,
+                &quot;restore the answers file and re-apply the amendment with repair_amend.py.&quot;,
+            )
+        qid, key, raw_meta = match.groups()
+        try:
+            meta = json.loads(raw_meta)
+        except json.JSONDecodeError as exc:
+            raise RepairError(
+                f&quot;malformed amendment metadata for {key}: {exc}.&quot;,
+                &quot;metadata must be valid JSON so target and actor are exact.&quot;,
+                &quot;restore the answers file and re-apply the amendment.&quot;,
+            ) from exc
+        required = (&quot;actor&quot;, &quot;at&quot;, &quot;field&quot;, &quot;reason&quot;, &quot;target_block&quot;, &quot;target_sha256&quot;)
+        missing = [name for name in required if not meta.get(name)]
+        if missing:
+            raise RepairError(
+                f&quot;amendment for {key} is missing metadata: {&#x27;, &#x27;.join(missing)}.&quot;,
+                &quot;an amendment must name target, field, reason, actor, and time.&quot;,
+                &quot;re-apply the amendment with repair_amend.py amend.&quot;,
+            )
+        amendments.append({
+            &quot;amendment_order&quot;: order,
+            &quot;amendment_id&quot;: f&quot;amend:{order}:{sha256_text(first_line)[:12]}&quot;,
+            &quot;question_id&quot;: qid,
+            &quot;key&quot;: key,
+            &quot;target_block&quot;: int(meta[&quot;target_block&quot;]),
+            &quot;target_sha256&quot;: meta[&quot;target_sha256&quot;],
+            &quot;field&quot;: meta[&quot;field&quot;],
+            &quot;reason&quot;: meta[&quot;reason&quot;],
+            &quot;actor&quot;: meta[&quot;actor&quot;],
+            &quot;at&quot;: meta[&quot;at&quot;],
+            &quot;text&quot;: body.rstrip(&quot;\n&quot;).strip(),
+            &quot;header&quot;: first_line.rstrip(&quot;\r&quot;),
+        })
+    return amendments
+
+
+def _latest_block(blocks, key, kind=None):
+    found = [
+        block for block in blocks
+        if block.get(&quot;key&quot;) == key and (kind is None or block.get(&quot;kind&quot;) == kind)
+    ]
+    return found[-1] if found else None
+
+
+def _effective_for_key(text, key):
+    questions, _order = _question_map()
+    blocks = ro.parse_answer_blocks(text)
+    amendments = _parse_amendments(text)
+    latest = None
+    for block in blocks:
+        if block.get(&quot;key&quot;) == key and block.get(&quot;kind&quot;) in (&quot;log&quot;, &quot;skip&quot;):
+            latest = block
+    if latest is None or latest[&quot;kind&quot;] == &quot;skip&quot;:
+        return None
+    if not any(a[&quot;key&quot;] == key for a in amendments):
+        body = latest.get(&quot;fragment&quot;) or &quot;&quot;
+        return {
+            &quot;id&quot;: questions[key][&quot;id&quot;],
+            &quot;key&quot;: key,
+            &quot;text&quot;: body,
+            &quot;original_sha256&quot;: sha256_text(body),
+            &quot;effective_sha256&quot;: sha256_text(body),
+            &quot;text_sha256&quot;: sha256_text(body),
+            &quot;original_block&quot;: latest[&quot;block_index&quot;],
+            &quot;original_block_sha256&quot;: sha256_text(latest[&quot;raw&quot;]),
+            &quot;amendments&quot;: [],
+        }
+    effective = latest.get(&quot;fragment&quot;) or &quot;&quot;
+    applied = []
+    for amendment in amendments:
+        if amendment[&quot;key&quot;] != key:
+            continue
+        if amendment[&quot;target_block&quot;] != latest[&quot;block_index&quot;]:
+            raise RepairError(
+                f&quot;amendment {amendment[&#x27;amendment_id&#x27;]} targets block &quot;
+                f&quot;{amendment[&#x27;target_block&#x27;]} but the current answer block is &quot;
+                f&quot;{latest[&#x27;block_index&#x27;]}.&quot;,
+                &quot;an amendment may only target the current logged answer block for its key.&quot;,
+                &quot;re-read effective state and amend the current block instead.&quot;,
+            )
+        if amendment[&quot;target_sha256&quot;] != sha256_text(latest[&quot;raw&quot;]):
+            raise RepairError(
+                f&quot;amendment {amendment[&#x27;amendment_id&#x27;]} target hash does not match block &quot;
+                f&quot;{latest[&#x27;block_index&#x27;]}.&quot;,
+                &quot;an amendment must bind to the exact original bytes it changes.&quot;,
+                &quot;re-read effective state and use the current block sha256.&quot;,
+            )
+        if amendment[&quot;field&quot;] != &quot;whole&quot;:
+            raise RepairError(
+                f&quot;amendment {amendment[&#x27;amendment_id&#x27;]} uses field {amendment[&#x27;field&#x27;]!r} &quot;
+                f&quot;on a logged whole answer for {key}.&quot;,
+                &quot;a logged whole answer changes only through a whole-answer amendment, &quot;
+                &quot;unless the question is reopened for a missing slot.&quot;,
+                &quot;amend the whole answer, or reopen and refill a missing slot.&quot;,
+            )
+        effective = amendment[&quot;text&quot;]
+        applied.append(amendment[&quot;amendment_id&quot;])
+    return {
+        &quot;id&quot;: questions[key][&quot;id&quot;],
+        &quot;key&quot;: key,
+        &quot;text&quot;: effective,
+        &quot;original_sha256&quot;: sha256_text(latest.get(&quot;fragment&quot;) or &quot;&quot;),
+        &quot;effective_sha256&quot;: sha256_text(effective),
+        &quot;original_block&quot;: latest[&quot;block_index&quot;],
+        &quot;original_block_sha256&quot;: sha256_text(latest[&quot;raw&quot;]),
+        &quot;amendments&quot;: applied,
+        &quot;text_sha256&quot;: sha256_text(effective),
+    }
+
+
+def _effective_partials(text, key):
+    questions, _order = _question_map()
+    q = questions[key]
+    blocks = ro.parse_answer_blocks(text)
+    amendments = [
+        a for a in _parse_amendments(text)
+        if a[&quot;key&quot;] == key and a[&quot;field&quot;].startswith(&quot;slot:&quot;)
+    ]
+    out = {}
+    for block in blocks:
+        if block.get(&quot;key&quot;) != key or block.get(&quot;kind&quot;) != &quot;partial&quot;:
+            continue
+        slot = block.get(&quot;slot&quot;)
+        fragment = block.get(&quot;fragment&quot;) or &quot;&quot;
+        for amendment in amendments:
+            if amendment[&quot;target_block&quot;] != block[&quot;block_index&quot;]:
+                continue
+            if amendment[&quot;field&quot;] != f&quot;slot:{slot}&quot;:
+                raise RepairError(
+                    f&quot;amendment {amendment[&#x27;amendment_id&#x27;]} field does not match &quot;
+                    f&quot;partial slot {slot!r}.&quot;,
+                    &quot;partial amendments must name their exact slot.&quot;,
+                    &quot;re-apply the amendment with --slot &quot; + str(slot) + &quot;.&quot;,
+                )
+            if amendment[&quot;target_sha256&quot;] != sha256_text(block[&quot;raw&quot;]):
+                raise RepairError(
+                    f&quot;amendment {amendment[&#x27;amendment_id&#x27;]} target hash does not match &quot;
+                    f&quot;partial block {block[&#x27;block_index&#x27;]}.&quot;,
+                    &quot;an amendment must bind to the exact original fragment bytes.&quot;,
+                    &quot;re-read effective state and use the current block sha256.&quot;,
+                )
+            fragment = amendment[&quot;text&quot;]
+        out.setdefault(slot, []).append(fragment)
+    return {
+        &quot;question_id&quot;: q[&quot;id&quot;],
+        &quot;key&quot;: key,
+        &quot;slots&quot;: out,
+        &quot;effective_partials_sha256&quot;: sha256_text(json.dumps(out, sort_keys=True)),
+    }
+
+
+def effective_state(answers_dir, date):
+    &quot;&quot;&quot;Replay original records plus amendments into effective answers and position.&quot;&quot;&quot;
+    require_date(date)
+    path = _answers_path(answers_dir, date)
+    if path.exists():
+        path, text = _read_answers(answers_dir, date)
+    else:
+        text = &quot;&quot;
+    questions, order = _question_map()
+    blocks = ro.parse_answer_blocks(text)
+    done = {}
+    for block in blocks:
+        if block.get(&quot;kind&quot;) in (&quot;log&quot;, &quot;skip&quot;):
+            done[block[&quot;key&quot;]] = {
+                &quot;id&quot;: block.get(&quot;question_id&quot;),
+                &quot;skipped&quot;: block[&quot;kind&quot;] == &quot;skip&quot;,
+            }
+    answers = []
+    partials = {}
+    for key in order:
+        if key in done and not done[key][&quot;skipped&quot;]:
+            answers.append(_effective_for_key(text, key))
+        partial = _effective_partials(text, key)
+        if partial[&quot;slots&quot;]:
+            partials[key] = partial
+    next_info = {&quot;next_id&quot;: None, &quot;next_key&quot;: None}
+    for key in order:
+        if key not in done:
+            next_info = {&quot;next_id&quot;: questions[key][&quot;id&quot;], &quot;next_key&quot;: key}
+            break
+    return {
+        &quot;ok&quot;: True,
+        &quot;repair_amend_version&quot;: REPAIR_AMEND_VERSION,
+        &quot;date&quot;: date,
+        &quot;source_file&quot;: str(path),
+        &quot;file_sha256&quot;: (
+            hashlib.sha256(path.read_bytes()).hexdigest()
+            if path.exists() else hashlib.sha256(b&quot;&quot;).hexdigest()
+        ),
+        &quot;position&quot;: {
+            &quot;done_keys&quot;: [key for key in order if key in done],
+            &quot;next_id&quot;: next_info[&quot;next_id&quot;],
+            &quot;next_key&quot;: next_info[&quot;next_key&quot;],
+        },
+        &quot;answers&quot;: answers,
+        &quot;partials&quot;: partials,
+        &quot;amendment_count&quot;: len(_parse_amendments(text)),
+    }
+
+
+def _amendment_block(qid, key, meta, new_text):
+    header = f&quot;#### amendment {qid} {key} — &quot; + json.dumps(
+        meta, sort_keys=True, separators=(&quot;,&quot;, &quot;:&quot;), ensure_ascii=False
+    )
+    return f&quot;\n{header}\n{new_text}\n&quot;
+
+
+def append_amendment(
+    answers_dir,
+    date,
+    *,
+    key,
+    new_text,
+    reason,
+    actor,
+    slot=None,
+    target_block=None,
+    target_sha256=None,
+):
+    &quot;&quot;&quot;Append one amendment record. Refuses anything invalid without writing.&quot;&quot;&quot;
+    require_date(date)
+    question = _require_question(key)
+    if not isinstance(new_text, str) or not new_text.strip():
+        raise RepairError(
+            &quot;empty amendment text.&quot;,
+            &quot;an amendment must carry the verbatim replacement words.&quot;,
+            &quot;pass --answer-file with the exact corrected text, then retry.&quot;,
+        )
+    if not isinstance(reason, str) or not reason.strip():
+        raise RepairError(
+            &quot;amendment reason is missing.&quot;,
+            &quot;every amendment records why the change was made.&quot;,
+            &quot;pass --reason with one short sentence, then retry.&quot;,
+        )
+    if not isinstance(actor, str) or not actor.strip():
+        raise RepairError(
+            &quot;amendment actor is missing.&quot;,
+            &quot;every amendment records who made the change.&quot;,
+            &quot;pass --actor NAME, then retry.&quot;,
+        )
+    store = ro.ObligationStore(answers_dir)
+    path = _answers_path(answers_dir, date)
+    with store._locked():
+        _path, text = _read_answers(answers_dir, date)
+        blocks = ro.parse_answer_blocks(text)
+        if slot is not None:
+            names = [s[&quot;name&quot;] for s in question[&quot;slots&quot;]]
+            if slot not in names:
+                raise RepairError(
+                    f&quot;unknown slot {slot!r} for {question[&#x27;id&#x27;]} {key}.&quot;,
+                    &quot;slot amendments must name a slot of this question.&quot;,
+                    &quot;use one of: &quot; + &quot;, &quot;.join(names) + &quot;.&quot;,
+                )
+            if target_block is None:
+                candidates = [
+                    b for b in blocks
+                    if b.get(&quot;key&quot;) == key and b.get(&quot;kind&quot;) == &quot;partial&quot;
+                    and b.get(&quot;slot&quot;) == slot
+                ]
+                if not candidates:
+                    raise RepairError(
+                        f&quot;no partial block for {key} slot {slot} to amend.&quot;,
+                        &quot;a slot amendment replaces one existing verbatim fragment.&quot;,
+                        f&quot;fill it with flow_runner.py --partial {key} --slot {slot}, &quot;
+                        &quot;or amend the whole answer instead.&quot;,
+                    )
+                target = candidates[-1]
+            else:
+                target = next(
+                    (b for b in blocks if b[&quot;block_index&quot;] == int(target_block)),
+                    None,
+                )
+                if (
+                    target is None
+                    or target.get(&quot;key&quot;) != key
+                    or target.get(&quot;kind&quot;) != &quot;partial&quot;
+                    or target.get(&quot;slot&quot;) != slot
+                ):
+                    raise RepairError(
+                        f&quot;target block {target_block} is not a partial for {key} slot {slot}.&quot;,
+                        &quot;slot amendments bind to the exact partial fragment block.&quot;,
+                        &quot;omit --target-block to choose the latest partial for that slot.&quot;,
+                    )
+            field = f&quot;slot:{slot}&quot;
+            qid = target.get(&quot;question_id&quot;) or question[&quot;id&quot;]
+        else:
+            target = None
+            if target_block is not None:
+                target = next(
+                    (b for b in blocks if b[&quot;block_index&quot;] == int(target_block)),
+                    None,
+                )
+                if (
+                    target is None
+                    or target.get(&quot;key&quot;) != key
+                    or target.get(&quot;kind&quot;) != &quot;log&quot;
+                ):
+                    raise RepairError(
+                        f&quot;target block {target_block} is not a logged answer for {key}.&quot;,
+                        &quot;whole-answer amendments bind to the exact logged answer block.&quot;,
+                        &quot;omit --target-block to choose the latest log for that key.&quot;,
+                    )
+            else:
+                target = _latest_block(blocks, key, kind=&quot;log&quot;)
+                if target is None:
+                    raise RepairError(
+                        f&quot;no logged answer for {key} to amend.&quot;,
+                        &quot;an amendment changes an existing verbatim answer, never history that is absent.&quot;,
+                        f&quot;log the answer with flow_runner.py --log {key} first, &quot;
+                        &quot;or capture overflow text instead.&quot;,
+                    )
+            field = &quot;whole&quot;
+            qid = target.get(&quot;question_id&quot;) or question[&quot;id&quot;]
+        actual_sha = sha256_text(target[&quot;raw&quot;])
+        if target_sha256 is not None and target_sha256 != actual_sha:
+            raise RepairError(
+                f&quot;target sha256 does not match block {target[&#x27;block_index&#x27;]}.&quot;,
+                &quot;an amendment binds to exact original bytes so it cannot hit a changed target.&quot;,
+                &quot;re-read effective state and pass the block sha256 it reports.&quot;,
+            )
+        if slot is not None:
+            partials_now = _effective_partials(text, key)[&quot;slots&quot;]
+            # A replacement keeps the same slot count; min/max cannot be
+            # reduced by an amendment because nothing is removed.
+            if len(partials_now.get(slot, [])) == 0:
+                raise RepairError(
+                    f&quot;slot {slot} has no fragments after replay.&quot;,
+                    &quot;a slot amendment replaces an existing fragment verbatim.&quot;,
+                    &quot;choose an existing fragment or fill the slot with --partial.&quot;,
+                )
+        meta = {
+            &quot;actor&quot;: actor.strip(),
+            &quot;at&quot;: utc_now(),
+            &quot;field&quot;: field,
+            &quot;reason&quot;: reason.strip(),
+            &quot;target_block&quot;: target[&quot;block_index&quot;],
+            &quot;target_sha256&quot;: actual_sha,
+        }
+        before = path.read_bytes()
+        state_before = effective_state(answers_dir, date)[&quot;position&quot;]
+        block = _amendment_block(qid, key, meta, new_text.strip())
+        try:
+            with path.open(&quot;ab&quot;) as handle:
+                if before and not before.endswith(b&quot;\n&quot;):
+                    handle.write(b&quot;\n&quot;)
+                handle.write(block.encode(&quot;utf-8&quot;))
+                handle.flush()
+                os.fsync(handle.fileno())
+        except OSError as exc:
+            raise RepairError(
+                f&quot;cannot append amendment to {path} (error: {exc}).&quot;,
+                &quot;amendments are append-only and need a writable answers file.&quot;,
+                &quot;check permissions on the answers directory and retry.&quot;,
+            ) from exc
+        after = path.read_bytes()
+        if not after.startswith(before):
+            raise RepairError(
+                &quot;internal guard: amendment changed earlier answer bytes.&quot;,
+                &quot;history is append-only and must never be rewritten.&quot;,
+                &quot;restore the answers file from backup and report this defect.&quot;,
+            )
+        state_after = effective_state(answers_dir, date)[&quot;position&quot;]
+        if state_before != state_after:
+            raise RepairError(
+                &quot;internal guard: amendment moved flow position.&quot;,
+                &quot;a correction changes an effective answer, never the current place.&quot;,
+                &quot;restore the answers file from backup and report this defect.&quot;,
+            )
+        effective = _effective_for_key(path.read_text(encoding=&quot;utf-8&quot;), key)
+        amendment = _parse_amendments(path.read_text(encoding=&quot;utf-8&quot;))[-1]
+        return {
+            &quot;ok&quot;: True,
+            &quot;amended&quot;: f&quot;{qid} {key}&quot; + (f&quot; slot={slot}&quot; if slot else &quot;&quot;),
+            &quot;amendment_id&quot;: amendment[&quot;amendment_id&quot;],
+            &quot;target_block&quot;: target[&quot;block_index&quot;],
+            &quot;target_sha256&quot;: actual_sha,
+            &quot;original_sha256&quot;: (
+                effective[&quot;original_sha256&quot;] if effective
+                else sha256_text(target.get(&quot;fragment&quot;) or &quot;&quot;)
+            ),
+            &quot;effective_sha256&quot;: (
+                effective[&quot;effective_sha256&quot;] if effective
+                else sha256_text(new_text.strip())
+            ),
+            &quot;effective_answer_logged&quot;: bool(effective),
+            &quot;file&quot;: str(path),
+            &quot;file_sha256&quot;: hashlib.sha256(after).hexdigest(),
+            &quot;original_bytes_preserved&quot;: after.startswith(before),
+            &quot;position_before&quot;: state_before,
+            &quot;position_after&quot;: state_after,
+            &quot;position_unchanged&quot;: state_before == state_after,
+        }
+
+
+def _capture_path(store, date):
+    return store.state_dir / f&quot;captures-{require_date(date)}.jsonl&quot;
+
+
+def _read_capture_events(store, date):
+    path = _capture_path(store, date)
+    try:
+        data = path.read_bytes()
+    except FileNotFoundError:
+        return []
+    except OSError as exc:
+        raise RepairError(
+            f&quot;cannot read overflow capture journal {path} (error: {exc}).&quot;,
+            &quot;overflow capture is append-only and must stay readable.&quot;,
+            &quot;check permissions on the answers directory and retry.&quot;,
+        ) from exc
+    events = []
+    complete = data[: data.rfind(b&quot;\n&quot;) + 1]
+    for line in complete.decode(&quot;utf-8&quot;, errors=&quot;strict&quot;).splitlines():
+        if not line.strip():
+            continue
+        try:
+            event = json.loads(line)
+        except json.JSONDecodeError as exc:
+            raise RepairError(
+                f&quot;damaged overflow capture journal {path}: {exc}.&quot;,
+                &quot;capture records must parse so no words are lost or misapplied.&quot;,
+                &quot;move the damaged capture journal aside and capture again.&quot;,
+            ) from exc
+        events.append(event)
+    return events
+
+
+def _append_capture_event(store, date, event):
+    path = _capture_path(store, date)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    line = json.dumps(event, sort_keys=True, ensure_ascii=False) + &quot;\n&quot;
+    try:
+        with path.open(&quot;ab+&quot;) as handle:
+            handle.seek(0)
+            data = handle.read()
+            complete = data.rfind(b&quot;\n&quot;) + 1
+            if complete != len(data):
+                handle.truncate(complete)
+            handle.write(line.encode(&quot;utf-8&quot;))
+            handle.flush()
+            os.fsync(handle.fileno())
+    except OSError as exc:
+        raise RepairError(
+            f&quot;cannot write overflow capture journal {path} (error: {exc}).&quot;,
+            &quot;overflow text must be held durably outside the answers file.&quot;,
+            &quot;check permissions on the answers directory and retry.&quot;,
+        ) from exc
+
+
+def capture_overflow(answers_dir, date, *, source_key, raw_text, target_hint=None, actor=&quot;user&quot;):
+    &quot;&quot;&quot;Hold stacked overflow verbatim outside the answers file and position.&quot;&quot;&quot;
+    require_date(date)
+    _require_question(source_key)
+    if target_hint is not None:
+        _require_question(target_hint)
+    if not isinstance(raw_text, str) or not raw_text.strip():
+        raise RepairError(
+            &quot;empty overflow capture.&quot;,
+            &quot;overflow capture needs the verbatim extra words to hold.&quot;,
+            &quot;pass --answer-file with the extra words, then retry.&quot;,
+        )
+    store = ro.ObligationStore(answers_dir)
+    capture_id = &quot;cap_&quot; + uuid.uuid4().hex[:16]
+    event = {
+        &quot;event&quot;: CAPTURE_EVENT,
+        &quot;capture_id&quot;: capture_id,
+        &quot;date&quot;: date,
+        &quot;source_key&quot;: source_key,
+        &quot;target_hint&quot;: target_hint,
+        &quot;actor&quot;: actor,
+        &quot;at&quot;: utc_now(),
+        &quot;raw_text&quot;: raw_text,
+        &quot;raw_sha256&quot;: sha256_text(raw_text),
+    }
+    with store._locked():
+        _append_capture_event(store, date, event)
+    return {
+        &quot;ok&quot;: True,
+        &quot;captured&quot;: capture_id,
+        &quot;applied&quot;: False,
+        &quot;source_key&quot;: source_key,
+        &quot;target_hint&quot;: target_hint,
+        &quot;raw_sha256&quot;: event[&quot;raw_sha256&quot;],
+        &quot;answers_file_written&quot;: False,
+        &quot;position_changed&quot;: False,
+    }
+
+
+def list_captures(answers_dir, date):
+    require_date(date)
+    store = ro.ObligationStore(answers_dir)
+    events = _read_capture_events(store, date)
+    applied = {
+        e.get(&quot;capture_id&quot;) for e in events if e.get(&quot;event&quot;) == &quot;applied&quot;
+    }
+    captures = []
+    for event in events:
+        if event.get(&quot;event&quot;) != CAPTURE_EVENT:
+            continue
+        item = {
+            &quot;capture_id&quot;: event[&quot;capture_id&quot;],
+            &quot;source_key&quot;: event[&quot;source_key&quot;],
+            &quot;target_hint&quot;: event.get(&quot;target_hint&quot;),
+            &quot;actor&quot;: event.get(&quot;actor&quot;),
+            &quot;at&quot;: event[&quot;at&quot;],
+            &quot;raw_text&quot;: event[&quot;raw_text&quot;],
+            &quot;raw_sha256&quot;: event[&quot;raw_sha256&quot;],
+            &quot;applied&quot;: event[&quot;capture_id&quot;] in applied,
+        }
+        captures.append(item)
+    return {&quot;ok&quot;: True, &quot;date&quot;: date, &quot;captures&quot;: captures}
+
+
+def apply_capture(answers_dir, date, *, capture_id, key, confirmed=False):
+    &quot;&quot;&quot;Apply one held capture through the runner, only on explicit confirmation.&quot;&quot;&quot;
+    require_date(date)
+    _require_question(key)
+    if not confirmed:
+        raise RepairError(
+            f&quot;capture {capture_id} was not applied because confirmation is missing.&quot;,
+            &quot;overflow text is only a candidate answer; it never fills a slot by itself.&quot;,
+            &quot;show the verbatim candidate to the person, then re-run with --confirm.&quot;,
+        )
+    store = ro.ObligationStore(answers_dir)
+    listing = list_captures(answers_dir, date)
+    capture = next(
+        (c for c in listing[&quot;captures&quot;] if c[&quot;capture_id&quot;] == capture_id),
+        None,
+    )
+    if capture is None:
+        raise RepairError(
+            f&quot;unknown capture {capture_id!r} for {date}.&quot;,
+            &quot;only a held overflow capture can be applied.&quot;,
+            &quot;run captures to list ids, then retry.&quot;,
+        )
+    if capture[&quot;applied&quot;]:
+        raise RepairError(
+            f&quot;capture {capture_id} was already applied.&quot;,
+            &quot;overflow capture applies at most once and never duplicates an answer.&quot;,
+            &quot;run flow_runner.py --status to see the current place.&quot;,
+        )
+    with store._locked():
+        events = _read_capture_events(store, date)
+        if any(
+            e.get(&quot;capture_id&quot;) == capture_id
+            and e.get(&quot;event&quot;) in (&quot;applying&quot;, &quot;applied&quot;)
+            for e in events
+        ):
+            failed_after = any(
+                e.get(&quot;capture_id&quot;) == capture_id and e.get(&quot;event&quot;) == &quot;apply_failed&quot;
+                for e in events
+            )
+            if not failed_after:
+                raise RepairError(
+                    f&quot;capture {capture_id} is already being applied.&quot;,
+                    &quot;overflow capture applies at most once.&quot;,
+                    &quot;wait for the running apply to finish, then check flow_runner.py --status.&quot;,
+                )
+        _append_capture_event(
+            store, date,
+            {&quot;event&quot;: &quot;applying&quot;, &quot;capture_id&quot;: capture_id, &quot;date&quot;: date,
+             &quot;key&quot;: key, &quot;at&quot;: utc_now()},
+        )
+    state = effective_state(answers_dir, date)
+    next_key = state[&quot;position&quot;][&quot;next_key&quot;]
+    if next_key is None:
+        with store._locked():
+            _append_capture_event(
+                store, date,
+                {&quot;event&quot;: &quot;apply_failed&quot;, &quot;capture_id&quot;: capture_id, &quot;date&quot;: date,
+                 &quot;key&quot;: key, &quot;at&quot;: utc_now(), &quot;reason&quot;: &quot;day_complete&quot;},
+            )
+        raise RepairError(
+            f&quot;day {date} is complete; capture {capture_id} has no open question.&quot;,
+            &quot;overflow capture may only answer the current exact question.&quot;,
+            &quot;leave it captured or amend an earlier answer instead.&quot;,
+        )
+    if key != next_key:
+        with store._locked():
+            _append_capture_event(
+                store, date,
+                {&quot;event&quot;: &quot;apply_failed&quot;, &quot;capture_id&quot;: capture_id, &quot;date&quot;: date,
+                 &quot;key&quot;: key, &quot;at&quot;: utc_now(), &quot;reason&quot;: &quot;wrong_current_question&quot;},
+            )
+        raise RepairError(
+            f&quot;capture {capture_id} cannot fill {key}; current question is {next_key}.&quot;,
+            &quot;overflow never auto-fills a future answer or violates order.&quot;,
+            f&quot;log {next_key} first, or leave the capture held for later.&quot;,
+        )
+    answer_path = _answers_path(answers_dir, date)
+    before_sha = (
+        hashlib.sha256(answer_path.read_bytes()).hexdigest()
+        if answer_path.exists() else hashlib.sha256(b&quot;&quot;).hexdigest()
+    )
+    env = dict(os.environ)
+    env[&quot;GET_WHAT_YOU_WANT_ANSWERS_DIR&quot;] = str(Path(answers_dir).expanduser())
+    tmp_path = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            &quot;w&quot;, encoding=&quot;utf-8&quot;, dir=str(store.state_dir), delete=False
+        ) as handle:
+            handle.write(capture[&quot;raw_text&quot;])
+            tmp_path = handle.name
+        proc = subprocess.run(
+            [
+                sys.executable,
+                str(HERE / &quot;flow_runner.py&quot;),
+                &quot;--date&quot;, date,
+                &quot;--log&quot;, key,
+                &quot;--answer-file&quot;, tmp_path,
+            ],
+            env=env, capture_output=True, text=True,
+        )
+    finally:
+        if tmp_path and os.path.exists(tmp_path):
+            os.unlink(tmp_path)
+    if proc.returncode != 0:
+        with store._locked():
+            _append_capture_event(
+                store, date,
+                {&quot;event&quot;: &quot;apply_failed&quot;, &quot;capture_id&quot;: capture_id, &quot;date&quot;: date,
+                 &quot;key&quot;: key, &quot;at&quot;: utc_now(), &quot;reason&quot;: &quot;runner_refused&quot;},
+            )
+        raise RepairError(
+            f&quot;runner refused capture {capture_id}: {proc.stderr.strip()}&quot;,
+            &quot;a held capture becomes an answer only when the runner accepts it.&quot;,
+            &quot;read the refusal fix, correct the target or text, then retry.&quot;,
+        )
+    try:
+        receipt = json.loads(proc.stdout)
+    except json.JSONDecodeError as exc:
+        with store._locked():
+            _append_capture_event(
+                store, date,
+                {&quot;event&quot;: &quot;apply_failed&quot;, &quot;capture_id&quot;: capture_id, &quot;date&quot;: date,
+                 &quot;key&quot;: key, &quot;at&quot;: utc_now(), &quot;reason&quot;: &quot;unreadable_receipt&quot;},
+            )
+        raise RepairError(
+            f&quot;runner returned unreadable receipt for capture {capture_id}: {exc}&quot;,
+            &quot;every applied capture needs a verified hash receipt.&quot;,
+            &quot;run reconcile and inspect the answers file before retrying.&quot;,
+        ) from exc
+    after_sha = hashlib.sha256(answer_path.read_bytes()).hexdigest()
+    with store._locked():
+        _append_capture_event(
+            store,
+            date,
+            {
+                &quot;event&quot;: &quot;applied&quot;,
+                &quot;capture_id&quot;: capture_id,
+                &quot;date&quot;: date,
+                &quot;key&quot;: key,
+                &quot;at&quot;: utc_now(),
+                &quot;answers_sha256_before&quot;: before_sha,
+                &quot;answers_sha256_after&quot;: after_sha,
+                &quot;receipt_file_sha256&quot;: receipt.get(&quot;file_sha256&quot;),
+                &quot;confirmed&quot;: True,
+            },
+        )
+    return {
+        &quot;ok&quot;: True,
+        &quot;capture_id&quot;: capture_id,
+        &quot;applied_to&quot;: key,
+        &quot;confirmed&quot;: True,
+        &quot;receipt&quot;: receipt,
+    }
+
+
+def repair_report(answers_dir, date):
+    &quot;&quot;&quot;Name incomplete/invalid answer-file state with one fix per issue.&quot;&quot;&quot;
+    path, text = _read_answers(answers_dir, date)
+    questions, order = _question_map()
+    issues = []
+    blocks = ro.parse_answer_blocks(text)
+    seen = {}
+    for block in blocks:
+        key = block.get(&quot;key&quot;)
+        if key not in questions:
+            issues.append({
+                &quot;kind&quot;: &quot;unknown_key&quot;,
+                &quot;key&quot;: key,
+                &quot;block&quot;: block[&quot;block_index&quot;],
+                &quot;fix&quot;: &quot;restore registry.json or correct this header by append-only amendment.&quot;,
+            })
+            continue
+        if block[&quot;kind&quot;] in (&quot;log&quot;, &quot;skip&quot;):
+            if key in seen:
+                issues.append({
+                    &quot;kind&quot;: &quot;duplicate_question_record&quot;,
+                    &quot;key&quot;: key,
+                    &quot;block&quot;: block[&quot;block_index&quot;],
+                    &quot;fix&quot;: &quot;run effective to inspect which record stands; never edit history.&quot;,
+                })
+            seen[key] = block[&quot;kind&quot;]
+    state = effective_state(answers_dir, date)
+    for key, partial in state[&quot;partials&quot;].items():
+        if key in state[&quot;position&quot;][&quot;done_keys&quot;]:
+            continue
+        q = questions[key]
+        have = partial[&quot;slots&quot;]
+        for slot in q[&quot;slots&quot;]:
+            count = len(have.get(slot[&quot;name&quot;], []))
+            if count &lt; slot[&quot;min&quot;]:
+                issues.append({
+                    &quot;kind&quot;: &quot;incomplete_slot&quot;,
+                    &quot;key&quot;: key,
+                    &quot;slot&quot;: slot[&quot;name&quot;],
+                    &quot;have&quot;: count,
+                    &quot;need&quot;: slot[&quot;min&quot;],
+                    &quot;fix&quot;: f&quot;ask only for the missing part, then log each verbatim with &quot;
+                           f&quot;--partial {key} --slot {slot[&#x27;name&#x27;]}, then --log {key}.&quot;,
+                })
+    return {
+        &quot;ok&quot;: not issues,
+        &quot;repair_amend_version&quot;: REPAIR_AMEND_VERSION,
+        &quot;date&quot;: date,
+        &quot;source_file&quot;: str(path),
+        &quot;issues&quot;: issues,
+        &quot;original_bytes_preserved&quot;: True,
+    }
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        &quot;command&quot;,
+        choices=(&quot;effective&quot;, &quot;position&quot;, &quot;repair-report&quot;, &quot;amend&quot;, &quot;capture&quot;,
+                 &quot;captures&quot;, &quot;apply-capture&quot;),
+    )
+    parser.add_argument(&quot;--answers-dir&quot;, help=&quot;answers directory holding state&quot;)
+    parser.add_argument(&quot;--date&quot;, required=True, help=&quot;YYYY-MM-DD&quot;)
+    parser.add_argument(&quot;--key&quot;, help=&quot;question key&quot;)
+    parser.add_argument(&quot;--answer-file&quot;, help=&quot;verbatim text file&quot;)
+    parser.add_argument(&quot;--reason&quot;, help=&quot;why the amendment is made&quot;)
+    parser.add_argument(&quot;--actor&quot;, default=&quot;user&quot;, help=&quot;who made the amendment/capture&quot;)
+    parser.add_argument(&quot;--slot&quot;, help=&quot;slot name for a partial-fragment amendment&quot;)
+    parser.add_argument(&quot;--target-block&quot;, type=int)
+    parser.add_argument(&quot;--target-sha256&quot;)
+    parser.add_argument(&quot;--source-key&quot;, help=&quot;question the overflow came after&quot;)
+    parser.add_argument(&quot;--target-hint&quot;, help=&quot;question the overflow looked like&quot;)
+    parser.add_argument(&quot;--capture-id&quot;)
+    parser.add_argument(&quot;--confirm&quot;, action=&quot;store_true&quot;)
+    args = parser.parse_args(argv)
+    try:
+        answers_dir = ro.resolve_answers_dir(args.answers_dir)
+        if not answers_dir.exists():
+            raise RepairError(
+                f&quot;answers directory does not exist: {answers_dir}.&quot;,
+                &quot;repair and overflow records live beside the answers file.&quot;,
+                &quot;pass the real answers directory or create it first.&quot;,
+            )
+        if args.command == &quot;effective&quot;:
+            result = effective_state(answers_dir, args.date)
+            if args.key:
+                question = _require_question(args.key)
+                path, text = _read_answers(answers_dir, args.date)
+                result = {
+                    &quot;ok&quot;: True,
+                    &quot;date&quot;: args.date,
+                    &quot;key&quot;: args.key,
+                    &quot;question_id&quot;: question[&quot;id&quot;],
+                    &quot;answer&quot;: _effective_for_key(text, args.key),
+                    &quot;partials&quot;: _effective_partials(text, args.key),
+                    &quot;position&quot;: result[&quot;position&quot;],
+                }
+        elif args.command == &quot;position&quot;:
+            state = effective_state(answers_dir, args.date)
+            result = {
+                &quot;ok&quot;: True,
+                &quot;date&quot;: args.date,
+                &quot;position&quot;: state[&quot;position&quot;],
+            }
+        elif args.command == &quot;repair-report&quot;:
+            result = repair_report(answers_dir, args.date)
+        elif args.command == &quot;captures&quot;:
+            result = list_captures(answers_dir, args.date)
+        elif args.command == &quot;amend&quot;:
+            if not args.key or not args.answer_file:
+                raise RepairError(
+                    &quot;--amend needs --key and --answer-file.&quot;,
+                    &quot;an amendment names the question and the verbatim new text.&quot;,
+                    &quot;pass both flags, then retry.&quot;,
+                )
+            if not args.reason:
+                raise RepairError(
+                    &quot;--amend needs --reason.&quot;,
+                    &quot;every amendment records why it was made.&quot;,
+                    &quot;pass --reason with one short sentence, then retry.&quot;,
+                )
+            answer_path = Path(args.answer_file)
+            if not answer_path.exists() or not answer_path.is_file():
+                raise RepairError(
+                    f&quot;answer file not found: {answer_path}.&quot;,
+                    &quot;an amendment reads verbatim replacement text from a real file.&quot;,
+                    &quot;write the corrected words to a file and pass --answer-file.&quot;,
+                )
+            result = append_amendment(
+                answers_dir,
+                args.date,
+                key=args.key,
+                new_text=answer_path.read_text(encoding=&quot;utf-8&quot;),
+                reason=args.reason,
+                actor=args.actor,
+                slot=args.slot,
+                target_block=args.target_block,
+                target_sha256=args.target_sha256,
+            )
+        elif args.command == &quot;capture&quot;:
+            if not args.source_key or not args.answer_file:
+                raise RepairError(
+                    &quot;--capture needs --source-key and --answer-file.&quot;,
+                    &quot;overflow capture names the question just answered and holds the extra text.&quot;,
+                    &quot;pass both flags, then retry.&quot;,
+                )
+            result = capture_overflow(
+                answers_dir,
+                args.date,
+                source_key=args.source_key,
+                raw_text=Path(args.answer_file).read_text(encoding=&quot;utf-8&quot;),
+                target_hint=args.target_hint,
+                actor=args.actor,
+            )
+        else:
+            if not args.capture_id or not args.key:
+                raise RepairError(
+                    &quot;--apply-capture needs --capture-id and --key.&quot;,
+                    &quot;a held capture applies only to one named current question.&quot;,
+                    &quot;pass both flags and --confirm after showing the candidate.&quot;,
+                )
+            result = apply_capture(
+                answers_dir,
+                args.date,
+                capture_id=args.capture_id,
+                key=args.key,
+                confirmed=args.confirm,
+            )
+    except (ro.ObligationError, registry_mod.RegistryError) as exc:
+        print(f&quot;REFUSED: {exc}&quot;, file=sys.stderr)
+        return 1
+    print(json.dumps(result, indent=2, ensure_ascii=False))
+    return 0 if result.get(&quot;ok&quot;, False) else 1
+
+
+if __name__ == &quot;__main__&quot;:
+    sys.exit(main())
 </pre>
 <script type="application/json" id="bundle-manifest">{
   "bundle": "get-what-you-want-flow",
@@ -6663,8 +7681,8 @@ if __name__ == &quot;__main__&quot;:
   "attribution": "Adapted from Dan Koe, 'How to fix your entire life in 1 day', via Ariana Pineda's Instagram breakdown. Wording is an adaptation, not Dan Koe verbatim.",
   "files": {
     "SKILL.md": {
-      "sha256": "296554a1e6bf59c489c2e2fe93ddb012daf5ba5e501ed178077c8c2e36f1ad17",
-      "bytes": 19900
+      "sha256": "143da365138119bd53ef2300a14e5fdb69d714695a0c7a4510b19be0fbdc43bc",
+      "bytes": 20608
     },
     "registry.json": {
       "sha256": "bca5e987dc12356676535fa626b5ea4c3329903db6091199ea2e2bc24ecba4bc",
@@ -6687,8 +7705,8 @@ if __name__ == &quot;__main__&quot;:
       "bytes": 22825
     },
     "reply_obligations.py": {
-      "sha256": "1592f39a04b5b5735906ae39da762585c6d4d120ea3e5fec5d2ca0736260999b",
-      "bytes": 60248
+      "sha256": "6ff1d949d2369182f9671f664bd0cd4551565336dd765b76541ed4bd78535363",
+      "bytes": 60621
     },
     "voice_adapter.py": {
       "sha256": "01346768a66ffdcf998aad89509086eb75a57e17de152013f8cc2b2e6301e400",
@@ -6701,6 +7719,10 @@ if __name__ == &quot;__main__&quot;:
     "watchdog.py": {
       "sha256": "8edbbfd98a4f2bbc72de2c27754515a0f3e6386fdb4154a72d0d6de0addbe941",
       "bytes": 31219
+    },
+    "repair_amend.py": {
+      "sha256": "06fbda5234d6d52d8c61d765ea67117dc150a3e486569aa76307740b969b3951",
+      "bytes": 41134
     }
   }
 }</script>
