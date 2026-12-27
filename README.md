@@ -1,0 +1,72 @@
+# Get What You Want
+
+**The ultimate New Year's resolution tool, free.**
+
+## Inspired by Dan Koe, via Ariana Pineda
+
+This repository exists because of a framework that went viral: **Dan Koe's** "How to fix your entire life in 1 day."
+
+- Original article: [How to fix your entire life in 1 day](https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1)
+- Original X post: [Dan Koe on X](https://x.com/thedankoe/status/2010751592346030461)
+- **Ariana Pineda's** Instagram breakdown: [Watch the breakdown](https://www.instagram.com/share/BAgcXOvWs7)
+
+This entire repository was inspired by that framework. The question wording here is an adaptation, not verbatim source text. Attribution to Dan Koe and Ariana Pineda travels with every copy, every generated setup page, and every shared version of the empty system.
+
+## What it does
+
+Get What You Want turns the framework into a daily flow an LLM agent can actually run without drifting:
+
+- **Morning excavation** — a first-thing sequence that digs through pain, anti-vision, and vision.
+- **Daytime interrupts** — short check-ins through the day that ask what you are avoiding, chasing, or pretending does not matter.
+- **Night-before plan** — lock tomorrow's fixed commitments, non-negotiables, time blocks, and rest first.
+- **Evening synthesis** — pull the day into one honest read on what is true, what the enemy is, and what tomorrow's actions are.
+- **One exact question at a time** — the runner holds the wording, order, and timing so the agent never improvises a question.
+- **Answers verbatim** — your words are saved as you said them, meandering included, with a hash receipt.
+
+## Why voice-first
+
+The viral framework asks people to manage alarms, write answers down, record them, and organize them. That overhead is exactly where most people fall off.
+
+This system removes that burden. You talk — especially if you are hyperverbal and think out loud — and the system holds position, wording, timing, and saving. The agent asks only the next exact question, listens to your answer, logs it verbatim, and knows where the day stands even after a context reset.
+
+## How to start
+
+1. Point an LLM agent at [INSTALL.md](INSTALL.md) and [SKILL.md](SKILL.md).
+2. Set the answers directory with `GET_WHAT_YOU_WANT_ANSWERS_DIR` (or use the default from `config.example.json`). Keep it private and local.
+3. Run the runner status command:
+
+```bash
+GET_WHAT_YOU_WANT_ANSWERS_DIR="$HOME/workspace/daily-questions" \
+  python3 flow_runner.py --date "$(TZ=America/New_York date +%F)" --status
+```
+
+For a quick smoke test that writes nothing to real answers, use a fresh temporary directory:
+
+```bash
+GET_WHAT_YOU_WANT_ANSWERS_DIR="$(mktemp -d)" \
+  python3 flow_runner.py --date "$(TZ=America/New_York date +%F)" --next
+```
+
+## Privacy
+
+Answers are private and local. The shareable artifact is the empty system — the questions, the runner, the skill, the setup page — never anyone's answers. Nothing in this repository publishes your answers, and workers run against fresh synthetic temporary directories, never live answers.
+
+## Repository map
+
+- `README.md` — this front page.
+- `INSTALL.md` — step-by-step install and smoke test.
+- `SKILL.md` — the canonical skill an agent reads.
+- `questions.json` — the single source of truth for question wording, order, slots, and timing.
+- `flow_runner.py` — the fail-closed Python runner that holds position and logs answers verbatim.
+- `setup.html` — self-contained shareable setup page with byte-exact embedded copies of the core files.
+- `config.example.json` — example configuration to copy to `config.json`.
+- `scripts/` — setup mirror, scheduler spec generator, and worker isolation check.
+- `docs/worker-isolation.md` — the worker isolation rule and how to verify it.
+- `BUILD-YOUR-SPACE.md`, `SPACE-SPEC.md`, `DATA-CONTRACT.md`, `space-src/` — specification and source for building the companion Space UI.
+- `skill.yaml` — skill metadata.
+
+## Build status
+
+This repository was seeded and published in **Phase R** (ticket **COA-1404**) under epic **COA-1403**.
+
+Epic COA-1403 covers the Get What You Want system. Phase R (COA-1404) covers seeding this repository from the bundle, adding worker isolation, and publishing this README front page.

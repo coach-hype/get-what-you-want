@@ -1,0 +1,106 @@
+---
+name: get-what-you-want-flow
+description: "Canonical Get What You Want daily identity flow for Oliver: morning excavation, daytime interrupts, night-before plan, evening synthesis. Use when logging or asking any Get What You Want question, checking position, slot-filling partial answers, nudging, skipping, or re-mirroring setup.html/Space. Holds exact wording, keys, order, and attribution; fail-closed stdlib runner; never invents questions or times."
+---
+
+# Get What You Want flow
+
+> **What this is:** the canonical skill for Oliver's daily identity system — morning excavation (13), daytime interrupts (6), night-before plan (4), evening synthesis (7). One folder, one questions SSOT, one runner.
+> **Why it exists:** LLM turns are stateless, conversation has no session state machine, and context dilutes. Shorthand topic lists made the agent improvise a question on Dec 24, 2026, and verbatim logging lagged behind a mode switch. State now lives outside the model, in files.
+> **How to use it:** run `flow_runner.py --date <today ET> --next`, ask only the exact question it prints, log the verbatim answer with `--log` (multi-part questions: `--partial` per slot first, see Slot filling); Space sync and setup re-mirror are optional follow-ups, never required to log; confirm logged with the next question named.
+> **Next step:** `python3 ~/workspace/custom-skills/get-what-you-want-flow/flow_runner.py --date $(TZ=America/New_York date +%F) --status`
+
+## Attribution — read this first, keep it everywhere
+Adapted from **Dan Koe**, "How to fix your entire life in 1 day" — letter version https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1 , X version https://x.com/thedankoe/status/2010751592346030461 — via **Ariana Pineda's** Instagram breakdown, https://www.instagram.com/share/BAgcXOvWs7 (Oliver sent it Dec 14, 2026. the morning work is in Dan Koe's article, not her video). Question wording in `questions.json` is our adaptation, not Dan Koe verbatim. The Space, any download, and any shared/portable copy must carry this attribution. Background synthesis lives in `questions.json` `_about` and this skill.
+
+## The mechanism (why this prevents drift)
+- **Single source of truth:** `questions.json` in this folder — every question, exact full-sentence wording, canonical order, phase, scheduled time. Change questions HERE only, then re-mirror (Space + downloads). Nowhere else restates the questions. pointers link here.
+- **External state, not memory:** position is derived from the append-only answers file `~/workspace/daily-questions/answers-YYYY-MM-DD.md` (created on first log; override dir with `GET_WHAT_YOU_WANT_ANSWERS_DIR`). A fresh/amnesiac agent runs `--status` and knows exactly where the day stands in one read.
+- **Fail-closed runner:** `flow_runner.py` refuses out-of-order, duplicate, unknown-key, and empty logging, and its error says what failed, why, and the one fix. It prints a receipt (file + answer SHA-256, next question) after every log.
+- **Slot filling (questions.json v2.0.0):** multi-part questions carry required `slots` (name, label, min, max) in `questions.json` — M02, M03, M05, M06, M07, M08, M09, M11, M13, D2100, NB2 (1–3), EVE7 (2–3). A slot is one required part, e.g. M02 = 3 `complaints` + 1 `unchanged`. Partial fragments are appended verbatim with `--partial <key> --slot <name> --actual-et HH:MM --answer-file <file>` under `#### partial` headers in the same answers file, the question stays open across turns/calls/compaction, and `--next`/`--status` print exactly what remains ("need 2 more complaints + 1 more unchanged"). `--log` refuses until every slot reaches its minimum, then logs the complete answer once (assembled verbatim from fragments, or `--answer-file` if given) with the hash receipt. Never log a partial as complete, never split or paraphrase a fragment to fill a slot — if one spoken answer covers several parts, file each part verbatim under its slot.
+- **One question at a time, exact wording.** Never shorthand, never invent times or order, never summarize an answer. Answers are verbatim, meandering included, with scheduled + actual ET.
+- **Daytime interrupts may be logged even if a morning question is partial** (interleaving allowed; position still derives from the answers file).
+- **Portable / LLM-agnostic:** plain JSON + Python 3 stdlib runner + this markdown. Copy the folder to any LLM. set `GET_WHAT_YOU_WANT_ANSWERS_DIR` if answers live elsewhere. `setup.html` in this folder is the self-contained, shareable setup page (no external assets).
+
+## The flow (times ET, never invent)
+- **Morning excavation, first thing** when Oliver is up, before other agenda: M01–M13 in order (pain → anti-vision → vision). `--phase morning_excavation`.
+- **Daytime interrupts:** 11:00 avoiding, 13:30 filmed, 15:15 toward, 17:00 pretending, 19:30 identity, 21:00 alive/dead. `--phase daytime`.
+- **Night-before, 20:45:** NB1–NB4. `plan_date_et = tomorrow` ET. lock rest/sleep/meals/Bob walks before peak work. `--phase night_before`.
+- **Evening synthesis, after 21:00:** EVE1–EVE7. `--phase evening_synthesis`.
+- Design conversations are not the flow: if Oliver is troubleshooting/designing the process, say so and do not fire questions or build work until he says go. Approval = execution. a question about design is not approval to build.
+
+## Logging every answer (one leg — file is the sole source of truth)
+1. **File:** `flow_runner.py --date YYYY-MM-DD --log <key> [--actual-et HH:MM] [--answer-file <verbatim file>] [--late]` → receipt with hashes. `--actual-et` defaults to now ET. Slot questions first: one `--partial <key> --slot <name> [--actual-et HH:MM] --answer-file <verbatim fragment> [--late]` per part until `--next` says all slots full, then `--log <key>` (answer-file optional, fragments assemble verbatim). A partial is not a logged answer — nothing is logged until `--log` succeeds, then the file write plus hash receipt is the complete log.
+   - **Missed slot/question:** `--skip <key>` marks the current question skipped (position advances); backfill later with `--late` on `--partial`/`--log` (appended with `late: true`).
+   - **Nudge:** `flow_runner.py --date YYYY-MM-DD --nudge` prints the current question once per day (deduped via a `#### nudge` marker in the answers file).
+2. **Space mirror (optional, may lag):** save to Space `fix-your-life-in-1-day` via its `saveanswer` action (entryDate, section, questionKey, answer) where a matching key exists. Verify by readback when attempted. A lagging or failed Space save never blocks logging and never advances position; the answers file remains the sole source of truth. Space re-mirror is a separate follow-up.
+No Dropbox `state_patch` is written by this flow; position derives from the answers file. (The state patch ledger is not part of logging.)
+Then confirm logged, naming the question and the next one. If the file leg fails, say why and the one fix — never claim logged on a mirror or receipt alone.
+
+## Surfaces that must stay aligned with this skill
+- **Space `fix-your-life-in-1-day`** ("what you want."): explains this skill/flow, carries Dan Koe + Ariana Pineda attribution, shows today's position from saved answers, and offers the self-contained `setup.html` download. Presentation changes never change questions, counting, verbatim answers, or actions.
+- **Old skill `become-who-you-want-checkins`:** pointer only. this skill is canonical (supersedes Dec 15, 2026 canonical note there).
+- **AGENTS.md:** one pointer line only. **Dropbox copy:** generated mirror, never edited separately.
+- Calendar check-in events carry a clickable link to the Space/chat (Oliver, Dec 20, 2026).
+
+## Privacy
+Answers are private. Public sharing only as a static snapshot with fresh approval each publish. never publish private answers. The shareable artifact is the empty system (`setup.html` + this folder), never Oliver's answers. Boundary: `template/` (questions, runner, skill, README) is shareable; `data/` (answers, state) is local-only and never shipped. `setup.html` embedded copies must be re-mirrored after any runner/question change.
+
+## Pitfalls (failures that already cost a run)
+- Shorthand topic list instead of exact strings → invented question (Dec 24, 2026). Fix: `--next` output or nothing.
+- Conversational drift after an answer → position lost. Fix: log first, reflect second, next question from runner.
+- Logging lag / mode switch → user waits. Fix: verbatim file ready before asking. one command logs and receipts.
+- Design talk treated as build approval → work fired undesigned. Fix: design questions, show plan, wait for go.
+- Key mismatch across surfaces (`complaints` vs Space `pain_complaints`) → sync fails. Fix: keys in questions.json match Space schema exactly. validate before claiming aligned.
+- Claiming logged without the file write plus hash receipt → answer not actually recorded. Fix: require the runner receipt; mirrors may lag and never count as the log.
+- Partial multi-part answer treated as complete ("Lack of money." = 1 of 3 complaints, Dec 24, 2026) → question closed early. Fix: slots in questions.json, `--partial` per part, `--log` fails closed until full.
+
+## Graceful failures (if/then — never silent)
+
+Every refusal is exit 1 with one `REFUSED: ... Fix: ...` line. Agent reads the Fix and acts; never edits history to "make it work".
+
+- If answers file missing → `--status` shows next M01. Not an error; start with `--next`.
+- If answers file unreadable/unwritable → runner names the path and says fix `GET_WHAT_YOU_WANT_ANSWERS_DIR` permissions. Do not switch to a different file.
+- If `questions.json` missing/corrupt → runner exits naming the folder and error. Restore from template; never ask from memory.
+- If key unknown → run `--status`, use `next_key`. Never guess a key.
+- If out of order → log the current `next_key` first. If the skipped question was genuinely missed, `--late` backfills it; `--late` on a future question is refused.
+- If date invalid (shape or calendar) or `--actual-et` not HH:MM → refused before any write. Re-run with `YYYY-MM-DD` / `HH:MM`.
+- If two mode flags passed together → refused. Run one command.
+- If `--slot` without `--partial`, or `--partial` lacks `--slot`/`--answer-file` → refused with the exact command shape.
+- If `--answer-file` missing/not a file/unreadable → refused naming the path; write the verbatim answer file first, then log.
+- If answer or fragment empty → refused. Never log an empty or paraphrased placeholder.
+- If slot question incomplete → `--log` refused naming `remaining_text`; ask exactly those parts with `--partial`, never log partial as complete.
+- If slot already at max or slot unknown → refused listing valid slots; fill a remaining slot or `--log`.
+- If missed question → `--nudge` prints the exact current question once per day; if still missed, `--skip <key>` advances, then backfill later with `--late` (late only works for earlier/skipped questions).
+- If `--skip` on a question with partial fragments → skip succeeds but returns a warning that partials are orphaned; backfill with `--late` or ignore.
+- If answers file has malformed/unknown/duplicate headers or unknown slot partials → `--status`/log output includes `warnings`; report them, do not rewrite the file, fix only by appending a valid `--late` or manual correction named in the warning.
+- If `--nudge` already sent for the current question → returns `already_sent`, no duplicate marker. If day complete → returns `day complete`.
+- If duplicate `--log`/`--skip` → refused. Never append a second complete answer for the same key.
+- If the Space mirror fails → it may lag; the answers file remains the source of truth; retry readback is optional and never blocks logging.
+- If setup.html embedded copies are stale after a runner/SKILL change → re-mirror and verify byte-exact before sharing; never share stale copies.
+
+## Scheduler (dry-run spec, then create jobs from it)
+One command, safe to run twice, installs nothing by itself:
+```
+python3 ~/workspace/custom-skills/get-what-you-want-flow/scripts/install_scheduler.py
+```
+It reads `config.json` (else `config.example.json`), validates times against `questions.json`, and prints a spec: 7 cron entries (daytime 11:00, 13:30, 15:15, 17:00, 19:30, 21:00 plus night-before 20:45, timezone from config) plus morning first-chat and evening entries, each with a full prompt. `installed` is always `false`; the operating agent creates the scheduled jobs from the spec (see `INSTALL.md`). Nudge prints the current question once per day (deduped in the answers file). Missed question: nudge once, then `--skip <key>` to move on, backfill later with `--late`.
+
+## Scripts (one command each)
+- `scripts/install_scheduler.py` — dry-run scheduler spec from config; `--write-spec PATH` is the only write; never silently installs.
+- `scripts/mirror_setup.py` — regenerate `setup.html` embedded copies from the three SSOT files with a version + SHA-256 manifest, verify byte-exact; `--check-only` verifies without writing.
+  Run after any change to those files and before sharing.
+
+## Product bundle (v2.4.0)
+This folder is the canonical bundle and single source of truth: `SKILL.md`, `questions.json`, `flow_runner.py`, `skill.yaml`, `config.example.json`, `scripts/`, `setup.html`, `INSTALL.md`, `SPACE-SPEC.md` (ADHD design rules, tech-stuff tab, first-viewport and pink contracts, Patterns/stats, word-cloud requirements), `DATA-CONTRACT.md` (answers table, list/save/delete actions, canonical keys), and `space-src/` (wordCloud.ts, analysis.ts, data.ts, theme.css source). Another Muse builds the whole system from `INSTALL.md` + `SPACE-SPEC.md`. Known limit: config drives the scheduler spec and setup display; runner times/timezone remain in `questions.json`.
+
+## Available connectors
+
+- Space `fix-your-life-in-1-day` actions saveanswer and listanswers hold the dashboard copy of answers.
+- Dropbox may hold an optional state patch ledger at `/Muse/00_RECORDS.cloud.jsonl`; it is not part of logging and is never required.
+- No connector is needed to ask or log. The runner and answers file work offline.
+
+## Alternatives for better results
+
+- Improve this skill instead of adding a near-duplicate. The old become-who-you-want-checkins skill is pointer only.
+- Share the empty system through setup.html. Never share private answers.

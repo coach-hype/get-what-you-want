@@ -1,0 +1,954 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Get What You Want flow — self-contained setup</title>
+<style>body{font-family:Georgia,serif;max-width:760px;margin:2rem auto;padding:0 1rem;line-height:1.55;color:#1c1917;background:#faf7f2}h1{font-style:italic}code,pre{font-family:ui-monospace,monospace;font-size:.85em}pre{background:#1c1917;color:#faf7f2;padding:1rem;overflow:auto;border-radius:8px;white-space:pre-wrap;word-break:break-word}li{margin:.6rem 0}.sched{color:#78716c}button{padding:.6rem 1rem;border-radius:999px;border:1px solid #1c1917;background:#fff;cursor:pointer}table{border-collapse:collapse;font-size:.8em}td{border-top:1px solid #d6d3d1;padding:.35rem .5rem;vertical-align:top;word-break:break-all}</style></head><body>
+<h1>what you want.</h1>
+<p><strong>What this is:</strong> a self-contained setup page for the Get What You Want daily flow — morning excavation, daytime interrupts, night-before plan, evening synthesis (30 exact questions). No external assets; save this one file and it works offline, with any LLM. Bundle version 2.4.0; questions version 2.0.0. Configured for Oliver in America/New_York. Host: Milo.</p>
+<p><strong>Why it exists:</strong> LLM turns are stateless and context dilutes, so agents improvise questions. This system holds state in files: one questions single-source-of-truth, an append-only answers file, and a fail-closed runner.</p>
+<p><strong>Attribution:</strong> adapted from Dan Koe, “How to fix your entire life in 1 day” (<a href="https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1">letter</a> · <a href="https://x.com/thedankoe/status/2010751592346030461">X</a>), via Ariana Pineda’s <a href="https://www.instagram.com/share/BAgcXOvWs7">Instagram breakdown</a>. Wording below is an adaptation, not Dan Koe verbatim.</p>
+<p><strong>Logging (one leg):</strong> the answers file written by <code>flow_runner.py</code>, confirmed by its hash receipt, is the sole source of truth. Space mirror <code>fix-your-life-in-1-day</code> is optional and may lag; it never blocks logging. No Dropbox state patch is part of logging.</p>
+<p><strong>How to use it:</strong> 1) Save the three blocks at the bottom as <code>SKILL.md</code>, <code>questions.json</code>, <code>flow_runner.py</code> in one folder (keep the bundle's <code>scripts/</code>, <code>config.example.json</code>, and <code>INSTALL.md</code> too when sharing the full skill; this page embeds only the three SSOT files). 2) Point your agent at <code>SKILL.md</code>. 3) Each session it runs <code>flow_runner.py --date YYYY-MM-DD --next</code>, asks only that exact question, and logs your verbatim answer (multi-part questions: <code>--partial</code> per required slot until all slots fill, then <code>--log</code>; missed question: <code>--nudge</code> once, <code>--skip</code>, backfill with <code>--late</code>). <strong>Next step:</strong> run <code>python3 flow_runner.py --date $(TZ=America/New_York date +%F) --next</code> and answer the exact question it prints.</p>
+<p><button onclick="const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([document.documentElement.outerHTML],{type:'text/html'}));a.download='get-what-you-want-setup.html';a.click()">Download this setup page</button></p>
+<h2>Hash manifest</h2>
+<p class='sched'>bundle version 2.4.0 · questions version 2.0.0 · verify an extracted copy with <code>sha256sum</code> against this table, or run <code>scripts/mirror_setup.py --check-only</code>.</p>
+<table><tr><td><strong>file</strong></td><td><strong>bytes</strong></td><td><strong>sha256</strong></td></tr><tr><td><code>SKILL.md</code></td><td>14440</td><td><code>d77f7b3c318752037c23d1f206e89a624f818b1ee58710e52bca5fd73df96fa6</code></td></tr><tr><td><code>questions.json</code></td><td>13500</td><td><code>0af27f0f6d77221c67232f2c246ad1782a447af72cf3b347e91451c3a933f7d0</code></td></tr><tr><td><code>flow_runner.py</code></td><td>20652</td><td><code>6c538f1b32bdc399525a011d0a21ed5647483f523fc9f9a589f52a7855d076cf</code></td></tr></table>
+<h2>Morning excavation</h2><p class='sched'>first thing ET</p><ol><li><strong>M01 · pain_tolerate</strong><br>What is the dull, persistent dissatisfaction you have learned to tolerate?</li><li><strong>M02 · pain_complaints</strong><br>What are the three complaints you have repeated most over the past year, and what has not changed about them?<br><span class='sched'>slots: complaints (complaints repeated most over the past year, min 3, max 3); unchanged (what has not changed about them, min 1, max 1)</span></li><li><strong>M03 · pain_behavior</strong><br>For each of those complaints, what would someone watching your behavior conclude you actually want?<br><span class='sched'>slots: behavior_conclusion (what someone watching your behavior would conclude you actually want, one per complaint, min 3, max 3)</span></li><li><strong>M04 · pain_truth</strong><br>What is the truth that would be unbearable to admit to someone you deeply respect?</li><li><strong>M05 · anti_5y</strong><br>If nothing changes for five years, what does an average Tuesday look like in detail: where you wake up, your body, your first thought, the people around you, your day from nine to six, and how you feel at ten at night?<br><span class='sched'>slots: wake_up (where you wake up, min 1, max 1); body (your body, min 1, max 1); first_thought (your first thought, min 1, max 1); people (the people around you, min 1, max 1); day_nine_to_six (your day from nine to six, min 1, max 1); feeling_ten_at_night (how you feel at ten at night, min 1, max 1)</span></li><li><strong>M06 · anti_10y</strong><br>If nothing changes for ten years, what have you missed, what doors have closed, who has given up on you, and what is said about you when you are not in the room?<br><span class='sched'>slots: missed (what you have missed, min 1, max 1); doors_closed (what doors have closed, min 1, max 1); given_up (who has given up on you, min 1, max 1); said_when_absent (what is said about you when you are not in the room, min 1, max 1)</span></li><li><strong>M07 · anti_end</strong><br>At the end of your life, if you played the safe version and never broke the pattern, what did it cost you, and what did you never get to feel, try, or become?<br><span class='sched'>slots: cost (what it cost you, min 1, max 1); never_feel_try_become (what you never got to feel, try, or become, min 1, max 1)</span></li><li><strong>M08 · anti_person</strong><br>Who is already living the future you want, five, ten, or twenty years ahead of you, and how do you feel about becoming them?<br><span class='sched'>slots: person (who is already living the future you want, min 1, max 1); feeling_about_becoming (how you feel about becoming them, min 1, max 1)</span></li><li><strong>M09 · anti_identity</strong><br>What identity would you have to give up to change, and what is the social cost of no longer being that person?<br><span class='sched'>slots: identity_to_give_up (identity you would have to give up to change, min 1, max 1); social_cost (social cost of no longer being that person, min 1, max 1)</span></li><li><strong>M10 · anti_embarrassing</strong><br>What is the most embarrassing reason you have not changed?</li><li><strong>M11 · anti_protecting</strong><br>If your behavior is self-protection, what is being protected, and what does that protection cost you?<br><span class='sched'>slots: protected (what is being protected, min 1, max 1); protection_cost (what that protection costs you, min 1, max 1)</span></li><li><strong>M12 · vision_tuesday</strong><br>Practicality aside, three years from now, what does an average Tuesday look like in detail?</li><li><strong>M13 · vision_week</strong><br>What belief about yourself would make that life feel natural, in the form &#x27;I am the type of person who...&#x27;, and what is one thing you would do this week if you were already that person?<br><span class='sched'>slots: belief (belief, in the form &#x27;I am the type of person who...&#x27;, min 1, max 1); one_action_this_week (one thing you would do this week if you were already that person, min 1, max 1)</span></li></ol><h2>Daytime interrupts</h2><p class='sched'>timed ET, one at a time</p><ol><li><strong>D1100 · day_1100</strong> · 11:00 ET<br>What am I avoiding right now by doing what I&#x27;m doing?</li><li><strong>D1330 · day_1330</strong> · 13:30 ET<br>If someone filmed the last two hours, what would they conclude I want from my life?</li><li><strong>D1515 · day_1515</strong> · 15:15 ET<br>Am I moving toward the life I hate or the life I want?</li><li><strong>D1700 · day_1700</strong> · 17:00 ET<br>What&#x27;s the most important thing I&#x27;m pretending isn&#x27;t important?</li><li><strong>D1930 · day_1930</strong> · 19:30 ET<br>What did I do today out of identity protection rather than genuine desire?</li><li><strong>D2100 · day_2100</strong> · 21:00 ET<br>When did I feel most alive today? When did I feel most dead?<br><span class='sched'>slots: most_alive (when you felt most alive today, min 1, max 1); most_dead (when you felt most dead today, min 1, max 1)</span></li></ol><h2>Night-before plan</h2><p class='sched'>20:45 ET, plan_date = tomorrow ET</p><ol><li><strong>NB1 · nb_fixed</strong><br>Look at tomorrow&#x27;s calendar: what is already fixed?</li><li><strong>NB2 · nb_nonnegotiables</strong><br>What are tomorrow&#x27;s non-negotiables? (max 3)<br><span class='sched'>slots: nonnegotiable (tomorrow&#x27;s non-negotiables (max 3), min 1, max 3)</span></li><li><strong>NB3 · nb_blocks</strong><br>Where does each non-negotiable go in tomorrow&#x27;s blocks? (Muse proposes; Oliver confirms by voice)</li><li><strong>NB4 · nb_rest_first</strong><br>What rest/play/walk blocks are locked first? (Fiore Unschedule)</li></ol><h2>Evening synthesis</h2><p class='sched'>after 21:00 ET</p><ol><li><strong>EVE1 · eve_stuck</strong><br>What feels most true about why you are stuck?</li><li><strong>EVE2 · eve_enemy</strong><br>What is the enemy: the internal pattern or belief, not the circumstances or the people?</li><li><strong>EVE3 · eve_anti_sentence</strong><br>What is your anti-vision in one sentence?</li><li><strong>EVE4 · eve_vision_sentence</strong><br>What is your vision in one sentence?</li><li><strong>EVE5 · eve_lens_year</strong><br>What would have to be true in one year for you to know the pattern is broken?</li><li><strong>EVE6 · eve_lens_month</strong><br>What would have to be true in thirty days for that year to stay possible?</li><li><strong>EVE7 · eve_lens_daily</strong><br>What are the two or three actions tomorrow that the emerging version of you would do?<br><span class='sched'>slots: action (actions tomorrow that the emerging version of you would do (two or three), min 2, max 3)</span></li></ol>
+<h2>SKILL.md</h2><p class='sched'>verbatim copy · sha256 <code>d77f7b3c318752037c23d1f206e89a624f818b1ee58710e52bca5fd73df96fa6</code> · save as <code>SKILL.md</code></p><pre data-file="SKILL.md" data-sha256="d77f7b3c318752037c23d1f206e89a624f818b1ee58710e52bca5fd73df96fa6">---
+name: get-what-you-want-flow
+description: &quot;Canonical Get What You Want daily identity flow for Oliver: morning excavation, daytime interrupts, night-before plan, evening synthesis. Use when logging or asking any Get What You Want question, checking position, slot-filling partial answers, nudging, skipping, or re-mirroring setup.html/Space. Holds exact wording, keys, order, and attribution; fail-closed stdlib runner; never invents questions or times.&quot;
+---
+
+# Get What You Want flow
+
+&gt; **What this is:** the canonical skill for Oliver&#x27;s daily identity system — morning excavation (13), daytime interrupts (6), night-before plan (4), evening synthesis (7). One folder, one questions SSOT, one runner.
+&gt; **Why it exists:** LLM turns are stateless, conversation has no session state machine, and context dilutes. Shorthand topic lists made the agent improvise a question on Dec 24, 2026, and verbatim logging lagged behind a mode switch. State now lives outside the model, in files.
+&gt; **How to use it:** run `flow_runner.py --date &lt;today ET&gt; --next`, ask only the exact question it prints, log the verbatim answer with `--log` (multi-part questions: `--partial` per slot first, see Slot filling); Space sync and setup re-mirror are optional follow-ups, never required to log; confirm logged with the next question named.
+&gt; **Next step:** `python3 ~/workspace/custom-skills/get-what-you-want-flow/flow_runner.py --date $(TZ=America/New_York date +%F) --status`
+
+## Attribution — read this first, keep it everywhere
+Adapted from **Dan Koe**, &quot;How to fix your entire life in 1 day&quot; — letter version https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1 , X version https://x.com/thedankoe/status/2010751592346030461 — via **Ariana Pineda&#x27;s** Instagram breakdown, https://www.instagram.com/share/BAgcXOvWs7 (Oliver sent it Dec 14, 2026. the morning work is in Dan Koe&#x27;s article, not her video). Question wording in `questions.json` is our adaptation, not Dan Koe verbatim. The Space, any download, and any shared/portable copy must carry this attribution. Background synthesis lives in `questions.json` `_about` and this skill.
+
+## The mechanism (why this prevents drift)
+- **Single source of truth:** `questions.json` in this folder — every question, exact full-sentence wording, canonical order, phase, scheduled time. Change questions HERE only, then re-mirror (Space + downloads). Nowhere else restates the questions. pointers link here.
+- **External state, not memory:** position is derived from the append-only answers file `~/workspace/daily-questions/answers-YYYY-MM-DD.md` (created on first log; override dir with `GET_WHAT_YOU_WANT_ANSWERS_DIR`). A fresh/amnesiac agent runs `--status` and knows exactly where the day stands in one read.
+- **Fail-closed runner:** `flow_runner.py` refuses out-of-order, duplicate, unknown-key, and empty logging, and its error says what failed, why, and the one fix. It prints a receipt (file + answer SHA-256, next question) after every log.
+- **Slot filling (questions.json v2.0.0):** multi-part questions carry required `slots` (name, label, min, max) in `questions.json` — M02, M03, M05, M06, M07, M08, M09, M11, M13, D2100, NB2 (1–3), EVE7 (2–3). A slot is one required part, e.g. M02 = 3 `complaints` + 1 `unchanged`. Partial fragments are appended verbatim with `--partial &lt;key&gt; --slot &lt;name&gt; --actual-et HH:MM --answer-file &lt;file&gt;` under `#### partial` headers in the same answers file, the question stays open across turns/calls/compaction, and `--next`/`--status` print exactly what remains (&quot;need 2 more complaints + 1 more unchanged&quot;). `--log` refuses until every slot reaches its minimum, then logs the complete answer once (assembled verbatim from fragments, or `--answer-file` if given) with the hash receipt. Never log a partial as complete, never split or paraphrase a fragment to fill a slot — if one spoken answer covers several parts, file each part verbatim under its slot.
+- **One question at a time, exact wording.** Never shorthand, never invent times or order, never summarize an answer. Answers are verbatim, meandering included, with scheduled + actual ET.
+- **Daytime interrupts may be logged even if a morning question is partial** (interleaving allowed; position still derives from the answers file).
+- **Portable / LLM-agnostic:** plain JSON + Python 3 stdlib runner + this markdown. Copy the folder to any LLM. set `GET_WHAT_YOU_WANT_ANSWERS_DIR` if answers live elsewhere. `setup.html` in this folder is the self-contained, shareable setup page (no external assets).
+
+## The flow (times ET, never invent)
+- **Morning excavation, first thing** when Oliver is up, before other agenda: M01–M13 in order (pain → anti-vision → vision). `--phase morning_excavation`.
+- **Daytime interrupts:** 11:00 avoiding, 13:30 filmed, 15:15 toward, 17:00 pretending, 19:30 identity, 21:00 alive/dead. `--phase daytime`.
+- **Night-before, 20:45:** NB1–NB4. `plan_date_et = tomorrow` ET. lock rest/sleep/meals/Bob walks before peak work. `--phase night_before`.
+- **Evening synthesis, after 21:00:** EVE1–EVE7. `--phase evening_synthesis`.
+- Design conversations are not the flow: if Oliver is troubleshooting/designing the process, say so and do not fire questions or build work until he says go. Approval = execution. a question about design is not approval to build.
+
+## Logging every answer (one leg — file is the sole source of truth)
+1. **File:** `flow_runner.py --date YYYY-MM-DD --log &lt;key&gt; [--actual-et HH:MM] [--answer-file &lt;verbatim file&gt;] [--late]` → receipt with hashes. `--actual-et` defaults to now ET. Slot questions first: one `--partial &lt;key&gt; --slot &lt;name&gt; [--actual-et HH:MM] --answer-file &lt;verbatim fragment&gt; [--late]` per part until `--next` says all slots full, then `--log &lt;key&gt;` (answer-file optional, fragments assemble verbatim). A partial is not a logged answer — nothing is logged until `--log` succeeds, then the file write plus hash receipt is the complete log.
+   - **Missed slot/question:** `--skip &lt;key&gt;` marks the current question skipped (position advances); backfill later with `--late` on `--partial`/`--log` (appended with `late: true`).
+   - **Nudge:** `flow_runner.py --date YYYY-MM-DD --nudge` prints the current question once per day (deduped via a `#### nudge` marker in the answers file).
+2. **Space mirror (optional, may lag):** save to Space `fix-your-life-in-1-day` via its `saveanswer` action (entryDate, section, questionKey, answer) where a matching key exists. Verify by readback when attempted. A lagging or failed Space save never blocks logging and never advances position; the answers file remains the sole source of truth. Space re-mirror is a separate follow-up.
+No Dropbox `state_patch` is written by this flow; position derives from the answers file. (The state patch ledger is not part of logging.)
+Then confirm logged, naming the question and the next one. If the file leg fails, say why and the one fix — never claim logged on a mirror or receipt alone.
+
+## Surfaces that must stay aligned with this skill
+- **Space `fix-your-life-in-1-day`** (&quot;what you want.&quot;): explains this skill/flow, carries Dan Koe + Ariana Pineda attribution, shows today&#x27;s position from saved answers, and offers the self-contained `setup.html` download. Presentation changes never change questions, counting, verbatim answers, or actions.
+- **Old skill `become-who-you-want-checkins`:** pointer only. this skill is canonical (supersedes Dec 15, 2026 canonical note there).
+- **AGENTS.md:** one pointer line only. **Dropbox copy:** generated mirror, never edited separately.
+- Calendar check-in events carry a clickable link to the Space/chat (Oliver, Dec 20, 2026).
+
+## Privacy
+Answers are private. Public sharing only as a static snapshot with fresh approval each publish. never publish private answers. The shareable artifact is the empty system (`setup.html` + this folder), never Oliver&#x27;s answers. Boundary: `template/` (questions, runner, skill, README) is shareable; `data/` (answers, state) is local-only and never shipped. `setup.html` embedded copies must be re-mirrored after any runner/question change.
+
+## Pitfalls (failures that already cost a run)
+- Shorthand topic list instead of exact strings → invented question (Dec 24, 2026). Fix: `--next` output or nothing.
+- Conversational drift after an answer → position lost. Fix: log first, reflect second, next question from runner.
+- Logging lag / mode switch → user waits. Fix: verbatim file ready before asking. one command logs and receipts.
+- Design talk treated as build approval → work fired undesigned. Fix: design questions, show plan, wait for go.
+- Key mismatch across surfaces (`complaints` vs Space `pain_complaints`) → sync fails. Fix: keys in questions.json match Space schema exactly. validate before claiming aligned.
+- Claiming logged without the file write plus hash receipt → answer not actually recorded. Fix: require the runner receipt; mirrors may lag and never count as the log.
+- Partial multi-part answer treated as complete (&quot;Lack of money.&quot; = 1 of 3 complaints, Dec 24, 2026) → question closed early. Fix: slots in questions.json, `--partial` per part, `--log` fails closed until full.
+
+## Graceful failures (if/then — never silent)
+
+Every refusal is exit 1 with one `REFUSED: ... Fix: ...` line. Agent reads the Fix and acts; never edits history to &quot;make it work&quot;.
+
+- If answers file missing → `--status` shows next M01. Not an error; start with `--next`.
+- If answers file unreadable/unwritable → runner names the path and says fix `GET_WHAT_YOU_WANT_ANSWERS_DIR` permissions. Do not switch to a different file.
+- If `questions.json` missing/corrupt → runner exits naming the folder and error. Restore from template; never ask from memory.
+- If key unknown → run `--status`, use `next_key`. Never guess a key.
+- If out of order → log the current `next_key` first. If the skipped question was genuinely missed, `--late` backfills it; `--late` on a future question is refused.
+- If date invalid (shape or calendar) or `--actual-et` not HH:MM → refused before any write. Re-run with `YYYY-MM-DD` / `HH:MM`.
+- If two mode flags passed together → refused. Run one command.
+- If `--slot` without `--partial`, or `--partial` lacks `--slot`/`--answer-file` → refused with the exact command shape.
+- If `--answer-file` missing/not a file/unreadable → refused naming the path; write the verbatim answer file first, then log.
+- If answer or fragment empty → refused. Never log an empty or paraphrased placeholder.
+- If slot question incomplete → `--log` refused naming `remaining_text`; ask exactly those parts with `--partial`, never log partial as complete.
+- If slot already at max or slot unknown → refused listing valid slots; fill a remaining slot or `--log`.
+- If missed question → `--nudge` prints the exact current question once per day; if still missed, `--skip &lt;key&gt;` advances, then backfill later with `--late` (late only works for earlier/skipped questions).
+- If `--skip` on a question with partial fragments → skip succeeds but returns a warning that partials are orphaned; backfill with `--late` or ignore.
+- If answers file has malformed/unknown/duplicate headers or unknown slot partials → `--status`/log output includes `warnings`; report them, do not rewrite the file, fix only by appending a valid `--late` or manual correction named in the warning.
+- If `--nudge` already sent for the current question → returns `already_sent`, no duplicate marker. If day complete → returns `day complete`.
+- If duplicate `--log`/`--skip` → refused. Never append a second complete answer for the same key.
+- If the Space mirror fails → it may lag; the answers file remains the source of truth; retry readback is optional and never blocks logging.
+- If setup.html embedded copies are stale after a runner/SKILL change → re-mirror and verify byte-exact before sharing; never share stale copies.
+
+## Scheduler (dry-run spec, then create jobs from it)
+One command, safe to run twice, installs nothing by itself:
+```
+python3 ~/workspace/custom-skills/get-what-you-want-flow/scripts/install_scheduler.py
+```
+It reads `config.json` (else `config.example.json`), validates times against `questions.json`, and prints a spec: 7 cron entries (daytime 11:00, 13:30, 15:15, 17:00, 19:30, 21:00 plus night-before 20:45, timezone from config) plus morning first-chat and evening entries, each with a full prompt. `installed` is always `false`; the operating agent creates the scheduled jobs from the spec (see `INSTALL.md`). Nudge prints the current question once per day (deduped in the answers file). Missed question: nudge once, then `--skip &lt;key&gt;` to move on, backfill later with `--late`.
+
+## Scripts (one command each)
+- `scripts/install_scheduler.py` — dry-run scheduler spec from config; `--write-spec PATH` is the only write; never silently installs.
+- `scripts/mirror_setup.py` — regenerate `setup.html` embedded copies from the three SSOT files with a version + SHA-256 manifest, verify byte-exact; `--check-only` verifies without writing.
+  Run after any change to those files and before sharing.
+
+## Product bundle (v2.4.0)
+This folder is the canonical bundle and single source of truth: `SKILL.md`, `questions.json`, `flow_runner.py`, `skill.yaml`, `config.example.json`, `scripts/`, `setup.html`, `INSTALL.md`, `SPACE-SPEC.md` (ADHD design rules, tech-stuff tab, first-viewport and pink contracts, Patterns/stats, word-cloud requirements), `DATA-CONTRACT.md` (answers table, list/save/delete actions, canonical keys), and `space-src/` (wordCloud.ts, analysis.ts, data.ts, theme.css source). Another Muse builds the whole system from `INSTALL.md` + `SPACE-SPEC.md`. Known limit: config drives the scheduler spec and setup display; runner times/timezone remain in `questions.json`.
+
+## Available connectors
+
+- Space `fix-your-life-in-1-day` actions saveanswer and listanswers hold the dashboard copy of answers.
+- Dropbox may hold an optional state patch ledger at `/Muse/00_RECORDS.cloud.jsonl`; it is not part of logging and is never required.
+- No connector is needed to ask or log. The runner and answers file work offline.
+
+## Alternatives for better results
+
+- Improve this skill instead of adding a near-duplicate. The old become-who-you-want-checkins skill is pointer only.
+- Share the empty system through setup.html. Never share private answers.
+</pre><h2>questions.json</h2><p class='sched'>verbatim copy · sha256 <code>0af27f0f6d77221c67232f2c246ad1782a447af72cf3b347e91451c3a933f7d0</code> · save as <code>questions.json</code></p><pre data-file="questions.json" data-sha256="0af27f0f6d77221c67232f2c246ad1782a447af72cf3b347e91451c3a933f7d0">{
+  &quot;_about&quot;: {
+    &quot;attribution&quot;: &quot;Adapted from Dan Koe, &#x27;How to fix your entire life in 1 day&#x27; (https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1 and https://x.com/thedankoe/status/2010751592346030461), via Ariana Pineda&#x27;s Instagram breakdown (https://www.instagram.com/share/BAgcXOvWs7). Wording here is our adaptation, not Dan Koe verbatim.&quot;,
+    &quot;how_to_use&quot;: &quot;Never ask from memory. Run flow_runner.py --date YYYY-MM-DD --next, ask only the exact question it prints, log the verbatim answer with --log.&quot;,
+    &quot;next_step&quot;: &quot;Read SKILL.md in this folder, then run the runner for today.&quot;,
+    &quot;portable&quot;: &quot;LLM-agnostic: plain JSON + one Python 3 stdlib runner. Copy this folder to any LLM/agent; only the answers directory path may need changing.&quot;,
+    &quot;what_this_is&quot;: &quot;The single source of truth for every Get What You Want question, in exact full-sentence wording and canonical order.&quot;,
+    &quot;why_it_exists&quot;: &quot;LLM turns are stateless and context dilutes; shorthand topic lists cause the agent to improvise questions (Dec 24, 2026 drift: invented Q2). Exact strings here remove improvisation.&quot;,
+    &quot;version_note&quot;: &quot;2.0.0 (2026-12-24): slot-filling layer added. Multi-part questions carry slots with min/max counts; --log refuses until every slot reaches min. Earlier answers files remain readable: position is still derived from completed ### headers, partials use #### headers and never count as complete.&quot;,
+    &quot;slots&quot;: &quot;A slot is one required part of a multi-part question. Log each verbatim fragment with flow_runner.py --partial KEY --slot NAME --actual-et HH:MM --answer-file FILE. The question stays open across turns/processes until all slots reach min; then --log assembles the fragments verbatim (or takes --answer-file) and logs once.&quot;
+  },
+  &quot;phases&quot;: [
+    {
+      &quot;label&quot;: &quot;Morning excavation&quot;,
+      &quot;phase&quot;: &quot;morning_excavation&quot;,
+      &quot;questions&quot;: [
+        {
+          &quot;id&quot;: &quot;M01&quot;,
+          &quot;key&quot;: &quot;pain_tolerate&quot;,
+          &quot;question&quot;: &quot;What is the dull, persistent dissatisfaction you have learned to tolerate?&quot;
+        },
+        {
+          &quot;id&quot;: &quot;M02&quot;,
+          &quot;key&quot;: &quot;pain_complaints&quot;,
+          &quot;question&quot;: &quot;What are the three complaints you have repeated most over the past year, and what has not changed about them?&quot;,
+          &quot;slots&quot;: [
+            {
+              &quot;name&quot;: &quot;complaints&quot;,
+              &quot;label&quot;: &quot;complaints repeated most over the past year&quot;,
+              &quot;min&quot;: 3,
+              &quot;max&quot;: 3
+            },
+            {
+              &quot;name&quot;: &quot;unchanged&quot;,
+              &quot;label&quot;: &quot;what has not changed about them&quot;,
+              &quot;min&quot;: 1,
+              &quot;max&quot;: 1
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;M03&quot;,
+          &quot;key&quot;: &quot;pain_behavior&quot;,
+          &quot;question&quot;: &quot;For each of those complaints, what would someone watching your behavior conclude you actually want?&quot;,
+          &quot;slots&quot;: [
+            {
+              &quot;name&quot;: &quot;behavior_conclusion&quot;,
+              &quot;label&quot;: &quot;what someone watching your behavior would conclude you actually want, one per complaint&quot;,
+              &quot;min&quot;: 3,
+              &quot;max&quot;: 3
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;M04&quot;,
+          &quot;key&quot;: &quot;pain_truth&quot;,
+          &quot;question&quot;: &quot;What is the truth that would be unbearable to admit to someone you deeply respect?&quot;
+        },
+        {
+          &quot;id&quot;: &quot;M05&quot;,
+          &quot;key&quot;: &quot;anti_5y&quot;,
+          &quot;question&quot;: &quot;If nothing changes for five years, what does an average Tuesday look like in detail: where you wake up, your body, your first thought, the people around you, your day from nine to six, and how you feel at ten at night?&quot;,
+          &quot;slots&quot;: [
+            {
+              &quot;name&quot;: &quot;wake_up&quot;,
+              &quot;label&quot;: &quot;where you wake up&quot;,
+              &quot;min&quot;: 1,
+              &quot;max&quot;: 1
+            },
+            {
+              &quot;name&quot;: &quot;body&quot;,
+              &quot;label&quot;: &quot;your body&quot;,
+              &quot;min&quot;: 1,
+              &quot;max&quot;: 1
+            },
+            {
+              &quot;name&quot;: &quot;first_thought&quot;,
+              &quot;label&quot;: &quot;your first thought&quot;,
+              &quot;min&quot;: 1,
+              &quot;max&quot;: 1
+            },
+            {
+              &quot;name&quot;: &quot;people&quot;,
+              &quot;label&quot;: &quot;the people around you&quot;,
+              &quot;min&quot;: 1,
+              &quot;max&quot;: 1
+            },
+            {
+              &quot;name&quot;: &quot;day_nine_to_six&quot;,
+              &quot;label&quot;: &quot;your day from nine to six&quot;,
+              &quot;min&quot;: 1,
+              &quot;max&quot;: 1
+            },
+            {
+              &quot;name&quot;: &quot;feeling_ten_at_night&quot;,
+              &quot;label&quot;: &quot;how you feel at ten at night&quot;,
+              &quot;min&quot;: 1,
+              &quot;max&quot;: 1
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;M06&quot;,
+          &quot;key&quot;: &quot;anti_10y&quot;,
+          &quot;question&quot;: &quot;If nothing changes for ten years, what have you missed, what doors have closed, who has given up on you, and what is said about you when you are not in the room?&quot;,
+          &quot;slots&quot;: [
+            {
+              &quot;name&quot;: &quot;missed&quot;,
+              &quot;label&quot;: &quot;what you have missed&quot;,
+              &quot;min&quot;: 1,
+              &quot;max&quot;: 1
+            },
+            {
+              &quot;name&quot;: &quot;doors_closed&quot;,
+              &quot;label&quot;: &quot;what doors have closed&quot;,
+              &quot;min&quot;: 1,
+              &quot;max&quot;: 1
+            },
+            {
+              &quot;name&quot;: &quot;given_up&quot;,
+              &quot;label&quot;: &quot;who has given up on you&quot;,
+              &quot;min&quot;: 1,
+              &quot;max&quot;: 1
+            },
+            {
+              &quot;name&quot;: &quot;said_when_absent&quot;,
+              &quot;label&quot;: &quot;what is said about you when you are not in the room&quot;,
+              &quot;min&quot;: 1,
+              &quot;max&quot;: 1
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;M07&quot;,
+          &quot;key&quot;: &quot;anti_end&quot;,
+          &quot;question&quot;: &quot;At the end of your life, if you played the safe version and never broke the pattern, what did it cost you, and what did you never get to feel, try, or become?&quot;,
+          &quot;slots&quot;: [
+            {
+              &quot;name&quot;: &quot;cost&quot;,
+              &quot;label&quot;: &quot;what it cost you&quot;,
+              &quot;min&quot;: 1,
+              &quot;max&quot;: 1
+            },
+            {
+              &quot;name&quot;: &quot;never_feel_try_become&quot;,
+              &quot;label&quot;: &quot;what you never got to feel, try, or become&quot;,
+              &quot;min&quot;: 1,
+              &quot;max&quot;: 1
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;M08&quot;,
+          &quot;key&quot;: &quot;anti_person&quot;,
+          &quot;question&quot;: &quot;Who is already living the future you want, five, ten, or twenty years ahead of you, and how do you feel about becoming them?&quot;,
+          &quot;slots&quot;: [
+            {
+              &quot;name&quot;: &quot;person&quot;,
+              &quot;label&quot;: &quot;who is already living the future you want&quot;,
+              &quot;min&quot;: 1,
+              &quot;max&quot;: 1
+            },
+            {
+              &quot;name&quot;: &quot;feeling_about_becoming&quot;,
+              &quot;label&quot;: &quot;how you feel about becoming them&quot;,
+              &quot;min&quot;: 1,
+              &quot;max&quot;: 1
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;M09&quot;,
+          &quot;key&quot;: &quot;anti_identity&quot;,
+          &quot;question&quot;: &quot;What identity would you have to give up to change, and what is the social cost of no longer being that person?&quot;,
+          &quot;slots&quot;: [
+            {
+              &quot;name&quot;: &quot;identity_to_give_up&quot;,
+              &quot;label&quot;: &quot;identity you would have to give up to change&quot;,
+              &quot;min&quot;: 1,
+              &quot;max&quot;: 1
+            },
+            {
+              &quot;name&quot;: &quot;social_cost&quot;,
+              &quot;label&quot;: &quot;social cost of no longer being that person&quot;,
+              &quot;min&quot;: 1,
+              &quot;max&quot;: 1
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;M10&quot;,
+          &quot;key&quot;: &quot;anti_embarrassing&quot;,
+          &quot;question&quot;: &quot;What is the most embarrassing reason you have not changed?&quot;
+        },
+        {
+          &quot;id&quot;: &quot;M11&quot;,
+          &quot;key&quot;: &quot;anti_protecting&quot;,
+          &quot;question&quot;: &quot;If your behavior is self-protection, what is being protected, and what does that protection cost you?&quot;,
+          &quot;slots&quot;: [
+            {
+              &quot;name&quot;: &quot;protected&quot;,
+              &quot;label&quot;: &quot;what is being protected&quot;,
+              &quot;min&quot;: 1,
+              &quot;max&quot;: 1
+            },
+            {
+              &quot;name&quot;: &quot;protection_cost&quot;,
+              &quot;label&quot;: &quot;what that protection costs you&quot;,
+              &quot;min&quot;: 1,
+              &quot;max&quot;: 1
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;M12&quot;,
+          &quot;key&quot;: &quot;vision_tuesday&quot;,
+          &quot;question&quot;: &quot;Practicality aside, three years from now, what does an average Tuesday look like in detail?&quot;
+        },
+        {
+          &quot;id&quot;: &quot;M13&quot;,
+          &quot;key&quot;: &quot;vision_week&quot;,
+          &quot;question&quot;: &quot;What belief about yourself would make that life feel natural, in the form &#x27;I am the type of person who...&#x27;, and what is one thing you would do this week if you were already that person?&quot;,
+          &quot;slots&quot;: [
+            {
+              &quot;name&quot;: &quot;belief&quot;,
+              &quot;label&quot;: &quot;belief, in the form &#x27;I am the type of person who...&#x27;&quot;,
+              &quot;min&quot;: 1,
+              &quot;max&quot;: 1
+            },
+            {
+              &quot;name&quot;: &quot;one_action_this_week&quot;,
+              &quot;label&quot;: &quot;one thing you would do this week if you were already that person&quot;,
+              &quot;min&quot;: 1,
+              &quot;max&quot;: 1
+            }
+          ]
+        }
+      ],
+      &quot;scheduled&quot;: &quot;first thing ET&quot;
+    },
+    {
+      &quot;label&quot;: &quot;Daytime interrupts&quot;,
+      &quot;phase&quot;: &quot;daytime&quot;,
+      &quot;questions&quot;: [
+        {
+          &quot;id&quot;: &quot;D1100&quot;,
+          &quot;key&quot;: &quot;day_1100&quot;,
+          &quot;question&quot;: &quot;What am I avoiding right now by doing what I&#x27;m doing?&quot;,
+          &quot;scheduled&quot;: &quot;11:00 ET&quot;
+        },
+        {
+          &quot;id&quot;: &quot;D1330&quot;,
+          &quot;key&quot;: &quot;day_1330&quot;,
+          &quot;question&quot;: &quot;If someone filmed the last two hours, what would they conclude I want from my life?&quot;,
+          &quot;scheduled&quot;: &quot;13:30 ET&quot;
+        },
+        {
+          &quot;id&quot;: &quot;D1515&quot;,
+          &quot;key&quot;: &quot;day_1515&quot;,
+          &quot;question&quot;: &quot;Am I moving toward the life I hate or the life I want?&quot;,
+          &quot;scheduled&quot;: &quot;15:15 ET&quot;
+        },
+        {
+          &quot;id&quot;: &quot;D1700&quot;,
+          &quot;key&quot;: &quot;day_1700&quot;,
+          &quot;question&quot;: &quot;What&#x27;s the most important thing I&#x27;m pretending isn&#x27;t important?&quot;,
+          &quot;scheduled&quot;: &quot;17:00 ET&quot;
+        },
+        {
+          &quot;id&quot;: &quot;D1930&quot;,
+          &quot;key&quot;: &quot;day_1930&quot;,
+          &quot;question&quot;: &quot;What did I do today out of identity protection rather than genuine desire?&quot;,
+          &quot;scheduled&quot;: &quot;19:30 ET&quot;
+        },
+        {
+          &quot;id&quot;: &quot;D2100&quot;,
+          &quot;key&quot;: &quot;day_2100&quot;,
+          &quot;question&quot;: &quot;When did I feel most alive today? When did I feel most dead?&quot;,
+          &quot;scheduled&quot;: &quot;21:00 ET&quot;,
+          &quot;slots&quot;: [
+            {
+              &quot;name&quot;: &quot;most_alive&quot;,
+              &quot;label&quot;: &quot;when you felt most alive today&quot;,
+              &quot;min&quot;: 1,
+              &quot;max&quot;: 1
+            },
+            {
+              &quot;name&quot;: &quot;most_dead&quot;,
+              &quot;label&quot;: &quot;when you felt most dead today&quot;,
+              &quot;min&quot;: 1,
+              &quot;max&quot;: 1
+            }
+          ]
+        }
+      ],
+      &quot;scheduled&quot;: &quot;timed ET, one at a time&quot;
+    },
+    {
+      &quot;label&quot;: &quot;Night-before plan&quot;,
+      &quot;phase&quot;: &quot;night_before&quot;,
+      &quot;questions&quot;: [
+        {
+          &quot;id&quot;: &quot;NB1&quot;,
+          &quot;key&quot;: &quot;nb_fixed&quot;,
+          &quot;question&quot;: &quot;Look at tomorrow&#x27;s calendar: what is already fixed?&quot;
+        },
+        {
+          &quot;id&quot;: &quot;NB2&quot;,
+          &quot;key&quot;: &quot;nb_nonnegotiables&quot;,
+          &quot;question&quot;: &quot;What are tomorrow&#x27;s non-negotiables? (max 3)&quot;,
+          &quot;slots&quot;: [
+            {
+              &quot;name&quot;: &quot;nonnegotiable&quot;,
+              &quot;label&quot;: &quot;tomorrow&#x27;s non-negotiables (max 3)&quot;,
+              &quot;min&quot;: 1,
+              &quot;max&quot;: 3
+            }
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;NB3&quot;,
+          &quot;key&quot;: &quot;nb_blocks&quot;,
+          &quot;question&quot;: &quot;Where does each non-negotiable go in tomorrow&#x27;s blocks? (Muse proposes; Oliver confirms by voice)&quot;
+        },
+        {
+          &quot;id&quot;: &quot;NB4&quot;,
+          &quot;key&quot;: &quot;nb_rest_first&quot;,
+          &quot;question&quot;: &quot;What rest/play/walk blocks are locked first? (Fiore Unschedule)&quot;
+        }
+      ],
+      &quot;scheduled&quot;: &quot;20:45 ET, plan_date = tomorrow ET&quot;
+    },
+    {
+      &quot;label&quot;: &quot;Evening synthesis&quot;,
+      &quot;phase&quot;: &quot;evening_synthesis&quot;,
+      &quot;questions&quot;: [
+        {
+          &quot;id&quot;: &quot;EVE1&quot;,
+          &quot;key&quot;: &quot;eve_stuck&quot;,
+          &quot;question&quot;: &quot;What feels most true about why you are stuck?&quot;
+        },
+        {
+          &quot;id&quot;: &quot;EVE2&quot;,
+          &quot;key&quot;: &quot;eve_enemy&quot;,
+          &quot;question&quot;: &quot;What is the enemy: the internal pattern or belief, not the circumstances or the people?&quot;
+        },
+        {
+          &quot;id&quot;: &quot;EVE3&quot;,
+          &quot;key&quot;: &quot;eve_anti_sentence&quot;,
+          &quot;question&quot;: &quot;What is your anti-vision in one sentence?&quot;
+        },
+        {
+          &quot;id&quot;: &quot;EVE4&quot;,
+          &quot;key&quot;: &quot;eve_vision_sentence&quot;,
+          &quot;question&quot;: &quot;What is your vision in one sentence?&quot;
+        },
+        {
+          &quot;id&quot;: &quot;EVE5&quot;,
+          &quot;key&quot;: &quot;eve_lens_year&quot;,
+          &quot;question&quot;: &quot;What would have to be true in one year for you to know the pattern is broken?&quot;
+        },
+        {
+          &quot;id&quot;: &quot;EVE6&quot;,
+          &quot;key&quot;: &quot;eve_lens_month&quot;,
+          &quot;question&quot;: &quot;What would have to be true in thirty days for that year to stay possible?&quot;
+        },
+        {
+          &quot;id&quot;: &quot;EVE7&quot;,
+          &quot;key&quot;: &quot;eve_lens_daily&quot;,
+          &quot;question&quot;: &quot;What are the two or three actions tomorrow that the emerging version of you would do?&quot;,
+          &quot;slots&quot;: [
+            {
+              &quot;name&quot;: &quot;action&quot;,
+              &quot;label&quot;: &quot;actions tomorrow that the emerging version of you would do (two or three)&quot;,
+              &quot;min&quot;: 2,
+              &quot;max&quot;: 3
+            }
+          ]
+        }
+      ],
+      &quot;scheduled&quot;: &quot;after 21:00 ET&quot;
+    }
+  ],
+  &quot;version&quot;: &quot;2.0.0&quot;
+}
+</pre><h2>flow_runner.py</h2><p class='sched'>verbatim copy · sha256 <code>6c538f1b32bdc399525a011d0a21ed5647483f523fc9f9a589f52a7855d076cf</code> · save as <code>flow_runner.py</code></p><pre data-file="flow_runner.py" data-sha256="6c538f1b32bdc399525a011d0a21ed5647483f523fc9f9a589f52a7855d076cf">#!/usr/bin/env python3
+&quot;&quot;&quot;Get What You Want flow runner — deterministic session state machine.
+
+What this is: the only way to ask/log Get What You Want questions.
+Why it exists: LLM turns are stateless, there is no session state machine
+in conversation, and context dilutes — so agents improvise questions and
+logging lags behind a mode switch (Dec 24, 2026 drift). This runner holds
+state outside the model: exact questions from questions.json (SSOT),
+position derived from the append-only answers file, sequential-only logging.
+Slot filling (v2.0.0, Dec 24, 2026): multi-part questions carry required
+slots in questions.json. A partial answer (&quot;Lack of money.&quot; = 1 of 3
+complaints) is appended verbatim with --partial and the question stays
+open across turns, calls, and compaction; --log refuses until every slot
+reaches its minimum, then logs the complete answer once with a hash receipt.
+Late/backfill (v2.1.0): a missed slot/question can be filled out of order
+with --late (appended with late: true) or skipped with --skip; --nudge
+prints the current question once per day (deduped in the answers file).
+Graceful failures (v2.2.0): refuses malformed inputs with one fix line,
+validates calendar dates and HH:MM, refuses future --late, refuses ambiguous
+mode flags, warns on malformed answers-file blocks and orphaned partials,
+and names a missing/unreadable answer file instead of tracebacking.
+One-leg logging (v2.3.0): answers file via flow_runner.py is the sole source
+of truth; logging means file write plus hash receipt, nothing else required.
+Space mirror may lag and never blocks logging; Dropbox state_patch obligation
+removed; position derives from the file.
+How to use:
+  flow_runner.py --date YYYY-MM-DD --next [--phase morning_excavation]
+  flow_runner.py --date YYYY-MM-DD --partial KEY --slot NAME [--actual-et HH:MM] --answer-file FILE [--late]
+  flow_runner.py --date YYYY-MM-DD --log KEY [--actual-et HH:MM] [--answer-file FILE] [--late]
+  flow_runner.py --date YYYY-MM-DD --skip KEY
+  flow_runner.py --date YYYY-MM-DD --nudge
+  flow_runner.py --date YYYY-MM-DD --status
+  (--answer-file is required for non-slot questions; for slot questions it
+  is optional — without it, --log assembles the verbatim partial fragments.
+   --actual-et defaults to now ET when omitted.)
+Next step: ask only the exact question --next prints; if it shows slots
+remaining, ask for exactly those parts; log verbatim; confirm.
+Attribution: adapted from Dan Koe, &quot;How to fix your entire life in 1 day&quot;;
+see questions.json _about. Portable: Python 3 stdlib only, LLM-agnostic.
+Answers dir defaults to ~/workspace/daily-questions; override with
+GET_WHAT_YOU_WANT_ANSWERS_DIR when porting.
+&quot;&quot;&quot;
+import argparse, hashlib, json, os, re, sys
+from datetime import datetime
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+HERE = Path(__file__).resolve().parent
+ANSWERS_DIR = Path(os.environ.get(&quot;GET_WHAT_YOU_WANT_ANSWERS_DIR&quot;,
+                                  Path.home() / &quot;workspace/daily-questions&quot;))
+try:
+    DATA = json.loads((HERE / &quot;questions.json&quot;).read_text())
+    PHASES = DATA[&quot;phases&quot;]
+except Exception as e:
+    sys.exit(f&quot;REFUSED: cannot load questions.json next to runner ({HERE}). &quot;
+             f&quot;Why: questions.json is the wording/order SSOT and the runner will not ask from memory. &quot;
+             f&quot;Error: {e}. Fix: restore questions.json in this folder.&quot;)
+ALL = [(p[&quot;phase&quot;], p[&quot;label&quot;], q) for p in PHASES for q in p[&quot;questions&quot;]]
+KEY_INDEX = {q[&quot;key&quot;]: i for i, (_, _, q) in enumerate(ALL)}
+KEY_BY_KEY = {q[&quot;key&quot;]: q for _, _, q in ALL}
+KEY_BY_ID = {q[&quot;id&quot;]: q for _, _, q in ALL}
+# Legacy morning headers used &quot;### Q1 pain_tolerate&quot;; accept both.
+LEGACY = {f&quot;Q{i+1}&quot;: q[&quot;id&quot;] for i, q in enumerate(PHASES[0][&quot;questions&quot;])}
+PARTIAL_RE = re.compile(
+    r&quot;^#### partial (\S+) (\S+) slot=(\S+) — actual (\S+) ET.*?\n(.*?)(?=^#### partial |^### |\Z)&quot;,
+    re.M | re.S)
+LOGGED_RE = re.compile(r&quot;^### (\S+) (\S+) — (.+)$&quot;, re.M)
+NUDGE_RE = re.compile(r&quot;^#### nudge (\S+).*$&quot;, re.M)
+
+ET = ZoneInfo(&quot;America/New_York&quot;)
+
+def refuse(msg):
+    if &quot;Why:&quot; not in msg:
+        head, _, fix = msg.partition(&quot;Fix:&quot;)
+        msg = (f&quot;{head.strip()} Why: the runner fails closed so answers stay verbatim and in order. &quot;
+               f&quot;Fix:{fix}&quot; if fix else f&quot;{msg} Why: the runner fails closed so answers stay verbatim and in order.&quot;)
+    sys.exit(f&quot;REFUSED: {msg}&quot;)
+
+def now_et():
+    return datetime.now(ET).strftime(&quot;%H:%M&quot;)
+
+class Parser(argparse.ArgumentParser):
+    def error(self, message):
+        self.exit(1, f&quot;REFUSED: invalid arguments ({message}). &quot;
+                     f&quot;Why: the runner needs a real --date (YYYY-MM-DD), valid --actual-et (HH:MM), &quot;
+                     f&quot;and exactly one mode flag. &quot;
+                     f&quot;Fix: correct the named argument and re-run; --help shows the shape.\n&quot;)
+
+def valid_date(s):
+    if not re.fullmatch(r&quot;\d{4}-\d{2}-\d{2}&quot;, s):
+        raise argparse.ArgumentTypeError(&quot;date must be YYYY-MM-DD&quot;)
+    try:
+        datetime.strptime(s, &quot;%Y-%m-%d&quot;)
+    except ValueError:
+        raise argparse.ArgumentTypeError(f&quot;{s} is not a real calendar date&quot;)
+    return s
+
+def valid_time(s):
+    if not re.fullmatch(r&quot;([01]\d|2[0-3]):[0-5]\d&quot;, s):
+        raise argparse.ArgumentTypeError(f&quot;actual-et must be HH:MM 24h (00:00-23:59), got {s}&quot;)
+    return s
+
+def answers_path(date): return ANSWERS_DIR / f&quot;answers-{date}.md&quot;
+
+def read_answers(date):
+    p = answers_path(date)
+    if not p.exists():
+        return &quot;&quot;
+    try:
+        return p.read_text()
+    except OSError as e:
+        refuse(f&quot;cannot read answers file {p} (error: {e}). &quot;
+               f&quot;Why: the answers file is the only state source and is unreadable to this process. &quot;
+               f&quot;Fix: check permissions on {ANSWERS_DIR}.&quot;)
+
+def logged(date):
+    out = {}
+    for m in LOGGED_RE.finditer(read_answers(date)):
+        qid = LEGACY.get(m.group(1), m.group(1))
+        rest = m.group(3)
+        skipped = rest.lower().startswith(&quot;skipped&quot;) or &quot;skipped&quot; in rest.lower().split()
+        am = re.search(r&quot;actual (\S+) ET&quot;, rest)
+        actual = am.group(1) if am else (&quot;skipped&quot; if skipped else &quot;&quot;)
+        sm = re.search(r&quot;scheduled (.+?)(?:,|$)&quot;, rest)
+        sched = sm.group(1).strip() if sm else &quot;&quot;
+        out[m.group(2)] = {&quot;id&quot;: qid, &quot;scheduled&quot;: sched, &quot;actual_et&quot;: actual,
+                           &quot;skipped&quot;: skipped}
+    return out
+
+def partials(date):
+    &quot;&quot;&quot;{key: {slot_name: [verbatim fragments in append order]}}&quot;&quot;&quot;
+    out = {}
+    for m in PARTIAL_RE.finditer(read_answers(date)):
+        out.setdefault(m.group(2), {}).setdefault(m.group(3), []).append(m.group(5).strip())
+    return out
+
+def validate_answers(date):
+    &quot;&quot;&quot;Graceful integrity report: never raises; returns list of warning strings.&quot;&quot;&quot;
+    text = read_answers(date)
+    warnings = []
+    seen = {}
+    for m in LOGGED_RE.finditer(text):
+        qid, key, rest = m.group(1), m.group(2), m.group(3)
+        real_qid = LEGACY.get(qid, qid)
+        if key not in KEY_BY_KEY:
+            warnings.append(f&quot;unknown key in answers file: ### {qid} {key}&quot;)
+            continue
+        expected = KEY_BY_KEY[key][&quot;id&quot;]
+        if real_qid != expected:
+            warnings.append(f&quot;id/key mismatch: header has {qid}, {key} belongs to {expected}&quot;)
+        if key in seen:
+            warnings.append(f&quot;duplicate header for {key} (position uses the later one)&quot;)
+        seen[key] = True
+    for m in PARTIAL_RE.finditer(text):
+        qid, key, slot = m.group(1), m.group(2), m.group(3)
+        q = KEY_BY_KEY.get(key)
+        if not q:
+            warnings.append(f&quot;partial for unknown key: {key}&quot;)
+            continue
+        names = [s[&quot;name&quot;] for s in q.get(&quot;slots&quot;, [])]
+        if slot not in names:
+            warnings.append(f&quot;partial for unknown slot {slot} on {key}&quot;)
+    for m in NUDGE_RE.finditer(text):
+        if m.group(1) not in KEY_BY_KEY:
+            warnings.append(f&quot;nudge marker for unknown key: {m.group(1)}&quot;)
+    for key in partials(date):
+        q = KEY_BY_KEY.get(key)
+        if q and key in seen and logged(date).get(key, {}).get(&quot;skipped&quot;):
+            warnings.append(f&quot;{key} was skipped but has partial fragments (backfill with --late or ignore)&quot;)
+    return warnings
+
+def slot_progress(date, q):
+    &quot;&quot;&quot;Progress dict for a question&#x27;s slots, or None if it has none.&quot;&quot;&quot;
+    if not q.get(&quot;slots&quot;):
+        return None
+    have = partials(date).get(q[&quot;key&quot;], {})
+    slots, remaining = [], []
+    for s in q[&quot;slots&quot;]:
+        n = len(have.get(s[&quot;name&quot;], []))
+        slots.append({&quot;name&quot;: s[&quot;name&quot;], &quot;label&quot;: s[&quot;label&quot;],
+                      &quot;filled&quot;: n, &quot;min&quot;: s[&quot;min&quot;], &quot;max&quot;: s[&quot;max&quot;]})
+        if n &lt; s[&quot;min&quot;]:
+            remaining.append(f&quot;{s[&#x27;min&#x27;] - n} more {s[&#x27;name&#x27;]} ({s[&#x27;label&#x27;]})&quot;)
+    return {&quot;slots&quot;: slots, &quot;complete&quot;: not remaining,
+            &quot;remaining&quot;: remaining,
+            &quot;remaining_text&quot;: (&quot;all slots full&quot; if not remaining else
+                               &quot;need &quot; + &quot; + &quot;.join(remaining))}
+
+def status(date):
+    done = logged(date)
+    phases = []
+    for p in PHASES:
+        qs = p[&quot;questions&quot;]
+        phases.append({&quot;phase&quot;: p[&quot;phase&quot;], &quot;label&quot;: p[&quot;label&quot;],
+                       &quot;done&quot;: [q[&quot;key&quot;] for q in qs if q[&quot;key&quot;] in done],
+                       &quot;remaining&quot;: [q[&quot;key&quot;] for q in qs if q[&quot;key&quot;] not in done]})
+    part = {}
+    for ph, label, q in ALL:
+        if q[&quot;key&quot;] not in done and q.get(&quot;slots&quot;):
+            prog = slot_progress(date, q)
+            if any(s[&quot;filled&quot;] for s in prog[&quot;slots&quot;]):
+                part[q[&quot;key&quot;]] = prog
+    return {&quot;date&quot;: date, &quot;questions_version&quot;: DATA.get(&quot;version&quot;),
+            &quot;phases&quot;: phases, &quot;partials&quot;: part,
+            &quot;warnings&quot;: validate_answers(date),
+            &quot;next&quot;: next_question(date)}
+
+def next_question(date, phase=None):
+    done = logged(date)
+    for ph, label, q in ALL:
+        if phase and ph != phase: continue
+        if q[&quot;key&quot;] not in done:
+            sched = q.get(&quot;scheduled&quot;) or next(p[&quot;scheduled&quot;] for p in PHASES if p[&quot;phase&quot;] == ph)
+            out = {&quot;date&quot;: date, &quot;phase&quot;: ph, &quot;phase_label&quot;: label,
+                   &quot;next_id&quot;: q[&quot;id&quot;], &quot;next_key&quot;: q[&quot;key&quot;],
+                   &quot;scheduled&quot;: sched, &quot;next_question&quot;: q[&quot;question&quot;]}
+            prog = slot_progress(date, q)
+            if prog:
+                out[&quot;slot_progress&quot;] = prog
+            return out
+    return {&quot;date&quot;: date, &quot;phase&quot;: phase, &quot;next_id&quot;: None,
+            &quot;next_key&quot;: None, &quot;next_question&quot;: None}
+
+def find(key):
+    match = [(ph, label, q) for ph, label, q in ALL if q[&quot;key&quot;] == key]
+    if not match:
+        refuse(f&quot;unknown key {key}. Fix: run --status and use the next_key it names.&quot;)
+    return match[0]
+
+def require_next(date, key, verb, late=False):
+    ph, label, q = find(key)
+    if late:
+        info = logged(date).get(key)
+        if info and not info.get(&quot;skipped&quot;):
+            refuse(f&quot;{q[&#x27;id&#x27;]} {key} already logged. Fix: edit the answers file manually to revise.&quot;)
+        nxt_all = next_question(date)
+        if nxt_all[&quot;next_key&quot;] is not None and KEY_INDEX[key] &gt; KEY_INDEX[nxt_all[&quot;next_key&quot;]]:
+            refuse(f&quot;{q[&#x27;id&#x27;]} {key} is not missed yet — current next is &quot;
+                   f&quot;{nxt_all[&#x27;next_id&#x27;]} {nxt_all[&#x27;next_key&#x27;]}. &quot;
+                   f&quot;Fix: --late only backfills earlier missed/skipped questions; log in order.&quot;)
+        sched = q.get(&quot;scheduled&quot;) or next(p[&quot;scheduled&quot;] for p in PHASES if p[&quot;phase&quot;] == ph)
+        return ph, label, q, {&quot;scheduled&quot;: sched, &quot;next_key&quot;: key,
+                              &quot;next_id&quot;: q[&quot;id&quot;], &quot;phase&quot;: ph}
+    nxt = next_question(date, ph)
+    if nxt[&quot;next_key&quot;] is None:
+        refuse(f&quot;phase {ph} already complete for {date}. Fix: run --status.&quot;)
+    if key != nxt[&quot;next_key&quot;]:
+        refuse(f&quot;out of order in {ph}. Next is {nxt[&#x27;next_id&#x27;]} {nxt[&#x27;next_key&#x27;]}, got {key}. &quot;
+               f&quot;Fix: ask and {verb} {nxt[&#x27;next_key&#x27;]} first; never skip or invent.&quot;)
+    return ph, label, q, nxt
+
+def append_block(date, block):
+    try:
+        ANSWERS_DIR.mkdir(parents=True, exist_ok=True)
+        p = answers_path(date)
+        header = &quot;&quot; if p.exists() else f&quot;# Answers {date}\n&quot;
+        with p.open(&quot;a&quot;) as f: f.write(header + block)
+    except OSError as e:
+        refuse(f&quot;cannot write answers file in {ANSWERS_DIR} (error: {e}). &quot;
+               f&quot;Why: position and receipts cannot be recorded without a writable answers file. &quot;
+               f&quot;Fix: check GET_WHAT_YOU_WANT_ANSWERS_DIR exists and is writable.&quot;)
+    return p
+
+def read_answer_file(path):
+    p = Path(path)
+    if not p.exists():
+        refuse(f&quot;answer file not found: {p}. &quot;
+               f&quot;Why: verbatim answers come from a file; the runner will not invent or accept a missing answer. &quot;
+               f&quot;Fix: write the verbatim answer to a file, then pass --answer-file.&quot;)
+    if not p.is_file():
+        refuse(f&quot;answer file is not a regular file: {p}. &quot;
+               f&quot;Why: the runner needs a single verbatim text file to read. &quot;
+               f&quot;Fix: pass a file path.&quot;)
+    try:
+        return p.read_text()
+    except OSError as e:
+        refuse(f&quot;cannot read answer file {p} (error: {e}). &quot;
+               f&quot;Why: the answer file exists but this process cannot read it. &quot;
+               f&quot;Fix: check permissions, then retry.&quot;)
+
+def log_partial(date, key, slot, actual_et, fragment, late=False):
+    ph, label, q, nxt = require_next(date, key, &quot;fill&quot;, late=late)
+    if not q.get(&quot;slots&quot;):
+        refuse(f&quot;{q[&#x27;id&#x27;]} {key} has no slots; it is a single-part question. &quot;
+               f&quot;Fix: log the complete verbatim answer with --log.&quot;)
+    names = [s[&quot;name&quot;] for s in q[&quot;slots&quot;]]
+    if slot not in names:
+        refuse(f&quot;unknown slot {slot} for {q[&#x27;id&#x27;]} {key}. Slots: {&#x27;, &#x27;.join(names)}. &quot;
+               f&quot;Fix: re-run --partial with one of those slot names.&quot;)
+    if not fragment.strip():
+        refuse(&quot;empty fragment. Fix: pass the verbatim fragment, meandering included.&quot;)
+    spec = next(s for s in q[&quot;slots&quot;] if s[&quot;name&quot;] == slot)
+    filled = len(partials(date).get(key, {}).get(slot, []))
+    if filled &gt;= spec[&quot;max&quot;]:
+        refuse(f&quot;slot {slot} for {q[&#x27;id&#x27;]} {key} is already full &quot;
+               f&quot;({filled} of max {spec[&#x27;max&#x27;]}). Fix: fill a remaining slot or --log.&quot;)
+    late_tag = &quot; (late)&quot; if late else &quot;&quot;
+    p = append_block(date, f&quot;\n#### partial {q[&#x27;id&#x27;]} {key} slot={slot} — actual {actual_et} ET{late_tag}\n&quot;
+                           f&quot;{fragment.strip()}\n&quot;)
+    prog = slot_progress(date, q)
+    print(json.dumps({
+        &quot;partial_logged&quot;: f&quot;{q[&#x27;id&#x27;]} {key} slot={slot}&quot; + (&quot; (late)&quot; if late else &quot;&quot;),
+        &quot;phase&quot;: ph, &quot;date&quot;: date,
+        &quot;actual_et&quot;: actual_et, &quot;file&quot;: str(p),
+        &quot;file_sha256&quot;: hashlib.sha256(p.read_bytes()).hexdigest(),
+        &quot;fragment_sha256&quot;: hashlib.sha256(fragment.strip().encode()).hexdigest(),
+        &quot;slot_progress&quot;: prog,
+        &quot;question_still_open&quot;: not prog[&quot;complete&quot;],
+        &quot;warnings&quot;: validate_answers(date),
+        &quot;next_step&quot;: (&quot;--log &quot; + key + &quot; to complete&quot; if prog[&quot;complete&quot;]
+                      else &quot;ask for exactly: &quot; + prog[&quot;remaining_text&quot;]),
+    }, indent=2))
+
+def assemble_from_partials(date, q):
+    have = partials(date).get(q[&quot;key&quot;], {})
+    parts = []
+    for s in q[&quot;slots&quot;]:
+        parts.append(f&quot;[{s[&#x27;name&#x27;]}]\n&quot; + &quot;\n&quot;.join(have.get(s[&quot;name&quot;], [])))
+    return &quot;\n\n&quot;.join(parts)
+
+def log_answer(date, key, actual_et, answer, late=False):
+    ph, label, q, nxt = require_next(date, key, &quot;log&quot;, late=late)
+    if q.get(&quot;slots&quot;):
+        prog = slot_progress(date, q)
+        if not prog[&quot;complete&quot;]:
+            refuse(f&quot;{q[&#x27;id&#x27;]} {key} is incomplete — {prog[&#x27;remaining_text&#x27;]}. &quot;
+                   f&quot;Fix: log each missing part verbatim with --partial {key} --slot &lt;name&gt;, &quot;
+                   f&quot;then --log. The question stays open; never log a partial as complete.&quot;)
+        if answer is None:
+            answer = assemble_from_partials(date, q)
+    elif answer is None:
+        refuse(f&quot;{q[&#x27;id&#x27;]} {key} is a single-part question and needs --answer-file. &quot;
+               f&quot;Fix: pass --answer-file &lt;verbatim file&gt; (or use --partial if it has slots).&quot;)
+    if answer is None or not answer.strip():
+        refuse(&quot;empty answer. Fix: log the verbatim answer, meandering included.&quot;)
+    sched = nxt[&quot;scheduled&quot;]
+    late_tag = &quot; (late)&quot; if late else &quot;&quot;
+    block = f&quot;### {q[&#x27;id&#x27;]} {key} — scheduled {sched}, actual {actual_et} ET{late_tag}\n{answer.strip()}\n&quot;
+    p = append_block(date, block)
+    after = next_question(date, ph)
+    print(json.dumps({
+        &quot;logged&quot;: f&quot;{q[&#x27;id&#x27;]} {key}&quot; + (&quot; (late)&quot; if late else &quot;&quot;),
+        &quot;phase&quot;: ph, &quot;date&quot;: date,
+        &quot;scheduled&quot;: sched, &quot;actual_et&quot;: actual_et, &quot;file&quot;: str(p),
+        &quot;file_sha256&quot;: hashlib.sha256(p.read_bytes()).hexdigest(),
+        &quot;answer_sha256&quot;: hashlib.sha256(answer.strip().encode()).hexdigest(),
+        &quot;slots&quot;: slot_progress(date, q),
+        &quot;next_in_phase&quot;: after,
+        &quot;warnings&quot;: validate_answers(date),
+    }, indent=2))
+
+def skip_answer(date, key):
+    ph, label, q = find(key)
+    if key in logged(date):
+        refuse(f&quot;{q[&#x27;id&#x27;]} {key} already logged/skipped. Fix: cannot skip twice.&quot;)
+    nxt = next_question(date, ph)
+    if nxt[&quot;next_key&quot;] is None or key != nxt[&quot;next_key&quot;]:
+        refuse(f&quot;can only skip the current question in {ph}. &quot;
+               f&quot;Next is {nxt.get(&#x27;next_id&#x27;)} {nxt.get(&#x27;next_key&#x27;)}, got {key}. &quot;
+               f&quot;Fix: skip in order, or run --status.&quot;)
+    p = append_block(date, f&quot;### {q[&#x27;id&#x27;]} {key} — skipped (no answer)\n&quot;)
+    after = next_question(date, ph)
+    warn = []
+    if partials(date).get(key):
+        warn.append(f&quot;{key} skipped with existing partial fragments; backfill later with --late&quot;)
+    print(json.dumps({
+        &quot;skipped&quot;: f&quot;{q[&#x27;id&#x27;]} {key}&quot;, &quot;phase&quot;: ph, &quot;date&quot;: date, &quot;file&quot;: str(p),
+        &quot;next_in_phase&quot;: after,
+        &quot;warnings&quot;: warn + validate_answers(date),
+    }, indent=2))
+
+def nudge(date):
+    nxt = next_question(date)
+    if nxt[&quot;next_key&quot;] is None:
+        print(json.dumps({&quot;nudge&quot;: None, &quot;message&quot;: &quot;day complete&quot;, &quot;date&quot;: date}))
+        return
+    key = nxt[&quot;next_key&quot;]
+    if any(m.group(1) == key for m in NUDGE_RE.finditer(read_answers(date))):
+        print(json.dumps({&quot;nudge&quot;: &quot;already_sent&quot;, &quot;date&quot;: date,
+                          &quot;next_id&quot;: nxt[&quot;next_id&quot;], &quot;next_key&quot;: key}))
+        return
+    append_block(date, f&quot;\n#### nudge {key} — {now_et()} ET\n&quot;)
+    print(json.dumps({&quot;nudge&quot;: &quot;sent&quot;, &quot;date&quot;: date,
+                      &quot;next_id&quot;: nxt[&quot;next_id&quot;], &quot;next_key&quot;: key,
+                      &quot;next_question&quot;: nxt[&quot;next_question&quot;],
+                      &quot;slot_progress&quot;: nxt.get(&quot;slot_progress&quot;)}, indent=2))
+
+if __name__ == &quot;__main__&quot;:
+    ap = Parser(description=__doc__)
+    ap.add_argument(&quot;--date&quot;, required=True, type=valid_date, help=&quot;YYYY-MM-DD ET&quot;)
+    ap.add_argument(&quot;--phase&quot;, choices=[p[&quot;phase&quot;] for p in PHASES])
+    ap.add_argument(&quot;--next&quot;, action=&quot;store_true&quot;)
+    ap.add_argument(&quot;--status&quot;, action=&quot;store_true&quot;)
+    ap.add_argument(&quot;--log&quot;, metavar=&quot;KEY&quot;)
+    ap.add_argument(&quot;--partial&quot;, metavar=&quot;KEY&quot;)
+    ap.add_argument(&quot;--skip&quot;, metavar=&quot;KEY&quot;)
+    ap.add_argument(&quot;--nudge&quot;, action=&quot;store_true&quot;)
+    ap.add_argument(&quot;--late&quot;, action=&quot;store_true&quot;,
+                    help=&quot;allow out-of-order fill for a missed/skipped slot/question&quot;)
+    ap.add_argument(&quot;--slot&quot;, help=&quot;slot name for --partial (see questions.json)&quot;)
+    ap.add_argument(&quot;--actual-et&quot;, type=valid_time, help=&quot;HH:MM 24h (defaults to now ET)&quot;)
+    ap.add_argument(&quot;--answer-file&quot;, help=&quot;file containing the verbatim answer/fragment&quot;)
+    a = ap.parse_args()
+    modes = [x for x in (a.status, a.next, a.nudge, bool(a.skip), bool(a.partial), bool(a.log)) if x]
+    if len(modes) != 1:
+        refuse(&quot;pick exactly one of --status/--next/--nudge/--skip/--partial/--log. Fix: run one command.&quot;)
+    if a.slot and not a.partial:
+        refuse(&quot;--slot only applies to --partial. Fix: use --partial KEY --slot NAME --answer-file FILE.&quot;)
+    if a.status:
+        print(json.dumps(status(a.date), indent=2))
+    elif a.next:
+        print(json.dumps(next_question(a.date, a.phase), indent=2))
+    elif a.nudge:
+        nudge(a.date)
+    elif a.skip:
+        skip_answer(a.date, a.skip)
+    elif a.partial:
+        if not (a.slot and a.answer_file):
+            refuse(&quot;--partial needs --slot and --answer-file. Fix: pass both.&quot;)
+        log_partial(a.date, a.partial, a.slot, a.actual_et or now_et(),
+                    read_answer_file(a.answer_file), a.late)
+    elif a.log:
+        log_answer(a.date, a.log, a.actual_et or now_et(),
+                   read_answer_file(a.answer_file) if a.answer_file else None, a.late)
+    else:
+        ap.print_help(); sys.exit(2)
+</pre>
+<script type="application/json" id="bundle-manifest">{
+  "bundle": "get-what-you-want-flow",
+  "bundle_version": "2.4.0",
+  "questions_version": "2.0.0",
+  "logging_model": "one-leg: answers file sole source of truth; Space mirror optional/may lag; no Dropbox patch",
+  "attribution": "Adapted from Dan Koe, 'How to fix your entire life in 1 day', via Ariana Pineda's Instagram breakdown. Wording is an adaptation, not Dan Koe verbatim.",
+  "files": {
+    "SKILL.md": {
+      "sha256": "d77f7b3c318752037c23d1f206e89a624f818b1ee58710e52bca5fd73df96fa6",
+      "bytes": 14440
+    },
+    "questions.json": {
+      "sha256": "0af27f0f6d77221c67232f2c246ad1782a447af72cf3b347e91451c3a933f7d0",
+      "bytes": 13500
+    },
+    "flow_runner.py": {
+      "sha256": "6c538f1b32bdc399525a011d0a21ed5647483f523fc9f9a589f52a7855d076cf",
+      "bytes": 20652
+    }
+  }
+}</script>
+</body></html>
