@@ -60,9 +60,11 @@ Answers are private and local. The shareable artifact is the empty system — th
 - `config.example.json` — canonical configuration for timezone, schedule, paths, and host; copy to local `config.json` to override.
 - `registry.py` — canonical loader that validates registry/config, derives counts, and builds schedule labels.
 - `flow_runner.py` — the fail-closed Python runner that holds position and logs timezone-aware answers verbatim, with dual-read support for legacy answer files.
+- `space_mirror.py` — registry-derived Space mirror contract and read-only answer mirror planner (effective answer hash, zero key drift, never advances flow position).
 - `setup.html` — self-contained shareable setup page with byte-exact embedded copies of the core files.
-- `scripts/` — setup mirror, scheduler spec generator, worker isolation check, and baseline acceptance check.
+- `scripts/` — setup mirror, scheduler spec generator, worker isolation check, baseline acceptance check, and Space mirror acceptance check.
 - `docs/worker-isolation.md` — the worker isolation rule and how to verify it.
+- `docs/space-mirror-contract.md` — the Space mirror contract, effective answer hash rule, and verification command.
 - `baseline/` — synthetic dialogue fixtures, event fields, and reproducible turn/dead-air baseline metrics (COA-1405).
 - `tests/` — synthetic-only baseline acceptance tests.
 - `BUILD-YOUR-SPACE.md`, `SPACE-SPEC.md`, `DATA-CONTRACT.md`, `space-src/` — specification and source for building the companion Space UI.
@@ -72,4 +74,4 @@ Answers are private and local. The shareable artifact is the empty system — th
 
 This repository was seeded and published in **Phase R** (ticket **COA-1404**) under epic **COA-1403**.
 
-Epic COA-1403 covers the Get What You Want system. Phase R (COA-1404) covers seeding this repository from the bundle, adding worker isolation, and publishing this README front page. COA-1405 adds the synthetic dialogue baseline fixtures, event fields, and turn/dead-air metric definitions under `baseline/`. COA-1406 adds the canonical registry and configuration promotion: schedule content moves out of question content into config, timestamps and timezone handling are config-driven with dual-read compatibility for old answer files, and counts derive from the registry.
+Epic COA-1403 covers the Get What You Want system. Phase R (COA-1404) covers seeding this repository from the bundle, adding worker isolation, and publishing this README front page. COA-1405 adds the synthetic dialogue baseline fixtures, event fields, and turn/dead-air metric definitions under `baseline/`. COA-1406 adds the canonical registry and configuration promotion: schedule content moves out of question content into config, timestamps and timezone handling are config-driven with dual-read compatibility for old answer files, and counts derive from the registry. COA-1407 aligns the Space mirror with the registry: the registry-derived mirror contract has zero key drift, keeps read-only legacy aliases, hashes payloads with the effective answer hash, and never advances flow position.
