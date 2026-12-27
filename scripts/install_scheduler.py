@@ -12,7 +12,8 @@ or person reading the spec creates the entries with their own scheduler
 How to use:
   install_scheduler.py [--config PATH] [--write-spec PATH] [--apply]
   --config     config.json to read (default: ../config.json if it exists,
-               else ../config.example.json next to this bundle)
+               else ../config.example.json next to this bundle; schedule
+               times and timezone come from config, counts from registry.json)
   --write-spec also write the spec JSON to PATH (the only write this
                script ever makes, and only when explicitly asked)
   --apply      accepted for compatibility with SKILL.md's one-command
@@ -26,18 +27,13 @@ Portable: Python 3 stdlib only, LLM-agnostic.
 """
 import argparse
 import json
-import re
 import sys
 from pathlib import Path
-from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 BUNDLE_DIR = Path(__file__).resolve().parent.parent
-TIME_RE = re.compile(r"^([01]\d|2[0-3]):([0-5]\d)$")
-
-# Daytime question keys in canonical order (questions.json SSOT). Times
-# come from config; keys stay aligned with questions.json, and a mismatch
-# between config times and questions.json scheduled times is warned about.
-DAYTIME_KEYS = ["day_1100", "day_1330", "day_1515", "day_1700", "day_1930", "day_2100"]
+if str(BUNDLE_DIR) not in sys.path:
+    sys.path.insert(0, str(BUNDLE_DIR))
+import registry as registry_mod  # noqa: E402
 
 
 def refuse(msg):
@@ -54,14 +50,6 @@ def load_json(path, what):
     except (OSError, json.JSONDecodeError) as e:
         refuse(f"cannot read {what} {path} (error: {e}). Why: a malformed config "
                f"would generate a wrong schedule. Fix: correct the JSON and re-run.")
-
-
-def check_time(value, field):
-    if not isinstance(value, str) or not TIME_RE.match(value):
-        refuse(f"config field {field} must be HH:MM 24h, got {value!r}. "
-               f"Why: cron expressions are built from these times. "
-               f"Fix: set {field} to a time like \"11:00\" and re-run.")
-    return value
 
 
 def cron_expr(hhmm):
@@ -91,27 +79,20 @@ def main():
     person = config.get("person", {})
     name = person.get("name") or "the user"
     host = person.get("host") or "the host"
-    tz_name = config.get("timezone", "America/New_York")
     try:
-        ZoneInfo(tz_name)
-    except (ZoneInfoNotFoundError, ValueError) as e:
-        refuse(f"config timezone {tz_name!r} is not a known IANA timezone ({e}). "
-               f"Why: schedule entries must fire in the person's timezone. "
-               f"Fix: set timezone to a name like \"America/New_York\" and re-run.")
-
-    schedule = config.get("schedule", {})
-    daytime = schedule.get("daytime_check_ins", [])
-    if not isinstance(daytime, list) or len(daytime) != len(DAYTIME_KEYS):
-        refuse(f"config schedule.daytime_check_ins must list exactly "
-               f"{len(DAYTIME_KEYS)} HH:MM times, got {daytime!r}. Why: there are "
-               f"six daytime interrupt questions in questions.json. "
-               f"Fix: list six times in order and re-run.")
-    daytime = [check_time(t, "schedule.daytime_check_ins") for t in daytime]
-    night_before = check_time(schedule.get("night_before", "20:45"),
-                              "schedule.night_before")
-    evening_after = check_time(schedule.get("evening_synthesis_after", "21:00"),
-                               "schedule.evening_synthesis_after")
-    morning = schedule.get("morning_excavation", "first_thing")
+        reg = registry_mod.load_registry(BUNDLE_DIR)
+        sched = registry_mod.schedule_config(config, reg)
+    except registry_mod.RegistryError as e:
+        refuse(str(e))
+    tz_name = sched["timezone"]
+    daytime = sched["daytime_check_ins"]
+    daytime_keys = []
+    for phase in reg["phases"]:
+        if phase["phase"] == "daytime":
+            daytime_keys = [q["key"] for q in phase["questions"]]
+    night_before = sched["night_before"]
+    evening_after = sched["evening_synthesis_after"]
+    morning = sched["morning_excavation"]
 
     paths = config.get("paths", {})
     skill_dir = Path(paths.get("skill_dir",
@@ -122,32 +103,9 @@ def main():
     runner = skill_dir / "flow_runner.py"
     space_slug = config.get("space", {}).get("slug")
 
-    # Cross-check config times against questions.json (SSOT) when present.
+    # Config is the schedule SSOT now; the runner reads the same values, so
+    # there is no config-vs-question drift warning to emit.
     warnings = []
-    questions_path = BUNDLE_DIR / "questions.json"
-    if questions_path.exists():
-        data = load_json(questions_path, "questions.json")
-        ssot_times = []
-        for phase in data.get("phases", []):
-            if phase.get("phase") == "daytime":
-                for q in phase.get("questions", []):
-                    m = re.match(r"(\d{2}:\d{2})", q.get("scheduled", ""))
-                    ssot_times.append(m.group(1) if m else None)
-        if ssot_times and ssot_times != daytime:
-            warnings.append(
-                f"config daytime times {daytime} differ from questions.json "
-                f"scheduled times {ssot_times}; questions.json is the SSOT and "
-                f"the runner does not read config, so entries will fire at "
-                f"config times while questions still say {ssot_times}. "
-                f"Align them before applying.")
-    else:
-        warnings.append(f"questions.json not found in {BUNDLE_DIR}; "
-                        f"config times were not cross-checked against the SSOT.")
-    if tz_name != "America/New_York":
-        warnings.append(
-            f"config timezone is {tz_name}, but flow_runner.py and questions.json "
-            f"hardcode America/New_York (ET); entries will fire in {tz_name} "
-            f"while the runner dates/times answers in ET. Align before applying.")
 
     def prompt_for(kind, hhmm=None, key=None):
         base = (f"Get What You Want {kind} for {name} (host: {host}). "
@@ -170,7 +128,7 @@ def main():
                      "plan_date is tomorrow in " + tz_name + ".")
         elif kind == "evening synthesis":
             base += (" Ask EVE1-EVE7 in order (--phase evening_synthesis), "
-                     "after the 21:00 daytime interrupt.")
+                     f"after the {evening_after} daytime interrupt.")
         elif kind == "morning excavation":
             base += (" Ask M01-M13 in order (--phase morning_excavation), "
                      "first thing, before other agenda.")
@@ -188,7 +146,6 @@ def main():
             "prompt": prompt_for("morning excavation"),
         })
     else:
-        check_time(morning, "schedule.morning_excavation")
         entries.append({
             "name": "get-what-you-want-morning-excavation",
             "kind": "morning_excavation",
@@ -198,7 +155,7 @@ def main():
             "timezone": tz_name,
             "prompt": prompt_for("morning excavation"),
         })
-    for hhmm, key in zip(daytime, DAYTIME_KEYS):
+    for hhmm, key in zip(daytime, daytime_keys):
         entries.append({
             "name": f"get-what-you-want-{key}",
             "kind": "daytime_interrupt",
@@ -221,7 +178,7 @@ def main():
     entries.append({
         "name": "get-what-you-want-evening-synthesis",
         "kind": "evening_synthesis",
-        "trigger": "after_daytime_2100",
+        "trigger": "after_daytime_" + daytime_keys[-1].split("_")[-1],
         "time": evening_after,
         "cron": None,
         "timezone": tz_name,

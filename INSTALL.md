@@ -1,7 +1,7 @@
 # Install Get What You Want (for another Muse)
 
 > **What this is:** a portable daily identity flow — morning excavation (13), daytime interrupts (6), night-before plan (4), evening synthesis (7); 30 exact questions, one at a time, answers logged verbatim. Bundle v2.4.0, questions v2.0.0.
-> **Why it exists:** LLM turns are stateless and context dilutes, so agents improvise questions and lose position. State lives in files: `questions.json` (wording/order SSOT), a fail-closed stdlib runner, an append-only answers file.
+> **Why it exists:** LLM turns are stateless and context dilutes, so agents improvise questions and lose position. State lives in files: `registry.json` (canonical wording/order/slots; `questions.json` compatibility symlink), configuration (`config.json` / `config.example.json` for timezone and schedule), a fail-closed stdlib runner, an append-only answers file.
 > **Attribution (keep everywhere):** adapted from Dan Koe, "How to fix your entire life in 1 day" (https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1 · https://x.com/thedankoe/status/2010751592346030461), via Ariana Pineda's Instagram breakdown (https://www.instagram.com/share/BAgcXOvWs7). Wording is an adaptation, not Dan Koe verbatim.
 
 ## 1. Place the bundle and verify it
@@ -10,15 +10,18 @@ Copy this whole folder to `~/workspace/custom-skills/get-what-you-want-flow/` (o
 
 ```bash
 cd ~/workspace/custom-skills/get-what-you-want-flow
-sha256sum SKILL.md questions.json flow_runner.py skill.yaml
-# SKILL.md       ae5453e5200b21eab54bd677065d4048b241a99290e8c6528d96aacffc3d3518
-# questions.json 0af27f0f6d77221c67232f2c246ad1782a447af72cf3b347e91451c3a933f7d0
-# flow_runner.py 6c538f1b32bdc399525a011d0a21ed5647483f523fc9f9a589f52a7855d076cf
-# skill.yaml     d8bdc8e279726b3dd489605499d115b4baac08e5601ff2f35e116bb7c422823a
-python3 scripts/mirror_setup.py --check-only   # verifies setup.html embeds the three SSOT files byte-exact; prints "ok": true
+sha256sum SKILL.md registry.json config.example.json registry.py flow_runner.py skill.yaml
+# SKILL.md           5dc622c256fd7db91327c383b2d4bcd9ebdd4766aa1172071ae1413a0bd80cc0
+# registry.json      bca5e987dc12356676535fa626b5ea4c3329903db6091199ea2e2bc24ecba4bc
+# config.example.json 6145dc12f7e0b6f6d9310aa4427ffc0d673664276dfb6041ec15c886d7170395
+# registry.py        a479b2a75873b67fbe0d7534c6cc70aa8b627651775c4ebdb642b889243b3da5
+# flow_runner.py     4cd405e4d89c3886bdf4fa7c74846428cff2d52efd5fefb80f02ea56d019c4aa
+# skill.yaml         d8bdc8e279726b3dd489605499d115b4baac08e5601ff2f35e116bb7c422823a
+python3 registry.py                            # derives question/slot counts from registry.json and verifies approved totals
+python3 scripts/mirror_setup.py --check-only   # verifies setup.html embeds the canonical SSOT files byte-exact; prints "ok": true
 ```
 
-Any hash mismatch: stop, re-copy from the source bundle, never hand-edit an SSOT file to make it match. `setup.html` alone is the shareable empty system; it embeds only the three SSOT files, so share the folder when the recipient also needs the scheduler/mirror scripts. To build the Space itself, follow `BUILD-YOUR-SPACE.md` — it describes the parts not shipped as code (app UI, host images) completely enough for your Muse to rebuild them, with a paste-ready prompt and verification checklist.
+Any hash mismatch: stop, re-copy from the source bundle, never hand-edit an SSOT file to make it match. `setup.html` alone is the shareable empty system; it embeds the canonical SSOT files, so share the folder when the recipient also needs the scheduler/mirror scripts. To build the Space itself, follow `BUILD-YOUR-SPACE.md` — it describes the parts not shipped as code (app UI, host images) completely enough for your Muse to rebuild them, with a paste-ready prompt and verification checklist.
 
 ## 2. Configure for your person
 
@@ -26,12 +29,12 @@ Any hash mismatch: stop, re-copy from the source bundle, never hand-edit an SSOT
 cp config.example.json config.json
 ```
 
-Edit **every** value in `config.json`: `person.name`, `person.host`, `timezone`, `schedule` (six daytime check-ins, night-before, evening-synthesis-after), `paths.skill_dir`, `paths.answers_dir`, `space.slug`. The example values are Oliver's (America/New_York; 11:00/13:30/15:15/17:00/19:30/21:00; night-before 20:45; host Milo; slug `fix-your-life-in-1-day`) — replace them. Known limit: `flow_runner.py`/`questions.json` do not read config yet; ET and the scheduled times are hardcoded there, and the answers dir defaults to `~/workspace/daily-questions` (override with `GET_WHAT_YOU_WANT_ANSWERS_DIR`). Keep config aligned with those until the runner is parameterized; `install_scheduler.py` warns when they diverge.
+Edit **every** value in `config.json`: `person.name`, `person.host`, `timezone` (IANA name), `timezone_label` (short display label), `schedule` (one daytime check-in per daytime question, night-before, evening-synthesis-after), `paths.skill_dir`, `paths.answers_dir`, `space.slug`. The example values are Oliver's (America/New_York; 11:00/13:30/15:15/17:00/19:30/21:00; night-before 20:45; host Milo; slug `fix-your-life-in-1-day`) — replace them. `flow_runner.py` and the scripts read config.json when present (else config.example.json, or `GET_WHAT_YOU_WANT_CONFIG`), so changing timezone/schedule retimes the runner and generated schedule; answer headers carry timezone-aware ISO timestamps plus the configured IANA zone. Schedule content is not stored in `registry.json` or `questions.json`; question/slot counts are derived from `registry.json` by `registry.py`. `GET_WHAT_YOU_WANT_ANSWERS_DIR` still overrides `paths.answers_dir`. Legacy answer files with old fixed-zone `HH:MM` headers remain readable unchanged.
 
 ## 3. Smoke-test the runner (writes nothing to real answers)
 
 ```bash
-GET_WHAT_YOU_WANT_ANSWERS_DIR=$(mktemp -d) python3 flow_runner.py --date $(TZ=America/New_York date +%F) --next
+GET_WHAT_YOU_WANT_ANSWERS_DIR=$(mktemp -d) python3 flow_runner.py --date "$(TZ=America/New_York date +%F)" --next  # use the configured timezone
 # expect next_id "M01", next_key "pain_tolerate", and its exact question
 ```
 
@@ -48,6 +51,6 @@ Then create the entries yourself from the spec: one Muse scheduled job per `trig
 
 Read `SKILL.md` in full; it is canonical for wording, slots, skips, and failures. The rules that must not drift: ask only the exact question `--next` prints, one at a time; log answers verbatim (`--partial` per slot for multi-part questions until all slots fill, then `--log`); the answers file plus the runner's hash receipt is the **sole source of truth**; a Space mirror is optional, may lag, and never blocks logging or advances position; no Dropbox `state_patch` is part of logging. Missed question: `--nudge` once, `--skip` to move on, `--late` to backfill. Answers are private — share only the empty system, never someone's answers.
 
-After any change to `SKILL.md`, `questions.json`, or `flow_runner.py`, run `python3 scripts/mirror_setup.py` to regenerate `setup.html` and re-verify byte-exact before sharing.
+After any change to `SKILL.md`, `registry.json`, `config.example.json`, `registry.py`, or `flow_runner.py`, run `python3 scripts/mirror_setup.py` to regenerate `setup.html` and re-verify byte-exact before sharing.
 
 **Next step:** finish step 2, run the step 3 smoke test, and ask M01 exactly as printed.

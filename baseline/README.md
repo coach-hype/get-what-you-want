@@ -14,8 +14,10 @@ This directory defines the baseline event fields, synthetic fixtures, and
 turn/dead-air metrics for the current flow (answers-file format and
 `questions.json` schedule) before any dialogue behavior changes.
 
-All fixtures are synthetic. `baseline/measure.py` reads only `questions.json`
-(the wording/order SSOT) and the fixture paths given on the command line. It
+All fixtures are synthetic. `baseline/measure.py` reads only `registry.json`,
+the frozen `schedule-baseline.json` snapshot, and the fixture paths given on the
+command line. It never reads live config, so personal timezone or check-in-time
+changes cannot alter committed historical metrics. It
 never reads the live answers directory, never consults
 `GET_WHAT_YOU_WANT_ANSWERS_DIR`, and never imports `flow_runner.py`.
 
@@ -23,6 +25,8 @@ never reads the live answers directory, never consults
 
 - `measure.py` — deterministic extractor and metric calculator (Python 3
   stdlib only).
+- `schedule-baseline.json` — frozen historical schedule labels for fixtures;
+  baseline results do not change when personal runtime config changes.
 - `fixtures/synthetic-day-a.md` — synthetic day with slot partials, a nudged
   skipped-then-late-backfilled morning question, late timed answers, one
   unanswered timed question, night-before, and evening.
@@ -45,9 +49,9 @@ Events are extracted in file order from synthetic answers-file fixtures
 | `question_key` | Canonical question key (`pain_tolerate`, `day_1100`, ...). |
 | `event_type` | `partial`, `log`, `skip`, or `nudge`. |
 | `slot` | Slot name for `partial`; `null` otherwise. |
-| `scheduled` | Schedule label from `questions.json` (question or phase schedule). |
+| `scheduled` | Historical schedule label derived from registry + frozen `schedule-baseline.json` (question or phase schedule). |
 | `scheduled_et` | First `HH:MM` clock in `scheduled`; `null` for clockless labels such as `first thing ET`. |
-| `actual_et` | Event clock `HH:MM` from the header/nudge marker; `null` for `skip`. |
+| `actual_et` | Event clock `HH:MM` from a legacy fixed-zone header or new ISO-8601 + IANA zone timestamp; `null` for `skip`. |
 | `late` | `true` when the header carries the `(late)` marker. |
 | `skipped` | `true` for a `skip` event, otherwise `false`. |
 

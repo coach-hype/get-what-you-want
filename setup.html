@@ -2,49 +2,49 @@
 <title>Get What You Want flow — self-contained setup</title>
 <style>body{font-family:Georgia,serif;max-width:760px;margin:2rem auto;padding:0 1rem;line-height:1.55;color:#1c1917;background:#faf7f2}h1{font-style:italic}code,pre{font-family:ui-monospace,monospace;font-size:.85em}pre{background:#1c1917;color:#faf7f2;padding:1rem;overflow:auto;border-radius:8px;white-space:pre-wrap;word-break:break-word}li{margin:.6rem 0}.sched{color:#78716c}button{padding:.6rem 1rem;border-radius:999px;border:1px solid #1c1917;background:#fff;cursor:pointer}table{border-collapse:collapse;font-size:.8em}td{border-top:1px solid #d6d3d1;padding:.35rem .5rem;vertical-align:top;word-break:break-all}</style></head><body>
 <h1>what you want.</h1>
-<p><strong>What this is:</strong> a self-contained setup page for the Get What You Want daily flow — morning excavation, daytime interrupts, night-before plan, evening synthesis (30 exact questions). No external assets; save this one file and it works offline, with any LLM. Bundle version 2.4.0; questions version 2.0.0. Configured for Oliver in America/New_York. Host: Milo.</p>
+<p><strong>What this is:</strong> a self-contained setup page for the Get What You Want daily flow — morning excavation, daytime interrupts, night-before plan, evening synthesis (30 exact questions, 27 slots across 12 questions). No external assets; save this one file and it works offline, with any LLM. Bundle version 2.4.0; questions version 2.0.0; registry version 1.0.0. Configured for Oliver in America/New_York. Host: Milo.</p>
 <p><strong>Why it exists:</strong> LLM turns are stateless and context dilutes, so agents improvise questions. This system holds state in files: one questions single-source-of-truth, an append-only answers file, and a fail-closed runner.</p>
 <p><strong>Attribution:</strong> adapted from Dan Koe, “How to fix your entire life in 1 day” (<a href="https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1">letter</a> · <a href="https://x.com/thedankoe/status/2010751592346030461">X</a>), via Ariana Pineda’s <a href="https://www.instagram.com/share/BAgcXOvWs7">Instagram breakdown</a>. Wording below is an adaptation, not Dan Koe verbatim.</p>
 <p><strong>Logging (one leg):</strong> the answers file written by <code>flow_runner.py</code>, confirmed by its hash receipt, is the sole source of truth. Space mirror <code>fix-your-life-in-1-day</code> is optional and may lag; it never blocks logging. No Dropbox state patch is part of logging.</p>
-<p><strong>How to use it:</strong> 1) Save the three blocks at the bottom as <code>SKILL.md</code>, <code>questions.json</code>, <code>flow_runner.py</code> in one folder (keep the bundle's <code>scripts/</code>, <code>config.example.json</code>, and <code>INSTALL.md</code> too when sharing the full skill; this page embeds only the three SSOT files). 2) Point your agent at <code>SKILL.md</code>. 3) Each session it runs <code>flow_runner.py --date YYYY-MM-DD --next</code>, asks only that exact question, and logs your verbatim answer (multi-part questions: <code>--partial</code> per required slot until all slots fill, then <code>--log</code>; missed question: <code>--nudge</code> once, <code>--skip</code>, backfill with <code>--late</code>). <strong>Next step:</strong> run <code>python3 flow_runner.py --date $(TZ=America/New_York date +%F) --next</code> and answer the exact question it prints.</p>
+<p><strong>How to use it:</strong> 1) Save the 5 blocks at the bottom as <code>SKILL.md</code>, <code>registry.json</code>, <code>config.example.json</code>, <code>registry.py</code>, <code>flow_runner.py</code> in one folder (keep the bundle's <code>scripts/</code> and <code>INSTALL.md</code> too when sharing the full skill; this page embeds the canonical SSOT files). 2) Point your agent at <code>SKILL.md</code>. 3) Each session it runs <code>flow_runner.py --date YYYY-MM-DD --next</code>, asks only that exact question, and logs your verbatim answer (multi-part questions: <code>--partial</code> per required slot until all slots fill, then <code>--log</code>; missed question: <code>--nudge</code> once, <code>--skip</code>, backfill with <code>--late</code>). <strong>Next step:</strong> run <code>python3 flow_runner.py --date $(TZ=America/New_York date +%F) --next</code> and answer the exact question it prints.</p>
 <p><button onclick="const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([document.documentElement.outerHTML],{type:'text/html'}));a.download='get-what-you-want-setup.html';a.click()">Download this setup page</button></p>
 <h2>Hash manifest</h2>
 <p class='sched'>bundle version 2.4.0 · questions version 2.0.0 · verify an extracted copy with <code>sha256sum</code> against this table, or run <code>scripts/mirror_setup.py --check-only</code>.</p>
-<table><tr><td><strong>file</strong></td><td><strong>bytes</strong></td><td><strong>sha256</strong></td></tr><tr><td><code>SKILL.md</code></td><td>14440</td><td><code>d77f7b3c318752037c23d1f206e89a624f818b1ee58710e52bca5fd73df96fa6</code></td></tr><tr><td><code>questions.json</code></td><td>13500</td><td><code>0af27f0f6d77221c67232f2c246ad1782a447af72cf3b347e91451c3a933f7d0</code></td></tr><tr><td><code>flow_runner.py</code></td><td>20652</td><td><code>6c538f1b32bdc399525a011d0a21ed5647483f523fc9f9a589f52a7855d076cf</code></td></tr></table>
+<table><tr><td><strong>file</strong></td><td><strong>bytes</strong></td><td><strong>sha256</strong></td></tr><tr><td><code>SKILL.md</code></td><td>15866</td><td><code>5dc622c256fd7db91327c383b2d4bcd9ebdd4766aa1172071ae1413a0bd80cc0</code></td></tr><tr><td><code>registry.json</code></td><td>13726</td><td><code>bca5e987dc12356676535fa626b5ea4c3329903db6091199ea2e2bc24ecba4bc</code></td></tr><tr><td><code>config.example.json</code></td><td>2259</td><td><code>6145dc12f7e0b6f6d9310aa4427ffc0d673664276dfb6041ec15c886d7170395</code></td></tr><tr><td><code>registry.py</code></td><td>16060</td><td><code>a479b2a75873b67fbe0d7534c6cc70aa8b627651775c4ebdb642b889243b3da5</code></td></tr><tr><td><code>flow_runner.py</code></td><td>25794</td><td><code>4cd405e4d89c3886bdf4fa7c74846428cff2d52efd5fefb80f02ea56d019c4aa</code></td></tr></table>
 <h2>Morning excavation</h2><p class='sched'>first thing ET</p><ol><li><strong>M01 · pain_tolerate</strong><br>What is the dull, persistent dissatisfaction you have learned to tolerate?</li><li><strong>M02 · pain_complaints</strong><br>What are the three complaints you have repeated most over the past year, and what has not changed about them?<br><span class='sched'>slots: complaints (complaints repeated most over the past year, min 3, max 3); unchanged (what has not changed about them, min 1, max 1)</span></li><li><strong>M03 · pain_behavior</strong><br>For each of those complaints, what would someone watching your behavior conclude you actually want?<br><span class='sched'>slots: behavior_conclusion (what someone watching your behavior would conclude you actually want, one per complaint, min 3, max 3)</span></li><li><strong>M04 · pain_truth</strong><br>What is the truth that would be unbearable to admit to someone you deeply respect?</li><li><strong>M05 · anti_5y</strong><br>If nothing changes for five years, what does an average Tuesday look like in detail: where you wake up, your body, your first thought, the people around you, your day from nine to six, and how you feel at ten at night?<br><span class='sched'>slots: wake_up (where you wake up, min 1, max 1); body (your body, min 1, max 1); first_thought (your first thought, min 1, max 1); people (the people around you, min 1, max 1); day_nine_to_six (your day from nine to six, min 1, max 1); feeling_ten_at_night (how you feel at ten at night, min 1, max 1)</span></li><li><strong>M06 · anti_10y</strong><br>If nothing changes for ten years, what have you missed, what doors have closed, who has given up on you, and what is said about you when you are not in the room?<br><span class='sched'>slots: missed (what you have missed, min 1, max 1); doors_closed (what doors have closed, min 1, max 1); given_up (who has given up on you, min 1, max 1); said_when_absent (what is said about you when you are not in the room, min 1, max 1)</span></li><li><strong>M07 · anti_end</strong><br>At the end of your life, if you played the safe version and never broke the pattern, what did it cost you, and what did you never get to feel, try, or become?<br><span class='sched'>slots: cost (what it cost you, min 1, max 1); never_feel_try_become (what you never got to feel, try, or become, min 1, max 1)</span></li><li><strong>M08 · anti_person</strong><br>Who is already living the future you want, five, ten, or twenty years ahead of you, and how do you feel about becoming them?<br><span class='sched'>slots: person (who is already living the future you want, min 1, max 1); feeling_about_becoming (how you feel about becoming them, min 1, max 1)</span></li><li><strong>M09 · anti_identity</strong><br>What identity would you have to give up to change, and what is the social cost of no longer being that person?<br><span class='sched'>slots: identity_to_give_up (identity you would have to give up to change, min 1, max 1); social_cost (social cost of no longer being that person, min 1, max 1)</span></li><li><strong>M10 · anti_embarrassing</strong><br>What is the most embarrassing reason you have not changed?</li><li><strong>M11 · anti_protecting</strong><br>If your behavior is self-protection, what is being protected, and what does that protection cost you?<br><span class='sched'>slots: protected (what is being protected, min 1, max 1); protection_cost (what that protection costs you, min 1, max 1)</span></li><li><strong>M12 · vision_tuesday</strong><br>Practicality aside, three years from now, what does an average Tuesday look like in detail?</li><li><strong>M13 · vision_week</strong><br>What belief about yourself would make that life feel natural, in the form &#x27;I am the type of person who...&#x27;, and what is one thing you would do this week if you were already that person?<br><span class='sched'>slots: belief (belief, in the form &#x27;I am the type of person who...&#x27;, min 1, max 1); one_action_this_week (one thing you would do this week if you were already that person, min 1, max 1)</span></li></ol><h2>Daytime interrupts</h2><p class='sched'>timed ET, one at a time</p><ol><li><strong>D1100 · day_1100</strong> · 11:00 ET<br>What am I avoiding right now by doing what I&#x27;m doing?</li><li><strong>D1330 · day_1330</strong> · 13:30 ET<br>If someone filmed the last two hours, what would they conclude I want from my life?</li><li><strong>D1515 · day_1515</strong> · 15:15 ET<br>Am I moving toward the life I hate or the life I want?</li><li><strong>D1700 · day_1700</strong> · 17:00 ET<br>What&#x27;s the most important thing I&#x27;m pretending isn&#x27;t important?</li><li><strong>D1930 · day_1930</strong> · 19:30 ET<br>What did I do today out of identity protection rather than genuine desire?</li><li><strong>D2100 · day_2100</strong> · 21:00 ET<br>When did I feel most alive today? When did I feel most dead?<br><span class='sched'>slots: most_alive (when you felt most alive today, min 1, max 1); most_dead (when you felt most dead today, min 1, max 1)</span></li></ol><h2>Night-before plan</h2><p class='sched'>20:45 ET, plan_date = tomorrow ET</p><ol><li><strong>NB1 · nb_fixed</strong><br>Look at tomorrow&#x27;s calendar: what is already fixed?</li><li><strong>NB2 · nb_nonnegotiables</strong><br>What are tomorrow&#x27;s non-negotiables? (max 3)<br><span class='sched'>slots: nonnegotiable (tomorrow&#x27;s non-negotiables (max 3), min 1, max 3)</span></li><li><strong>NB3 · nb_blocks</strong><br>Where does each non-negotiable go in tomorrow&#x27;s blocks? (Muse proposes; Oliver confirms by voice)</li><li><strong>NB4 · nb_rest_first</strong><br>What rest/play/walk blocks are locked first? (Fiore Unschedule)</li></ol><h2>Evening synthesis</h2><p class='sched'>after 21:00 ET</p><ol><li><strong>EVE1 · eve_stuck</strong><br>What feels most true about why you are stuck?</li><li><strong>EVE2 · eve_enemy</strong><br>What is the enemy: the internal pattern or belief, not the circumstances or the people?</li><li><strong>EVE3 · eve_anti_sentence</strong><br>What is your anti-vision in one sentence?</li><li><strong>EVE4 · eve_vision_sentence</strong><br>What is your vision in one sentence?</li><li><strong>EVE5 · eve_lens_year</strong><br>What would have to be true in one year for you to know the pattern is broken?</li><li><strong>EVE6 · eve_lens_month</strong><br>What would have to be true in thirty days for that year to stay possible?</li><li><strong>EVE7 · eve_lens_daily</strong><br>What are the two or three actions tomorrow that the emerging version of you would do?<br><span class='sched'>slots: action (actions tomorrow that the emerging version of you would do (two or three), min 2, max 3)</span></li></ol>
-<h2>SKILL.md</h2><p class='sched'>verbatim copy · sha256 <code>d77f7b3c318752037c23d1f206e89a624f818b1ee58710e52bca5fd73df96fa6</code> · save as <code>SKILL.md</code></p><pre data-file="SKILL.md" data-sha256="d77f7b3c318752037c23d1f206e89a624f818b1ee58710e52bca5fd73df96fa6">---
+<h2>SKILL.md</h2><p class='sched'>verbatim copy · sha256 <code>5dc622c256fd7db91327c383b2d4bcd9ebdd4766aa1172071ae1413a0bd80cc0</code> · save as <code>SKILL.md</code></p><pre data-file="SKILL.md" data-sha256="5dc622c256fd7db91327c383b2d4bcd9ebdd4766aa1172071ae1413a0bd80cc0">---
 name: get-what-you-want-flow
 description: &quot;Canonical Get What You Want daily identity flow for Oliver: morning excavation, daytime interrupts, night-before plan, evening synthesis. Use when logging or asking any Get What You Want question, checking position, slot-filling partial answers, nudging, skipping, or re-mirroring setup.html/Space. Holds exact wording, keys, order, and attribution; fail-closed stdlib runner; never invents questions or times.&quot;
 ---
 
 # Get What You Want flow
 
-&gt; **What this is:** the canonical skill for Oliver&#x27;s daily identity system — morning excavation (13), daytime interrupts (6), night-before plan (4), evening synthesis (7). One folder, one questions SSOT, one runner.
+&gt; **What this is:** the canonical skill for Oliver&#x27;s daily identity system — morning excavation (13), daytime interrupts (6), night-before plan (4), evening synthesis (7). One folder, one canonical question registry (registry.json), one configuration (config.json / config.example.json), one runner.
 &gt; **Why it exists:** LLM turns are stateless, conversation has no session state machine, and context dilutes. Shorthand topic lists made the agent improvise a question on Dec 24, 2026, and verbatim logging lagged behind a mode switch. State now lives outside the model, in files.
-&gt; **How to use it:** run `flow_runner.py --date &lt;today ET&gt; --next`, ask only the exact question it prints, log the verbatim answer with `--log` (multi-part questions: `--partial` per slot first, see Slot filling); Space sync and setup re-mirror are optional follow-ups, never required to log; confirm logged with the next question named.
-&gt; **Next step:** `python3 ~/workspace/custom-skills/get-what-you-want-flow/flow_runner.py --date $(TZ=America/New_York date +%F) --status`
+&gt; **How to use it:** run `flow_runner.py --date &lt;today in configured timezone&gt; --next`, ask only the exact question it prints, log the verbatim answer with `--log` (multi-part questions: `--partial` per slot first, see Slot filling); Space sync and setup re-mirror are optional follow-ups, never required to log; confirm logged with the next question named.
+&gt; **Next step:** `python3 ~/workspace/custom-skills/get-what-you-want-flow/flow_runner.py --date &quot;$(TZ=&lt;configured timezone&gt; date +%F)&quot; --status`
 
 ## Attribution — read this first, keep it everywhere
-Adapted from **Dan Koe**, &quot;How to fix your entire life in 1 day&quot; — letter version https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1 , X version https://x.com/thedankoe/status/2010751592346030461 — via **Ariana Pineda&#x27;s** Instagram breakdown, https://www.instagram.com/share/BAgcXOvWs7 (Oliver sent it Dec 14, 2026. the morning work is in Dan Koe&#x27;s article, not her video). Question wording in `questions.json` is our adaptation, not Dan Koe verbatim. The Space, any download, and any shared/portable copy must carry this attribution. Background synthesis lives in `questions.json` `_about` and this skill.
+Adapted from **Dan Koe**, &quot;How to fix your entire life in 1 day&quot; — letter version https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1 , X version https://x.com/thedankoe/status/2010751592346030461 — via **Ariana Pineda&#x27;s** Instagram breakdown, https://www.instagram.com/share/BAgcXOvWs7 (Oliver sent it Dec 14, 2026. the morning work is in Dan Koe&#x27;s article, not her video). Question wording in `registry.json` (`questions.json` compatibility symlink) is our adaptation, not Dan Koe verbatim. The Space, any download, and any shared/portable copy must carry this attribution. Background synthesis lives in `registry.json` `_about` and this skill.
 
 ## The mechanism (why this prevents drift)
-- **Single source of truth:** `questions.json` in this folder — every question, exact full-sentence wording, canonical order, phase, scheduled time. Change questions HERE only, then re-mirror (Space + downloads). Nowhere else restates the questions. pointers link here.
+- **Single source of truth:** `registry.json` in this folder — every question, exact full-sentence wording, canonical order, ids, keys, and slots (30 questions, 27 slots across 12 questions, derived by `registry.py`). `questions.json` is a compatibility symlink to it. Schedule times and timezone live in configuration (`config.json`, else `config.example.json`, or `GET_WHAT_YOU_WANT_CONFIG`) and are not embedded in question content. Change question wording/slots HERE only, then re-mirror (Space + downloads); change times/timezone in config only. Nowhere else restates the questions.
 - **External state, not memory:** position is derived from the append-only answers file `~/workspace/daily-questions/answers-YYYY-MM-DD.md` (created on first log; override dir with `GET_WHAT_YOU_WANT_ANSWERS_DIR`). A fresh/amnesiac agent runs `--status` and knows exactly where the day stands in one read.
 - **Fail-closed runner:** `flow_runner.py` refuses out-of-order, duplicate, unknown-key, and empty logging, and its error says what failed, why, and the one fix. It prints a receipt (file + answer SHA-256, next question) after every log.
-- **Slot filling (questions.json v2.0.0):** multi-part questions carry required `slots` (name, label, min, max) in `questions.json` — M02, M03, M05, M06, M07, M08, M09, M11, M13, D2100, NB2 (1–3), EVE7 (2–3). A slot is one required part, e.g. M02 = 3 `complaints` + 1 `unchanged`. Partial fragments are appended verbatim with `--partial &lt;key&gt; --slot &lt;name&gt; --actual-et HH:MM --answer-file &lt;file&gt;` under `#### partial` headers in the same answers file, the question stays open across turns/calls/compaction, and `--next`/`--status` print exactly what remains (&quot;need 2 more complaints + 1 more unchanged&quot;). `--log` refuses until every slot reaches its minimum, then logs the complete answer once (assembled verbatim from fragments, or `--answer-file` if given) with the hash receipt. Never log a partial as complete, never split or paraphrase a fragment to fill a slot — if one spoken answer covers several parts, file each part verbatim under its slot.
-- **One question at a time, exact wording.** Never shorthand, never invent times or order, never summarize an answer. Answers are verbatim, meandering included, with scheduled + actual ET.
+- **Slot filling (registry v1.0.0 / questions v2.0.0):** multi-part questions carry required `slots` (name, label, min, max) in `registry.json` — M02, M03, M05, M06, M07, M08, M09, M11, M13, D2100, NB2 (1–3), EVE7 (2–3); `python3 registry.py` derives and prints the counts without hardcoding them. A slot is one required part, e.g. M02 = 3 `complaints` + 1 `unchanged`. Partial fragments are appended verbatim with `--partial &lt;key&gt; --slot &lt;name&gt; --actual-et HH:MM --answer-file &lt;file&gt;` under `#### partial` headers in the same answers file, the question stays open across turns/calls/compaction, and `--next`/`--status` print exactly what remains (&quot;need 2 more complaints + 1 more unchanged&quot;). `--log` refuses until every slot reaches its minimum, then logs the complete answer once (assembled verbatim from fragments, or `--answer-file` if given) with the hash receipt. Never log a partial as complete, never split or paraphrase a fragment to fill a slot — if one spoken answer covers several parts, file each part verbatim under its slot.
+- **One question at a time, exact wording.** Never shorthand, never invent times or order, never summarize an answer. Answers are verbatim, meandering included, with the configured schedule label and a timezone-aware ISO-8601 actual timestamp plus configured IANA zone (for example `actual 2026-12-26T07:50:00-05:00 America/New_York`). Legacy answer files carrying old fixed-zone `HH:MM` headers still parse unchanged (dual-read).
 - **Daytime interrupts may be logged even if a morning question is partial** (interleaving allowed; position still derives from the answers file).
 - **Portable / LLM-agnostic:** plain JSON + Python 3 stdlib runner + this markdown. Copy the folder to any LLM. set `GET_WHAT_YOU_WANT_ANSWERS_DIR` if answers live elsewhere. `setup.html` in this folder is the self-contained, shareable setup page (no external assets).
 
-## The flow (times ET, never invent)
+## The flow (times from config in the configured timezone, never invent)
 - **Morning excavation, first thing** when Oliver is up, before other agenda: M01–M13 in order (pain → anti-vision → vision). `--phase morning_excavation`.
-- **Daytime interrupts:** 11:00 avoiding, 13:30 filmed, 15:15 toward, 17:00 pretending, 19:30 identity, 21:00 alive/dead. `--phase daytime`.
-- **Night-before, 20:45:** NB1–NB4. `plan_date_et = tomorrow` ET. lock rest/sleep/meals/Bob walks before peak work. `--phase night_before`.
-- **Evening synthesis, after 21:00:** EVE1–EVE7. `--phase evening_synthesis`.
+- **Daytime interrupts:** the configured check-in times (six questions: avoiding, filmed, toward, pretending, identity, alive/dead). `--phase daytime`.
+- **Night-before:** NB1–NB4 at the configured night-before time. `plan_date = tomorrow` in the configured timezone. lock rest/sleep/meals/Bob walks before peak work. `--phase night_before`.
+- **Evening synthesis:** EVE1–EVE7 after the configured evening-synthesis anchor. `--phase evening_synthesis`.
 - Design conversations are not the flow: if Oliver is troubleshooting/designing the process, say so and do not fire questions or build work until he says go. Approval = execution. a question about design is not approval to build.
 
 ## Logging every answer (one leg — file is the sole source of truth)
-1. **File:** `flow_runner.py --date YYYY-MM-DD --log &lt;key&gt; [--actual-et HH:MM] [--answer-file &lt;verbatim file&gt;] [--late]` → receipt with hashes. `--actual-et` defaults to now ET. Slot questions first: one `--partial &lt;key&gt; --slot &lt;name&gt; [--actual-et HH:MM] --answer-file &lt;verbatim fragment&gt; [--late]` per part until `--next` says all slots full, then `--log &lt;key&gt;` (answer-file optional, fragments assemble verbatim). A partial is not a logged answer — nothing is logged until `--log` succeeds, then the file write plus hash receipt is the complete log.
+1. **File:** `flow_runner.py --date YYYY-MM-DD --log &lt;key&gt; [--actual-at TIMESTAMP] [--answer-file &lt;verbatim file&gt;] [--late]` → receipt with hashes. `--actual-at` accepts `HH:MM` or an ISO-8601 timestamp and defaults to now in the configured timezone; `--actual-et HH:MM` remains accepted as a compatibility alias. New headers write the timezone-aware ISO timestamp plus configured IANA zone; old files with `HH:MM` fixed-zone headers still read unchanged. Slot questions first: one `--partial &lt;key&gt; --slot &lt;name&gt; [--actual-at TIMESTAMP] --answer-file &lt;verbatim fragment&gt; [--late]` per part until `--next` says all slots full, then `--log &lt;key&gt;` (answer-file optional, fragments assemble verbatim). A partial is not a logged answer — nothing is logged until `--log` succeeds, then the file write plus hash receipt is the complete log.
    - **Missed slot/question:** `--skip &lt;key&gt;` marks the current question skipped (position advances); backfill later with `--late` on `--partial`/`--log` (appended with `late: true`).
    - **Nudge:** `flow_runner.py --date YYYY-MM-DD --nudge` prints the current question once per day (deduped via a `#### nudge` marker in the answers file).
 2. **Space mirror (optional, may lag):** save to Space `fix-your-life-in-1-day` via its `saveanswer` action (entryDate, section, questionKey, answer) where a matching key exists. Verify by readback when attempted. A lagging or failed Space save never blocks logging and never advances position; the answers file remains the sole source of truth. Space re-mirror is a separate follow-up.
@@ -65,9 +65,9 @@ Answers are private. Public sharing only as a static snapshot with fresh approva
 - Conversational drift after an answer → position lost. Fix: log first, reflect second, next question from runner.
 - Logging lag / mode switch → user waits. Fix: verbatim file ready before asking. one command logs and receipts.
 - Design talk treated as build approval → work fired undesigned. Fix: design questions, show plan, wait for go.
-- Key mismatch across surfaces (`complaints` vs Space `pain_complaints`) → sync fails. Fix: keys in questions.json match Space schema exactly. validate before claiming aligned.
+- Key mismatch across surfaces (`complaints` vs Space `pain_complaints`) → sync fails. Fix: keys in registry.json match Space schema exactly. validate before claiming aligned.
 - Claiming logged without the file write plus hash receipt → answer not actually recorded. Fix: require the runner receipt; mirrors may lag and never count as the log.
-- Partial multi-part answer treated as complete (&quot;Lack of money.&quot; = 1 of 3 complaints, Dec 24, 2026) → question closed early. Fix: slots in questions.json, `--partial` per part, `--log` fails closed until full.
+- Partial multi-part answer treated as complete (&quot;Lack of money.&quot; = 1 of 3 complaints, Dec 24, 2026) → question closed early. Fix: slots in registry.json, `--partial` per part, `--log` fails closed until full.
 
 ## Graceful failures (if/then — never silent)
 
@@ -75,7 +75,7 @@ Every refusal is exit 1 with one `REFUSED: ... Fix: ...` line. Agent reads the F
 
 - If answers file missing → `--status` shows next M01. Not an error; start with `--next`.
 - If answers file unreadable/unwritable → runner names the path and says fix `GET_WHAT_YOU_WANT_ANSWERS_DIR` permissions. Do not switch to a different file.
-- If `questions.json` missing/corrupt → runner exits naming the folder and error. Restore from template; never ask from memory.
+- If `registry.json`/config missing or corrupt (or timezone/schedule invalid) → runner exits naming the file and error. Restore from template; never ask from memory.
 - If key unknown → run `--status`, use `next_key`. Never guess a key.
 - If out of order → log the current `next_key` first. If the skipped question was genuinely missed, `--late` backfills it; `--late` on a future question is refused.
 - If date invalid (shape or calendar) or `--actual-et` not HH:MM → refused before any write. Re-run with `YYYY-MM-DD` / `HH:MM`.
@@ -98,15 +98,15 @@ One command, safe to run twice, installs nothing by itself:
 ```
 python3 ~/workspace/custom-skills/get-what-you-want-flow/scripts/install_scheduler.py
 ```
-It reads `config.json` (else `config.example.json`), validates times against `questions.json`, and prints a spec: 7 cron entries (daytime 11:00, 13:30, 15:15, 17:00, 19:30, 21:00 plus night-before 20:45, timezone from config) plus morning first-chat and evening entries, each with a full prompt. `installed` is always `false`; the operating agent creates the scheduled jobs from the spec (see `INSTALL.md`). Nudge prints the current question once per day (deduped in the answers file). Missed question: nudge once, then `--skip &lt;key&gt;` to move on, backfill later with `--late`.
+It reads `config.json` (else `config.example.json`), validates schedule times and timezone against the registry&#x27;s question counts, and prints a spec: one cron entry per registry daytime question plus night-before, timezone from config, plus morning first-chat and evening entries, each with a full prompt. `installed` is always `false`; the operating agent creates the scheduled jobs from the spec (see `INSTALL.md`). Nudge prints the current question once per day (deduped in the answers file). Missed question: nudge once, then `--skip &lt;key&gt;` to move on, backfill later with `--late`.
 
 ## Scripts (one command each)
 - `scripts/install_scheduler.py` — dry-run scheduler spec from config; `--write-spec PATH` is the only write; never silently installs.
-- `scripts/mirror_setup.py` — regenerate `setup.html` embedded copies from the three SSOT files with a version + SHA-256 manifest, verify byte-exact; `--check-only` verifies without writing.
+- `scripts/mirror_setup.py` — regenerate `setup.html` embedded copies from the canonical SSOT files (SKILL.md, registry.json, config.example.json, registry.py, flow_runner.py) with a version + SHA-256 manifest, verify byte-exact; `--check-only` verifies without writing.
   Run after any change to those files and before sharing.
 
 ## Product bundle (v2.4.0)
-This folder is the canonical bundle and single source of truth: `SKILL.md`, `questions.json`, `flow_runner.py`, `skill.yaml`, `config.example.json`, `scripts/`, `setup.html`, `INSTALL.md`, `SPACE-SPEC.md` (ADHD design rules, tech-stuff tab, first-viewport and pink contracts, Patterns/stats, word-cloud requirements), `DATA-CONTRACT.md` (answers table, list/save/delete actions, canonical keys), and `space-src/` (wordCloud.ts, analysis.ts, data.ts, theme.css source). Another Muse builds the whole system from `INSTALL.md` + `SPACE-SPEC.md`. Known limit: config drives the scheduler spec and setup display; runner times/timezone remain in `questions.json`.
+This folder is the canonical bundle and single source of truth: `SKILL.md`, `registry.json` (with `questions.json` as a compatibility symlink), `flow_runner.py`, `registry.py`, `skill.yaml`, `config.example.json` (`config.json` local override), `scripts/`, `setup.html`, `INSTALL.md`, `SPACE-SPEC.md` (ADHD design rules, tech-stuff tab, first-viewport and pink contracts, Patterns/stats, word-cloud requirements), `DATA-CONTRACT.md` (answers table, list/save/delete actions, canonical keys), and `space-src/` (wordCloud.ts, analysis.ts, data.ts, theme.css source). Another Muse builds the whole system from `INSTALL.md` + `SPACE-SPEC.md`. Config drives the runner timezone/schedule and scheduler spec; question content lives only in the registry.
 
 ## Available connectors
 
@@ -118,7 +118,7 @@ This folder is the canonical bundle and single source of truth: `SKILL.md`, `que
 
 - Improve this skill instead of adding a near-duplicate. The old become-who-you-want-checkins skill is pointer only.
 - Share the empty system through setup.html. Never share private answers.
-</pre><h2>questions.json</h2><p class='sched'>verbatim copy · sha256 <code>0af27f0f6d77221c67232f2c246ad1782a447af72cf3b347e91451c3a933f7d0</code> · save as <code>questions.json</code></p><pre data-file="questions.json" data-sha256="0af27f0f6d77221c67232f2c246ad1782a447af72cf3b347e91451c3a933f7d0">{
+</pre><h2>registry.json</h2><p class='sched'>verbatim copy · sha256 <code>bca5e987dc12356676535fa626b5ea4c3329903db6091199ea2e2bc24ecba4bc</code> · save as <code>registry.json</code></p><pre data-file="registry.json" data-sha256="bca5e987dc12356676535fa626b5ea4c3329903db6091199ea2e2bc24ecba4bc">{
   &quot;_about&quot;: {
     &quot;attribution&quot;: &quot;Adapted from Dan Koe, &#x27;How to fix your entire life in 1 day&#x27; (https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1 and https://x.com/thedankoe/status/2010751592346030461), via Ariana Pineda&#x27;s Instagram breakdown (https://www.instagram.com/share/BAgcXOvWs7). Wording here is our adaptation, not Dan Koe verbatim.&quot;,
     &quot;how_to_use&quot;: &quot;Never ask from memory. Run flow_runner.py --date YYYY-MM-DD --next, ask only the exact question it prints, log the verbatim answer with --log.&quot;,
@@ -126,8 +126,23 @@ This folder is the canonical bundle and single source of truth: `SKILL.md`, `que
     &quot;portable&quot;: &quot;LLM-agnostic: plain JSON + one Python 3 stdlib runner. Copy this folder to any LLM/agent; only the answers directory path may need changing.&quot;,
     &quot;what_this_is&quot;: &quot;The single source of truth for every Get What You Want question, in exact full-sentence wording and canonical order.&quot;,
     &quot;why_it_exists&quot;: &quot;LLM turns are stateless and context dilutes; shorthand topic lists cause the agent to improvise questions (Dec 24, 2026 drift: invented Q2). Exact strings here remove improvisation.&quot;,
-    &quot;version_note&quot;: &quot;2.0.0 (2026-12-24): slot-filling layer added. Multi-part questions carry slots with min/max counts; --log refuses until every slot reaches min. Earlier answers files remain readable: position is still derived from completed ### headers, partials use #### headers and never count as complete.&quot;,
-    &quot;slots&quot;: &quot;A slot is one required part of a multi-part question. Log each verbatim fragment with flow_runner.py --partial KEY --slot NAME --actual-et HH:MM --answer-file FILE. The question stays open across turns/processes until all slots reach min; then --log assembles the fragments verbatim (or takes --answer-file) and logs once.&quot;
+    &quot;version_note&quot;: &quot;2.0.0 (2026-12-24): slot-filling layer added. Multi-part questions carry slots with min/max counts; --log refuses until every slot reaches min. Earlier answers files remain readable: position is still derived from completed ### headers, partials use #### headers and never count as complete. Registry v1.0.0 promotes question content into the canonical registry; schedule content moved to configuration.&quot;,
+    &quot;slots&quot;: &quot;A slot is one required part of a multi-part question. Log each verbatim fragment with flow_runner.py --partial KEY --slot NAME --actual-et HH:MM --answer-file FILE. The question stays open across turns/processes until all slots reach min; then --log assembles the fragments verbatim (or takes --answer-file) and logs once.&quot;,
+    &quot;schedule&quot;: &quot;Schedule times and timezone live in config.json (or config.example.json), not in question content. question content here is canonical; questions.json is a compatibility symlink.&quot;
+  },
+  &quot;registry_version&quot;: &quot;1.0.0&quot;,
+  &quot;approved_totals&quot;: {
+    &quot;questions&quot;: 30,
+    &quot;phases&quot;: {
+      &quot;morning_excavation&quot;: 13,
+      &quot;daytime&quot;: 6,
+      &quot;night_before&quot;: 4,
+      &quot;evening_synthesis&quot;: 7
+    },
+    &quot;slot_questions&quot;: 12,
+    &quot;slots&quot;: 27,
+    &quot;slot_min_total&quot;: 32,
+    &quot;slot_max_total&quot;: 35
   },
   &quot;phases&quot;: [
     {
@@ -355,8 +370,7 @@ This folder is the canonical bundle and single source of truth: `SKILL.md`, `que
             }
           ]
         }
-      ],
-      &quot;scheduled&quot;: &quot;first thing ET&quot;
+      ]
     },
     {
       &quot;label&quot;: &quot;Daytime interrupts&quot;,
@@ -365,38 +379,32 @@ This folder is the canonical bundle and single source of truth: `SKILL.md`, `que
         {
           &quot;id&quot;: &quot;D1100&quot;,
           &quot;key&quot;: &quot;day_1100&quot;,
-          &quot;question&quot;: &quot;What am I avoiding right now by doing what I&#x27;m doing?&quot;,
-          &quot;scheduled&quot;: &quot;11:00 ET&quot;
+          &quot;question&quot;: &quot;What am I avoiding right now by doing what I&#x27;m doing?&quot;
         },
         {
           &quot;id&quot;: &quot;D1330&quot;,
           &quot;key&quot;: &quot;day_1330&quot;,
-          &quot;question&quot;: &quot;If someone filmed the last two hours, what would they conclude I want from my life?&quot;,
-          &quot;scheduled&quot;: &quot;13:30 ET&quot;
+          &quot;question&quot;: &quot;If someone filmed the last two hours, what would they conclude I want from my life?&quot;
         },
         {
           &quot;id&quot;: &quot;D1515&quot;,
           &quot;key&quot;: &quot;day_1515&quot;,
-          &quot;question&quot;: &quot;Am I moving toward the life I hate or the life I want?&quot;,
-          &quot;scheduled&quot;: &quot;15:15 ET&quot;
+          &quot;question&quot;: &quot;Am I moving toward the life I hate or the life I want?&quot;
         },
         {
           &quot;id&quot;: &quot;D1700&quot;,
           &quot;key&quot;: &quot;day_1700&quot;,
-          &quot;question&quot;: &quot;What&#x27;s the most important thing I&#x27;m pretending isn&#x27;t important?&quot;,
-          &quot;scheduled&quot;: &quot;17:00 ET&quot;
+          &quot;question&quot;: &quot;What&#x27;s the most important thing I&#x27;m pretending isn&#x27;t important?&quot;
         },
         {
           &quot;id&quot;: &quot;D1930&quot;,
           &quot;key&quot;: &quot;day_1930&quot;,
-          &quot;question&quot;: &quot;What did I do today out of identity protection rather than genuine desire?&quot;,
-          &quot;scheduled&quot;: &quot;19:30 ET&quot;
+          &quot;question&quot;: &quot;What did I do today out of identity protection rather than genuine desire?&quot;
         },
         {
           &quot;id&quot;: &quot;D2100&quot;,
           &quot;key&quot;: &quot;day_2100&quot;,
           &quot;question&quot;: &quot;When did I feel most alive today? When did I feel most dead?&quot;,
-          &quot;scheduled&quot;: &quot;21:00 ET&quot;,
           &quot;slots&quot;: [
             {
               &quot;name&quot;: &quot;most_alive&quot;,
@@ -412,8 +420,7 @@ This folder is the canonical bundle and single source of truth: `SKILL.md`, `que
             }
           ]
         }
-      ],
-      &quot;scheduled&quot;: &quot;timed ET, one at a time&quot;
+      ]
     },
     {
       &quot;label&quot;: &quot;Night-before plan&quot;,
@@ -447,8 +454,7 @@ This folder is the canonical bundle and single source of truth: `SKILL.md`, `que
           &quot;key&quot;: &quot;nb_rest_first&quot;,
           &quot;question&quot;: &quot;What rest/play/walk blocks are locked first? (Fiore Unschedule)&quot;
         }
-      ],
-      &quot;scheduled&quot;: &quot;20:45 ET, plan_date = tomorrow ET&quot;
+      ]
     },
     {
       &quot;label&quot;: &quot;Evening synthesis&quot;,
@@ -497,23 +503,471 @@ This folder is the canonical bundle and single source of truth: `SKILL.md`, `que
             }
           ]
         }
-      ],
-      &quot;scheduled&quot;: &quot;after 21:00 ET&quot;
+      ]
     }
   ],
   &quot;version&quot;: &quot;2.0.0&quot;
 }
-</pre><h2>flow_runner.py</h2><p class='sched'>verbatim copy · sha256 <code>6c538f1b32bdc399525a011d0a21ed5647483f523fc9f9a589f52a7855d076cf</code> · save as <code>flow_runner.py</code></p><pre data-file="flow_runner.py" data-sha256="6c538f1b32bdc399525a011d0a21ed5647483f523fc9f9a589f52a7855d076cf">#!/usr/bin/env python3
+</pre><h2>config.example.json</h2><p class='sched'>verbatim copy · sha256 <code>6145dc12f7e0b6f6d9310aa4427ffc0d673664276dfb6041ec15c886d7170395</code> · save as <code>config.example.json</code></p><pre data-file="config.example.json" data-sha256="6145dc12f7e0b6f6d9310aa4427ffc0d673664276dfb6041ec15c886d7170395">{
+  &quot;_about&quot;: {
+    &quot;how_to_use&quot;: &quot;cp config.example.json config.json, edit config.json, then run python3 registry.py to verify counts/config, scripts/install_scheduler.py (dry-run by default), and scripts/mirror_setup.py. The example values below are Oliver&#x27;s; another Muse must replace them before use.&quot;,
+    &quot;known_limit&quot;: &quot;flow_runner.py, registry.py, baseline/measure.py, and the scripts read this configuration (config.json when present, else config.example.json, or GET_WHAT_YOU_WANT_CONFIG). Question wording, ids, keys, slots, and order live in registry.json (questions.json is a compatibility symlink); schedule times, timezone, and timezone_label live here. Changing them retimes the runner and generated schedule. Legacy answer files with fixed-zone headers remain readable through dual-read parsing.&quot;,
+    &quot;next_step&quot;: &quot;Edit config.json, then run: python3 registry.py &amp;&amp; python3 scripts/install_scheduler.py&quot;,
+    &quot;what_this_is&quot;: &quot;Example configuration for the Get What You Want flow bundle. Copy to config.json in this folder and edit every value for the person who will use it.&quot;,
+    &quot;why_it_exists&quot;: &quot;Name, timezone, schedule, host, paths, and Space slug differ per person and per Muse. They live here, in one file, instead of being guessed from memory or scattered through prompts.&quot;
+  },
+  &quot;bundle_version&quot;: &quot;2.4.0&quot;,
+  &quot;logging&quot;: {
+    &quot;dropbox_state_patch&quot;: &quot;not part of logging; never required&quot;,
+    &quot;model&quot;: &quot;one-leg&quot;,
+    &quot;sole_source_of_truth&quot;: &quot;answers file written by flow_runner.py, confirmed by its hash receipt&quot;,
+    &quot;space_mirror&quot;: &quot;optional, may lag, never blocks logging, never advances position&quot;
+  },
+  &quot;paths&quot;: {
+    &quot;answers_dir&quot;: &quot;~/workspace/daily-questions&quot;,
+    &quot;python&quot;: &quot;python3&quot;,
+    &quot;skill_dir&quot;: &quot;~/workspace/custom-skills/get-what-you-want-flow&quot;
+  },
+  &quot;person&quot;: {
+    &quot;host&quot;: &quot;Milo&quot;,
+    &quot;name&quot;: &quot;Oliver&quot;
+  },
+  &quot;schedule&quot;: {
+    &quot;daytime_check_ins&quot;: [
+      &quot;11:00&quot;,
+      &quot;13:30&quot;,
+      &quot;15:15&quot;,
+      &quot;17:00&quot;,
+      &quot;19:30&quot;,
+      &quot;21:00&quot;
+    ],
+    &quot;evening_synthesis_after&quot;: &quot;21:00&quot;,
+    &quot;morning_excavation&quot;: &quot;first_thing&quot;,
+    &quot;night_before&quot;: &quot;20:45&quot;
+  },
+  &quot;space&quot;: {
+    &quot;mirror_optional_may_lag&quot;: true,
+    &quot;slug&quot;: &quot;fix-your-life-in-1-day&quot;
+  },
+  &quot;timezone&quot;: &quot;America/New_York&quot;,
+  &quot;timezone_label&quot;: &quot;ET&quot;
+}
+</pre><h2>registry.py</h2><p class='sched'>verbatim copy · sha256 <code>a479b2a75873b67fbe0d7534c6cc70aa8b627651775c4ebdb642b889243b3da5</code> · save as <code>registry.py</code></p><pre data-file="registry.py" data-sha256="a479b2a75873b67fbe0d7534c6cc70aa8b627651775c4ebdb642b889243b3da5">#!/usr/bin/env python3
+&quot;&quot;&quot;Canonical registry and configuration loader for Get What You Want.
+
+What this is: the one place that loads the question registry
+(registry.json) and runtime configuration (config.json when present, else
+config.example.json), validates the schedule and timezone, and derives
+question/slot counts from the registry instead of hardcoding them.
+
+Why it exists: question wording, ids, keys, slots, and order are registry
+content; when questions happen and which timezone dates/timestamps use are
+configuration content. Keeping them separate prevents timezone or check-in
+time changes from drifting into question strings, and lets every tool derive
+counts from one authority.
+
+How to use:
+  python3 registry.py            print derived counts and verify them
+                                 against the registry&#x27;s approved totals
+  from registry import load_registry, load_config, schedule_config
+Portable: Python 3 stdlib only.
+&quot;&quot;&quot;
+from __future__ import annotations
+
+import copy
+import json
+import os
+import re
+import sys
+from pathlib import Path
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+
+BASE_DIR = Path(__file__).resolve().parent
+REGISTRY_FILENAME = &quot;registry.json&quot;
+LEGACY_QUESTIONS_FILENAME = &quot;questions.json&quot;
+CONFIG_ENV = &quot;GET_WHAT_YOU_WANT_CONFIG&quot;
+TIME_RE = re.compile(r&quot;^([01]\d|2[0-3]):[0-5]\d$&quot;)
+
+
+class RegistryError(Exception):
+    &quot;&quot;&quot;Fail-closed error naming what failed, why, and the one fix.&quot;&quot;&quot;
+
+    def __init__(self, message, why, fix):
+        super().__init__(f&quot;{message} Why: {why} Fix: {fix}&quot;)
+
+
+def _read_json(path, what, fix):
+    try:
+        return json.loads(Path(path).read_text(encoding=&quot;utf-8&quot;))
+    except FileNotFoundError:
+        raise RegistryError(
+            f&quot;{what} not found: {path}.&quot;,
+            f&quot;{what} is canonical state and will not be guessed.&quot;,
+            fix,
+        )
+    except (OSError, json.JSONDecodeError) as e:
+        raise RegistryError(
+            f&quot;cannot read {what} {path} (error: {e}).&quot;,
+            f&quot;a malformed {what} would make the flow drift or fail open.&quot;,
+            fix,
+        )
+
+
+def load_registry(base_dir=None):
+    &quot;&quot;&quot;Load and structurally validate the canonical question registry.&quot;&quot;&quot;
+    base = Path(base_dir) if base_dir else BASE_DIR
+    path = base / REGISTRY_FILENAME
+    registry = _read_json(
+        path,
+        &quot;canonical registry&quot;,
+        f&quot;restore {REGISTRY_FILENAME} next to the runner and re-run.&quot;,
+    )
+    if not isinstance(registry, dict) or not isinstance(registry.get(&quot;phases&quot;), list):
+        raise RegistryError(
+            f&quot;registry {path} has no phases list.&quot;,
+            &quot;the runner asks only from the canonical registry, never from memory.&quot;,
+            f&quot;restore a valid {REGISTRY_FILENAME} and re-run.&quot;,
+        )
+    seen_keys = set()
+    seen_ids = set()
+    for phase in registry[&quot;phases&quot;]:
+        if not isinstance(phase, dict) or not phase.get(&quot;phase&quot;) or not isinstance(
+            phase.get(&quot;questions&quot;), list
+        ):
+            raise RegistryError(
+                f&quot;registry {path} has a malformed phase entry.&quot;,
+                &quot;every phase needs a phase id and a questions list.&quot;,
+                f&quot;repair {REGISTRY_FILENAME} and re-run.&quot;,
+            )
+        for q in phase[&quot;questions&quot;]:
+            if not all(isinstance(q.get(f), str) and q.get(f) for f in (&quot;id&quot;, &quot;key&quot;, &quot;question&quot;)):
+                raise RegistryError(
+                    f&quot;registry {path} question in {phase[&#x27;phase&#x27;]} is missing id/key/question.&quot;,
+                    &quot;question rows need a stable id, canonical key, and exact wording.&quot;,
+                    f&quot;repair {REGISTRY_FILENAME} and re-run.&quot;,
+                )
+            if q[&quot;key&quot;] in seen_keys:
+                raise RegistryError(
+                    f&quot;registry {path} repeats question key {q[&#x27;key&#x27;]!r}.&quot;,
+                    &quot;duplicate keys make answers ambiguous.&quot;,
+                    f&quot;give every question a unique key in {REGISTRY_FILENAME}.&quot;,
+                )
+            if q[&quot;id&quot;] in seen_ids:
+                raise RegistryError(
+                    f&quot;registry {path} repeats question id {q[&#x27;id&#x27;]!r}.&quot;,
+                    &quot;duplicate ids make answer headers ambiguous.&quot;,
+                    f&quot;give every question a unique id in {REGISTRY_FILENAME}.&quot;,
+                )
+            seen_keys.add(q[&quot;key&quot;])
+            seen_ids.add(q[&quot;id&quot;])
+            for slot in q.get(&quot;slots&quot;, []) or []:
+                if not isinstance(slot, dict) or not slot.get(&quot;name&quot;):
+                    raise RegistryError(
+                        f&quot;registry {path} question {q[&#x27;key&#x27;]} has a malformed slot.&quot;,
+                        &quot;slots need name, label, min, and max.&quot;,
+                        f&quot;repair the slots for {q[&#x27;key&#x27;]} in {REGISTRY_FILENAME}.&quot;,
+                    )
+                if not isinstance(slot.get(&quot;min&quot;), int) or not isinstance(slot.get(&quot;max&quot;), int):
+                    raise RegistryError(
+                        f&quot;registry {path} slot {slot.get(&#x27;name&#x27;)!r} on {q[&#x27;key&#x27;]} needs integer min/max.&quot;,
+                        &quot;slot completeness is checked against min/max counts.&quot;,
+                        f&quot;repair the slot counts for {q[&#x27;key&#x27;]} in {REGISTRY_FILENAME}.&quot;,
+                    )
+    return registry
+
+
+def derive_counts(registry):
+    &quot;&quot;&quot;Derive question and slot totals from the registry (never hardcoded).&quot;&quot;&quot;
+    phases = {}
+    slot_questions = 0
+    slots = 0
+    slot_min_total = 0
+    slot_max_total = 0
+    questions = 0
+    for phase in registry[&quot;phases&quot;]:
+        qs = phase[&quot;questions&quot;]
+        phases[phase[&quot;phase&quot;]] = len(qs)
+        questions += len(qs)
+        for q in qs:
+            q_slots = q.get(&quot;slots&quot;) or []
+            if q_slots:
+                slot_questions += 1
+                slots += len(q_slots)
+                slot_min_total += sum(s[&quot;min&quot;] for s in q_slots)
+                slot_max_total += sum(s[&quot;max&quot;] for s in q_slots)
+    return {
+        &quot;questions&quot;: questions,
+        &quot;phases&quot;: phases,
+        &quot;slot_questions&quot;: slot_questions,
+        &quot;slots&quot;: slots,
+        &quot;slot_min_total&quot;: slot_min_total,
+        &quot;slot_max_total&quot;: slot_max_total,
+    }
+
+
+def verify_approved_totals(registry):
+    &quot;&quot;&quot;Compare derived counts with the registry&#x27;s approved totals.&quot;&quot;&quot;
+    derived = derive_counts(registry)
+    approved = registry.get(&quot;approved_totals&quot;) or {}
+    mismatches = []
+    for key, expected in approved.items():
+        actual = derived.get(key)
+        if actual != expected:
+            mismatches.append({&quot;field&quot;: key, &quot;approved&quot;: expected, &quot;derived&quot;: actual})
+    return (
+        bool(approved) and not mismatches,
+        derived,
+        approved,
+        mismatches,
+    )
+
+
+def load_config(base_dir=None, config_path=None):
+    &quot;&quot;&quot;Load config.json when present, else config.example.json.
+
+    Precedence: explicit config_path, then GET_WHAT_YOU_WANT_CONFIG, then
+    config.json, then config.example.json, all under base_dir.
+    Returns (config_dict, path).
+    &quot;&quot;&quot;
+    base = Path(base_dir) if base_dir else BASE_DIR
+    if config_path:
+        path = Path(config_path).expanduser()
+    else:
+        env_path = os.environ.get(CONFIG_ENV)
+        if env_path:
+            path = Path(env_path).expanduser()
+        elif (base / &quot;config.json&quot;).exists():
+            path = base / &quot;config.json&quot;
+        else:
+            path = base / &quot;config.example.json&quot;
+    config = _read_json(
+        path,
+        &quot;configuration&quot;,
+        &quot;copy config.example.json to config.json, edit it, or restore &quot;
+        &quot;config.example.json, then re-run.&quot;,
+    )
+    if not isinstance(config, dict):
+        raise RegistryError(
+            f&quot;configuration {path} is not a JSON object.&quot;,
+            &quot;configuration must hold timezone, schedule, and paths as named fields.&quot;,
+            &quot;repair the JSON object and re-run.&quot;,
+        )
+    return config, path
+
+
+def timezone_name(config):
+    &quot;&quot;&quot;Return a validated IANA timezone name from configuration.&quot;&quot;&quot;
+    tz_name = config.get(&quot;timezone&quot;)
+    if not isinstance(tz_name, str) or not tz_name.strip():
+        raise RegistryError(
+            &quot;configuration has no timezone.&quot;,
+            &quot;dates, timestamps, and schedule labels must not assume a fixed zone.&quot;,
+            &#x27;set &quot;timezone&quot; to an IANA name like &quot;Europe/London&quot; in config and re-run.&#x27;,
+        )
+    tz_name = tz_name.strip()
+    try:
+        ZoneInfo(tz_name)
+    except (ZoneInfoNotFoundError, ValueError) as e:
+        raise RegistryError(
+            f&quot;config timezone {tz_name!r} is not a known IANA timezone ({e}).&quot;,
+            &quot;schedule entries and answer timestamps must use the person&#x27;s real timezone.&quot;,
+            &#x27;set &quot;timezone&quot; to an IANA name like &quot;Europe/London&quot; and re-run.&#x27;,
+        )
+    return tz_name
+
+
+def timezone_label(config):
+    &quot;&quot;&quot;Short display label for schedule strings; falls back to the IANA name.&quot;&quot;&quot;
+    label = config.get(&quot;timezone_label&quot;)
+    if isinstance(label, str) and label.strip():
+        return label.strip()
+    return timezone_name(config)
+
+
+def _check_time(value, field):
+    if not isinstance(value, str) or not TIME_RE.match(value):
+        raise RegistryError(
+            f&quot;config field {field} must be HH:MM 24h, got {value!r}.&quot;,
+            &quot;schedule times and cron expressions are built from these values.&quot;,
+            f&#x27;set {field} to a time like &quot;09:00&quot; and re-run.&#x27;,
+        )
+    return value
+
+
+def schedule_config(config, registry):
+    &quot;&quot;&quot;Validate config schedule content and derive schedule labels.
+
+    Question content no longer carries scheduled strings. This returns the
+    schedule times keyed to registry phases/questions plus the human labels
+    used in --next/--status and answer headers.
+    &quot;&quot;&quot;
+    tz_name = timezone_name(config)
+    tz_label = timezone_label(config)
+    schedule = config.get(&quot;schedule&quot;)
+    if not isinstance(schedule, dict):
+        raise RegistryError(
+            &quot;configuration has no schedule object.&quot;,
+            &quot;schedule times live in configuration, not in question content.&quot;,
+            &#x27;add a &quot;schedule&quot; object like config.example.json and re-run.&#x27;,
+        )
+
+    daytime_questions = []
+    phase_labels = {}
+    for phase in registry[&quot;phases&quot;]:
+        phase_labels[phase[&quot;phase&quot;]] = phase.get(&quot;label&quot;, phase[&quot;phase&quot;])
+        if phase[&quot;phase&quot;] == &quot;daytime&quot;:
+            daytime_questions = phase[&quot;questions&quot;]
+    if not daytime_questions:
+        raise RegistryError(
+            &quot;registry has no daytime phase questions to schedule.&quot;,
+            &quot;config daytime check-ins map to the daytime questions in canonical order.&quot;,
+            &quot;restore the daytime phase in registry.json and re-run.&quot;,
+        )
+    expected_keys = [q[&quot;key&quot;] for q in daytime_questions]
+
+    raw_daytime = schedule.get(&quot;daytime_check_ins&quot;)
+    if isinstance(raw_daytime, dict):
+        missing = [k for k in expected_keys if k not in raw_daytime]
+        extra = [k for k in raw_daytime if k not in expected_keys]
+        if missing or extra:
+            raise RegistryError(
+                f&quot;config schedule.daytime_check_ins keys do not match registry daytime keys &quot;
+                f&quot;(missing={missing}, extra={extra}).&quot;,
+                &quot;every timed daytime question needs exactly one configured time.&quot;,
+                &quot;map each registry daytime key to one HH:MM value and re-run.&quot;,
+            )
+        daytime_pairs = [(k, _check_time(raw_daytime[k], f&quot;schedule.daytime_check_ins[{k}]&quot;))
+                         for k in expected_keys]
+    elif isinstance(raw_daytime, list):
+        if len(raw_daytime) != len(expected_keys):
+            raise RegistryError(
+                f&quot;config schedule.daytime_check_ins must list exactly {len(expected_keys)} &quot;
+                f&quot;HH:MM times, got {raw_daytime!r}.&quot;,
+                &quot;there is one configured check-in time per registry daytime question.&quot;,
+                f&quot;list {len(expected_keys)} times in order and re-run.&quot;,
+            )
+        daytime_pairs = []
+        for idx, (entry, key) in enumerate(zip(raw_daytime, expected_keys)):
+            if isinstance(entry, dict):
+                entry_key = entry.get(&quot;key&quot;)
+                if entry_key and entry_key != key:
+                    raise RegistryError(
+                        f&quot;config schedule.daytime_check_ins[{idx}] key {entry_key!r} &quot;
+                        f&quot;does not match registry order key {key!r}.&quot;,
+                        &quot;daytime schedule keys must align with registry daytime order.&quot;,
+                        &quot;fix the key or reorder the entries and re-run.&quot;,
+                    )
+                daytime_pairs.append(
+                    (key, _check_time(entry.get(&quot;time&quot;), f&quot;schedule.daytime_check_ins[{idx}].time&quot;))
+                )
+            else:
+                daytime_pairs.append(
+                    (key, _check_time(entry, f&quot;schedule.daytime_check_ins[{idx}]&quot;))
+                )
+    else:
+        raise RegistryError(
+            &quot;config schedule.daytime_check_ins must be a list or key map.&quot;,
+            &quot;there is one configured check-in time per registry daytime question.&quot;,
+            &quot;add the daytime check-in times to config and re-run.&quot;,
+        )
+
+    morning_raw = schedule.get(&quot;morning_excavation&quot;)
+    if morning_raw in (None, &quot;first_thing&quot;):
+        morning = &quot;first_thing&quot;
+        morning_label = f&quot;first thing {tz_label}&quot;
+    else:
+        morning = _check_time(morning_raw, &quot;schedule.morning_excavation&quot;)
+        morning_label = f&quot;{morning} {tz_label}&quot;
+
+    night_before = _check_time(schedule.get(&quot;night_before&quot;), &quot;schedule.night_before&quot;)
+    evening_after = _check_time(
+        schedule.get(&quot;evening_synthesis_after&quot;), &quot;schedule.evening_synthesis_after&quot;
+    )
+
+    phase_scheduled = {}
+    for phase in registry[&quot;phases&quot;]:
+        pid = phase[&quot;phase&quot;]
+        if pid == &quot;morning_excavation&quot;:
+            phase_scheduled[pid] = morning_label
+        elif pid == &quot;daytime&quot;:
+            phase_scheduled[pid] = f&quot;timed {tz_label}, one at a time&quot;
+        elif pid == &quot;night_before&quot;:
+            phase_scheduled[pid] = (
+                f&quot;{night_before} {tz_label}, plan_date = tomorrow {tz_label}&quot;
+            )
+        elif pid == &quot;evening_synthesis&quot;:
+            phase_scheduled[pid] = f&quot;after {evening_after} {tz_label}&quot;
+        else:
+            phase_scheduled[pid] = phase.get(&quot;scheduled&quot;, &quot;&quot;)
+
+    question_scheduled = {}
+    daytime_by_key = {}
+    for key, hhmm in daytime_pairs:
+        daytime_by_key[key] = hhmm
+        question_scheduled[key] = f&quot;{hhmm} {tz_label}&quot;
+
+    return {
+        &quot;timezone&quot;: tz_name,
+        &quot;timezone_label&quot;: tz_label,
+        &quot;morning_excavation&quot;: morning,
+        &quot;daytime_check_ins&quot;: [hhmm for _, hhmm in daytime_pairs],
+        &quot;daytime_by_key&quot;: daytime_by_key,
+        &quot;night_before&quot;: night_before,
+        &quot;evening_synthesis_after&quot;: evening_after,
+        &quot;phase_scheduled&quot;: phase_scheduled,
+        &quot;question_scheduled&quot;: question_scheduled,
+    }
+
+
+def phases_with_schedule(registry, schedule):
+    &quot;&quot;&quot;Return registry phases with derived schedule labels attached for output.&quot;&quot;&quot;
+    phases = copy.deepcopy(registry[&quot;phases&quot;])
+    for phase in phases:
+        pid = phase[&quot;phase&quot;]
+        phase[&quot;scheduled&quot;] = schedule[&quot;phase_scheduled&quot;].get(pid, &quot;&quot;)
+        for q in phase[&quot;questions&quot;]:
+            q[&quot;scheduled&quot;] = schedule[&quot;question_scheduled&quot;].get(q[&quot;key&quot;])
+    return phases
+
+
+def main(argv=None):
+    argv = list(sys.argv[1:] if argv is None else argv)
+    try:
+        registry = load_registry(BASE_DIR)
+        config, config_path = load_config(BASE_DIR)
+        schedule = schedule_config(config, registry)
+    except RegistryError as e:
+        print(f&quot;REFUSED: {e}&quot;, file=sys.stderr)
+        return 1
+    ok, derived, approved, mismatches = verify_approved_totals(registry)
+    output = {
+        &quot;registry&quot;: str(BASE_DIR / REGISTRY_FILENAME),
+        &quot;config&quot;: str(config_path),
+        &quot;timezone&quot;: schedule[&quot;timezone&quot;],
+        &quot;derived_counts&quot;: derived,
+        &quot;approved_totals&quot;: approved,
+        &quot;approved_totals_match&quot;: ok,
+        &quot;mismatches&quot;: mismatches,
+    }
+    print(json.dumps(output, indent=2))
+    return 0 if ok else 1
+
+
+if __name__ == &quot;__main__&quot;:
+    sys.exit(main())
+</pre><h2>flow_runner.py</h2><p class='sched'>verbatim copy · sha256 <code>4cd405e4d89c3886bdf4fa7c74846428cff2d52efd5fefb80f02ea56d019c4aa</code> · save as <code>flow_runner.py</code></p><pre data-file="flow_runner.py" data-sha256="4cd405e4d89c3886bdf4fa7c74846428cff2d52efd5fefb80f02ea56d019c4aa">#!/usr/bin/env python3
 &quot;&quot;&quot;Get What You Want flow runner — deterministic session state machine.
 
 What this is: the only way to ask/log Get What You Want questions.
 Why it exists: LLM turns are stateless, there is no session state machine
 in conversation, and context dilutes — so agents improvise questions and
 logging lags behind a mode switch (Dec 24, 2026 drift). This runner holds
-state outside the model: exact questions from questions.json (SSOT),
-position derived from the append-only answers file, sequential-only logging.
+state outside the model: exact questions and slots from the canonical
+registry (registry.json), schedule times and timezone from configuration
+(config.json when present, else config.example.json), position derived
+from the append-only answers file, sequential-only logging.
 Slot filling (v2.0.0, Dec 24, 2026): multi-part questions carry required
-slots in questions.json. A partial answer (&quot;Lack of money.&quot; = 1 of 3
+slots in the registry. A partial answer (&quot;Lack of money.&quot; = 1 of 3
 complaints) is appended verbatim with --partial and the question stays
 open across turns, calls, and compaction; --log refuses until every slot
 reaches its minimum, then logs the complete answer once with a hash receipt.
@@ -528,22 +982,28 @@ One-leg logging (v2.3.0): answers file via flow_runner.py is the sole source
 of truth; logging means file write plus hash receipt, nothing else required.
 Space mirror may lag and never blocks logging; Dropbox state_patch obligation
 removed; position derives from the file.
+Registry/config + timezone timestamps (v2.4.0): question content comes from
+registry.json, schedule and timezone come from configuration, and new answer
+headers carry timezone-aware ISO-8601 timestamps plus the configured IANA
+zone. Legacy answer files with HH:MM headers remain fully readable.
 How to use:
   flow_runner.py --date YYYY-MM-DD --next [--phase morning_excavation]
-  flow_runner.py --date YYYY-MM-DD --partial KEY --slot NAME [--actual-et HH:MM] --answer-file FILE [--late]
-  flow_runner.py --date YYYY-MM-DD --log KEY [--actual-et HH:MM] [--answer-file FILE] [--late]
+  flow_runner.py --date YYYY-MM-DD --partial KEY --slot NAME [--actual-at TIMESTAMP] --answer-file FILE [--late]
+  flow_runner.py --date YYYY-MM-DD --log KEY [--actual-at TIMESTAMP] [--answer-file FILE] [--late]
   flow_runner.py --date YYYY-MM-DD --skip KEY
   flow_runner.py --date YYYY-MM-DD --nudge
   flow_runner.py --date YYYY-MM-DD --status
   (--answer-file is required for non-slot questions; for slot questions it
   is optional — without it, --log assembles the verbatim partial fragments.
-   --actual-et defaults to now ET when omitted.)
+   --actual-at accepts HH:MM or an ISO-8601 timestamp and defaults to now in
+   the configured timezone; --actual-et HH:MM is kept as a compatibility
+   alias.)
 Next step: ask only the exact question --next prints; if it shows slots
 remaining, ask for exactly those parts; log verbatim; confirm.
 Attribution: adapted from Dan Koe, &quot;How to fix your entire life in 1 day&quot;;
-see questions.json _about. Portable: Python 3 stdlib only, LLM-agnostic.
-Answers dir defaults to ~/workspace/daily-questions; override with
-GET_WHAT_YOU_WANT_ANSWERS_DIR when porting.
+see registry.json _about. Portable: Python 3 stdlib only, LLM-agnostic.
+Answers dir comes from GET_WHAT_YOU_WANT_ANSWERS_DIR when set, else
+config.paths.answers_dir.
 &quot;&quot;&quot;
 import argparse, hashlib, json, os, re, sys
 from datetime import datetime
@@ -551,15 +1011,29 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 HERE = Path(__file__).resolve().parent
-ANSWERS_DIR = Path(os.environ.get(&quot;GET_WHAT_YOU_WANT_ANSWERS_DIR&quot;,
-                                  Path.home() / &quot;workspace/daily-questions&quot;))
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
+import registry as registry_mod
+
 try:
-    DATA = json.loads((HERE / &quot;questions.json&quot;).read_text())
-    PHASES = DATA[&quot;phases&quot;]
-except Exception as e:
-    sys.exit(f&quot;REFUSED: cannot load questions.json next to runner ({HERE}). &quot;
-             f&quot;Why: questions.json is the wording/order SSOT and the runner will not ask from memory. &quot;
-             f&quot;Error: {e}. Fix: restore questions.json in this folder.&quot;)
+    REGISTRY = registry_mod.load_registry(HERE)
+    CONFIG, CONFIG_PATH = registry_mod.load_config(HERE)
+    SCHEDULE = registry_mod.schedule_config(CONFIG, REGISTRY)
+except registry_mod.RegistryError as e:
+    sys.exit(f&quot;REFUSED: {e}&quot;)
+PHASES = registry_mod.phases_with_schedule(REGISTRY, SCHEDULE)
+REGISTRY_COUNTS = registry_mod.derive_counts(REGISTRY)
+
+def _answers_dir():
+    env_dir = os.environ.get(&quot;GET_WHAT_YOU_WANT_ANSWERS_DIR&quot;)
+    configured = env_dir or (CONFIG.get(&quot;paths&quot;) or {}).get(&quot;answers_dir&quot;)
+    if not configured:
+        sys.exit(&quot;REFUSED: no answers directory configured. Why: answers files are &quot;
+                 &quot;the sole state source and must live in a real directory. Fix: set &quot;
+                 &quot;GET_WHAT_YOU_WANT_ANSWERS_DIR or paths.answers_dir in config.&quot;)
+    return Path(configured).expanduser()
+
+ANSWERS_DIR = _answers_dir()
 ALL = [(p[&quot;phase&quot;], p[&quot;label&quot;], q) for p in PHASES for q in p[&quot;questions&quot;]]
 KEY_INDEX = {q[&quot;key&quot;]: i for i, (_, _, q) in enumerate(ALL)}
 KEY_BY_KEY = {q[&quot;key&quot;]: q for _, _, q in ALL}
@@ -567,12 +1041,16 @@ KEY_BY_ID = {q[&quot;id&quot;]: q for _, _, q in ALL}
 # Legacy morning headers used &quot;### Q1 pain_tolerate&quot;; accept both.
 LEGACY = {f&quot;Q{i+1}&quot;: q[&quot;id&quot;] for i, q in enumerate(PHASES[0][&quot;questions&quot;])}
 PARTIAL_RE = re.compile(
-    r&quot;^#### partial (\S+) (\S+) slot=(\S+) — actual (\S+) ET.*?\n(.*?)(?=^#### partial |^### |\Z)&quot;,
+    r&quot;^#### partial (\S+) (\S+) slot=(\S+) — actual (.+?)\n(.*?)(?=^#### partial |^#### nudge |^### |\Z)&quot;,
     re.M | re.S)
 LOGGED_RE = re.compile(r&quot;^### (\S+) (\S+) — (.+)$&quot;, re.M)
 NUDGE_RE = re.compile(r&quot;^#### nudge (\S+).*$&quot;, re.M)
+CLOCK_RE = re.compile(r&quot;^([01]\d|2[0-3]):[0-5]\d$&quot;)
+LEGACY_ZONE_RE = re.compile(r&quot;^[A-Za-z]{2,6}\.?$&quot;)
 
-ET = ZoneInfo(&quot;America/New_York&quot;)
+TZ_NAME = SCHEDULE[&quot;timezone&quot;]
+TZ = ZoneInfo(TZ_NAME)
+TZ_LABEL = SCHEDULE[&quot;timezone_label&quot;]
 
 def refuse(msg):
     if &quot;Why:&quot; not in msg:
@@ -581,14 +1059,67 @@ def refuse(msg):
                f&quot;Fix:{fix}&quot; if fix else f&quot;{msg} Why: the runner fails closed so answers stay verbatim and in order.&quot;)
     sys.exit(f&quot;REFUSED: {msg}&quot;)
 
-def now_et():
-    return datetime.now(ET).strftime(&quot;%H:%M&quot;)
+def now_local():
+    return datetime.now(TZ).replace(microsecond=0)
+
+def format_actual(dt):
+    return f&quot;{dt.isoformat(timespec=&#x27;seconds&#x27;)} {TZ_NAME}&quot;
+
+def parse_actual_text(text):
+    &quot;&quot;&quot;Parse legacy HH:MM headers and new ISO-8601 + IANA zone headers.
+
+    Returns {&quot;clock&quot;: &quot;HH:MM&quot;, &quot;iso&quot;: str|None, &quot;timezone&quot;: str|None,
+    &quot;legacy&quot;: bool} or None.
+    &quot;&quot;&quot;
+    if text is None:
+        return None
+    value = text.strip()
+    if value.endswith(&quot;(late)&quot;):
+        value = value[:-6].strip()
+    parts = value.split()
+    if not parts:
+        return None
+    if CLOCK_RE.match(parts[0]) and len(parts) in (1, 2):
+        if len(parts) == 2 and not LEGACY_ZONE_RE.match(parts[1]):
+            return None
+        return {&quot;clock&quot;: parts[0], &quot;iso&quot;: None,
+                &quot;timezone&quot;: parts[1] if len(parts) == 2 else None,
+                &quot;legacy&quot;: True}
+    if len(parts) in (1, 2):
+        try:
+            dt = datetime.fromisoformat(parts[0])
+        except ValueError:
+            return None
+        return {&quot;clock&quot;: dt.strftime(&quot;%H:%M&quot;), &quot;iso&quot;: parts[0],
+                &quot;timezone&quot;: parts[1] if len(parts) == 2 else None,
+                &quot;legacy&quot;: False}
+    return None
+
+def parse_logged_rest(rest):
+    value = rest.strip()
+    skipped = value.lower().startswith(&quot;skipped&quot;) or &quot;skipped&quot; in value.lower().split()
+    if skipped:
+        return {&quot;scheduled&quot;: &quot;&quot;, &quot;actual&quot;: None, &quot;late&quot;: False, &quot;skipped&quot;: True}
+    late = value.endswith(&quot;(late)&quot;)
+    if late:
+        value = value[:-6].strip()
+    marker = &quot;, actual &quot;
+    idx = value.rfind(marker)
+    if idx != -1:
+        sched = value[:idx]
+        if sched.startswith(&quot;scheduled &quot;):
+            sched = sched[len(&quot;scheduled &quot;):]
+        actual = parse_actual_text(value[idx + len(marker):])
+    else:
+        sched = &quot;&quot;
+        actual = parse_actual_text(value[len(&quot;actual &quot;):] if value.startswith(&quot;actual &quot;) else value)
+    return {&quot;scheduled&quot;: sched, &quot;actual&quot;: actual, &quot;late&quot;: late, &quot;skipped&quot;: False}
 
 class Parser(argparse.ArgumentParser):
     def error(self, message):
         self.exit(1, f&quot;REFUSED: invalid arguments ({message}). &quot;
-                     f&quot;Why: the runner needs a real --date (YYYY-MM-DD), valid --actual-et (HH:MM), &quot;
-                     f&quot;and exactly one mode flag. &quot;
+                     f&quot;Why: the runner needs a real --date (YYYY-MM-DD), valid &quot;
+                     f&quot;--actual-at/--actual-et time, and exactly one mode flag. &quot;
                      f&quot;Fix: correct the named argument and re-run; --help shows the shape.\n&quot;)
 
 def valid_date(s):
@@ -601,9 +1132,31 @@ def valid_date(s):
     return s
 
 def valid_time(s):
-    if not re.fullmatch(r&quot;([01]\d|2[0-3]):[0-5]\d&quot;, s):
-        raise argparse.ArgumentTypeError(f&quot;actual-et must be HH:MM 24h (00:00-23:59), got {s}&quot;)
+    if not CLOCK_RE.match(s):
+        raise argparse.ArgumentTypeError(
+            f&quot;actual time must be HH:MM 24h (00:00-23:59), got {s}&quot;)
     return s
+
+def valid_actual_arg(s):
+    if CLOCK_RE.match(s):
+        return s
+    try:
+        datetime.fromisoformat(s)
+    except ValueError:
+        raise argparse.ArgumentTypeError(
+            f&quot;actual timestamp must be HH:MM or ISO-8601, got {s}&quot;)
+    return s
+
+def resolve_actual(actual_arg, date):
+    if actual_arg is None:
+        return now_local()
+    if CLOCK_RE.match(actual_arg):
+        return datetime.strptime(f&quot;{date} {actual_arg}&quot;, &quot;%Y-%m-%d %H:%M&quot;).replace(
+            tzinfo=TZ)
+    dt = datetime.fromisoformat(actual_arg)
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=TZ)
+    return dt.astimezone(TZ).replace(microsecond=0)
 
 def answers_path(date): return ANSWERS_DIR / f&quot;answers-{date}.md&quot;
 
@@ -622,14 +1175,16 @@ def logged(date):
     out = {}
     for m in LOGGED_RE.finditer(read_answers(date)):
         qid = LEGACY.get(m.group(1), m.group(1))
-        rest = m.group(3)
-        skipped = rest.lower().startswith(&quot;skipped&quot;) or &quot;skipped&quot; in rest.lower().split()
-        am = re.search(r&quot;actual (\S+) ET&quot;, rest)
-        actual = am.group(1) if am else (&quot;skipped&quot; if skipped else &quot;&quot;)
-        sm = re.search(r&quot;scheduled (.+?)(?:,|$)&quot;, rest)
-        sched = sm.group(1).strip() if sm else &quot;&quot;
-        out[m.group(2)] = {&quot;id&quot;: qid, &quot;scheduled&quot;: sched, &quot;actual_et&quot;: actual,
-                           &quot;skipped&quot;: skipped}
+        rest = parse_logged_rest(m.group(3))
+        actual = rest[&quot;actual&quot;]
+        skipped = rest[&quot;skipped&quot;]
+        entry = {&quot;id&quot;: qid, &quot;scheduled&quot;: rest[&quot;scheduled&quot;],
+                 &quot;actual_et&quot;: actual[&quot;clock&quot;] if actual else (&quot;skipped&quot; if skipped else &quot;&quot;),
+                 &quot;actual_at&quot;: actual[&quot;iso&quot;] if actual else None,
+                 &quot;actual_timezone&quot;: actual[&quot;timezone&quot;] if actual else None,
+                 &quot;late&quot;: rest[&quot;late&quot;],
+                 &quot;skipped&quot;: skipped}
+        out[m.group(2)] = entry
     return out
 
 def partials(date):
@@ -656,9 +1211,14 @@ def validate_answers(date):
         if key in seen:
             warnings.append(f&quot;duplicate header for {key} (position uses the later one)&quot;)
         seen[key] = True
+        parsed = parse_logged_rest(rest)
+        if not parsed[&quot;skipped&quot;] and parsed[&quot;actual&quot;] is None:
+            warnings.append(f&quot;malformed actual time in header for {key}: {rest}&quot;)
     for m in PARTIAL_RE.finditer(text):
         qid, key, slot = m.group(1), m.group(2), m.group(3)
         q = KEY_BY_KEY.get(key)
+        if parse_actual_text(m.group(4)) is None:
+            warnings.append(f&quot;malformed actual time in partial for {key}: {m.group(4)}&quot;)
         if not q:
             warnings.append(f&quot;partial for unknown key: {key}&quot;)
             continue
@@ -705,7 +1265,9 @@ def status(date):
             prog = slot_progress(date, q)
             if any(s[&quot;filled&quot;] for s in prog[&quot;slots&quot;]):
                 part[q[&quot;key&quot;]] = prog
-    return {&quot;date&quot;: date, &quot;questions_version&quot;: DATA.get(&quot;version&quot;),
+    return {&quot;date&quot;: date, &quot;timezone&quot;: TZ_NAME,
+            &quot;questions_version&quot;: REGISTRY.get(&quot;version&quot;),
+            &quot;counts&quot;: REGISTRY_COUNTS,
             &quot;phases&quot;: phases, &quot;partials&quot;: part,
             &quot;warnings&quot;: validate_answers(date),
             &quot;next&quot;: next_question(date)}
@@ -783,7 +1345,7 @@ def read_answer_file(path):
                f&quot;Why: the answer file exists but this process cannot read it. &quot;
                f&quot;Fix: check permissions, then retry.&quot;)
 
-def log_partial(date, key, slot, actual_et, fragment, late=False):
+def log_partial(date, key, slot, actual_dt, fragment, late=False):
     ph, label, q, nxt = require_next(date, key, &quot;fill&quot;, late=late)
     if not q.get(&quot;slots&quot;):
         refuse(f&quot;{q[&#x27;id&#x27;]} {key} has no slots; it is a single-part question. &quot;
@@ -800,13 +1362,16 @@ def log_partial(date, key, slot, actual_et, fragment, late=False):
         refuse(f&quot;slot {slot} for {q[&#x27;id&#x27;]} {key} is already full &quot;
                f&quot;({filled} of max {spec[&#x27;max&#x27;]}). Fix: fill a remaining slot or --log.&quot;)
     late_tag = &quot; (late)&quot; if late else &quot;&quot;
-    p = append_block(date, f&quot;\n#### partial {q[&#x27;id&#x27;]} {key} slot={slot} — actual {actual_et} ET{late_tag}\n&quot;
+    actual_text = format_actual(actual_dt)
+    p = append_block(date, f&quot;\n#### partial {q[&#x27;id&#x27;]} {key} slot={slot} — actual {actual_text}{late_tag}\n&quot;
                            f&quot;{fragment.strip()}\n&quot;)
     prog = slot_progress(date, q)
     print(json.dumps({
         &quot;partial_logged&quot;: f&quot;{q[&#x27;id&#x27;]} {key} slot={slot}&quot; + (&quot; (late)&quot; if late else &quot;&quot;),
         &quot;phase&quot;: ph, &quot;date&quot;: date,
-        &quot;actual_et&quot;: actual_et, &quot;file&quot;: str(p),
+        &quot;actual_et&quot;: actual_dt.strftime(&quot;%H:%M&quot;),
+        &quot;actual_at&quot;: actual_dt.isoformat(timespec=&quot;seconds&quot;),
+        &quot;timezone&quot;: TZ_NAME, &quot;file&quot;: str(p),
         &quot;file_sha256&quot;: hashlib.sha256(p.read_bytes()).hexdigest(),
         &quot;fragment_sha256&quot;: hashlib.sha256(fragment.strip().encode()).hexdigest(),
         &quot;slot_progress&quot;: prog,
@@ -823,7 +1388,7 @@ def assemble_from_partials(date, q):
         parts.append(f&quot;[{s[&#x27;name&#x27;]}]\n&quot; + &quot;\n&quot;.join(have.get(s[&quot;name&quot;], [])))
     return &quot;\n\n&quot;.join(parts)
 
-def log_answer(date, key, actual_et, answer, late=False):
+def log_answer(date, key, actual_dt, answer, late=False):
     ph, label, q, nxt = require_next(date, key, &quot;log&quot;, late=late)
     if q.get(&quot;slots&quot;):
         prog = slot_progress(date, q)
@@ -840,13 +1405,17 @@ def log_answer(date, key, actual_et, answer, late=False):
         refuse(&quot;empty answer. Fix: log the verbatim answer, meandering included.&quot;)
     sched = nxt[&quot;scheduled&quot;]
     late_tag = &quot; (late)&quot; if late else &quot;&quot;
-    block = f&quot;### {q[&#x27;id&#x27;]} {key} — scheduled {sched}, actual {actual_et} ET{late_tag}\n{answer.strip()}\n&quot;
+    actual_text = format_actual(actual_dt)
+    block = f&quot;### {q[&#x27;id&#x27;]} {key} — scheduled {sched}, actual {actual_text}{late_tag}\n{answer.strip()}\n&quot;
     p = append_block(date, block)
     after = next_question(date, ph)
     print(json.dumps({
         &quot;logged&quot;: f&quot;{q[&#x27;id&#x27;]} {key}&quot; + (&quot; (late)&quot; if late else &quot;&quot;),
         &quot;phase&quot;: ph, &quot;date&quot;: date,
-        &quot;scheduled&quot;: sched, &quot;actual_et&quot;: actual_et, &quot;file&quot;: str(p),
+        &quot;scheduled&quot;: sched,
+        &quot;actual_et&quot;: actual_dt.strftime(&quot;%H:%M&quot;),
+        &quot;actual_at&quot;: actual_dt.isoformat(timespec=&quot;seconds&quot;),
+        &quot;timezone&quot;: TZ_NAME, &quot;file&quot;: str(p),
         &quot;file_sha256&quot;: hashlib.sha256(p.read_bytes()).hexdigest(),
         &quot;answer_sha256&quot;: hashlib.sha256(answer.strip().encode()).hexdigest(),
         &quot;slots&quot;: slot_progress(date, q),
@@ -884,15 +1453,20 @@ def nudge(date):
         print(json.dumps({&quot;nudge&quot;: &quot;already_sent&quot;, &quot;date&quot;: date,
                           &quot;next_id&quot;: nxt[&quot;next_id&quot;], &quot;next_key&quot;: key}))
         return
-    append_block(date, f&quot;\n#### nudge {key} — {now_et()} ET\n&quot;)
+    sent_at = now_local()
+    append_block(date, f&quot;\n#### nudge {key} — {format_actual(sent_at)}\n&quot;)
     print(json.dumps({&quot;nudge&quot;: &quot;sent&quot;, &quot;date&quot;: date,
                       &quot;next_id&quot;: nxt[&quot;next_id&quot;], &quot;next_key&quot;: key,
+                      &quot;actual_et&quot;: sent_at.strftime(&quot;%H:%M&quot;),
+                      &quot;actual_at&quot;: sent_at.isoformat(timespec=&quot;seconds&quot;),
+                      &quot;timezone&quot;: TZ_NAME,
                       &quot;next_question&quot;: nxt[&quot;next_question&quot;],
                       &quot;slot_progress&quot;: nxt.get(&quot;slot_progress&quot;)}, indent=2))
 
 if __name__ == &quot;__main__&quot;:
     ap = Parser(description=__doc__)
-    ap.add_argument(&quot;--date&quot;, required=True, type=valid_date, help=&quot;YYYY-MM-DD ET&quot;)
+    ap.add_argument(&quot;--date&quot;, required=True, type=valid_date,
+                    help=f&quot;YYYY-MM-DD in configured timezone ({TZ_NAME})&quot;)
     ap.add_argument(&quot;--phase&quot;, choices=[p[&quot;phase&quot;] for p in PHASES])
     ap.add_argument(&quot;--next&quot;, action=&quot;store_true&quot;)
     ap.add_argument(&quot;--status&quot;, action=&quot;store_true&quot;)
@@ -902,8 +1476,11 @@ if __name__ == &quot;__main__&quot;:
     ap.add_argument(&quot;--nudge&quot;, action=&quot;store_true&quot;)
     ap.add_argument(&quot;--late&quot;, action=&quot;store_true&quot;,
                     help=&quot;allow out-of-order fill for a missed/skipped slot/question&quot;)
-    ap.add_argument(&quot;--slot&quot;, help=&quot;slot name for --partial (see questions.json)&quot;)
-    ap.add_argument(&quot;--actual-et&quot;, type=valid_time, help=&quot;HH:MM 24h (defaults to now ET)&quot;)
+    ap.add_argument(&quot;--slot&quot;, help=&quot;slot name for --partial (see registry.json)&quot;)
+    ap.add_argument(&quot;--actual-at&quot;, type=valid_actual_arg,
+                    help=&quot;HH:MM or ISO-8601 timestamp (defaults to now in configured timezone)&quot;)
+    ap.add_argument(&quot;--actual-et&quot;, type=valid_time,
+                    help=&quot;compatibility alias for --actual-at HH:MM in configured timezone&quot;)
     ap.add_argument(&quot;--answer-file&quot;, help=&quot;file containing the verbatim answer/fragment&quot;)
     a = ap.parse_args()
     modes = [x for x in (a.status, a.next, a.nudge, bool(a.skip), bool(a.partial), bool(a.log)) if x]
@@ -911,6 +1488,9 @@ if __name__ == &quot;__main__&quot;:
         refuse(&quot;pick exactly one of --status/--next/--nudge/--skip/--partial/--log. Fix: run one command.&quot;)
     if a.slot and not a.partial:
         refuse(&quot;--slot only applies to --partial. Fix: use --partial KEY --slot NAME --answer-file FILE.&quot;)
+    if a.actual_at and a.actual_et:
+        refuse(&quot;use one of --actual-at or --actual-et, not both. Fix: pass --actual-at TIMESTAMP.&quot;)
+    actual_arg = a.actual_at if a.actual_at else a.actual_et
     if a.status:
         print(json.dumps(status(a.date), indent=2))
     elif a.next:
@@ -922,10 +1502,10 @@ if __name__ == &quot;__main__&quot;:
     elif a.partial:
         if not (a.slot and a.answer_file):
             refuse(&quot;--partial needs --slot and --answer-file. Fix: pass both.&quot;)
-        log_partial(a.date, a.partial, a.slot, a.actual_et or now_et(),
+        log_partial(a.date, a.partial, a.slot, resolve_actual(actual_arg, a.date),
                     read_answer_file(a.answer_file), a.late)
     elif a.log:
-        log_answer(a.date, a.log, a.actual_et or now_et(),
+        log_answer(a.date, a.log, resolve_actual(actual_arg, a.date),
                    read_answer_file(a.answer_file) if a.answer_file else None, a.late)
     else:
         ap.print_help(); sys.exit(2)
@@ -938,16 +1518,24 @@ if __name__ == &quot;__main__&quot;:
   "attribution": "Adapted from Dan Koe, 'How to fix your entire life in 1 day', via Ariana Pineda's Instagram breakdown. Wording is an adaptation, not Dan Koe verbatim.",
   "files": {
     "SKILL.md": {
-      "sha256": "d77f7b3c318752037c23d1f206e89a624f818b1ee58710e52bca5fd73df96fa6",
-      "bytes": 14440
+      "sha256": "5dc622c256fd7db91327c383b2d4bcd9ebdd4766aa1172071ae1413a0bd80cc0",
+      "bytes": 15866
     },
-    "questions.json": {
-      "sha256": "0af27f0f6d77221c67232f2c246ad1782a447af72cf3b347e91451c3a933f7d0",
-      "bytes": 13500
+    "registry.json": {
+      "sha256": "bca5e987dc12356676535fa626b5ea4c3329903db6091199ea2e2bc24ecba4bc",
+      "bytes": 13726
+    },
+    "config.example.json": {
+      "sha256": "6145dc12f7e0b6f6d9310aa4427ffc0d673664276dfb6041ec15c886d7170395",
+      "bytes": 2259
+    },
+    "registry.py": {
+      "sha256": "a479b2a75873b67fbe0d7534c6cc70aa8b627651775c4ebdb642b889243b3da5",
+      "bytes": 16060
     },
     "flow_runner.py": {
-      "sha256": "6c538f1b32bdc399525a011d0a21ed5647483f523fc9f9a589f52a7855d076cf",
-      "bytes": 20652
+      "sha256": "4cd405e4d89c3886bdf4fa7c74846428cff2d52efd5fefb80f02ea56d019c4aa",
+      "bytes": 25794
     }
   }
 }</script>
