@@ -309,3 +309,19 @@ state. Design talk sets `paused: true` with `build_authorized: false` and fires
 no prompt command; resume clears it without moving position. Low-confidence or
 non-allowlisted classifier labels return one clarifying question. Verify with
 `bash scripts/check-meta-router.sh`; details in `docs/meta-control.md`.
+
+## 15. Reopen path and effective-answer mirror (COA-1415)
+
+`repair_amend.py reopen` appends `#### reopen <id> <key> — <json meta>` with
+target block/sha256, reason, actor, and time. A reopen after the latest log or
+skip puts that question in `position.open_keys` and makes it the next exact
+question; `flow_runner.py --next` and `--status` ignore a reopened closing
+block until a newer log/skip block is appended. Reopen never rewrites bytes.
+A whole-answer amendment that would drop a required slot below its minimum
+refuses unless the question is open; after reopen it stays open and reports
+the missing slot text. `space_mirror.py` builds payloads from the effective
+answer replay: each item carries `effective_answer_sha256`,
+`original_answer_sha256`, and `amendment_ids`, and the plan/receipt
+`effective_answer_state_sha256` matches `repair_amend.py effective`. The mirror
+stays non-authoritative, read-only, and never advances position. Verify with
+`bash scripts/check-reopen-mirror.sh`; details in `docs/reopen-mirror.md`.

@@ -38,6 +38,7 @@ BASE_DIR = Path(__file__).resolve().parent
 if str(BASE_DIR) not in sys.path:
     sys.path.insert(0, str(BASE_DIR))
 import registry as registry_mod  # noqa: E402
+import repair_amend as repair_mod  # noqa: E402
 
 CONTRACT_VERSION = "1.0.0"
 SPACE_SRC_DIR = BASE_DIR / "space-src"
@@ -287,7 +288,11 @@ def check_contract(base_dir=None, space_src_dir=None):
 
 
 def build_mirror_plan(text, date, contract):
-    """Read answers text and return Space saveAnswer payloads + skips."""
+    """Read answers text and return Space saveAnswer payloads + skips.
+
+    Effective answers replay original logged text plus append-only amendment
+    records; the mirrored answer and hash are always the effective answer.
+    """
     date = date or ""
     headers = list(HEADER_RE.finditer(text))
     records = {}
@@ -296,6 +301,14 @@ def build_mirror_plan(text, date, contract):
     space_keys = set(contract["space_keys"])
     chat_only = set(contract["chat_only_keys"])
     key_sections = contract["key_sections"]
+    effective = {}
+    for canonical in contract["canonical_keys"]:
+        try:
+            item = repair_mod._effective_for_key(text, canonical)
+        except repair_mod.RepairError:
+            item = None
+        if item is not None:
+            effective[canonical] = item
     for idx, match in enumerate(headers):
         header = match.group(0)
         logged = LOG_HEADER_RE.match(header)
@@ -324,6 +337,9 @@ def build_mirror_plan(text, date, contract):
         if not section:
             skipped.append({"id": qid, "key": raw_key, "reason": "no_space_section"})
             continue
+        effective_item = effective.get(key)
+        if effective_item is not None:
+            answer = effective_item["text"]
         digest = effective_answer_sha256(answer)
         slot_key = (date, key)
         existing = records.get(slot_key)
@@ -349,7 +365,27 @@ def build_mirror_plan(text, date, contract):
             "answer": answer,
             "effective_answer_sha256": digest,
             "answer_sha256": digest,
+            "original_answer_sha256": (
+                effective_item["original_sha256"] if effective_item is not None
+                else digest
+            ),
+            "amendment_ids": (
+                list(effective_item["amendments"]) if effective_item is not None
+                else []
+            ),
         }
+    effective_state_hash = repair_mod.aggregate_effective_sha256(
+        list(effective.values())
+    )
+    amended_keys = sorted(
+        key for key, item in effective.items() if item.get("amendments")
+    )
+    items = list(records.values())
+    hash_match = all(
+        effective.get(item["questionKey"], {}).get("effective_sha256")
+        in (None, item["effective_answer_sha256"])
+        for item in items
+    )
     return {
         "date": date,
         "authoritative": False,
@@ -357,7 +393,10 @@ def build_mirror_plan(text, date, contract):
         "advances_flow_position": False,
         "writes_answers_file": False,
         "effective_answer_hash": dict(contract["effective_answer_hash"]),
-        "items": list(records.values()),
+        "effective_answer_state_sha256": effective_state_hash,
+        "amended_keys": amended_keys,
+        "mirror_effective_hash_matches_state": hash_match,
+        "items": items,
         "skipped": skipped,
     }
 
@@ -397,6 +436,11 @@ def mirror_answers_file(path, save_answer=None, contract=None, date=None):
         "writes_answers_file": False,
         "dry_run": save_answer is None,
         "effective_answer_hash": plan["effective_answer_hash"],
+        "effective_answer_state_sha256": plan["effective_answer_state_sha256"],
+        "amended_keys": plan["amended_keys"],
+        "mirror_effective_hash_matches_state": plan[
+            "mirror_effective_hash_matches_state"
+        ],
         "planned": len(plan["items"]),
         "mirrored": [],
         "lagging": [],

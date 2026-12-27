@@ -56,6 +56,7 @@ import reply_obligations as ro  # noqa: E402
 REPAIR_AMEND_VERSION = "1.0.0"
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 AMEND_HEADER_RE = re.compile(r"^#### amendment (\S+) (\S+) — (\{.*\})$")
+REOPEN_HEADER_RE = re.compile(r"^#### reopen (\S+) (\S+) — (\{.*\})$")
 CAPTURE_EVENT = "capture"
 
 
@@ -198,6 +199,113 @@ def _parse_amendments(text):
     return amendments
 
 
+def _parse_reopens(text):
+    """Read appended reopen records in file order."""
+    reopens = []
+    headers = list(re.finditer(r"(?m)^#{3,4} .*$", text))
+    for header_match in headers:
+        if not header_match.group(0).startswith("#### reopen "):
+            continue
+        match = REOPEN_HEADER_RE.match(header_match.group(0).rstrip("\r"))
+        if not match:
+            raise RepairError(
+                f"malformed reopen header: {header_match.group(0)[:80]!r}.",
+                "every reopen record names the question id, key, and JSON metadata.",
+                "restore the answers file and re-run reopen with repair_amend.py.",
+            )
+        qid, key, raw_meta = match.groups()
+        try:
+            meta = json.loads(raw_meta)
+        except json.JSONDecodeError as exc:
+            raise RepairError(
+                f"malformed reopen metadata for {key}: {exc}.",
+                "metadata must be valid JSON so target and actor are exact.",
+                "restore the answers file and re-run reopen.",
+            ) from exc
+        required = ("actor", "at", "reason", "target_block", "target_sha256")
+        missing = [name for name in required if not meta.get(name)]
+        if missing:
+            raise RepairError(
+                f"reopen for {key} is missing metadata: {', '.join(missing)}.",
+                "a reopen record must name target, reason, actor, and time.",
+                "re-run reopen with repair_amend.py.",
+            )
+        reopens.append({
+            "question_id": qid,
+            "key": key,
+            "offset": header_match.start(),
+            "target_block": int(meta["target_block"]),
+            "target_sha256": meta["target_sha256"],
+            "reason": meta["reason"],
+            "actor": meta["actor"],
+            "at": meta["at"],
+        })
+    return reopens
+
+
+def _open_reopened_keys(text):
+    """Keys whose latest closing block is older than their latest reopen."""
+    closes = {}
+    for match in re.finditer(r"(?m)^### \S+ (\S+) — .*$", text):
+        closes[match.group(1)] = match.start()
+    reopens = {}
+    for record in _parse_reopens(text):
+        reopens[record["key"]] = max(
+            reopens.get(record["key"], -1), record["offset"]
+        )
+    return {
+        key for key, offset in reopens.items()
+        if offset > closes.get(key, -1)
+    }
+
+
+def _slot_coverage(question, answer_text):
+    """Count slot sections in effective text formatted as [slot] blocks."""
+    if not question.get("slots"):
+        return None
+    sections = {}
+    current = None
+    for line in (answer_text or "").splitlines():
+        match = re.match(r"^\[([A-Za-z0-9_]+)\]\s*$", line.strip())
+        if match:
+            current = match.group(1)
+            sections.setdefault(current, [])
+        elif current is not None and line.strip():
+            sections[current].append(line.strip())
+    slots, remaining = [], []
+    for spec in question["slots"]:
+        count = len(sections.get(spec["name"], []))
+        slots.append({
+            "name": spec["name"], "label": spec["label"],
+            "filled": count, "min": spec["min"], "max": spec["max"],
+        })
+        if count < spec["min"]:
+            remaining.append(
+                f"{spec['min'] - count} more {spec['name']} ({spec['label']})"
+            )
+    return {
+        "slots": slots,
+        "complete": not remaining,
+        "remaining": remaining,
+        "remaining_text": (
+            "all slots full" if not remaining
+            else "need " + " + ".join(remaining)
+        ),
+    }
+
+
+def aggregate_effective_sha256(answers):
+    """Canonical hash over effective answers, independent of list ordering."""
+    rows = sorted(
+        (
+            {"key": item["key"], "effective_sha256": item["effective_sha256"]}
+            for item in answers
+        ),
+        key=lambda row: row["key"],
+    )
+    return sha256_text(json.dumps(rows, sort_keys=True, separators=(",", ":")))
+
+
 def _latest_block(blocks, key, kind=None):
     found = [
         block for block in blocks
@@ -234,12 +342,16 @@ def _effective_for_key(text, key):
     for amendment in amendments:
         if amendment["key"] != key:
             continue
-        if amendment["target_block"] != latest["block_index"]:
+        if amendment["target_block"] < latest["block_index"]:
+            # The answer was re-logged later; this earlier amendment stays in
+            # history but is superseded by the newer verbatim log block.
+            continue
+        if amendment["target_block"] > latest["block_index"]:
             raise RepairError(
                 f"amendment {amendment['amendment_id']} targets block "
                 f"{amendment['target_block']} but the current answer block is "
                 f"{latest['block_index']}.",
-                "an amendment may only target the current logged answer block for its key.",
+                "an amendment may only target a logged answer block that exists.",
                 "re-read effective state and amend the current block instead.",
             )
         if amendment["target_sha256"] != sha256_text(latest["raw"]):
@@ -314,7 +426,7 @@ def _effective_partials(text, key):
 
 
 def effective_state(answers_dir, date):
-    """Replay original records plus amendments into effective answers and position."""
+    """Replay original records plus amendments and reopen records into state."""
     require_date(date)
     path = _answers_path(answers_dir, date)
     if path.exists():
@@ -323,6 +435,7 @@ def effective_state(answers_dir, date):
         text = ""
     questions, order = _question_map()
     blocks = ro.parse_answer_blocks(text)
+    reopened = _open_reopened_keys(text)
     done = {}
     for block in blocks:
         if block.get("kind") in ("log", "skip"):
@@ -330,11 +443,24 @@ def effective_state(answers_dir, date):
                 "id": block.get("question_id"),
                 "skipped": block["kind"] == "skip",
             }
+    for key in reopened:
+        done.pop(key, None)
     answers = []
     partials = {}
+    open_progress = {}
     for key in order:
+        effective = _effective_for_key(text, key) if key in done or key in reopened else None
         if key in done and not done[key]["skipped"]:
-            answers.append(_effective_for_key(text, key))
+            if effective:
+                answers.append(effective)
+        elif key in reopened and effective:
+            effective = dict(effective)
+            effective["open"] = True
+            effective["reopened"] = True
+            answers.append(effective)
+            coverage = _slot_coverage(questions[key], effective["text"])
+            if coverage is not None:
+                open_progress[key] = coverage
         partial = _effective_partials(text, key)
         if partial["slots"]:
             partials[key] = partial
@@ -354,14 +480,17 @@ def effective_state(answers_dir, date):
         ),
         "position": {
             "done_keys": [key for key in order if key in done],
+            "open_keys": [key for key in order if key in reopened],
             "next_id": next_info["next_id"],
             "next_key": next_info["next_key"],
         },
         "answers": answers,
         "partials": partials,
+        "open_slot_progress": open_progress,
+        "effective_answer_state_sha256": aggregate_effective_sha256(answers),
         "amendment_count": len(_parse_amendments(text)),
+        "reopen_count": len(_parse_reopens(text)),
     }
-
 
 def _amendment_block(qid, key, meta, new_text):
     header = f"#### amendment {qid} {key} — " + json.dumps(
@@ -493,6 +622,21 @@ def append_amendment(
                     "a slot amendment replaces an existing fragment verbatim.",
                     "choose an existing fragment or fill the slot with --partial.",
                 )
+        slot_warning = None
+        question_for_slot = _require_question(key)
+        if slot is None and question_for_slot.get("slots"):
+            coverage = _slot_coverage(question_for_slot, new_text)
+            if not coverage["complete"]:
+                already_open = key in _open_reopened_keys(text)
+                if not already_open:
+                    raise RepairError(
+                        f"amendment for {key} would drop required slots below "
+                        f"minimum: {coverage['remaining_text']}.",
+                        "a multi-part answer is never closed early or left below its minimum.",
+                        f"run repair_amend.py reopen --key {key} --reason TEXT --actor NAME "
+                        "first, then amend; the question stays open and asks for the missing part.",
+                    )
+                slot_warning = coverage
         meta = {
             "actor": actor.strip(),
             "at": utc_now(),
@@ -554,6 +698,113 @@ def append_amendment(
             "position_before": state_before,
             "position_after": state_after,
             "position_unchanged": state_before == state_after,
+            "question_open": bool(slot_warning),
+            "slot_progress": slot_warning,
+        }
+
+
+def reopen_question(answers_dir, date, *, key, reason, actor):
+    """Append a reopen record so a closed question is open again in replay."""
+    require_date(date)
+    question = _require_question(key)
+    if not isinstance(reason, str) or not reason.strip():
+        raise RepairError(
+            "reopen reason is missing.",
+            "every reopen records why the question is open again.",
+            "pass --reason with one short sentence, then retry.",
+        )
+    if not isinstance(actor, str) or not actor.strip():
+        raise RepairError(
+            "reopen actor is missing.",
+            "every reopen records who reopened the question.",
+            "pass --actor NAME, then retry.",
+        )
+    store = ro.ObligationStore(answers_dir)
+    path = _answers_path(answers_dir, date)
+    with store._locked():
+        _path, text = _read_answers(answers_dir, date)
+        blocks = ro.parse_answer_blocks(text)
+        closes = [
+            b for b in blocks
+            if b.get("key") == key and b.get("kind") in ("log", "skip")
+        ]
+        if not closes:
+            raise RepairError(
+                f"no logged or skipped answer for {key} to reopen.",
+                "reopen only opens a question that already has a record.",
+                f"run flow_runner.py --date {date} --next to ask {key} first.",
+            )
+        already_open = key in _open_reopened_keys(text)
+        if already_open:
+            raise RepairError(
+                f"{key} is already open.",
+                "reopen never duplicates an open question.",
+                f"answer it with flow_runner.py or amend it with repair_amend.py amend.",
+            )
+        target = closes[-1]
+        actual_sha = sha256_text(target["raw"])
+        meta = {
+            "actor": actor.strip(),
+            "at": utc_now(),
+            "reason": reason.strip(),
+            "target_block": target["block_index"],
+            "target_sha256": actual_sha,
+        }
+        before = path.read_bytes()
+        state_before = effective_state(answers_dir, date)
+        pos_before = state_before["position"]
+        header = f"#### reopen {target.get('question_id') or question['id']} {key} — " + json.dumps(
+            meta, sort_keys=True, separators=(",", ":"), ensure_ascii=False
+        )
+        block = f"\n{header}\n"
+        try:
+            with path.open("ab") as handle:
+                if before and not before.endswith(b"\n"):
+                    handle.write(b"\n")
+                handle.write(block.encode("utf-8"))
+                handle.flush()
+                os.fsync(handle.fileno())
+        except OSError as exc:
+            raise RepairError(
+                f"cannot append reopen record to {path} (error: {exc}).",
+                "reopens are append-only and need a writable answers file.",
+                "check permissions on the answers directory and retry.",
+            ) from exc
+        after = path.read_bytes()
+        if not after.startswith(before):
+            raise RepairError(
+                "internal guard: reopen changed earlier answer bytes.",
+                "history is append-only and must never be rewritten.",
+                "restore the answers file from backup and report this defect.",
+            )
+        state_after = effective_state(answers_dir, date)
+        pos_after = state_after["position"]
+        if key not in pos_after["open_keys"]:
+            raise RepairError(
+                "internal guard: reopen record did not open the question.",
+                "reopen must put the question back in open position.",
+                "restore the answers file from backup and report this defect.",
+            )
+        effective = _effective_for_key(path.read_text(encoding="utf-8"), key)
+        coverage = _slot_coverage(question, effective["text"]) if effective else None
+        position_unchanged = pos_before == pos_after
+        return {
+            "ok": True,
+            "reopened": f"{target.get('question_id') or question['id']} {key}",
+            "target_block": target["block_index"],
+            "target_sha256": actual_sha,
+            "file": str(path),
+            "file_sha256": hashlib.sha256(after).hexdigest(),
+            "original_bytes_preserved": after.startswith(before),
+            "position_before": pos_before,
+            "position_after": pos_after,
+            "position_unchanged": position_unchanged,
+            "question_open": True,
+            "next_key": pos_after["next_key"],
+            "slot_progress": coverage,
+            "remaining_text": (
+                coverage["remaining_text"] if coverage else None
+            ),
         }
 
 
@@ -889,8 +1140,8 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "command",
-        choices=("effective", "position", "repair-report", "amend", "capture",
-                 "captures", "apply-capture"),
+        choices=("effective", "position", "repair-report", "amend", "reopen",
+                 "capture", "captures", "apply-capture"),
     )
     parser.add_argument("--answers-dir", help="answers directory holding state")
     parser.add_argument("--date", required=True, help="YYYY-MM-DD")
@@ -969,6 +1220,23 @@ def main(argv=None):
                 slot=args.slot,
                 target_block=args.target_block,
                 target_sha256=args.target_sha256,
+            )
+        elif args.command == "reopen":
+            if not args.key:
+                raise RepairError(
+                    "--reopen needs --key.",
+                    "a reopen names the question to open again.",
+                    "pass --key and --reason, then retry.",
+                )
+            if not args.reason:
+                raise RepairError(
+                    "--reopen needs --reason.",
+                    "every reopen records why the question is open again.",
+                    "pass --reason with one short sentence, then retry.",
+                )
+            result = reopen_question(
+                answers_dir, args.date, key=args.key,
+                reason=args.reason, actor=args.actor,
             )
         elif args.command == "capture":
             if not args.source_key or not args.answer_file:

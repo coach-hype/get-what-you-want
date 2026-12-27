@@ -95,6 +95,7 @@ PARTIAL_RE = re.compile(
     re.M | re.S)
 LOGGED_RE = re.compile(r"^### (\S+) (\S+) — (.+)$", re.M)
 NUDGE_RE = re.compile(r"^#### nudge (\S+).*$", re.M)
+REOPEN_RE = re.compile(r"^#### reopen (\S+) (\S+) — \{.*\}$", re.M)
 CLOCK_RE = re.compile(r"^([01]\d|2[0-3]):[0-5]\d$")
 LEGACY_ZONE_RE = re.compile(r"^[A-Za-z]{2,6}\.?$")
 
@@ -239,9 +240,21 @@ def read_answers(date):
                f"Why: the answers file is the only state source and is unreadable to this process. "
                f"Fix: check permissions on {ANSWERS_DIR}.")
 
+def _reopened_keys(text):
+    """Keys whose latest record is an explicit reopen (open again until re-logged)."""
+    closes = {}
+    for m in LOGGED_RE.finditer(text):
+        closes[m.group(2)] = m.start()
+    reopens = {}
+    for m in REOPEN_RE.finditer(text):
+        if m.start() > reopens.get(m.group(2), -1):
+            reopens[m.group(2)] = m.start()
+    return {key for key, pos in reopens.items() if pos > closes.get(key, -1)}
+
 def logged(date):
+    text = read_answers(date)
     out = {}
-    for m in LOGGED_RE.finditer(read_answers(date)):
+    for m in LOGGED_RE.finditer(text):
         qid = LEGACY.get(m.group(1), m.group(1))
         rest = parse_logged_rest(m.group(3))
         actual = rest["actual"]
@@ -253,6 +266,8 @@ def logged(date):
                  "late": rest["late"],
                  "skipped": skipped}
         out[m.group(2)] = entry
+    for key in _reopened_keys(text):
+        out.pop(key, None)
     return out
 
 def partials(date):
