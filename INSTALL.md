@@ -11,17 +11,17 @@ Copy this whole folder to `~/workspace/custom-skills/get-what-you-want-flow/` (o
 ```bash
 cd ~/workspace/custom-skills/get-what-you-want-flow
 sha256sum SKILL.md registry.json config.example.json registry.py flow_runner.py dialogue_state.py reply_obligations.py voice_adapter.py playback_confirmation.py watchdog.py repair_amend.py meta_router.py skill.yaml
-# SKILL.md             f8a787cf2244996aa02f5e27c9a5b02118057a5ecba03f5f7b6dd5304f81d1da
+# SKILL.md             3a53d4d1c7b3afb7236092e4d9592d214f6b042e08019c9ff1373a34a51ce8dc
 # registry.json        bca5e987dc12356676535fa626b5ea4c3329903db6091199ea2e2bc24ecba4bc
 # config.example.json  6145dc12f7e0b6f6d9310aa4427ffc0d673664276dfb6041ec15c886d7170395
 # registry.py          a479b2a75873b67fbe0d7534c6cc70aa8b627651775c4ebdb642b889243b3da5
-# flow_runner.py       a2807dfa110945c54a8a9ff0a64fdde6373c99cd62ae822c7590936d4bc3758f
+# flow_runner.py       5fbf2614818186affe33e31e61dd4e531f85afca14c6cdea6c25d52c8d2c9b7e
 # dialogue_state.py    09b3eac8dabe403a9ca4aa69f08fa8d559c957d0d4c6ae47280804df4898743c
-# reply_obligations.py 6ff1d949d2369182f9671f664bd0cd4551565336dd765b76541ed4bd78535363
+# reply_obligations.py c141f516c53f1820683bfc829de00f6552864ce43a3f2feecaf9a10477394003
 # voice_adapter.py     01346768a66ffdcf998aad89509086eb75a57e17de152013f8cc2b2e6301e400
 # playback_confirmation.py f3c458bd7715dfe66ac2803526b46268fa9b1c33815c0b7969299b34acd9dc24
 # watchdog.py          8edbbfd98a4f2bbc72de2c27754515a0f3e6386fdb4154a72d0d6de0addbe941
-# repair_amend.py      06fbda5234d6d52d8c61d765ea67117dc150a3e486569aa76307740b969b3951
+# repair_amend.py      8882b7f809cbd1daebb78cc4212e7493dc693240cf68344bae79a6f5188fcb9a
 # meta_router.py       ab6e605b3191b24e3f71bee73b3281297038dbbce28805f57073ad3f48d72d84
 # skill.yaml           d8bdc8e279726b3dd489605499d115b4baac08e5601ff2f35e116bb7c422823a
 python3 registry.py                            # derives question/slot counts from registry.json and verifies approved totals
