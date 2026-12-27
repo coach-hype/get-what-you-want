@@ -265,3 +265,18 @@ turns are reported. Answers files are only read.
 Verify with
 `bash scripts/check-playback-confirmation.sh`; details in
 `docs/playback-confirmation.md`.
+
+## 12. Watchdogs and the operations journal (COA-1412)
+
+`operations-DATE.jsonl` in the obligation state directory is an append-only
+journal, one JSON object per line: `event`, `at` (UTC epoch seconds), `root`
+(the turn being watched), and ids such as `subject` or `notice_id`. It never
+holds question or answer text. Events are `presented`, `progress`,
+`redelivery`, `reprompt`, `user_spoke`, `channel_available`,
+`timer_restarted`, `paused_by_user`, `paused_no_response`, `escalated`,
+`resumed`, `notice_sent`, and `notice_confirmed`. Timers and attempt counts are
+rebuilt from it and from saved confirmations on every call. A re-prompt after
+silence is a new obligation with mode `watchdog` and receipt id
+`watchdog:<root>:<number>`, holding the same envelope and position as the turn
+it repeats. Watchdogs write no answers file. Verify with
+`bash scripts/check-watchdogs.sh`; details in `docs/watchdogs.md`.

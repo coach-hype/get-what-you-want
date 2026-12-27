@@ -48,6 +48,7 @@ import voice_adapter as va  # noqa: E402
 
 PLAYBACK_CONFIRMATION_VERSION = "1.0.0"
 VOICE_CHANNEL = "voice"
+REPROMPT_MODE = "watchdog"  # turns re-asked by watchdog.py after silence
 
 
 class ConfirmationError(ro.ObligationError):
@@ -141,13 +142,10 @@ class ConfirmationLedger:
         return obligation
 
     @refuses_damaged_state
-    def owed(self, date):
-        """Return unsatisfied current replies for a date, in speaking order.
+    def current(self, date):
+        """Return (refusal, turn, ledger): the live replies for a date.
 
-        A newer turn replaces older turns, because it carries the current
-        position. A refusal never replaces an owed question: both stay owed,
-        refusal first. A saved answer with no recorded reply is recovered
-        first, so a crash right after a save never looks like nothing is owed.
+        Both may already be satisfied. Either is None when there is none.
         """
         self.store.recover_unrecorded(require_date(date))
         with self.store._locked():
@@ -189,14 +187,28 @@ class ConfirmationLedger:
         )
         refusal = max(refusals, key=recorded_order, default=None)
         # A later turn answers a refusal. A recovered commit does not count:
-        # it was recorded late, so it says nothing about what came after.
+        # it was recorded late, so it says nothing about what came after. Nor
+        # does a watchdog re-prompt: the person has not said anything new.
         if refusal and any(
             recorded_order(item) > recorded_order(refusal)
             for item in turns
             if not item.get("recovered")
+            and item.get("mode") != REPROMPT_MODE
             and refusal.get("date") in (item.get("date"), None)
         ):
             refusal = None
+        return refusal, turn, ledger
+
+    @refuses_damaged_state
+    def owed(self, date):
+        """Return unsatisfied current replies for a date, in speaking order.
+
+        A newer turn replaces older turns, because it carries the current
+        position. A refusal never replaces an owed question: both stay owed,
+        refusal first. A saved answer with no recorded reply is recovered
+        first, so a crash right after a save never looks like nothing is owed.
+        """
+        refusal, turn, ledger = self.current(date)
         items = []
         for obligation in (refusal, turn):
             if obligation is None:
@@ -331,6 +343,7 @@ class TurnDelivery:
         self.fallback = fallback
         self._bound = {}  # prompt_id -> obligation_id
         self._problem = None  # first state failure in the current call
+        self.held = False  # while paused, a route change presents nothing
 
     # ------------------------------------------------------------- helpers
     def _voice_obligation(self):
@@ -559,6 +572,34 @@ class TurnDelivery:
         """
         return self.present()
 
+    def silence(self, reason):
+        """Stop any prompt that is playing, queued, or held; it stays owed."""
+        return self._feed({"type": "cancel", "reason": reason})["commands"]
+
+    def retry(self, reason):
+        """Give up on the current attempt and deliver the owed turn again.
+
+        With voice on and a fallback channel set, the fallback is tried first:
+        voice has already had its chance without proof.
+        """
+        self._problem = None
+        commands = self.silence(reason)
+        sent = []
+        if self.fallback and self.adapter.liveness()["route_enabled"]:
+            sent = [
+                self._send_fallback(item)
+                for item in self._owed()[0]
+                if item["reply_kind"] != "refusal"
+            ]
+        earlier = self._problem
+        shown = self.present()
+        self._problem = earlier or shown["problem"]
+        return self._report(
+            commands + shown["commands"],
+            status="presented" if any(r["confirmed"] for r in sent) else shown["status"],
+            fallback=(sent + (shown["fallback"] or [])) or None,
+        )
+
     def handle_event(self, event):
         """Pass one voice event through and settle confirmations from it.
 
@@ -597,7 +638,9 @@ class TurnDelivery:
                     self._note_problem(exc)
         fallback = None
         if event_type == "set_route":
-            if not event.get("enabled"):
+            if self.held:
+                pass
+            elif not event.get("enabled"):
                 fallback = self._fallback_all(commands)
             elif self._voice_obligation() is None and self._owed()[0]:
                 earlier = self._problem
