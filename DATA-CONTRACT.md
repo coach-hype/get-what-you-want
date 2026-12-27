@@ -325,3 +325,17 @@ answer replay: each item carries `effective_answer_sha256`,
 `effective_answer_state_sha256` matches `repair_amend.py effective`. The mirror
 stays non-authoritative, read-only, and never advances position. Verify with
 `bash scripts/check-reopen-mirror.sh`; details in `docs/reopen-mirror.md`.
+
+## 16. Cold-boot conformance and final metrics (COA-1416)
+
+`scripts/cold_boot_conformance.py --bundle-only` runs from an empty temporary
+bundle copy and temporary answers/config only: attribution up front, 30 exact
+questions/27 slots, verbatim answers, partial/early-refusal, swallowed-prompt
+recovery, meta and design pause, amendment with mirror effective hash, exact
+wording on every emitted question through completion, Space key drift 0, and
+byte-exact setup regeneration. `scripts/final_metrics.py` runs a deterministic
+synthetic full day against temporary data and derives
+`docs/final-metrics-report.json` from receipts/outbox/effects counts and hashes
+only: dead air 0, SLA misses 0, task success 1.0, recovery 1.0, position
+violations 0. No live answer path is used. Verify with
+`bash scripts/check-cold-boot.sh`; details in `docs/cold-boot-and-metrics.md`.
