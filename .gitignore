@@ -1,8 +1,10 @@
 # Private answers and local state — never commit
 answers/
 answers-*.md
+.reply-obligations/
 **/answers/
 **/answers-*.md
+.reply-obligations/
 daily-questions/
 data/
 state/

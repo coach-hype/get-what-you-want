@@ -280,3 +280,17 @@ silence is a new obligation with mode `watchdog` and receipt id
 `watchdog:<root>:<number>`, holding the same envelope and position as the turn
 it repeats. Watchdogs write no answers file. Verify with
 `bash scripts/check-watchdogs.sh`; details in `docs/watchdogs.md`.
+
+## 13. Repair, overflow, and amendments (COA-1413)
+
+`repair_amend.py` keeps original answer bytes append-only. Amendments are
+`#### amendment <id> <key> — <json meta>` blocks appended to the same answers
+file; their metadata names `target_block`, `target_sha256`, `field` (`whole`
+or `slot:NAME`), `reason`, `actor`, and `at`. They are excluded from commit
+blocks, obligations, and position. Effective answer replay applies them in
+file order to the latest logged block or partial fragment for that key and
+reports both `original_sha256` and `effective_sha256`. Overflow text is held
+verbatim in append-only `captures-DATE.jsonl` under `.reply-obligations/` and
+never fills a question until `apply-capture --confirm` runs the runner for the
+exact current question. Verify with `bash scripts/check-repair-amend.sh`;
+details in `docs/repair-amend.md`.

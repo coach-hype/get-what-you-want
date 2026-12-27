@@ -10,17 +10,18 @@ Copy this whole folder to `~/workspace/custom-skills/get-what-you-want-flow/` (o
 
 ```bash
 cd ~/workspace/custom-skills/get-what-you-want-flow
-sha256sum SKILL.md registry.json config.example.json registry.py flow_runner.py dialogue_state.py reply_obligations.py voice_adapter.py playback_confirmation.py watchdog.py skill.yaml
-# SKILL.md             296554a1e6bf59c489c2e2fe93ddb012daf5ba5e501ed178077c8c2e36f1ad17
+sha256sum SKILL.md registry.json config.example.json registry.py flow_runner.py dialogue_state.py reply_obligations.py voice_adapter.py playback_confirmation.py watchdog.py repair_amend.py skill.yaml
+# SKILL.md             143da365138119bd53ef2300a14e5fdb69d714695a0c7a4510b19be0fbdc43bc
 # registry.json        bca5e987dc12356676535fa626b5ea4c3329903db6091199ea2e2bc24ecba4bc
 # config.example.json  6145dc12f7e0b6f6d9310aa4427ffc0d673664276dfb6041ec15c886d7170395
 # registry.py          a479b2a75873b67fbe0d7534c6cc70aa8b627651775c4ebdb642b889243b3da5
 # flow_runner.py       a2807dfa110945c54a8a9ff0a64fdde6373c99cd62ae822c7590936d4bc3758f
 # dialogue_state.py    09b3eac8dabe403a9ca4aa69f08fa8d559c957d0d4c6ae47280804df4898743c
-# reply_obligations.py 1592f39a04b5b5735906ae39da762585c6d4d120ea3e5fec5d2ca0736260999b
+# reply_obligations.py 6ff1d949d2369182f9671f664bd0cd4551565336dd765b76541ed4bd78535363
 # voice_adapter.py     01346768a66ffdcf998aad89509086eb75a57e17de152013f8cc2b2e6301e400
 # playback_confirmation.py f3c458bd7715dfe66ac2803526b46268fa9b1c33815c0b7969299b34acd9dc24
 # watchdog.py          8edbbfd98a4f2bbc72de2c27754515a0f3e6386fdb4154a72d0d6de0addbe941
+# repair_amend.py      06fbda5234d6d52d8c61d765ea67117dc150a3e486569aa76307740b969b3951
 # skill.yaml           d8bdc8e279726b3dd489605499d115b4baac08e5601ff2f35e116bb7c422823a
 python3 registry.py                            # derives question/slot counts from registry.json and verifies approved totals
 python3 scripts/mirror_setup.py --check-only   # verifies setup.html embeds the canonical SSOT files byte-exact; prints "ok": true

@@ -51,6 +51,7 @@ SSOT_FILES = [
     "voice_adapter.py",
     "playback_confirmation.py",
     "watchdog.py",
+    "repair_amend.py",
 ]
 BUNDLE_VERSION = "2.4.0"
 PRE_RE = re.compile(

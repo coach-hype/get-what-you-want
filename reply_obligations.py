@@ -64,7 +64,7 @@ CLOSE_ACTION_TYPES = frozenset({"complete", "phase_complete"})
 QUESTION_ACTION_TYPES = frozenset({"ask", "log"})
 
 ANSWER_FILE_RE = re.compile(r"^answers-(\d{4}-\d{2}-\d{2})\.md$")
-BLOCK_SPLIT_RE = re.compile(r"(?m)(?=^### |^#### partial |^#### nudge )")
+BLOCK_SPLIT_RE = re.compile(r"(?m)(?=^### |^#### partial |^#### nudge |^#### amendment )")
 LOG_HEADER_RE = re.compile(r"^### (\S+) (\S+) — (.+)$")
 PARTIAL_HEADER_RE = re.compile(
     r"^#### partial (\S+) (\S+) slot=(\S+) — actual (.+?)(?:\s+\(late\))?$"
@@ -122,6 +122,7 @@ def parse_answer_blocks(text):
             first_line.startswith("### ")
             or first_line.startswith("#### partial ")
             or first_line.startswith("#### nudge ")
+            or first_line.startswith("#### amendment ")
         ):
             continue
         blocks.append(_parse_block(part, len(blocks) + 1))
@@ -134,6 +135,11 @@ def _parse_block(raw, block_index):
     # deterministic receipt identity.
     raw = raw.rstrip("\n") + "\n"
     first_line, _, body = raw.partition("\n")
+    if first_line.startswith("#### amendment "):
+        # Amendments are append-only records that change effective answer
+        # text, not commits, position, or obligations. They stay out of the
+        # commit-block list so earlier block hashes and receipt ids stay stable.
+        return None
     if first_line.startswith("#### partial "):
         match = PARTIAL_HEADER_RE.match(first_line.rstrip())
         if not match:
