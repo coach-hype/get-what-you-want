@@ -95,6 +95,14 @@ def refuses_damaged_state(method):
             return method(*args, **kwargs)
         except ro.ObligationError:
             raise
+        except (registry_mod.RegistryError, va.VoiceAdapterError) as exc:
+            detail = str(exc).partition(" Why:")[0]
+            raise ConfirmationError(
+                f"cannot work out the owed turn ({detail})",
+                "the registry, config, and saved replies must all be readable.",
+                "repair the registry, config, or .reply-obligations file named "
+                "above, then call resume().",
+            ) from exc
         except (AttributeError, KeyError, TypeError, ValueError) as exc:
             raise ConfirmationError(
                 f"saved reply state is damaged ({type(exc).__name__}: {exc}).",
@@ -151,7 +159,7 @@ class ConfirmationLedger:
         for item in obligations.values():
             if item["reply_kind"] != "refusal":
                 turns.append(item)
-            elif item.get("date") in (date, None):
+            elif item["date"] in (date, None):
                 refusals.append(item)
 
         def position(item):
@@ -175,7 +183,7 @@ class ConfirmationLedger:
             return (place, 1, recorded_order(item))
 
         turn = max(
-            (item for item in turns if item.get("date") == date),
+            (item for item in turns if item["date"] == date),
             key=position,
             default=None,
         )

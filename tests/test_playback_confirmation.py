@@ -749,6 +749,46 @@ class AuditRegressionTests(DeliveryTestBase):
                 self.confirm_by_text()
                 self.assertEqual(self.owed_ids(), [])
 
+    def test_damaged_reply_or_config_never_blocks_barge_in(self):
+        def edit_obligation(change):
+            records = self.store._read_map("obligations.json")
+            for record in records.values():
+                change(record)
+            self.store._save_map("obligations.json", records)
+
+        def lose_reply_and_config():
+            self.log("pain_tolerate")
+            self.lose(*self.commit_ids())
+            broken = self.tmp / "broken-config.json"
+            broken.write_text("{bad")
+            previous = os.environ.get("GET_WHAT_YOU_WANT_CONFIG")
+            os.environ["GET_WHAT_YOU_WANT_CONFIG"] = str(broken)
+
+            def restore():
+                if previous is None:
+                    os.environ.pop("GET_WHAT_YOU_WANT_CONFIG", None)
+                else:
+                    os.environ["GET_WHAT_YOU_WANT_CONFIG"] = previous
+            self.addCleanup(restore)
+
+        for name, damage in {
+            "empty envelope": lambda: edit_obligation(
+                lambda o: o["reply"].update(turn_envelope={})
+            ),
+            "no date": lambda: edit_obligation(lambda o: o.pop("date")),
+            "unreadable config": lose_reply_and_config,
+        }.items():
+            with self.subTest(name):
+                self.setUp()
+                self.runner("--next")
+                delivery = self.delivery()
+                self.play(delivery, delivery.present()["commands"])
+                damage()
+                out = delivery.handle_event(SPEECH)
+                self.assertIn("cancel_playback", [c["type"] for c in out["commands"]])
+                self.assertFalse(out["satisfied"])
+                self.assertEqual(out["problem"].count("Fix:"), 1)
+
     def test_problem_does_not_leak_into_a_later_call(self):
         self.runner("--next")
         delivery = self.delivery()

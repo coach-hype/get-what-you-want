@@ -66,4 +66,5 @@ python3 playback_confirmation.py --answers-dir DIR --date DATE confirm \
 - The voice adapter speaks turn envelopes only. A refusal goes to the fallback channel. With no fallback the refusal stays owed.
 - With the voice route off and no working fallback, `present()` says `waiting_for_channel` and the turn stays owed.
 - A fallback that sends but returns no receipt may be sent again. Channels should drop repeats using `idempotency_key`.
+- Turns saved by an older version within the same second can come back in the wrong order once. The next command corrects it.
 - Nothing here runs on a timer. Repeated attempts and silence handling belong to COA-1412.
