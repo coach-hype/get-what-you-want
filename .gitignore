@@ -1,0 +1,26 @@
+# Private answers and local state — never commit
+answers/
+answers-*.md
+**/answers/
+**/answers-*.md
+daily-questions/
+data/
+state/
+*.local.json
+
+# Local configuration and secrets
+.env
+.env.*
+config.json
+*.key
+*.pem
+secrets/
+
+# Local-only working state
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+*.log
+schedule-spec.json

@@ -1,0 +1,128 @@
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+
+@theme {
+  --text-xs: 12px; --text-xs--line-height: 16px;
+  --text-sm: 14px; --text-sm--line-height: 20px;
+  --text-base: 16px; --text-base--line-height: 24px;
+  --text-lg: 18px; --text-lg--line-height: 28px;
+  --text-xl: 20px; --text-xl--line-height: 28px;
+  --text-2xl: 24px; --text-2xl--line-height: 32px;
+  --text-3xl: 30px; --text-3xl--line-height: 36px;
+  --text-4xl: 36px; --text-4xl--line-height: 40px;
+  --text-5xl: 48px; --text-5xl--line-height: 52px;
+  /* Dating-web editorial system (opendesigner.io dating-web template,
+     adapted 2026-12-23): a Sunday-paper column rendered as software.
+     Newsreader serif carries headlines and metric numerals; IBM Plex
+     Mono carries labels/ticker/captions in spaced caps; Nunito Sans
+     stays for answer text and forms, where Oliver reads and types. */
+  --font-display: "Newsreader", "Iowan Old Style", Palatino, Georgia, serif;
+  --font-headline: "Nunito Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Nunito Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serifline: "Newsreader", "Iowan Old Style", Palatino, Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --font-accent: "Newsreader", Georgia, serif;
+}
+
+:root {
+  /* Cream paper in both appearances — the reference is a printed page. */
+  color-scheme: light;
+  --bg: #f1e9d7;
+  --surface: #f7f1e2;
+  --surface-alt: #e9dec7;
+  --text: #1e1a14;
+  --dim: #6d604e;
+  --border: #cfc0a2;
+  --hairline: #ddd0b4;
+  --accent: #c2185b;
+  --on-accent: #fff8ee;
+  --chip: #e9dec7;
+  /* Rel8r pink deepened to print on paper; the single restrained accent. */
+  --pink-hot: #c2185b;
+  --pink-bubble: #d6336c;
+  --pink-magenta: #a4133c;
+  --pink-soft: #c2185b;
+  --gold: #8a5a12;
+  --gold-edge: #b57526;
+  --gold-specular: #b57526;
+  --gold-deep: #6d3e0e;
+  --cream-paper: #fffaf0;
+  --ink-paper: #1e1a14;
+  --green: #2e6b34;
+  --red: #b03a22;
+  --gold-rule: linear-gradient(90deg, var(--border), var(--border));
+  --gold-chassis: var(--surface);
+  --shadow: none;
+  --shadow-lift: none;
+  --pain: hsl(8 72% 38%); --pain-bg: hsl(8 70% 90%);
+  --vision: hsl(168 72% 26%); --vision-bg: hsl(168 55% 88%);
+  --daytime: hsl(36 85% 32%); --daytime-bg: hsl(42 80% 88%);
+  --evening: hsl(252 55% 42%); --evening-bg: hsl(252 60% 91%);
+  --radius: 3px;
+  --rel8r-pink: #c2185b;
+  --rel8r-pink-soft: #c2185b;
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface-alt);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+
+body { font-family: var(--font-body); background: var(--bg); color: var(--text); }
+::selection { background: hsl(336 70% 88%); color: var(--text); }
+
+.font-display { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.01em; }
+.font-headline { font-family: var(--font-headline); }
+.mono-label { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--dim); }
+.kpi-num { font-family: var(--font-display); font-weight: 600; font-feature-settings: "tnum"; letter-spacing: -0.02em; line-height: 1; }
+.serif-line { font-family: var(--font-serifline); font-style: italic; font-weight: 500; }
+.script-line { font-family: var(--font-accent); font-style: italic; }
+
+.fr-tap { display: inline; min-height: 0; padding: 0 0.05em; margin: 0; background: none; border: 0; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; text-align: inherit; cursor: pointer; text-decoration: underline dotted var(--gold-edge) 2px; text-underline-offset: 3px; -webkit-tap-highlight-color: transparent; }
+.fr-tap[aria-pressed="true"] { text-decoration-color: var(--gold-deep); }
+.fr-tap:hover { text-decoration-style: solid; }
+
+.shadow-sm { box-shadow: none; border: 1px solid var(--hairline); }
+.gold-rule { height: 1px; background: var(--border); border: 0; }
+.stage-panel { background: var(--surface); border: 1px solid var(--hairline); }
+.gold-chassis-panel { background: var(--surface); border: 1px solid var(--border); border-top: 3px solid var(--text); }
+.cream-note { background: var(--cream-paper); color: var(--ink-paper); border: 1px solid var(--border); border-left: 3px solid var(--gold-edge); }
+
+.btn-pink { background: var(--pink-hot); color: #fff8ee; border: 1px solid var(--pink-hot); font-family: var(--font-mono); font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; transition: background 160ms ease; }
+.btn-pink:hover { background: var(--pink-magenta); }
+.btn-ink { background: var(--text); color: var(--bg); border: 1px solid var(--text); font-family: var(--font-mono); font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; transition: background 160ms ease; }
+.btn-ink:hover { background: var(--gold-deep); border-color: var(--gold-deep); }
+.btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--border); font-family: var(--font-mono); font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; transition: border-color 160ms ease, background 160ms ease; }
+.btn-ghost:hover { border-color: var(--text); background: var(--surface); }
+
+.rail-item { font-family: var(--font-display); font-size: 17px; font-weight: 600; text-align: left; color: var(--text); border-radius: 3px; transition: background 140ms ease, color 140ms ease; }
+.rail-item:hover { background: var(--surface-alt); }
+.rail-item[aria-pressed="true"] { background: var(--surface-alt); color: var(--text); box-shadow: inset 0 0 0 1px var(--border); }
+.rail-badge { font-family: var(--font-mono); font-size: 10px; font-weight: 600; background: var(--surface-alt); color: var(--text); border: 1px solid var(--border); border-radius: 999px; padding: 0 6px; line-height: 1.5; }
+.rail-badge-quiet { background: transparent; color: var(--dim); padding: 1px 0; }
+
+.tab-btn { font-family: var(--font-mono); font-size: 12px; font-weight: 600; letter-spacing: 0.1em; white-space: nowrap; text-transform: uppercase; border: 1px solid transparent; transition: background 160ms ease, color 160ms ease; }
+.tab-btn[aria-pressed="true"] { background: var(--surface-alt); color: var(--text); }
+.tab-btn[aria-pressed="false"] { color: var(--dim); }
+
+.chip-toggle { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.04em; border: 1px solid var(--border); background: transparent; color: var(--dim); transition: background 160ms ease, color 160ms ease, border-color 160ms ease; }
+.chip-toggle[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+.chip-toggle[aria-pressed="false"]:hover { color: var(--text); border-color: var(--text); }
+
+.art-frame { border: 1px solid var(--border); background: var(--surface); padding: 6px; }
+.answer-card { border: 1px solid var(--hairline); }
+
+input, textarea, select { color-scheme: light; background: #fffaf0; color: var(--text); border-color: var(--border); }
+input::placeholder, textarea::placeholder { color: #9a8b72; }
+input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 2px solid var(--gold-deep); outline-offset: 1px; border-color: var(--gold-deep); }
+a { text-underline-offset: 3px; }
+button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px solid var(--gold-deep); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@layer base { button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; } }
+
+.rel8r-logo { font-family: var(--font-headline); font-weight: 800; letter-spacing: -0.01em; text-transform: uppercase; color: var(--text); text-decoration: none; line-height: 1; white-space: nowrap; flex-shrink: 0; }
+.rel8r-eight { color: var(--rel8r-pink); }
+
+.recharts-tooltip-wrapper .recharts-default-tooltip { background: #fffaf0 !important; border: 1px solid var(--border) !important; border-radius: 3px !important; color: var(--text) !important; font-family: var(--font-mono); font-size: 12px; }
+.recharts-tooltip-label, .recharts-tooltip-item { color: var(--text) !important; }
+.recharts-legend-item-text { color: var(--dim) !important; }

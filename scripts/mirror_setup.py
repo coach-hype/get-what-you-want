@@ -1,0 +1,279 @@
+#!/usr/bin/env python3
+"""Regenerate setup.html from the three SSOT files, verified byte-exact.
+
+What this is: the mirror step for the shareable Get What You Want setup page.
+Why it exists: setup.html embeds copies of SKILL.md, questions.json, and
+flow_runner.py so one saved file carries the whole empty system offline.
+Embedded copies go stale the moment an SSOT file changes, and a stale
+share teaches the wrong flow. This script regenerates the page from the
+SSOT files, embeds a hash manifest (bundle version + SHA-256 per file),
+then extracts the embedded copies back out of the generated HTML and
+verifies each one is byte-exact against its SSOT file before reporting ok.
+How to use:
+  mirror_setup.py [--bundle-dir DIR] [--out PATH] [--config PATH]
+                  [--check-only]
+  --bundle-dir folder holding SKILL.md/questions.json/flow_runner.py
+               (default: the parent of this script's folder)
+  --out        setup.html to write (default: <bundle-dir>/setup.html)
+  --config     config.json/config.example.json for display values
+               (default: config.json if present, else config.example.json)
+  --check-only verify the existing --out file against the SSOT files and
+               its manifest; write nothing
+Next step: run after any change to SKILL.md, questions.json, or
+flow_runner.py, and before sharing setup.html anywhere.
+Attribution: adapted from Dan Koe, "How to fix your entire life in 1 day",
+via Ariana Pineda; carried in the generated page and in SKILL.md.
+Portable: Python 3 stdlib only, no external assets in the output.
+"""
+import argparse
+import hashlib
+import html
+import json
+import re
+import sys
+from pathlib import Path
+
+SSOT_FILES = ["SKILL.md", "questions.json", "flow_runner.py"]
+BUNDLE_VERSION = "2.4.0"
+PRE_RE = re.compile(
+    r'<pre data-file="(?P<name>[^"]+)" data-sha256="(?P<sha>[0-9a-f]{64})">'
+    r'(?P<body>.*?)</pre>', re.S)
+MANIFEST_RE = re.compile(
+    r'<script type="application/json" id="bundle-manifest">(?P<body>.*?)</script>',
+    re.S)
+
+
+def refuse(msg):
+    sys.exit(f"REFUSED: {msg}")
+
+
+def sha256_bytes(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def load_ssot(bundle_dir):
+    files = {}
+    for name in SSOT_FILES:
+        path = bundle_dir / name
+        try:
+            files[name] = path.read_bytes()
+        except OSError as e:
+            refuse(f"cannot read SSOT file {path} (error: {e}). Why: setup.html "
+                   f"must embed the real SSOT files, never a reconstruction. "
+                   f"Fix: restore {name} in {bundle_dir} and re-run.")
+    return files
+
+
+def load_config(bundle_dir, config_arg):
+    candidates = ([Path(config_arg).expanduser()] if config_arg else
+                  [bundle_dir / "config.json", bundle_dir / "config.example.json"])
+    for path in candidates:
+        if path.exists():
+            try:
+                return json.loads(path.read_text()), str(path)
+            except (OSError, json.JSONDecodeError) as e:
+                refuse(f"cannot read config {path} (error: {e}). Why: display "
+                       f"values come from config, never guessed. Fix: correct "
+                       f"the JSON or pass --config, then re-run.")
+    return {}, None
+
+
+def manifest_for(files, questions):
+    return {
+        "bundle": "get-what-you-want-flow",
+        "bundle_version": BUNDLE_VERSION,
+        "questions_version": questions.get("version"),
+        "logging_model": "one-leg: answers file sole source of truth; "
+                         "Space mirror optional/may lag; no Dropbox patch",
+        "attribution": "Adapted from Dan Koe, 'How to fix your entire life "
+                       "in 1 day', via Ariana Pineda's Instagram breakdown. "
+                       "Wording is an adaptation, not Dan Koe verbatim.",
+        "files": {name: {"sha256": sha256_bytes(data), "bytes": len(data)}
+                  for name, data in files.items()},
+    }
+
+
+def render(bundle_dir, files, config):
+    try:
+        questions = json.loads(files["questions.json"].decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError) as e:
+        refuse(f"questions.json is not valid UTF-8 JSON (error: {e}). Why: the "
+               f"question listing and version come from it. Fix: restore a "
+               f"valid questions.json and re-run.")
+    manifest = manifest_for(files, questions)
+    person = config.get("person", {})
+    name = person.get("name", "you")
+    host = person.get("host")
+    tz = config.get("timezone", "America/New_York")
+    slug = config.get("space", {}).get("slug")
+
+    esc = lambda s: html.escape(str(s), quote=True)
+    phase_html = []
+    total = 0
+    for phase in questions.get("phases", []):
+        items = []
+        for q in phase.get("questions", []):
+            total += 1
+            sched = f" · {esc(q['scheduled'])}" if q.get("scheduled") else ""
+            slots = ""
+            if q.get("slots"):
+                slot_text = "; ".join(
+                    f"{s['name']} ({s['label']}, min {s['min']}, max {s['max']})"
+                    for s in q["slots"])
+                slots = f"<br><span class='sched'>slots: {esc(slot_text)}</span>"
+            items.append(f"<li><strong>{esc(q['id'])} · {esc(q['key'])}</strong>"
+                         f"{sched}<br>{esc(q['question'])}{slots}</li>")
+        phase_html.append(
+            f"<h2>{esc(phase.get('label', phase.get('phase', '')))}</h2>"
+            f"<p class='sched'>{esc(phase.get('scheduled', ''))}</p>"
+            f"<ol>{''.join(items)}</ol>")
+
+    manifest_rows = "".join(
+        f"<tr><td><code>{esc(n)}</code></td><td>{info['bytes']}</td>"
+        f"<td><code>{info['sha256']}</code></td></tr>"
+        for n, info in manifest["files"].items())
+    embedded = []
+    for fname in SSOT_FILES:
+        text = files[fname].decode("utf-8")
+        embedded.append(
+            f"<h2>{esc(fname)}</h2>"
+            f"<p class='sched'>verbatim copy · sha256 "
+            f"<code>{manifest['files'][fname]['sha256']}</code> · save as "
+            f"<code>{esc(fname)}</code></p>"
+            f'<pre data-file="{esc(fname)}" '
+            f'data-sha256="{manifest["files"][fname]["sha256"]}">'
+            f"{html.escape(text, quote=True)}</pre>")
+
+    host_text = f" Host: {esc(host)}." if host else ""
+    slug_text = (f" Space mirror <code>{esc(slug)}</code> is optional and may "
+                 f"lag; it never blocks logging." if slug else "")
+    page = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Get What You Want flow — self-contained setup</title>
+<style>body{{font-family:Georgia,serif;max-width:760px;margin:2rem auto;padding:0 1rem;line-height:1.55;color:#1c1917;background:#faf7f2}}h1{{font-style:italic}}code,pre{{font-family:ui-monospace,monospace;font-size:.85em}}pre{{background:#1c1917;color:#faf7f2;padding:1rem;overflow:auto;border-radius:8px;white-space:pre-wrap;word-break:break-word}}li{{margin:.6rem 0}}.sched{{color:#78716c}}button{{padding:.6rem 1rem;border-radius:999px;border:1px solid #1c1917;background:#fff;cursor:pointer}}table{{border-collapse:collapse;font-size:.8em}}td{{border-top:1px solid #d6d3d1;padding:.35rem .5rem;vertical-align:top;word-break:break-all}}</style></head><body>
+<h1>what you want.</h1>
+<p><strong>What this is:</strong> a self-contained setup page for the Get What You Want daily flow — morning excavation, daytime interrupts, night-before plan, evening synthesis ({total} exact questions). No external assets; save this one file and it works offline, with any LLM. Bundle version {BUNDLE_VERSION}; questions version {esc(questions.get('version'))}. Configured for {esc(name)} in {esc(tz)}.{host_text}</p>
+<p><strong>Why it exists:</strong> LLM turns are stateless and context dilutes, so agents improvise questions. This system holds state in files: one questions single-source-of-truth, an append-only answers file, and a fail-closed runner.</p>
+<p><strong>Attribution:</strong> adapted from Dan Koe, “How to fix your entire life in 1 day” (<a href="https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1">letter</a> · <a href="https://x.com/thedankoe/status/2010751592346030461">X</a>), via Ariana Pineda’s <a href="https://www.instagram.com/share/BAgcXOvWs7">Instagram breakdown</a>. Wording below is an adaptation, not Dan Koe verbatim.</p>
+<p><strong>Logging (one leg):</strong> the answers file written by <code>flow_runner.py</code>, confirmed by its hash receipt, is the sole source of truth.{slug_text} No Dropbox state patch is part of logging.</p>
+<p><strong>How to use it:</strong> 1) Save the three blocks at the bottom as <code>SKILL.md</code>, <code>questions.json</code>, <code>flow_runner.py</code> in one folder (keep the bundle's <code>scripts/</code>, <code>config.example.json</code>, and <code>INSTALL.md</code> too when sharing the full skill; this page embeds only the three SSOT files). 2) Point your agent at <code>SKILL.md</code>. 3) Each session it runs <code>flow_runner.py --date YYYY-MM-DD --next</code>, asks only that exact question, and logs your verbatim answer (multi-part questions: <code>--partial</code> per required slot until all slots fill, then <code>--log</code>; missed question: <code>--nudge</code> once, <code>--skip</code>, backfill with <code>--late</code>). <strong>Next step:</strong> run <code>python3 flow_runner.py --date $(TZ={esc(tz)} date +%F) --next</code> and answer the exact question it prints.</p>
+<p><button onclick="const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([document.documentElement.outerHTML],{{type:'text/html'}}));a.download='get-what-you-want-setup.html';a.click()">Download this setup page</button></p>
+<h2>Hash manifest</h2>
+<p class='sched'>bundle version {BUNDLE_VERSION} · questions version {esc(questions.get('version'))} · verify an extracted copy with <code>sha256sum</code> against this table, or run <code>scripts/mirror_setup.py --check-only</code>.</p>
+<table><tr><td><strong>file</strong></td><td><strong>bytes</strong></td><td><strong>sha256</strong></td></tr>{manifest_rows}</table>
+{''.join(phase_html)}
+{''.join(embedded)}
+<script type="application/json" id="bundle-manifest">{json.dumps(manifest, indent=2)}</script>
+</body></html>
+"""
+    return page, manifest, total
+
+
+def verify(page_text, files):
+    """Extract embedded copies and manifest; return (ok, report dict)."""
+    problems = []
+    extracted = {}
+    for m in PRE_RE.finditer(page_text):
+        extracted[m.group("name")] = (m.group("sha"),
+                                      html.unescape(m.group("body")).encode("utf-8"))
+    for name in SSOT_FILES:
+        if name not in extracted:
+            problems.append(f"missing embedded copy: {name}")
+            continue
+        declared_sha, data = extracted[name]
+        if data != files[name]:
+            problems.append(f"embedded {name} is not byte-exact against the SSOT file")
+        if declared_sha != sha256_bytes(files[name]):
+            problems.append(f"declared sha256 for {name} does not match the SSOT file")
+        if sha256_bytes(data) != declared_sha:
+            problems.append(f"extracted {name} does not hash to its declared sha256")
+    extra = sorted(set(extracted) - set(SSOT_FILES))
+    if extra:
+        problems.append(f"unexpected embedded copies: {', '.join(extra)}")
+    mm = MANIFEST_RE.search(page_text)
+    manifest = None
+    if not mm:
+        problems.append("missing bundle-manifest JSON block")
+    else:
+        try:
+            manifest = json.loads(mm.group("body"))
+        except json.JSONDecodeError as e:
+            problems.append(f"bundle-manifest is not valid JSON: {e}")
+    if manifest:
+        if manifest.get("bundle_version") != BUNDLE_VERSION:
+            problems.append(f"manifest bundle_version {manifest.get('bundle_version')!r} "
+                            f"!= {BUNDLE_VERSION!r}")
+        for name in SSOT_FILES:
+            entry = manifest.get("files", {}).get(name, {})
+            if entry.get("sha256") != sha256_bytes(files[name]):
+                problems.append(f"manifest sha256 for {name} does not match the SSOT file")
+            if entry.get("bytes") != len(files[name]):
+                problems.append(f"manifest byte count for {name} does not match the SSOT file")
+    return (not problems), {"problems": problems,
+                            "extracted": sorted(extracted),
+                            "manifest": manifest}
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--bundle-dir", help="folder holding the three SSOT files "
+                    "(default: parent of this script's folder)")
+    ap.add_argument("--out", help="setup.html path (default: <bundle-dir>/setup.html)")
+    ap.add_argument("--config", help="config path for display values")
+    ap.add_argument("--check-only", action="store_true",
+                    help="verify existing setup.html; write nothing")
+    a = ap.parse_args()
+
+    bundle_dir = (Path(a.bundle_dir).expanduser() if a.bundle_dir
+                  else Path(__file__).resolve().parent.parent)
+    out = Path(a.out).expanduser() if a.out else bundle_dir / "setup.html"
+    files = load_ssot(bundle_dir)
+    config, config_path = load_config(bundle_dir, a.config)
+
+    if a.check_only:
+        try:
+            page_text = out.read_text()
+        except OSError as e:
+            refuse(f"cannot read {out} (error: {e}). Why: --check-only verifies "
+                   f"an existing setup.html. Fix: run without --check-only to "
+                   f"generate it first.")
+        ok, report = verify(page_text, files)
+        print(json.dumps({"ok": ok, "check_only": True, "out": str(out),
+                          "bundle_dir": str(bundle_dir), "config": config_path,
+                          "verification": report}, indent=2))
+        sys.exit(0 if ok else 1)
+
+    page, manifest, total = render(bundle_dir, files, config)
+    ok, report = verify(page, files)
+    if not ok:
+        refuse("generated page failed byte-exact verification: "
+               + "; ".join(report["problems"])
+               + ". Why: a setup page whose embedded copies differ from the "
+                 "SSOT files must never ship. Fix: report this as a "
+                 "mirror_setup.py bug; nothing was written.")
+    try:
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(page)
+    except OSError as e:
+        refuse(f"cannot write {out} (error: {e}). Why: the verified page "
+               f"could not be saved. Fix: choose a writable --out path.")
+    # Read back from disk and verify again: the receipt is about the file
+    # that exists, not the string that was in memory.
+    ok_disk, report_disk = verify(out.read_text(), files)
+    print(json.dumps({
+        "ok": ok_disk,
+        "out": str(out),
+        "out_sha256": sha256_bytes(out.read_bytes()),
+        "out_bytes": out.stat().st_size,
+        "bundle_dir": str(bundle_dir),
+        "config": config_path,
+        "questions": total,
+        "manifest": manifest,
+        "verification": {"problems": report_disk["problems"],
+                         "extracted": report_disk["extracted"],
+                         "byte_exact": ok_disk},
+    }, indent=2))
+    sys.exit(0 if ok_disk else 1)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,184 @@
+# DATA-CONTRACT — Get What You Want Space (`fix-your-life-in-1-day`)
+
+Extracted 2026-12-24 (ET) from the live Space source at
+`~/workspace/ts-spaces/fix-your-life-in-1-day/` (live version marker: `v20`).
+No Space edits were made. Source files read: `server/src/schema.ts`,
+`server/src/actions.ts`, `client/src/api.ts`, `client/src/data.ts`,
+`client/src/analysis.ts`, `client/src/App.tsx`, `drizzle/0002_answers_table.sql`,
+`drizzle/0003_remap_legacy_answer_keys.sql`.
+
+Attribution (keep everywhere): adapted from **Dan Koe**, "How to fix your entire
+life in 1 day" (letter: https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1 ;
+X: https://x.com/thedankoe/status/2010751592346030461), via **Ariana Pineda's**
+Instagram breakdown (https://www.instagram.com/share/BAgcXOvWs7). Question wording
+is an adaptation, not Dan Koe verbatim.
+
+## 1. Storage model
+
+One table, `answers`, and nothing else. All analysis (word cloud, themes, charts)
+is computed deterministically in the client from these rows; the server stores
+answers only. One row per answered question per day; re-answering the same
+question on the same date updates the row in place.
+
+### `answers` table (Drizzle schema, `server/src/schema.ts`)
+
+| Column | Type | Notes |
+|---|---|---|
+| `id` | integer PK, autoincrement | Row identity; preserved across in-place updates. |
+| `entry_date` | text, not null | User-local calendar date, `YYYY-MM-DD`, chosen in the UI. |
+| `section` | text enum `morning \| daytime \| evening`, not null | Must match the question key's phase (enforced in `saveAnswer`). |
+| `question_key` | text, not null | One of the 27 canonical keys below (enforced in `saveAnswer`). |
+| `answer` | text, not null | The answer text, trimmed on save; max 4000 chars (request validation). |
+| `updated_at` | integer `timestamp_ms`, not null, default `new Date()` | Set on insert and on every in-place update. Serialized to ISO string in responses. |
+
+Unique index: `answers_date_question_unique` on `(entry_date, question_key)` —
+this is the upsert conflict target. There is no user/owner column (single-user
+Space), no soft-delete column, and no separate metadata table.
+
+Migrations: `0001_initial.sql` created scaffold `entries`/`entry_details` tables;
+`0002_answers_table.sql` dropped them and created `answers` + the unique index;
+`0003_remap_legacy_answer_keys.sql` remapped legacy question keys to canonical
+ones (only where no canonical row already existed for that date) and repaired
+`section` values to match each key's phase.
+
+## 2. Actions (server contract, `server/src/actions.ts`)
+
+Typed RPC via `@hatch/space-sdk`: client `api = createActionClient<typeof Actions>()`
+(`client/src/api.ts`) POSTs `{action, args}` to `./actions`. Types flow from the
+server file; no codegen. Action names are camelCase: `listAnswers`, `saveAnswer`,
+`deleteDay` (there are no `listanswers`/`saveanswer`/`deleteday` spellings).
+
+### `listAnswers`
+
+- Request: `{ limit?: number }` — integer, positive, max 10000, default 5000.
+  The app calls `api.listAnswers({ limit: 5000 })` once and derives everything
+  client-side.
+- Response: `{ answers: AnswerRow[] }` where
+  `AnswerRow = { id: number, entryDate: string, section: "morning"|"daytime"|"evening", questionKey: string, answer: string, updatedAt: string /* ISO */ }`.
+- Ordering: `entryDate` ascending, then `id` ascending (oldest first).
+- No date/key filtering server-side; filtering is client-side.
+
+### `saveAnswer`
+
+- Request: `{ entryDate: string /* YYYY-MM-DD */, section: "morning"|"daytime"|"evening", questionKey: CanonicalKey, answer: string /* max 4000 */ }`.
+- Response: `{ ok: true, cleared: boolean }`.
+- Validation, fail-loud by design:
+  - `entryDate` must match `/^\d{4}-\d{2}-\d{2}$/`.
+  - `questionKey` must be one of the 27 canonical keys (zod enum built from
+    `QUESTION_SECTIONS`). Invented keys are rejected so answers never save
+    invisibly (the 2026-12-18 failure: legacy keys saved fine but never
+    displayed or counted).
+  - `section` must equal the key's canonical phase, else the action throws an
+    error naming the correct section.
+- Semantics: `answer` is trimmed. Empty-after-trim **deletes** the row for
+  `(entryDate, questionKey)` and returns `{ ok: true, cleared: true }`.
+  Non-empty upserts on the `(entry_date, question_key)` unique index
+  (`onConflictDoUpdate`: sets `answer`, `section`, `updatedAt = now`) and
+  returns `{ ok: true, cleared: false }`. The row `id` survives updates.
+- Side effect: `ctx.invalidateQueries()` after either branch.
+- Client behavior (`AnswerField` in `App.tsx`): draft state per field, commits
+  on blur or via an explicit "Save answer" button when dirty; on success the
+  `["answers"]` query is invalidated; on error the text stays in the box with a
+  retry message. Field DOM id: `q-{date}-{questionKey}`.
+
+### `deleteDay`
+
+- Request: `{ entryDate: string /* YYYY-MM-DD */ }`.
+- Response: `{ ok: true }`.
+- Semantics: deletes every row for that date; `ctx.invalidateQueries()`.
+  Used by the History section in Patterns behind a confirm step. No undo.
+
+## 3. Canonical keys (27) and the 27-vs-30 reconciliation
+
+The Space form holds **27 questions**: morning 13 + daytime 6 + evening 8.
+The full chat flow is **30**: morning 13 + daytime 6 + night-before 4 + evening 7.
+Reconciliation (stated on the Today surface): the 4 night-before questions live
+in chat / the answers file, not this form; the Space keeps **one extra evening
+question**, `eve_constraints`, that the chat evening seven does not include.
+27 = 30 − 4 (night-before, chat-only) + 1 (`eve_constraints`, Space-only).
+
+### Morning — psychological excavation (13, section `morning`)
+
+| # | Key | Group | Tone |
+|---|---|---|---|
+| 1 | `pain_tolerate` | The pain | pain |
+| 2 | `pain_complaints` | The pain | pain |
+| 3 | `pain_behavior` | The pain | pain |
+| 4 | `pain_truth` | The pain | pain |
+| 5 | `anti_5y` | The anti-vision | pain |
+| 6 | `anti_10y` | The anti-vision | pain |
+| 7 | `anti_end` | The anti-vision | pain |
+| 8 | `anti_person` | The anti-vision | pain |
+| 9 | `anti_identity` | The anti-vision | pain |
+| 10 | `anti_embarrassing` | The anti-vision | pain |
+| 11 | `anti_protecting` | The anti-vision | pain |
+| 12 | `vision_tuesday` | The vision | vision |
+| 13 | `vision_week` | The vision | vision |
+
+### Daytime — interrupt autopilot (6, section `daytime`, tone `daytime`)
+
+| Time | Key |
+|---|---|
+| 11:00 a.m. | `day_1100` |
+| 1:30 p.m. | `day_1330` |
+| 3:15 p.m. | `day_1515` |
+| 5:00 p.m. | `day_1700` |
+| 7:30 p.m. | `day_1930` |
+| 9:00 p.m. | `day_2100` |
+
+### Evening — synthesize (8, section `evening`)
+
+| Key | Group | Tone |
+|---|---|---|
+| `eve_stuck` | Synthesize | evening |
+| `eve_enemy` | Synthesize | evening |
+| `eve_anti_sentence` | Synthesize | pain |
+| `eve_vision_sentence` | Synthesize | vision |
+| `eve_lens_year` | The lenses | evening |
+| `eve_lens_month` | The lenses | evening |
+| `eve_lens_daily` | The lenses | vision |
+| `eve_constraints` | The lenses | evening |
+
+`eve_constraints` prompt: "Constraints: what are you not willing to sacrifice to
+achieve the vision?" It is a first-class canonical key: accepted by `saveAnswer`,
+counted in the 27, and included in the `lenses` word-cloud category
+(`eve_lens_year`, `eve_lens_month`, `eve_lens_daily`, `eve_constraints`).
+
+Exact prompt/hint/rows for every key live in `QUESTIONS` in `client/src/data.ts`
+(copied into this extract as `data.ts`). The key→section map must stay in sync
+between `QUESTION_SECTIONS` (`server/src/actions.ts`) and `QUESTIONS`/`QuestionKey`
+(`client/src/data.ts`); both files say so in comments.
+
+## 4. Legacy keys (read-side safety net)
+
+`analysis.ts` `LEGACY_KEY_ALIASES` + `normalizeAnswers()` remap pre-canonical keys
+for display/counting (stored text never altered; if a day holds both a legacy and
+a canonical row for the same question, the canonical row wins on screen, both stay
+stored). Aliases: `q1_dissatisfaction→pain_tolerate`, `q2_complaints→pain_complaints`,
+`complaints→pain_complaints`, `q3_behavior_conclusion→pain_behavior`,
+`q4_truth→pain_truth`, `who_living→anti_person`, `identity_give_up→anti_identity`,
+`embarrassing_reason→anti_embarrassing`, `self_protection→anti_protecting`,
+`vision_believe→vision_week`, `avoiding_1100→day_1100`, `filmed→day_1330`,
+`toward_1515→day_1515`, `pretending_1700→day_1700`, `pretending→day_1700`,
+`identity_protection→day_1930`, `alive_dead→day_2100`. Migration `0003` already
+remapped stored rows the same way; the alias map is belt-and-suspenders.
+`normalizeAnswers` also forces `section` from the canonical key and sorts by
+`(entryDate, id)`. The app runs every `listAnswers` result through it.
+
+## 5. Client-side derived data (no extra storage)
+
+Everything below is computed from `listAnswers` rows in `client/src/analysis.ts`
+(copied verbatim into this extract) — see SPACE-SPEC-draft.md §Patterns for
+definitions. Nothing derived is persisted; there is no cache table, no settings
+row, and UI state (tab, date, open phase, cloud category, color mode, echo
+toggle, selected word) is in-memory React state only.
+
+## 6. Data preservation note
+
+Parent-supplied state at extract time: 110 answers, latest row ID 118 — preserve.
+This extract did **not** verify that count against the database: the Space's own
+`AGENTS.md` forbids running sqlite/scripts against `app.db`, and no artifact
+data-read tool was available to this subagent (only `artifact.restore` was
+loaded). Treat 110 / ID 118 as parent-provided, unverified here. Any rebuild or
+migration must preserve existing rows and IDs; the upsert-in-place semantics
+above are what keep IDs stable.
