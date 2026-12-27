@@ -22,7 +22,7 @@ import re, sys
 from pathlib import Path
 
 root = Path(sys.argv[1])
-files = [root / "flow_runner.py", root / "registry.py", root / "dialogue_state.py", root / "reply_obligations.py", root / "voice_adapter.py", root / "playback_confirmation.py", root / "baseline" / "measure.py"]
+files = [root / "flow_runner.py", root / "registry.py", root / "dialogue_state.py", root / "reply_obligations.py", root / "voice_adapter.py", root / "playback_confirmation.py", root / "watchdog.py", root / "baseline" / "measure.py"]
 files += sorted((root / "scripts").glob("*.py"))
 patterns = [
     re.compile(r"America/New_York"),

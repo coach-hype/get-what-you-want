@@ -50,6 +50,7 @@ SSOT_FILES = [
     "reply_obligations.py",
     "voice_adapter.py",
     "playback_confirmation.py",
+    "watchdog.py",
 ]
 BUNDLE_VERSION = "2.4.0"
 PRE_RE = re.compile(
