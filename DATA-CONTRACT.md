@@ -195,3 +195,18 @@ position, and hashes every payload with the effective answer hash
 `sha256(answer.strip().encode("utf-8"))` (the runner receipt's
 `answer_sha256`). Verify with `python3 space_mirror.py --check` and
 `bash scripts/check-space-mirror.sh`; details in `docs/space-mirror-contract.md`.
+
+## 8. Dialogue state and turn envelope (COA-1408)
+
+`dialogue_state.py` derives a read-only `dialogue_state` from `registry.json`
+and the append-only answers-file position, then composes a `turn_envelope` for
+every runner JSON outcome. Each envelope carries an `acknowledgement`, a
+`progress` block (`completed_questions`, `total_questions`,
+`remaining_questions`, `answered_questions`, `skipped_questions`,
+`day_complete`), and exactly one `next_action` (`ask`, `log`,
+`phase_complete`, or `complete`). Existing `flow_runner.py` output fields
+remain unchanged alongside `dialogue_state` and `turn_envelope`. Every emitted
+question string is compared byte-for-byte against `registry.json` and fails
+closed on drift. Verify with `python3 dialogue_state.py --check` and
+`bash scripts/check-dialogue-envelope.sh`; details in
+`docs/dialogue-turn-envelope.md`.

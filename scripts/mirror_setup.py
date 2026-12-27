@@ -46,6 +46,7 @@ SSOT_FILES = [
     "config.example.json",
     "registry.py",
     "flow_runner.py",
+    "dialogue_state.py",
 ]
 BUNDLE_VERSION = "2.4.0"
 PRE_RE = re.compile(

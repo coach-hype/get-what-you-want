@@ -6,13 +6,13 @@
 <p><strong>Why it exists:</strong> LLM turns are stateless and context dilutes, so agents improvise questions. This system holds state in files: one questions single-source-of-truth, an append-only answers file, and a fail-closed runner.</p>
 <p><strong>Attribution:</strong> adapted from Dan Koe, “How to fix your entire life in 1 day” (<a href="https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1">letter</a> · <a href="https://x.com/thedankoe/status/2010751592346030461">X</a>), via Ariana Pineda’s <a href="https://www.instagram.com/share/BAgcXOvWs7">Instagram breakdown</a>. Wording below is an adaptation, not Dan Koe verbatim.</p>
 <p><strong>Logging (one leg):</strong> the answers file written by <code>flow_runner.py</code>, confirmed by its hash receipt, is the sole source of truth. Space mirror <code>fix-your-life-in-1-day</code> is optional and may lag; it never blocks logging. No Dropbox state patch is part of logging.</p>
-<p><strong>How to use it:</strong> 1) Save the 5 blocks at the bottom as <code>SKILL.md</code>, <code>registry.json</code>, <code>config.example.json</code>, <code>registry.py</code>, <code>flow_runner.py</code> in one folder (keep the bundle's <code>scripts/</code> and <code>INSTALL.md</code> too when sharing the full skill; this page embeds the canonical SSOT files). 2) Point your agent at <code>SKILL.md</code>. 3) Each session it runs <code>flow_runner.py --date YYYY-MM-DD --next</code>, asks only that exact question, and logs your verbatim answer (multi-part questions: <code>--partial</code> per required slot until all slots fill, then <code>--log</code>; missed question: <code>--nudge</code> once, <code>--skip</code>, backfill with <code>--late</code>). <strong>Next step:</strong> run <code>python3 flow_runner.py --date $(TZ=America/New_York date +%F) --next</code> and answer the exact question it prints.</p>
+<p><strong>How to use it:</strong> 1) Save the 6 blocks at the bottom as <code>SKILL.md</code>, <code>registry.json</code>, <code>config.example.json</code>, <code>registry.py</code>, <code>flow_runner.py</code>, <code>dialogue_state.py</code> in one folder (keep the bundle's <code>scripts/</code> and <code>INSTALL.md</code> too when sharing the full skill; this page embeds the canonical SSOT files). 2) Point your agent at <code>SKILL.md</code>. 3) Each session it runs <code>flow_runner.py --date YYYY-MM-DD --next</code>, asks only that exact question, and logs your verbatim answer (multi-part questions: <code>--partial</code> per required slot until all slots fill, then <code>--log</code>; missed question: <code>--nudge</code> once, <code>--skip</code>, backfill with <code>--late</code>). <strong>Next step:</strong> run <code>python3 flow_runner.py --date $(TZ=America/New_York date +%F) --next</code> and answer the exact question it prints.</p>
 <p><button onclick="const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([document.documentElement.outerHTML],{type:'text/html'}));a.download='get-what-you-want-setup.html';a.click()">Download this setup page</button></p>
 <h2>Hash manifest</h2>
 <p class='sched'>bundle version 2.4.0 · questions version 2.0.0 · verify an extracted copy with <code>sha256sum</code> against this table, or run <code>scripts/mirror_setup.py --check-only</code>.</p>
-<table><tr><td><strong>file</strong></td><td><strong>bytes</strong></td><td><strong>sha256</strong></td></tr><tr><td><code>SKILL.md</code></td><td>15866</td><td><code>5dc622c256fd7db91327c383b2d4bcd9ebdd4766aa1172071ae1413a0bd80cc0</code></td></tr><tr><td><code>registry.json</code></td><td>13726</td><td><code>bca5e987dc12356676535fa626b5ea4c3329903db6091199ea2e2bc24ecba4bc</code></td></tr><tr><td><code>config.example.json</code></td><td>2259</td><td><code>6145dc12f7e0b6f6d9310aa4427ffc0d673664276dfb6041ec15c886d7170395</code></td></tr><tr><td><code>registry.py</code></td><td>16060</td><td><code>a479b2a75873b67fbe0d7534c6cc70aa8b627651775c4ebdb642b889243b3da5</code></td></tr><tr><td><code>flow_runner.py</code></td><td>25794</td><td><code>4cd405e4d89c3886bdf4fa7c74846428cff2d52efd5fefb80f02ea56d019c4aa</code></td></tr></table>
+<table><tr><td><strong>file</strong></td><td><strong>bytes</strong></td><td><strong>sha256</strong></td></tr><tr><td><code>SKILL.md</code></td><td>16400</td><td><code>cd5ff57b230f1ae6314a80a48497dbee7bfad3910c9c62aaa176553deffb332d</code></td></tr><tr><td><code>registry.json</code></td><td>13726</td><td><code>bca5e987dc12356676535fa626b5ea4c3329903db6091199ea2e2bc24ecba4bc</code></td></tr><tr><td><code>config.example.json</code></td><td>2259</td><td><code>6145dc12f7e0b6f6d9310aa4427ffc0d673664276dfb6041ec15c886d7170395</code></td></tr><tr><td><code>registry.py</code></td><td>16060</td><td><code>a479b2a75873b67fbe0d7534c6cc70aa8b627651775c4ebdb642b889243b3da5</code></td></tr><tr><td><code>flow_runner.py</code></td><td>32251</td><td><code>eedff45e289a58815e192163e7cbf7bb7fd52ba1ad585f7e68b92ef30eddf3ec</code></td></tr><tr><td><code>dialogue_state.py</code></td><td>22825</td><td><code>09b3eac8dabe403a9ca4aa69f08fa8d559c957d0d4c6ae47280804df4898743c</code></td></tr></table>
 <h2>Morning excavation</h2><p class='sched'>first thing ET</p><ol><li><strong>M01 · pain_tolerate</strong><br>What is the dull, persistent dissatisfaction you have learned to tolerate?</li><li><strong>M02 · pain_complaints</strong><br>What are the three complaints you have repeated most over the past year, and what has not changed about them?<br><span class='sched'>slots: complaints (complaints repeated most over the past year, min 3, max 3); unchanged (what has not changed about them, min 1, max 1)</span></li><li><strong>M03 · pain_behavior</strong><br>For each of those complaints, what would someone watching your behavior conclude you actually want?<br><span class='sched'>slots: behavior_conclusion (what someone watching your behavior would conclude you actually want, one per complaint, min 3, max 3)</span></li><li><strong>M04 · pain_truth</strong><br>What is the truth that would be unbearable to admit to someone you deeply respect?</li><li><strong>M05 · anti_5y</strong><br>If nothing changes for five years, what does an average Tuesday look like in detail: where you wake up, your body, your first thought, the people around you, your day from nine to six, and how you feel at ten at night?<br><span class='sched'>slots: wake_up (where you wake up, min 1, max 1); body (your body, min 1, max 1); first_thought (your first thought, min 1, max 1); people (the people around you, min 1, max 1); day_nine_to_six (your day from nine to six, min 1, max 1); feeling_ten_at_night (how you feel at ten at night, min 1, max 1)</span></li><li><strong>M06 · anti_10y</strong><br>If nothing changes for ten years, what have you missed, what doors have closed, who has given up on you, and what is said about you when you are not in the room?<br><span class='sched'>slots: missed (what you have missed, min 1, max 1); doors_closed (what doors have closed, min 1, max 1); given_up (who has given up on you, min 1, max 1); said_when_absent (what is said about you when you are not in the room, min 1, max 1)</span></li><li><strong>M07 · anti_end</strong><br>At the end of your life, if you played the safe version and never broke the pattern, what did it cost you, and what did you never get to feel, try, or become?<br><span class='sched'>slots: cost (what it cost you, min 1, max 1); never_feel_try_become (what you never got to feel, try, or become, min 1, max 1)</span></li><li><strong>M08 · anti_person</strong><br>Who is already living the future you want, five, ten, or twenty years ahead of you, and how do you feel about becoming them?<br><span class='sched'>slots: person (who is already living the future you want, min 1, max 1); feeling_about_becoming (how you feel about becoming them, min 1, max 1)</span></li><li><strong>M09 · anti_identity</strong><br>What identity would you have to give up to change, and what is the social cost of no longer being that person?<br><span class='sched'>slots: identity_to_give_up (identity you would have to give up to change, min 1, max 1); social_cost (social cost of no longer being that person, min 1, max 1)</span></li><li><strong>M10 · anti_embarrassing</strong><br>What is the most embarrassing reason you have not changed?</li><li><strong>M11 · anti_protecting</strong><br>If your behavior is self-protection, what is being protected, and what does that protection cost you?<br><span class='sched'>slots: protected (what is being protected, min 1, max 1); protection_cost (what that protection costs you, min 1, max 1)</span></li><li><strong>M12 · vision_tuesday</strong><br>Practicality aside, three years from now, what does an average Tuesday look like in detail?</li><li><strong>M13 · vision_week</strong><br>What belief about yourself would make that life feel natural, in the form &#x27;I am the type of person who...&#x27;, and what is one thing you would do this week if you were already that person?<br><span class='sched'>slots: belief (belief, in the form &#x27;I am the type of person who...&#x27;, min 1, max 1); one_action_this_week (one thing you would do this week if you were already that person, min 1, max 1)</span></li></ol><h2>Daytime interrupts</h2><p class='sched'>timed ET, one at a time</p><ol><li><strong>D1100 · day_1100</strong> · 11:00 ET<br>What am I avoiding right now by doing what I&#x27;m doing?</li><li><strong>D1330 · day_1330</strong> · 13:30 ET<br>If someone filmed the last two hours, what would they conclude I want from my life?</li><li><strong>D1515 · day_1515</strong> · 15:15 ET<br>Am I moving toward the life I hate or the life I want?</li><li><strong>D1700 · day_1700</strong> · 17:00 ET<br>What&#x27;s the most important thing I&#x27;m pretending isn&#x27;t important?</li><li><strong>D1930 · day_1930</strong> · 19:30 ET<br>What did I do today out of identity protection rather than genuine desire?</li><li><strong>D2100 · day_2100</strong> · 21:00 ET<br>When did I feel most alive today? When did I feel most dead?<br><span class='sched'>slots: most_alive (when you felt most alive today, min 1, max 1); most_dead (when you felt most dead today, min 1, max 1)</span></li></ol><h2>Night-before plan</h2><p class='sched'>20:45 ET, plan_date = tomorrow ET</p><ol><li><strong>NB1 · nb_fixed</strong><br>Look at tomorrow&#x27;s calendar: what is already fixed?</li><li><strong>NB2 · nb_nonnegotiables</strong><br>What are tomorrow&#x27;s non-negotiables? (max 3)<br><span class='sched'>slots: nonnegotiable (tomorrow&#x27;s non-negotiables (max 3), min 1, max 3)</span></li><li><strong>NB3 · nb_blocks</strong><br>Where does each non-negotiable go in tomorrow&#x27;s blocks? (Muse proposes; Oliver confirms by voice)</li><li><strong>NB4 · nb_rest_first</strong><br>What rest/play/walk blocks are locked first? (Fiore Unschedule)</li></ol><h2>Evening synthesis</h2><p class='sched'>after 21:00 ET</p><ol><li><strong>EVE1 · eve_stuck</strong><br>What feels most true about why you are stuck?</li><li><strong>EVE2 · eve_enemy</strong><br>What is the enemy: the internal pattern or belief, not the circumstances or the people?</li><li><strong>EVE3 · eve_anti_sentence</strong><br>What is your anti-vision in one sentence?</li><li><strong>EVE4 · eve_vision_sentence</strong><br>What is your vision in one sentence?</li><li><strong>EVE5 · eve_lens_year</strong><br>What would have to be true in one year for you to know the pattern is broken?</li><li><strong>EVE6 · eve_lens_month</strong><br>What would have to be true in thirty days for that year to stay possible?</li><li><strong>EVE7 · eve_lens_daily</strong><br>What are the two or three actions tomorrow that the emerging version of you would do?<br><span class='sched'>slots: action (actions tomorrow that the emerging version of you would do (two or three), min 2, max 3)</span></li></ol>
-<h2>SKILL.md</h2><p class='sched'>verbatim copy · sha256 <code>5dc622c256fd7db91327c383b2d4bcd9ebdd4766aa1172071ae1413a0bd80cc0</code> · save as <code>SKILL.md</code></p><pre data-file="SKILL.md" data-sha256="5dc622c256fd7db91327c383b2d4bcd9ebdd4766aa1172071ae1413a0bd80cc0">---
+<h2>SKILL.md</h2><p class='sched'>verbatim copy · sha256 <code>cd5ff57b230f1ae6314a80a48497dbee7bfad3910c9c62aaa176553deffb332d</code> · save as <code>SKILL.md</code></p><pre data-file="SKILL.md" data-sha256="cd5ff57b230f1ae6314a80a48497dbee7bfad3910c9c62aaa176553deffb332d">---
 name: get-what-you-want-flow
 description: &quot;Canonical Get What You Want daily identity flow for Oliver: morning excavation, daytime interrupts, night-before plan, evening synthesis. Use when logging or asking any Get What You Want question, checking position, slot-filling partial answers, nudging, skipping, or re-mirroring setup.html/Space. Holds exact wording, keys, order, and attribution; fail-closed stdlib runner; never invents questions or times.&quot;
 ---
@@ -31,6 +31,7 @@ Adapted from **Dan Koe**, &quot;How to fix your entire life in 1 day&quot; — l
 - **Single source of truth:** `registry.json` in this folder — every question, exact full-sentence wording, canonical order, ids, keys, and slots (30 questions, 27 slots across 12 questions, derived by `registry.py`). `questions.json` is a compatibility symlink to it. Schedule times and timezone live in configuration (`config.json`, else `config.example.json`, or `GET_WHAT_YOU_WANT_CONFIG`) and are not embedded in question content. Change question wording/slots HERE only, then re-mirror (Space + downloads); change times/timezone in config only. Nowhere else restates the questions.
 - **External state, not memory:** position is derived from the append-only answers file `~/workspace/daily-questions/answers-YYYY-MM-DD.md` (created on first log; override dir with `GET_WHAT_YOU_WANT_ANSWERS_DIR`). A fresh/amnesiac agent runs `--status` and knows exactly where the day stands in one read.
 - **Fail-closed runner:** `flow_runner.py` refuses out-of-order, duplicate, unknown-key, and empty logging, and its error says what failed, why, and the one fix. It prints a receipt (file + answer SHA-256, next question) after every log.
+- **Turn envelope + dialogue state (COA-1408):** every JSON output from `flow_runner.py` keeps its existing fields and adds `dialogue_state` plus a `turn_envelope` carrying `acknowledgement`, `progress`, and exactly one `next_action` (`ask`, `log`, `phase_complete`, or `complete`). The composer builds question actions from `registry.json` and rejects any wording that is not byte-for-byte the canonical question. Verify with `bash scripts/check-dialogue-envelope.sh`; details in `docs/dialogue-turn-envelope.md`.
 - **Slot filling (registry v1.0.0 / questions v2.0.0):** multi-part questions carry required `slots` (name, label, min, max) in `registry.json` — M02, M03, M05, M06, M07, M08, M09, M11, M13, D2100, NB2 (1–3), EVE7 (2–3); `python3 registry.py` derives and prints the counts without hardcoding them. A slot is one required part, e.g. M02 = 3 `complaints` + 1 `unchanged`. Partial fragments are appended verbatim with `--partial &lt;key&gt; --slot &lt;name&gt; --actual-et HH:MM --answer-file &lt;file&gt;` under `#### partial` headers in the same answers file, the question stays open across turns/calls/compaction, and `--next`/`--status` print exactly what remains (&quot;need 2 more complaints + 1 more unchanged&quot;). `--log` refuses until every slot reaches its minimum, then logs the complete answer once (assembled verbatim from fragments, or `--answer-file` if given) with the hash receipt. Never log a partial as complete, never split or paraphrase a fragment to fill a slot — if one spoken answer covers several parts, file each part verbatim under its slot.
 - **One question at a time, exact wording.** Never shorthand, never invent times or order, never summarize an answer. Answers are verbatim, meandering included, with the configured schedule label and a timezone-aware ISO-8601 actual timestamp plus configured IANA zone (for example `actual 2026-12-26T07:50:00-05:00 America/New_York`). Legacy answer files carrying old fixed-zone `HH:MM` headers still parse unchanged (dual-read).
 - **Daytime interrupts may be logged even if a morning question is partial** (interleaving allowed; position still derives from the answers file).
@@ -102,7 +103,7 @@ It reads `config.json` (else `config.example.json`), validates schedule times an
 
 ## Scripts (one command each)
 - `scripts/install_scheduler.py` — dry-run scheduler spec from config; `--write-spec PATH` is the only write; never silently installs.
-- `scripts/mirror_setup.py` — regenerate `setup.html` embedded copies from the canonical SSOT files (SKILL.md, registry.json, config.example.json, registry.py, flow_runner.py) with a version + SHA-256 manifest, verify byte-exact; `--check-only` verifies without writing.
+- `scripts/mirror_setup.py` — regenerate `setup.html` embedded copies from the canonical SSOT files (SKILL.md, registry.json, config.example.json, registry.py, flow_runner.py, dialogue_state.py) with a version + SHA-256 manifest, verify byte-exact; `--check-only` verifies without writing.
   Run after any change to those files and before sharing.
 
 ## Product bundle (v2.4.0)
@@ -955,7 +956,7 @@ def main(argv=None):
 
 if __name__ == &quot;__main__&quot;:
     sys.exit(main())
-</pre><h2>flow_runner.py</h2><p class='sched'>verbatim copy · sha256 <code>4cd405e4d89c3886bdf4fa7c74846428cff2d52efd5fefb80f02ea56d019c4aa</code> · save as <code>flow_runner.py</code></p><pre data-file="flow_runner.py" data-sha256="4cd405e4d89c3886bdf4fa7c74846428cff2d52efd5fefb80f02ea56d019c4aa">#!/usr/bin/env python3
+</pre><h2>flow_runner.py</h2><p class='sched'>verbatim copy · sha256 <code>eedff45e289a58815e192163e7cbf7bb7fd52ba1ad585f7e68b92ef30eddf3ec</code> · save as <code>flow_runner.py</code></p><pre data-file="flow_runner.py" data-sha256="eedff45e289a58815e192163e7cbf7bb7fd52ba1ad585f7e68b92ef30eddf3ec">#!/usr/bin/env python3
 &quot;&quot;&quot;Get What You Want flow runner — deterministic session state machine.
 
 What this is: the only way to ask/log Get What You Want questions.
@@ -986,6 +987,11 @@ Registry/config + timezone timestamps (v2.4.0): question content comes from
 registry.json, schedule and timezone come from configuration, and new answer
 headers carry timezone-aware ISO-8601 timestamps plus the configured IANA
 zone. Legacy answer files with HH:MM headers remain fully readable.
+Turn envelope + composer (dialogue remediation): every JSON output also carries
+dialogue_state and a turn_envelope with acknowledgement, progress, and one
+next_action (ask/log/phase_complete/complete). Emitted question wording is
+compared byte-for-byte against registry.json. Existing output fields remain
+unchanged during transition.
 How to use:
   flow_runner.py --date YYYY-MM-DD --next [--phase morning_excavation]
   flow_runner.py --date YYYY-MM-DD --partial KEY --slot NAME [--actual-at TIMESTAMP] --answer-file FILE [--late]
@@ -1014,6 +1020,7 @@ HERE = Path(__file__).resolve().parent
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 import registry as registry_mod
+import dialogue_state as dialogue_state_mod
 
 try:
     REGISTRY = registry_mod.load_registry(HERE)
@@ -1251,6 +1258,55 @@ def slot_progress(date, q):
             &quot;remaining_text&quot;: (&quot;all slots full&quot; if not remaining else
                                &quot;need &quot; + &quot; + &quot;.join(remaining))}
 
+def build_turn_state(date, next_info, phase_scope=None, warnings=None):
+    return dialogue_state_mod.build_dialogue_state(
+        date=date,
+        timezone=TZ_NAME,
+        questions_version=REGISTRY.get(&quot;version&quot;),
+        phases=PHASES,
+        done=logged(date),
+        next_info=next_info,
+        phase_scope=phase_scope,
+        counts=REGISTRY_COUNTS,
+        warnings=warnings if warnings is not None else validate_answers(date),
+        registry=REGISTRY,
+    )
+
+
+def attach_turn(
+    payload,
+    date,
+    *,
+    turn,
+    outcome,
+    acknowledgement,
+    next_info=None,
+    phase_scope=None,
+    slot_progress=None,
+    next_action=None,
+    next_action_type=None,
+    warnings=None,
+    state=None,
+):
+    if state is None:
+        state = build_turn_state(
+            date, next_info, phase_scope=phase_scope, warnings=warnings
+        )
+    envelope = dialogue_state_mod.compose_turn_envelope(
+        turn=turn,
+        outcome=outcome,
+        dialogue_state=state,
+        acknowledgement=acknowledgement,
+        slot_progress=slot_progress,
+        next_action=next_action,
+        next_action_type=next_action_type,
+        registry=REGISTRY,
+    )
+    payload[&quot;dialogue_state&quot;] = state
+    payload[&quot;turn_envelope&quot;] = envelope
+    return payload
+
+
 def status(date):
     done = logged(date)
     phases = []
@@ -1265,12 +1321,27 @@ def status(date):
             prog = slot_progress(date, q)
             if any(s[&quot;filled&quot;] for s in prog[&quot;slots&quot;]):
                 part[q[&quot;key&quot;]] = prog
-    return {&quot;date&quot;: date, &quot;timezone&quot;: TZ_NAME,
-            &quot;questions_version&quot;: REGISTRY.get(&quot;version&quot;),
-            &quot;counts&quot;: REGISTRY_COUNTS,
-            &quot;phases&quot;: phases, &quot;partials&quot;: part,
-            &quot;warnings&quot;: validate_answers(date),
-            &quot;next&quot;: next_question(date)}
+    payload = {&quot;date&quot;: date, &quot;timezone&quot;: TZ_NAME,
+               &quot;questions_version&quot;: REGISTRY.get(&quot;version&quot;),
+               &quot;counts&quot;: REGISTRY_COUNTS,
+               &quot;phases&quot;: phases, &quot;partials&quot;: part,
+               &quot;warnings&quot;: validate_answers(date),
+               &quot;next&quot;: next_question(date)}
+    state = build_turn_state(
+        date, payload[&quot;next&quot;], warnings=payload[&quot;warnings&quot;]
+    )
+    ack = dialogue_state_mod.make_acknowledgement(
+        &quot;status_reported&quot;,
+        f&quot;Status for {date}: {state[&#x27;completed_questions&#x27;]} of &quot;
+        f&quot;{state[&#x27;total_questions&#x27;]} questions complete.&quot;,
+        completed_questions=state[&quot;completed_questions&quot;],
+        total_questions=state[&quot;total_questions&quot;],
+    )
+    return attach_turn(
+        payload, date, turn=&quot;status&quot;, outcome=&quot;status_reported&quot;,
+        acknowledgement=ack, warnings=payload[&quot;warnings&quot;], state=state,
+    )
+
 
 def next_question(date, phase=None):
     done = logged(date)
@@ -1366,7 +1437,7 @@ def log_partial(date, key, slot, actual_dt, fragment, late=False):
     p = append_block(date, f&quot;\n#### partial {q[&#x27;id&#x27;]} {key} slot={slot} — actual {actual_text}{late_tag}\n&quot;
                            f&quot;{fragment.strip()}\n&quot;)
     prog = slot_progress(date, q)
-    print(json.dumps({
+    receipt = {
         &quot;partial_logged&quot;: f&quot;{q[&#x27;id&#x27;]} {key} slot={slot}&quot; + (&quot; (late)&quot; if late else &quot;&quot;),
         &quot;phase&quot;: ph, &quot;date&quot;: date,
         &quot;actual_et&quot;: actual_dt.strftime(&quot;%H:%M&quot;),
@@ -1379,7 +1450,26 @@ def log_partial(date, key, slot, actual_dt, fragment, late=False):
         &quot;warnings&quot;: validate_answers(date),
         &quot;next_step&quot;: (&quot;--log &quot; + key + &quot; to complete&quot; if prog[&quot;complete&quot;]
                       else &quot;ask for exactly: &quot; + prog[&quot;remaining_text&quot;]),
-    }, indent=2))
+    }
+    action_type = &quot;log&quot; if prog[&quot;complete&quot;] else &quot;ask&quot;
+    action = dialogue_state_mod.question_action(
+        REGISTRY, key, scheduled=nxt[&quot;scheduled&quot;], slot_progress=prog,
+        action_type=action_type, phase=ph, phase_label=label,
+    )
+    state = build_turn_state(date, next_question(date), warnings=receipt[&quot;warnings&quot;])
+    ack = dialogue_state_mod.make_acknowledgement(
+        &quot;partial_logged&quot;,
+        f&quot;Partial recorded for {q[&#x27;id&#x27;]} {key} slot={slot}&quot;
+        + (&quot; (late).&quot; if late else &quot;.&quot;),
+        question_id=q[&quot;id&quot;], question_key=key, slot=slot, late=bool(late),
+        slots_complete=bool(prog[&quot;complete&quot;]),
+    )
+    attach_turn(
+        receipt, date, turn=&quot;partial&quot;, outcome=&quot;partial_logged&quot;,
+        acknowledgement=ack, slot_progress=prog, next_action=action,
+        warnings=receipt[&quot;warnings&quot;], state=state,
+    )
+    print(json.dumps(receipt, indent=2))
 
 def assemble_from_partials(date, q):
     have = partials(date).get(q[&quot;key&quot;], {})
@@ -1409,7 +1499,7 @@ def log_answer(date, key, actual_dt, answer, late=False):
     block = f&quot;### {q[&#x27;id&#x27;]} {key} — scheduled {sched}, actual {actual_text}{late_tag}\n{answer.strip()}\n&quot;
     p = append_block(date, block)
     after = next_question(date, ph)
-    print(json.dumps({
+    receipt = {
         &quot;logged&quot;: f&quot;{q[&#x27;id&#x27;]} {key}&quot; + (&quot; (late)&quot; if late else &quot;&quot;),
         &quot;phase&quot;: ph, &quot;date&quot;: date,
         &quot;scheduled&quot;: sched,
@@ -1421,7 +1511,18 @@ def log_answer(date, key, actual_dt, answer, late=False):
         &quot;slots&quot;: slot_progress(date, q),
         &quot;next_in_phase&quot;: after,
         &quot;warnings&quot;: validate_answers(date),
-    }, indent=2))
+    }
+    state = build_turn_state(date, next_question(date), warnings=receipt[&quot;warnings&quot;])
+    ack = dialogue_state_mod.make_acknowledgement(
+        &quot;answer_logged&quot;,
+        f&quot;Logged {q[&#x27;id&#x27;]} {key}&quot; + (&quot; (late).&quot; if late else &quot;.&quot;),
+        question_id=q[&quot;id&quot;], question_key=key, late=bool(late),
+    )
+    attach_turn(
+        receipt, date, turn=&quot;log&quot;, outcome=&quot;answer_logged&quot;,
+        acknowledgement=ack, warnings=receipt[&quot;warnings&quot;], state=state,
+    )
+    print(json.dumps(receipt, indent=2))
 
 def skip_answer(date, key):
     ph, label, q = find(key)
@@ -1437,31 +1538,73 @@ def skip_answer(date, key):
     warn = []
     if partials(date).get(key):
         warn.append(f&quot;{key} skipped with existing partial fragments; backfill later with --late&quot;)
-    print(json.dumps({
+    receipt = {
         &quot;skipped&quot;: f&quot;{q[&#x27;id&#x27;]} {key}&quot;, &quot;phase&quot;: ph, &quot;date&quot;: date, &quot;file&quot;: str(p),
         &quot;next_in_phase&quot;: after,
         &quot;warnings&quot;: warn + validate_answers(date),
-    }, indent=2))
+    }
+    state = build_turn_state(date, next_question(date), warnings=receipt[&quot;warnings&quot;])
+    ack = dialogue_state_mod.make_acknowledgement(
+        &quot;question_skipped&quot;,
+        f&quot;Skipped {q[&#x27;id&#x27;]} {key}.&quot;,
+        question_id=q[&quot;id&quot;], question_key=key,
+    )
+    attach_turn(
+        receipt, date, turn=&quot;skip&quot;, outcome=&quot;question_skipped&quot;,
+        acknowledgement=ack, warnings=receipt[&quot;warnings&quot;], state=state,
+    )
+    print(json.dumps(receipt, indent=2))
 
 def nudge(date):
     nxt = next_question(date)
     if nxt[&quot;next_key&quot;] is None:
-        print(json.dumps({&quot;nudge&quot;: None, &quot;message&quot;: &quot;day complete&quot;, &quot;date&quot;: date}))
+        payload = {&quot;nudge&quot;: None, &quot;message&quot;: &quot;day complete&quot;, &quot;date&quot;: date}
+        state = build_turn_state(date, nxt)
+        ack = dialogue_state_mod.make_acknowledgement(
+            &quot;day_complete&quot;,
+            f&quot;Day complete for {date} — no question to nudge.&quot;,
+        )
+        attach_turn(
+            payload, date, turn=&quot;nudge&quot;, outcome=&quot;day_complete&quot;,
+            acknowledgement=ack, state=state,
+        )
+        print(json.dumps(payload, indent=2))
         return
     key = nxt[&quot;next_key&quot;]
+    state = build_turn_state(date, nxt)
     if any(m.group(1) == key for m in NUDGE_RE.finditer(read_answers(date))):
-        print(json.dumps({&quot;nudge&quot;: &quot;already_sent&quot;, &quot;date&quot;: date,
-                          &quot;next_id&quot;: nxt[&quot;next_id&quot;], &quot;next_key&quot;: key}))
+        payload = {&quot;nudge&quot;: &quot;already_sent&quot;, &quot;date&quot;: date,
+                   &quot;next_id&quot;: nxt[&quot;next_id&quot;], &quot;next_key&quot;: key}
+        ack = dialogue_state_mod.make_acknowledgement(
+            &quot;nudge_already_sent&quot;,
+            f&quot;Nudge for {nxt[&#x27;next_id&#x27;]} {key} was already sent today.&quot;,
+            question_id=nxt[&quot;next_id&quot;], question_key=key,
+        )
+        attach_turn(
+            payload, date, turn=&quot;nudge&quot;, outcome=&quot;nudge_already_sent&quot;,
+            acknowledgement=ack, state=state,
+        )
+        print(json.dumps(payload, indent=2))
         return
     sent_at = now_local()
     append_block(date, f&quot;\n#### nudge {key} — {format_actual(sent_at)}\n&quot;)
-    print(json.dumps({&quot;nudge&quot;: &quot;sent&quot;, &quot;date&quot;: date,
-                      &quot;next_id&quot;: nxt[&quot;next_id&quot;], &quot;next_key&quot;: key,
-                      &quot;actual_et&quot;: sent_at.strftime(&quot;%H:%M&quot;),
-                      &quot;actual_at&quot;: sent_at.isoformat(timespec=&quot;seconds&quot;),
-                      &quot;timezone&quot;: TZ_NAME,
-                      &quot;next_question&quot;: nxt[&quot;next_question&quot;],
-                      &quot;slot_progress&quot;: nxt.get(&quot;slot_progress&quot;)}, indent=2))
+    payload = {&quot;nudge&quot;: &quot;sent&quot;, &quot;date&quot;: date,
+               &quot;next_id&quot;: nxt[&quot;next_id&quot;], &quot;next_key&quot;: key,
+               &quot;actual_et&quot;: sent_at.strftime(&quot;%H:%M&quot;),
+               &quot;actual_at&quot;: sent_at.isoformat(timespec=&quot;seconds&quot;),
+               &quot;timezone&quot;: TZ_NAME,
+               &quot;next_question&quot;: nxt[&quot;next_question&quot;],
+               &quot;slot_progress&quot;: nxt.get(&quot;slot_progress&quot;)}
+    ack = dialogue_state_mod.make_acknowledgement(
+        &quot;nudge_sent&quot;,
+        f&quot;Nudge sent for {nxt[&#x27;next_id&#x27;]} {key}.&quot;,
+        question_id=nxt[&quot;next_id&quot;], question_key=key,
+    )
+    attach_turn(
+        payload, date, turn=&quot;nudge&quot;, outcome=&quot;nudge_sent&quot;,
+        acknowledgement=ack, state=state,
+    )
+    print(json.dumps(payload, indent=2))
 
 if __name__ == &quot;__main__&quot;:
     ap = Parser(description=__doc__)
@@ -1494,7 +1637,39 @@ if __name__ == &quot;__main__&quot;:
     if a.status:
         print(json.dumps(status(a.date), indent=2))
     elif a.next:
-        print(json.dumps(next_question(a.date, a.phase), indent=2))
+        nxt = next_question(a.date, a.phase)
+        payload = dict(nxt)
+        state = build_turn_state(a.date, nxt, phase_scope=a.phase)
+        action = dialogue_state_mod.next_action_from_state(
+            state, registry=REGISTRY
+        )
+        if action[&quot;type&quot;] == &quot;ask&quot;:
+            outcome = &quot;question_ready&quot;
+            ack = dialogue_state_mod.make_acknowledgement(
+                &quot;question_presented&quot;,
+                f&quot;Next question ready: {action[&#x27;id&#x27;]} {action[&#x27;key&#x27;]} &quot;
+                f&quot;({action[&#x27;phase&#x27;]}).&quot;,
+                question_id=action[&quot;id&quot;], question_key=action[&quot;key&quot;],
+            )
+        elif action[&quot;type&quot;] == &quot;complete&quot;:
+            outcome = &quot;day_complete&quot;
+            ack = dialogue_state_mod.make_acknowledgement(
+                &quot;day_complete&quot;,
+                f&quot;Day complete for {a.date} — no questions remaining.&quot;,
+            )
+        else:
+            outcome = &quot;phase_complete&quot;
+            ack = dialogue_state_mod.make_acknowledgement(
+                &quot;phase_complete&quot;,
+                f&quot;Phase {action[&#x27;phase&#x27;]} is complete for {a.date}.&quot;,
+                phase=action[&quot;phase&quot;],
+            )
+        attach_turn(
+            payload, a.date, turn=&quot;next&quot;, outcome=outcome,
+            acknowledgement=ack, phase_scope=a.phase,
+            next_action=action, state=state,
+        )
+        print(json.dumps(payload, indent=2))
     elif a.nudge:
         nudge(a.date)
     elif a.skip:
@@ -1509,6 +1684,593 @@ if __name__ == &quot;__main__&quot;:
                    read_answer_file(a.answer_file) if a.answer_file else None, a.late)
     else:
         ap.print_help(); sys.exit(2)
+</pre><h2>dialogue_state.py</h2><p class='sched'>verbatim copy · sha256 <code>09b3eac8dabe403a9ca4aa69f08fa8d559c957d0d4c6ae47280804df4898743c</code> · save as <code>dialogue_state.py</code></p><pre data-file="dialogue_state.py" data-sha256="09b3eac8dabe403a9ca4aa69f08fa8d559c957d0d4c6ae47280804df4898743c">#!/usr/bin/env python3
+&quot;&quot;&quot;Dialogue state and turn envelope composer for Get What You Want.
+
+What this is: the machine-readable dialogue state snapshot and the turn
+envelope composer used by flow_runner.py. A dialogue state is derived from the
+registry plus the append-only answers file position (never stored separately).
+A turn envelope wraps one runner outcome with exactly three things:
+  - acknowledgement: what the system heard/did (machine code + human message)
+  - progress: where the day stands (counts derived from the registry)
+  - next_action: exactly one next action (ask, log, phase_complete, complete)
+
+Why it exists: dialogue turns need deterministic, machine-readable structure
+while existing runner JSON stays valid during transition. The composer
+compares every emitted question string byte-for-byte against registry.json and
+fails closed on wording drift; it never addresses questions by shorthand.
+
+How to use:
+  from dialogue_state import build_dialogue_state, compose_turn_envelope
+  python3 dialogue_state.py --check    verify exact registry wording bindings
+Portable: Python 3 stdlib only.
+&quot;&quot;&quot;
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
+import registry as registry_mod  # noqa: E402
+
+DIALOGUE_STATE_VERSION = &quot;1.0.0&quot;
+TURN_ENVELOPE_VERSION = &quot;1.0.0&quot;
+
+TURN_TYPES = (&quot;next&quot;, &quot;status&quot;, &quot;log&quot;, &quot;partial&quot;, &quot;skip&quot;, &quot;nudge&quot;)
+ACTION_TYPES = (&quot;ask&quot;, &quot;log&quot;, &quot;phase_complete&quot;, &quot;complete&quot;)
+REQUIRED_ENVELOPE_FIELDS = (
+    &quot;envelope_version&quot;,
+    &quot;turn&quot;,
+    &quot;outcome&quot;,
+    &quot;acknowledgement&quot;,
+    &quot;progress&quot;,
+    &quot;next_action&quot;,
+    &quot;dialogue_state&quot;,
+)
+REQUIRED_PROGRESS_FIELDS = (
+    &quot;date&quot;,
+    &quot;completed_questions&quot;,
+    &quot;total_questions&quot;,
+    &quot;remaining_questions&quot;,
+    &quot;answered_questions&quot;,
+    &quot;skipped_questions&quot;,
+    &quot;day_complete&quot;,
+)
+
+
+class DialogueStateError(Exception):
+    &quot;&quot;&quot;Fail-closed error naming what failed, why, and the one fix.&quot;&quot;&quot;
+
+    def __init__(self, message, why, fix):
+        super().__init__(f&quot;{message} Why: {why} Fix: {fix}&quot;)
+        self.message = message
+        self.why = why
+        self.fix = fix
+
+
+def canonical_question_map(registry):
+    &quot;&quot;&quot;Return key -&gt; canonical registry question info in canonical order.&quot;&quot;&quot;
+    canonical = {}
+    for phase in registry.get(&quot;phases&quot;, []):
+        phase_id = phase.get(&quot;phase&quot;)
+        phase_label = phase.get(&quot;label&quot;, phase_id)
+        for question in phase.get(&quot;questions&quot;, []):
+            canonical[question[&quot;key&quot;]] = {
+                &quot;id&quot;: question[&quot;id&quot;],
+                &quot;key&quot;: question[&quot;key&quot;],
+                &quot;phase&quot;: phase_id,
+                &quot;phase_label&quot;: phase_label,
+                &quot;question&quot;: question[&quot;question&quot;],
+                &quot;slots&quot;: question.get(&quot;slots&quot;) or [],
+            }
+    return canonical
+
+
+def verify_exact_question(key, text, registry):
+    &quot;&quot;&quot;Fail closed unless text is byte-for-byte the registry wording for key.&quot;&quot;&quot;
+    canonical = canonical_question_map(registry)
+    if key not in canonical:
+        raise DialogueStateError(
+            f&quot;question key {key!r} is not in the canonical registry.&quot;,
+            &quot;the dialogue composer may only address registry questions.&quot;,
+            &quot;use a key from registry.json (run flow_runner.py --status for next_key).&quot;,
+        )
+    expected = canonical[key][&quot;question&quot;]
+    if text != expected:
+        raise DialogueStateError(
+            f&quot;question wording drift for {key!r}: expected {expected!r}, got {text!r}.&quot;,
+            &quot;exact registry wording prevents improvising or paraphrasing questions.&quot;,
+            &quot;emit the registry question string unchanged (never shorthand).&quot;,
+        )
+    return text
+
+
+def question_sha256(registry, key):
+    &quot;&quot;&quot;SHA-256 of the exact registry wording for one question key.&quot;&quot;&quot;
+    canonical = canonical_question_map(registry)
+    if key not in canonical:
+        raise DialogueStateError(
+            f&quot;question key {key!r} is not in the canonical registry.&quot;,
+            &quot;wording receipts exist only for canonical questions.&quot;,
+            &quot;use a key from registry.json.&quot;,
+        )
+    return hashlib.sha256(canonical[key][&quot;question&quot;].encode(&quot;utf-8&quot;)).hexdigest()
+
+
+def make_acknowledgement(code, message, **details):
+    &quot;&quot;&quot;Build the machine-readable acknowledgement block for a turn outcome.&quot;&quot;&quot;
+    if not isinstance(code, str) or not code.strip():
+        raise DialogueStateError(
+            &quot;acknowledgement code must be a non-empty string.&quot;,
+            &quot;every turn outcome needs a machine-readable acknowledgement code.&quot;,
+            &quot;pass a stable snake_case code such as answer_logged.&quot;,
+        )
+    if not isinstance(message, str) or not message.strip():
+        raise DialogueStateError(
+            &quot;acknowledgement message must be a non-empty string.&quot;,
+            &quot;every turn outcome needs a readable acknowledgement.&quot;,
+            &quot;pass a short confirmation or status sentence.&quot;,
+        )
+    acknowledgement = {&quot;code&quot;: code.strip(), &quot;message&quot;: message.strip()}
+    acknowledgement.update(details)
+    return acknowledgement
+
+
+def build_dialogue_state(
+    *,
+    date,
+    timezone,
+    questions_version,
+    phases,
+    done,
+    next_info=None,
+    phase_scope=None,
+    counts=None,
+    warnings=None,
+    registry=None,
+):
+    &quot;&quot;&quot;Build the machine-readable dialogue state from position + registry.
+
+    `phases` is the scheduled phase list from the runner; `done` is the
+    logged-key map from the answers file (completed or skipped); `next_info`
+    is flow_runner&#x27;s next_question() result. Nothing is persisted here: state
+    is derived from the answers file every time.
+    &quot;&quot;&quot;
+    if registry is not None:
+        canonical = canonical_question_map(registry)
+        for phase in phases:
+            for question in phase.get(&quot;questions&quot;, []):
+                key = question[&quot;key&quot;]
+                if key not in canonical:
+                    raise DialogueStateError(
+                        f&quot;runner question key {key!r} is missing from the registry.&quot;,
+                        &quot;dialogue state must be derived from the canonical registry.&quot;,
+                        &quot;restore registry.json or reload the runner from the same bundle.&quot;,
+                    )
+                verify_exact_question(key, question[&quot;question&quot;], registry)
+
+    phase_states = []
+    completed_keys = []
+    remaining_keys = []
+    total_questions = 0
+    for phase in phases:
+        questions = phase.get(&quot;questions&quot;, [])
+        total_questions += len(questions)
+        phase_done = [q[&quot;key&quot;] for q in questions if q[&quot;key&quot;] in done]
+        phase_remaining = [q[&quot;key&quot;] for q in questions if q[&quot;key&quot;] not in done]
+        completed_keys.extend(phase_done)
+        remaining_keys.extend(phase_remaining)
+        phase_states.append(
+            {
+                &quot;phase&quot;: phase[&quot;phase&quot;],
+                &quot;label&quot;: phase.get(&quot;label&quot;, phase[&quot;phase&quot;]),
+                &quot;completed&quot;: len(phase_done),
+                &quot;total&quot;: len(questions),
+                &quot;done&quot;: phase_done,
+                &quot;remaining&quot;: phase_remaining,
+                &quot;complete&quot;: not phase_remaining,
+            }
+        )
+
+    if phase_scope is not None and not any(
+        p[&quot;phase&quot;] == phase_scope for p in phase_states
+    ):
+        raise DialogueStateError(
+            f&quot;unknown phase scope {phase_scope!r}.&quot;,
+            &quot;phase-scoped state must name a real registry phase.&quot;,
+            &quot;use one of: &quot; + &quot;, &quot;.join(p[&quot;phase&quot;] for p in phases) + &quot;.&quot;,
+        )
+
+    answered_keys = [
+        key for key in completed_keys if not (done.get(key) or {}).get(&quot;skipped&quot;)
+    ]
+    skipped_keys = [
+        key for key in completed_keys if (done.get(key) or {}).get(&quot;skipped&quot;)
+    ]
+
+    current = None
+    if next_info and next_info.get(&quot;next_key&quot;):
+        key = next_info[&quot;next_key&quot;]
+        if registry is not None:
+            canonical = canonical_question_map(registry)
+            if key not in canonical:
+                raise DialogueStateError(
+                    f&quot;next question key {key!r} is missing from the registry.&quot;,
+                    &quot;dialogue state only addresses canonical registry questions.&quot;,
+                    &quot;restore registry.json or the answers file position.&quot;,
+                )
+            if next_info.get(&quot;next_id&quot;) != canonical[key][&quot;id&quot;]:
+                raise DialogueStateError(
+                    f&quot;next question id {next_info.get(&#x27;next_id&#x27;)!r} does not match &quot;
+                    f&quot;registry id {canonical[key][&#x27;id&#x27;]!r} for {key!r}.&quot;,
+                    &quot;ids and keys must stay bound to the same canonical question.&quot;,
+                    &quot;repair the runner/registry pair so ids derive from registry.json.&quot;,
+                )
+            verify_exact_question(key, next_info.get(&quot;next_question&quot;), registry)
+        current = {
+            &quot;id&quot;: next_info.get(&quot;next_id&quot;),
+            &quot;key&quot;: key,
+            &quot;phase&quot;: next_info.get(&quot;phase&quot;),
+            &quot;phase_label&quot;: next_info.get(&quot;phase_label&quot;),
+            &quot;question&quot;: next_info.get(&quot;next_question&quot;),
+            &quot;scheduled&quot;: next_info.get(&quot;scheduled&quot;),
+        }
+        if &quot;slot_progress&quot; in next_info and next_info[&quot;slot_progress&quot;] is not None:
+            current[&quot;slot_progress&quot;] = next_info[&quot;slot_progress&quot;]
+
+    percent_complete = (
+        round(len(completed_keys) / total_questions, 4) if total_questions else 1.0
+    )
+    state = {
+        &quot;state_version&quot;: DIALOGUE_STATE_VERSION,
+        &quot;date&quot;: date,
+        &quot;timezone&quot;: timezone,
+        &quot;questions_version&quot;: questions_version,
+        &quot;completed_questions&quot;: len(completed_keys),
+        &quot;total_questions&quot;: total_questions,
+        &quot;remaining_questions&quot;: len(remaining_keys),
+        &quot;answered_questions&quot;: len(answered_keys),
+        &quot;skipped_questions&quot;: len(skipped_keys),
+        &quot;percent_complete&quot;: percent_complete,
+        &quot;day_complete&quot;: not remaining_keys,
+        &quot;completed_keys&quot;: completed_keys,
+        &quot;remaining_keys&quot;: remaining_keys,
+        &quot;phases&quot;: phase_states,
+        &quot;current&quot;: current,
+        &quot;phase_scope&quot;: phase_scope,
+        &quot;warnings&quot;: list(warnings or []),
+    }
+    if counts is not None:
+        state[&quot;registry_counts&quot;] = counts
+    return state
+
+
+def question_action(
+    registry,
+    key,
+    *,
+    scheduled=None,
+    slot_progress=None,
+    action_type=&quot;ask&quot;,
+    phase=None,
+    phase_label=None,
+):
+    &quot;&quot;&quot;Build one next action for a registry question, verifying exact wording.&quot;&quot;&quot;
+    if action_type not in (&quot;ask&quot;, &quot;log&quot;):
+        raise DialogueStateError(
+            f&quot;invalid question action type {action_type!r}.&quot;,
+            &quot;question actions are either ask or log.&quot;,
+            &quot;use ask for a question/remaining parts or log for a complete slot answer.&quot;,
+        )
+    canonical = canonical_question_map(registry)
+    if key not in canonical:
+        raise DialogueStateError(
+            f&quot;question key {key!r} is not in the canonical registry.&quot;,
+            &quot;the dialogue composer may only emit canonical registry questions.&quot;,
+            &quot;use a key from registry.json.&quot;,
+        )
+    info = canonical[key]
+    action = {
+        &quot;type&quot;: action_type,
+        &quot;id&quot;: info[&quot;id&quot;],
+        &quot;key&quot;: info[&quot;key&quot;],
+        &quot;phase&quot;: phase if phase is not None else info[&quot;phase&quot;],
+        &quot;phase_label&quot;: phase_label if phase_label is not None else info[&quot;phase_label&quot;],
+        &quot;question&quot;: verify_exact_question(key, info[&quot;question&quot;], registry),
+        &quot;scheduled&quot;: scheduled,
+    }
+    if slot_progress is not None:
+        action[&quot;slot_progress&quot;] = slot_progress
+        if action_type == &quot;ask&quot;:
+            action[&quot;ask_for&quot;] = slot_progress.get(&quot;remaining_text&quot;)
+    if action_type == &quot;log&quot;:
+        action[&quot;instruction&quot;] = f&quot;--log {key} to complete&quot;
+    return action
+
+
+def next_action_from_state(state, *, registry=None, force_type=None):
+    &quot;&quot;&quot;Derive exactly one next action from dialogue state.&quot;&quot;&quot;
+    current = state.get(&quot;current&quot;)
+    if not current:
+        if state.get(&quot;day_complete&quot;):
+            return {
+                &quot;type&quot;: &quot;complete&quot;,
+                &quot;message&quot;: (
+                    f&quot;Day complete for {state[&#x27;date&#x27;]} — all &quot;
+                    f&quot;{state[&#x27;total_questions&#x27;]} questions logged or skipped.&quot;
+                ),
+            }
+        phase_scope = state.get(&quot;phase_scope&quot;)
+        if phase_scope:
+            phase_state = next(
+                (p for p in state.get(&quot;phases&quot;, []) if p[&quot;phase&quot;] == phase_scope),
+                None,
+            )
+            label = phase_state[&quot;label&quot;] if phase_state else phase_scope
+            return {
+                &quot;type&quot;: &quot;phase_complete&quot;,
+                &quot;phase&quot;: phase_scope,
+                &quot;phase_label&quot;: label,
+                &quot;message&quot;: f&quot;{label} is complete for {state[&#x27;date&#x27;]}.&quot;,
+            }
+        raise DialogueStateError(
+            f&quot;dialogue state for {state.get(&#x27;date&#x27;)} has no current question but &quot;
+            &quot;the day is not complete.&quot;,
+            &quot;every open day needs one exact next question to ask.&quot;,
+            &quot;rebuild dialogue state from the answers file and registry.&quot;,
+        )
+
+    if force_type not in (None, &quot;ask&quot;, &quot;log&quot;):
+        raise DialogueStateError(
+            f&quot;invalid forced action type {force_type!r}.&quot;,
+            &quot;a current question can only be asked or logged.&quot;,
+            &quot;use ask, log, or no override.&quot;,
+        )
+    action_type = force_type or &quot;ask&quot;
+    if registry is not None:
+        verify_exact_question(current[&quot;key&quot;], current.get(&quot;question&quot;), registry)
+    action = {
+        &quot;type&quot;: action_type,
+        &quot;id&quot;: current.get(&quot;id&quot;),
+        &quot;key&quot;: current[&quot;key&quot;],
+        &quot;phase&quot;: current.get(&quot;phase&quot;),
+        &quot;phase_label&quot;: current.get(&quot;phase_label&quot;),
+        &quot;question&quot;: current.get(&quot;question&quot;),
+        &quot;scheduled&quot;: current.get(&quot;scheduled&quot;),
+    }
+    if current.get(&quot;slot_progress&quot;) is not None:
+        action[&quot;slot_progress&quot;] = current[&quot;slot_progress&quot;]
+        if action_type == &quot;ask&quot;:
+            action[&quot;ask_for&quot;] = current[&quot;slot_progress&quot;].get(&quot;remaining_text&quot;)
+    if action_type == &quot;log&quot;:
+        action[&quot;instruction&quot;] = f&quot;--log {current[&#x27;key&#x27;]} to complete&quot;
+    return action
+
+
+def validate_turn_envelope(envelope, *, registry=None):
+    &quot;&quot;&quot;Fail closed unless every envelope outcome has ack, progress, one action.&quot;&quot;&quot;
+    if not isinstance(envelope, dict):
+        raise DialogueStateError(
+            &quot;turn envelope is not a JSON object.&quot;,
+            &quot;the runner emits machine-readable envelopes.&quot;,
+            &quot;compose the envelope with compose_turn_envelope().&quot;,
+        )
+    missing = [field for field in REQUIRED_ENVELOPE_FIELDS if field not in envelope]
+    if missing:
+        raise DialogueStateError(
+            f&quot;turn envelope is missing required fields: {&#x27;, &#x27;.join(missing)}.&quot;,
+            &quot;every turn outcome carries acknowledgement, progress, and one next action.&quot;,
+            &quot;compose the envelope with compose_turn_envelope().&quot;,
+        )
+    if envelope[&quot;turn&quot;] not in TURN_TYPES:
+        raise DialogueStateError(
+            f&quot;unknown turn type {envelope[&#x27;turn&#x27;]!r}.&quot;,
+            &quot;turn types map one-to-one to runner modes.&quot;,
+            &quot;use one of: &quot; + &quot;, &quot;.join(TURN_TYPES) + &quot;.&quot;,
+        )
+    if not isinstance(envelope[&quot;outcome&quot;], str) or not envelope[&quot;outcome&quot;].strip():
+        raise DialogueStateError(
+            &quot;turn envelope outcome must be a non-empty string.&quot;,
+            &quot;outcome names the specific result of the turn.&quot;,
+            &quot;pass a stable outcome code such as answer_logged.&quot;,
+        )
+    ack = envelope[&quot;acknowledgement&quot;]
+    if (
+        not isinstance(ack, dict)
+        or not isinstance(ack.get(&quot;code&quot;), str)
+        or not ack[&quot;code&quot;].strip()
+        or not isinstance(ack.get(&quot;message&quot;), str)
+        or not ack[&quot;message&quot;].strip()
+    ):
+        raise DialogueStateError(
+            &quot;turn envelope acknowledgement needs non-empty code and message.&quot;,
+            &quot;every turn outcome must acknowledge what happened.&quot;,
+            &quot;use make_acknowledgement(code, message).&quot;,
+        )
+    progress = envelope[&quot;progress&quot;]
+    if not isinstance(progress, dict):
+        raise DialogueStateError(
+            &quot;turn envelope progress must be an object.&quot;,
+            &quot;every turn outcome reports machine-readable progress.&quot;,
+            &quot;derive progress from dialogue_state.&quot;,
+        )
+    missing_progress = [f for f in REQUIRED_PROGRESS_FIELDS if f not in progress]
+    if missing_progress:
+        raise DialogueStateError(
+            f&quot;turn envelope progress is missing: {&#x27;, &#x27;.join(missing_progress)}.&quot;,
+            &quot;every turn outcome reports the full progress counts.&quot;,
+            &quot;derive progress from dialogue_state.&quot;,
+        )
+    completed = progress[&quot;completed_questions&quot;]
+    total = progress[&quot;total_questions&quot;]
+    remaining = progress[&quot;remaining_questions&quot;]
+    if not all(isinstance(v, int) and v &gt;= 0 for v in (completed, total, remaining)):
+        raise DialogueStateError(
+            &quot;turn envelope progress counts must be non-negative integers.&quot;,
+            &quot;progress counts are derived from registry and answers.&quot;,
+            &quot;rebuild dialogue state from the answers file.&quot;,
+        )
+    if completed + remaining != total:
+        raise DialogueStateError(
+            f&quot;progress counts do not add up: {completed} + {remaining} != {total}.&quot;,
+            &quot;completed plus remaining must equal the registry total.&quot;,
+            &quot;rebuild dialogue state from the answers file and registry.&quot;,
+        )
+    action = envelope[&quot;next_action&quot;]
+    if not isinstance(action, dict) or not isinstance(action.get(&quot;type&quot;), str):
+        raise DialogueStateError(
+            &quot;turn envelope must carry exactly one next_action object.&quot;,
+            &quot;a turn may only direct one next action.&quot;,
+            &quot;compose next_action as a single object with a type.&quot;,
+        )
+    if action[&quot;type&quot;] not in ACTION_TYPES:
+        raise DialogueStateError(
+            f&quot;unknown next_action type {action[&#x27;type&#x27;]!r}.&quot;,
+            &quot;the action vocabulary is closed for machine consumers.&quot;,
+            &quot;use one of: &quot; + &quot;, &quot;.join(ACTION_TYPES) + &quot;.&quot;,
+        )
+    if action[&quot;type&quot;] in (&quot;ask&quot;, &quot;log&quot;):
+        for field in (&quot;id&quot;, &quot;key&quot;, &quot;question&quot;):
+            if not isinstance(action.get(field), str) or not action[field].strip():
+                raise DialogueStateError(
+                    f&quot;next_action {action[&#x27;type&#x27;]} is missing {field}.&quot;,
+                    &quot;question actions must name the exact registry question.&quot;,
+                    &quot;use question_action() so wording and ids come from registry.json.&quot;,
+                )
+        if registry is not None:
+            verify_exact_question(action[&quot;key&quot;], action[&quot;question&quot;], registry)
+    state = envelope[&quot;dialogue_state&quot;]
+    if not isinstance(state, dict):
+        raise DialogueStateError(
+            &quot;turn envelope dialogue_state must be an object.&quot;,
+            &quot;envelopes emit turn data through dialogue state.&quot;,
+            &quot;build dialogue_state with build_dialogue_state().&quot;,
+        )
+    if registry is not None:
+        current = state.get(&quot;current&quot;)
+        if current:
+            verify_exact_question(current[&quot;key&quot;], current.get(&quot;question&quot;), registry)
+    return True
+
+
+def compose_turn_envelope(
+    *,
+    turn,
+    outcome,
+    dialogue_state,
+    acknowledgement,
+    slot_progress=None,
+    next_action=None,
+    next_action_type=None,
+    registry=None,
+):
+    &quot;&quot;&quot;Compose one turn envelope from a dialogue state and outcome.
+
+    Existing runner outputs remain unchanged; callers attach the returned
+    envelope alongside their legacy fields.
+    &quot;&quot;&quot;
+    if next_action is None:
+        action = next_action_from_state(
+            dialogue_state, registry=registry, force_type=next_action_type
+        )
+        if slot_progress is not None:
+            action = dict(action)
+            action[&quot;slot_progress&quot;] = slot_progress
+            if action[&quot;type&quot;] == &quot;ask&quot;:
+                action[&quot;ask_for&quot;] = slot_progress.get(&quot;remaining_text&quot;)
+    else:
+        action = dict(next_action)
+
+    if isinstance(acknowledgement, str):
+        ack = make_acknowledgement(&quot;acknowledged&quot;, acknowledgement)
+    else:
+        ack = dict(acknowledgement)
+
+    progress = {
+        &quot;date&quot;: dialogue_state[&quot;date&quot;],
+        &quot;completed_questions&quot;: dialogue_state[&quot;completed_questions&quot;],
+        &quot;total_questions&quot;: dialogue_state[&quot;total_questions&quot;],
+        &quot;remaining_questions&quot;: dialogue_state[&quot;remaining_questions&quot;],
+        &quot;answered_questions&quot;: dialogue_state[&quot;answered_questions&quot;],
+        &quot;skipped_questions&quot;: dialogue_state[&quot;skipped_questions&quot;],
+        &quot;day_complete&quot;: dialogue_state[&quot;day_complete&quot;],
+        &quot;percent_complete&quot;: dialogue_state[&quot;percent_complete&quot;],
+    }
+    current = dialogue_state.get(&quot;current&quot;)
+    if current:
+        progress[&quot;current_key&quot;] = current[&quot;key&quot;]
+        progress[&quot;current_id&quot;] = current[&quot;id&quot;]
+        progress[&quot;current_phase&quot;] = current[&quot;phase&quot;]
+    if slot_progress is not None:
+        progress[&quot;slot_progress&quot;] = slot_progress
+        progress[&quot;slot_key&quot;] = action.get(&quot;key&quot;) or (
+            current[&quot;key&quot;] if current else None
+        )
+
+    envelope = {
+        &quot;envelope_version&quot;: TURN_ENVELOPE_VERSION,
+        &quot;turn&quot;: turn,
+        &quot;outcome&quot;: outcome,
+        &quot;acknowledgement&quot;: ack,
+        &quot;progress&quot;: progress,
+        &quot;next_action&quot;: action,
+        &quot;dialogue_state&quot;: dialogue_state,
+    }
+    validate_turn_envelope(envelope, registry=registry)
+    return envelope
+
+
+def registry_wording_report(registry=None):
+    &quot;&quot;&quot;Verify every registry question binds exactly; return a check report.&quot;&quot;&quot;
+    if registry is None:
+        registry = registry_mod.load_registry(HERE)
+    canonical = canonical_question_map(registry)
+    bindings = {}
+    for key, info in canonical.items():
+        question_sha = question_sha256(registry, key)
+        verify_exact_question(key, info[&quot;question&quot;], registry)
+        bindings[key] = {
+            &quot;id&quot;: info[&quot;id&quot;],
+            &quot;phase&quot;: info[&quot;phase&quot;],
+            &quot;question_sha256&quot;: question_sha,
+        }
+    return {
+        &quot;ok&quot;: True,
+        &quot;dialogue_state_version&quot;: DIALOGUE_STATE_VERSION,
+        &quot;turn_envelope_version&quot;: TURN_ENVELOPE_VERSION,
+        &quot;question_count&quot;: len(canonical),
+        &quot;exact_registry_match&quot;: True,
+        &quot;bindings&quot;: bindings,
+    }
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        &quot;--check&quot;,
+        action=&quot;store_true&quot;,
+        help=&quot;verify exact registry wording bindings and print a report&quot;,
+    )
+    args = parser.parse_args(argv)
+    try:
+        report = registry_wording_report()
+    except (registry_mod.RegistryError, DialogueStateError) as exc:
+        print(f&quot;REFUSED: {exc}&quot;, file=sys.stderr)
+        return 1
+    if args.check:
+        print(json.dumps(report, indent=2))
+        return 0
+    print(json.dumps(report, indent=2))
+    return 0
+
+
+if __name__ == &quot;__main__&quot;:
+    sys.exit(main())
 </pre>
 <script type="application/json" id="bundle-manifest">{
   "bundle": "get-what-you-want-flow",
@@ -1518,8 +2280,8 @@ if __name__ == &quot;__main__&quot;:
   "attribution": "Adapted from Dan Koe, 'How to fix your entire life in 1 day', via Ariana Pineda's Instagram breakdown. Wording is an adaptation, not Dan Koe verbatim.",
   "files": {
     "SKILL.md": {
-      "sha256": "5dc622c256fd7db91327c383b2d4bcd9ebdd4766aa1172071ae1413a0bd80cc0",
-      "bytes": 15866
+      "sha256": "cd5ff57b230f1ae6314a80a48497dbee7bfad3910c9c62aaa176553deffb332d",
+      "bytes": 16400
     },
     "registry.json": {
       "sha256": "bca5e987dc12356676535fa626b5ea4c3329903db6091199ea2e2bc24ecba4bc",
@@ -1534,8 +2296,12 @@ if __name__ == &quot;__main__&quot;:
       "bytes": 16060
     },
     "flow_runner.py": {
-      "sha256": "4cd405e4d89c3886bdf4fa7c74846428cff2d52efd5fefb80f02ea56d019c4aa",
-      "bytes": 25794
+      "sha256": "eedff45e289a58815e192163e7cbf7bb7fd52ba1ad585f7e68b92ef30eddf3ec",
+      "bytes": 32251
+    },
+    "dialogue_state.py": {
+      "sha256": "09b3eac8dabe403a9ca4aa69f08fa8d559c957d0d4c6ae47280804df4898743c",
+      "bytes": 22825
     }
   }
 }</script>

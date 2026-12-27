@@ -10,12 +10,13 @@ Copy this whole folder to `~/workspace/custom-skills/get-what-you-want-flow/` (o
 
 ```bash
 cd ~/workspace/custom-skills/get-what-you-want-flow
-sha256sum SKILL.md registry.json config.example.json registry.py flow_runner.py skill.yaml
-# SKILL.md           5dc622c256fd7db91327c383b2d4bcd9ebdd4766aa1172071ae1413a0bd80cc0
+sha256sum SKILL.md registry.json config.example.json registry.py flow_runner.py dialogue_state.py skill.yaml
+# SKILL.md           cd5ff57b230f1ae6314a80a48497dbee7bfad3910c9c62aaa176553deffb332d
 # registry.json      bca5e987dc12356676535fa626b5ea4c3329903db6091199ea2e2bc24ecba4bc
 # config.example.json 6145dc12f7e0b6f6d9310aa4427ffc0d673664276dfb6041ec15c886d7170395
 # registry.py        a479b2a75873b67fbe0d7534c6cc70aa8b627651775c4ebdb642b889243b3da5
-# flow_runner.py     4cd405e4d89c3886bdf4fa7c74846428cff2d52efd5fefb80f02ea56d019c4aa
+# flow_runner.py     eedff45e289a58815e192163e7cbf7bb7fd52ba1ad585f7e68b92ef30eddf3ec
+# dialogue_state.py  09b3eac8dabe403a9ca4aa69f08fa8d559c957d0d4c6ae47280804df4898743c
 # skill.yaml         d8bdc8e279726b3dd489605499d115b4baac08e5601ff2f35e116bb7c422823a
 python3 registry.py                            # derives question/slot counts from registry.json and verifies approved totals
 python3 scripts/mirror_setup.py --check-only   # verifies setup.html embeds the canonical SSOT files byte-exact; prints "ok": true
@@ -51,6 +52,6 @@ Then create the entries yourself from the spec: one Muse scheduled job per `trig
 
 Read `SKILL.md` in full; it is canonical for wording, slots, skips, and failures. The rules that must not drift: ask only the exact question `--next` prints, one at a time; log answers verbatim (`--partial` per slot for multi-part questions until all slots fill, then `--log`); the answers file plus the runner's hash receipt is the **sole source of truth**; a Space mirror is optional, may lag, and never blocks logging or advances position; no Dropbox `state_patch` is part of logging. Missed question: `--nudge` once, `--skip` to move on, `--late` to backfill. Answers are private — share only the empty system, never someone's answers.
 
-After any change to `SKILL.md`, `registry.json`, `config.example.json`, `registry.py`, or `flow_runner.py`, run `python3 scripts/mirror_setup.py` to regenerate `setup.html` and re-verify byte-exact before sharing.
+After any change to `SKILL.md`, `registry.json`, `config.example.json`, `registry.py`, `flow_runner.py`, or `dialogue_state.py`, run `python3 scripts/mirror_setup.py` to regenerate `setup.html` and re-verify byte-exact before sharing.
 
 **Next step:** finish step 2, run the step 3 smoke test, and ask M01 exactly as printed.
