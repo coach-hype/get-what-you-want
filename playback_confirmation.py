@@ -310,6 +310,7 @@ class TurnDelivery:
         )
         self.fallback = fallback
         self._bound = {}  # prompt_id -> obligation_id
+        self._problem = None  # first state failure in the current call
 
     # ------------------------------------------------------------- helpers
     def _voice_obligation(self):
@@ -321,6 +322,34 @@ class TurnDelivery:
         if state["prompts"][prompt_id]["status"] not in va.ACTIVE_PROMPT_STATES:
             return None
         return self._bound.get(prompt_id)
+
+    def _note_problem(self, exc):
+        """Keep the first state failure so the current call can report it."""
+        text = str(exc)
+        if not isinstance(exc, ro.ObligationError):
+            text = str(
+                ConfirmationError(
+                    f"cannot use the saved reply state (error: {exc}).",
+                    "proof of receipt must be saved before a turn is satisfied.",
+                    "make the .reply-obligations folder readable and writable, "
+                    "then call resume().",
+                )
+            )
+        self._problem = self._problem or text
+
+    def _mark(self, *attempt):
+        """Record a delivery attempt; False if it could not be saved.
+
+        Never raises. The adapter has already acted by now, so the host must
+        still get its commands. An unsaved attempt cannot be confirmed, which
+        leaves the turn owed.
+        """
+        try:
+            self.ledger.mark_attempt(*attempt)
+            return True
+        except (ro.ObligationError, OSError) as exc:
+            self._note_problem(exc)
+            return False
 
     def _feed(self, event, obligation_id=None):
         """Send one event to the adapter and record what it did to attempts."""
@@ -337,7 +366,7 @@ class TurnDelivery:
             status = statuses.get(command["type"])
             owner = self._bound.get(command.get("prompt_id"))
             if status and owner:
-                self.ledger.mark_attempt(
+                self._mark(
                     owner,
                     command["generation_id"],
                     VOICE_CHANNEL,
@@ -354,8 +383,9 @@ class TurnDelivery:
         """
         try:
             return self.ledger.owed(self.date), None
-        except ro.ObligationError as exc:
-            return [], str(exc)
+        except (ro.ObligationError, OSError) as exc:
+            self._note_problem(exc)
+            return [], self._problem
 
     def _drop_unowed(self):
         """Cancel a voice prompt whose turn is satisfied or replaced.
@@ -372,7 +402,8 @@ class TurnDelivery:
         return self._feed({"type": "cancel", "reason": "no_longer_owed"})["commands"]
 
     def _report(self, commands, **extra):
-        owed, problem = self._owed()
+        owed, _unreadable = self._owed()
+        problem, self._problem = self._problem, None
         return {
             "ok": problem is None,
             "problem": problem,
@@ -395,7 +426,13 @@ class TurnDelivery:
             }
         attempt_id = f"fallback-{uuid.uuid4().hex}"
         channel = "fallback"
-        self.ledger.mark_attempt(obligation_id, attempt_id, channel, "sent")
+        if not self._mark(obligation_id, attempt_id, channel, "sent"):
+            # Sending now could never be confirmed, so it would be sent again.
+            return {
+                "obligation_id": obligation_id,
+                "confirmed": False,
+                "reason": "attempt_not_saved",
+            }
         try:
             receipt = self.fallback(
                 {
@@ -426,7 +463,7 @@ class TurnDelivery:
                 text_sha256=receipt.get("text_sha256"),
             )
         except Exception as exc:  # an unproven send must stay owed, not crash
-            self.ledger.mark_attempt(
+            self._mark(
                 obligation_id,
                 attempt_id,
                 "fallback",
@@ -438,7 +475,7 @@ class TurnDelivery:
                 "confirmed": False,
                 "reason": f"{type(exc).__name__}: {exc}",
             }
-        self.ledger.mark_attempt(obligation_id, attempt_id, "fallback", "confirmed")
+        self._mark(obligation_id, attempt_id, "fallback", "confirmed")
         return {
             "obligation_id": obligation_id,
             "confirmed": True,
@@ -470,7 +507,10 @@ class TurnDelivery:
             fallback = [
                 self._send_fallback(i) for i in owed if i["reply_kind"] == "refusal"
             ]
-        if turn and not self.ledger.is_satisfied(turn["obligation_id"]):
+        if turn and not any(
+            r["confirmed"] and r["obligation_id"] == turn["obligation_id"]
+            for r in fallback
+        ):
             if self._voice_obligation() == turn["obligation_id"]:
                 held = not self.adapter.liveness()["route_enabled"]
                 return self._report(
@@ -523,14 +563,16 @@ class TurnDelivery:
         if event_type == "playback_finished" and payload.get("completed"):
             obligation_id = self._bound.get(payload["prompt_id"])
             if obligation_id:
-                confirmed = self.ledger.confirm(
-                    obligation_id,
-                    channel=VOICE_CHANNEL,
-                    evidence_id=payload["generation_id"],
-                    text_sha256=self.adapter.prompt(payload["prompt_id"])[
-                        "text_sha256"
-                    ],
-                )
+                prompt = self.adapter.prompt(payload["prompt_id"])
+                try:
+                    confirmed = self.ledger.confirm(
+                        obligation_id,
+                        channel=VOICE_CHANNEL,
+                        evidence_id=payload["generation_id"],
+                        text_sha256=prompt["text_sha256"],
+                    )
+                except (ro.ObligationError, OSError) as exc:
+                    self._note_problem(exc)
         fallback = None
         if event_type == "set_route":
             if not event.get("enabled"):
@@ -539,6 +581,7 @@ class TurnDelivery:
                 resumed = self.present()
                 commands += resumed["commands"]
                 fallback = resumed["fallback"]
+                self._problem = self._problem or resumed["problem"]
         return self._report(
             commands,
             status="event_handled",

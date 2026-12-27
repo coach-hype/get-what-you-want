@@ -10,7 +10,7 @@
 <p><button onclick="const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([document.documentElement.outerHTML],{type:'text/html'}));a.download='get-what-you-want-setup.html';a.click()">Download this setup page</button></p>
 <h2>Hash manifest</h2>
 <p class='sched'>bundle version 2.4.0 · questions version 2.0.0 · verify an extracted copy with <code>sha256sum</code> against this table, or run <code>scripts/mirror_setup.py --check-only</code>.</p>
-<table><tr><td><strong>file</strong></td><td><strong>bytes</strong></td><td><strong>sha256</strong></td></tr><tr><td><code>SKILL.md</code></td><td>19166</td><td><code>8179af0d35928a8da3e1dd91b5f041fbe66a04165dfa85ecb3acabe0ef3181d8</code></td></tr><tr><td><code>registry.json</code></td><td>13726</td><td><code>bca5e987dc12356676535fa626b5ea4c3329903db6091199ea2e2bc24ecba4bc</code></td></tr><tr><td><code>config.example.json</code></td><td>2259</td><td><code>6145dc12f7e0b6f6d9310aa4427ffc0d673664276dfb6041ec15c886d7170395</code></td></tr><tr><td><code>registry.py</code></td><td>16060</td><td><code>a479b2a75873b67fbe0d7534c6cc70aa8b627651775c4ebdb642b889243b3da5</code></td></tr><tr><td><code>flow_runner.py</code></td><td>35302</td><td><code>a2807dfa110945c54a8a9ff0a64fdde6373c99cd62ae822c7590936d4bc3758f</code></td></tr><tr><td><code>dialogue_state.py</code></td><td>22825</td><td><code>09b3eac8dabe403a9ca4aa69f08fa8d559c957d0d4c6ae47280804df4898743c</code></td></tr><tr><td><code>reply_obligations.py</code></td><td>59762</td><td><code>f766eda7e41932b89edc27be20561af23ebfff544329848c91aabed76630bbfa</code></td></tr><tr><td><code>voice_adapter.py</code></td><td>53340</td><td><code>01346768a66ffdcf998aad89509086eb75a57e17de152013f8cc2b2e6301e400</code></td></tr><tr><td><code>playback_confirmation.py</code></td><td>25956</td><td><code>03a9a270d0b57bb555783b9d76b0f2f82995f59112867bd1572f8695ea22b71a</code></td></tr></table>
+<table><tr><td><strong>file</strong></td><td><strong>bytes</strong></td><td><strong>sha256</strong></td></tr><tr><td><code>SKILL.md</code></td><td>19166</td><td><code>8179af0d35928a8da3e1dd91b5f041fbe66a04165dfa85ecb3acabe0ef3181d8</code></td></tr><tr><td><code>registry.json</code></td><td>13726</td><td><code>bca5e987dc12356676535fa626b5ea4c3329903db6091199ea2e2bc24ecba4bc</code></td></tr><tr><td><code>config.example.json</code></td><td>2259</td><td><code>6145dc12f7e0b6f6d9310aa4427ffc0d673664276dfb6041ec15c886d7170395</code></td></tr><tr><td><code>registry.py</code></td><td>16060</td><td><code>a479b2a75873b67fbe0d7534c6cc70aa8b627651775c4ebdb642b889243b3da5</code></td></tr><tr><td><code>flow_runner.py</code></td><td>35302</td><td><code>a2807dfa110945c54a8a9ff0a64fdde6373c99cd62ae822c7590936d4bc3758f</code></td></tr><tr><td><code>dialogue_state.py</code></td><td>22825</td><td><code>09b3eac8dabe403a9ca4aa69f08fa8d559c957d0d4c6ae47280804df4898743c</code></td></tr><tr><td><code>reply_obligations.py</code></td><td>59782</td><td><code>08373c4da4097d9562f5dad51cacd5617094a69995f2bc33a0f54b83d705f206</code></td></tr><tr><td><code>voice_adapter.py</code></td><td>53340</td><td><code>01346768a66ffdcf998aad89509086eb75a57e17de152013f8cc2b2e6301e400</code></td></tr><tr><td><code>playback_confirmation.py</code></td><td>27713</td><td><code>97c4937cf55bdaaeb35eb5cb88e71235799cf274530a652c3008ce7a1bdc606c</code></td></tr></table>
 <h2>Morning excavation</h2><p class='sched'>first thing ET</p><ol><li><strong>M01 · pain_tolerate</strong><br>What is the dull, persistent dissatisfaction you have learned to tolerate?</li><li><strong>M02 · pain_complaints</strong><br>What are the three complaints you have repeated most over the past year, and what has not changed about them?<br><span class='sched'>slots: complaints (complaints repeated most over the past year, min 3, max 3); unchanged (what has not changed about them, min 1, max 1)</span></li><li><strong>M03 · pain_behavior</strong><br>For each of those complaints, what would someone watching your behavior conclude you actually want?<br><span class='sched'>slots: behavior_conclusion (what someone watching your behavior would conclude you actually want, one per complaint, min 3, max 3)</span></li><li><strong>M04 · pain_truth</strong><br>What is the truth that would be unbearable to admit to someone you deeply respect?</li><li><strong>M05 · anti_5y</strong><br>If nothing changes for five years, what does an average Tuesday look like in detail: where you wake up, your body, your first thought, the people around you, your day from nine to six, and how you feel at ten at night?<br><span class='sched'>slots: wake_up (where you wake up, min 1, max 1); body (your body, min 1, max 1); first_thought (your first thought, min 1, max 1); people (the people around you, min 1, max 1); day_nine_to_six (your day from nine to six, min 1, max 1); feeling_ten_at_night (how you feel at ten at night, min 1, max 1)</span></li><li><strong>M06 · anti_10y</strong><br>If nothing changes for ten years, what have you missed, what doors have closed, who has given up on you, and what is said about you when you are not in the room?<br><span class='sched'>slots: missed (what you have missed, min 1, max 1); doors_closed (what doors have closed, min 1, max 1); given_up (who has given up on you, min 1, max 1); said_when_absent (what is said about you when you are not in the room, min 1, max 1)</span></li><li><strong>M07 · anti_end</strong><br>At the end of your life, if you played the safe version and never broke the pattern, what did it cost you, and what did you never get to feel, try, or become?<br><span class='sched'>slots: cost (what it cost you, min 1, max 1); never_feel_try_become (what you never got to feel, try, or become, min 1, max 1)</span></li><li><strong>M08 · anti_person</strong><br>Who is already living the future you want, five, ten, or twenty years ahead of you, and how do you feel about becoming them?<br><span class='sched'>slots: person (who is already living the future you want, min 1, max 1); feeling_about_becoming (how you feel about becoming them, min 1, max 1)</span></li><li><strong>M09 · anti_identity</strong><br>What identity would you have to give up to change, and what is the social cost of no longer being that person?<br><span class='sched'>slots: identity_to_give_up (identity you would have to give up to change, min 1, max 1); social_cost (social cost of no longer being that person, min 1, max 1)</span></li><li><strong>M10 · anti_embarrassing</strong><br>What is the most embarrassing reason you have not changed?</li><li><strong>M11 · anti_protecting</strong><br>If your behavior is self-protection, what is being protected, and what does that protection cost you?<br><span class='sched'>slots: protected (what is being protected, min 1, max 1); protection_cost (what that protection costs you, min 1, max 1)</span></li><li><strong>M12 · vision_tuesday</strong><br>Practicality aside, three years from now, what does an average Tuesday look like in detail?</li><li><strong>M13 · vision_week</strong><br>What belief about yourself would make that life feel natural, in the form &#x27;I am the type of person who...&#x27;, and what is one thing you would do this week if you were already that person?<br><span class='sched'>slots: belief (belief, in the form &#x27;I am the type of person who...&#x27;, min 1, max 1); one_action_this_week (one thing you would do this week if you were already that person, min 1, max 1)</span></li></ol><h2>Daytime interrupts</h2><p class='sched'>timed ET, one at a time</p><ol><li><strong>D1100 · day_1100</strong> · 11:00 ET<br>What am I avoiding right now by doing what I&#x27;m doing?</li><li><strong>D1330 · day_1330</strong> · 13:30 ET<br>If someone filmed the last two hours, what would they conclude I want from my life?</li><li><strong>D1515 · day_1515</strong> · 15:15 ET<br>Am I moving toward the life I hate or the life I want?</li><li><strong>D1700 · day_1700</strong> · 17:00 ET<br>What&#x27;s the most important thing I&#x27;m pretending isn&#x27;t important?</li><li><strong>D1930 · day_1930</strong> · 19:30 ET<br>What did I do today out of identity protection rather than genuine desire?</li><li><strong>D2100 · day_2100</strong> · 21:00 ET<br>When did I feel most alive today? When did I feel most dead?<br><span class='sched'>slots: most_alive (when you felt most alive today, min 1, max 1); most_dead (when you felt most dead today, min 1, max 1)</span></li></ol><h2>Night-before plan</h2><p class='sched'>20:45 ET, plan_date = tomorrow ET</p><ol><li><strong>NB1 · nb_fixed</strong><br>Look at tomorrow&#x27;s calendar: what is already fixed?</li><li><strong>NB2 · nb_nonnegotiables</strong><br>What are tomorrow&#x27;s non-negotiables? (max 3)<br><span class='sched'>slots: nonnegotiable (tomorrow&#x27;s non-negotiables (max 3), min 1, max 3)</span></li><li><strong>NB3 · nb_blocks</strong><br>Where does each non-negotiable go in tomorrow&#x27;s blocks? (Muse proposes; Oliver confirms by voice)</li><li><strong>NB4 · nb_rest_first</strong><br>What rest/play/walk blocks are locked first? (Fiore Unschedule)</li></ol><h2>Evening synthesis</h2><p class='sched'>after 21:00 ET</p><ol><li><strong>EVE1 · eve_stuck</strong><br>What feels most true about why you are stuck?</li><li><strong>EVE2 · eve_enemy</strong><br>What is the enemy: the internal pattern or belief, not the circumstances or the people?</li><li><strong>EVE3 · eve_anti_sentence</strong><br>What is your anti-vision in one sentence?</li><li><strong>EVE4 · eve_vision_sentence</strong><br>What is your vision in one sentence?</li><li><strong>EVE5 · eve_lens_year</strong><br>What would have to be true in one year for you to know the pattern is broken?</li><li><strong>EVE6 · eve_lens_month</strong><br>What would have to be true in thirty days for that year to stay possible?</li><li><strong>EVE7 · eve_lens_daily</strong><br>What are the two or three actions tomorrow that the emerging version of you would do?<br><span class='sched'>slots: action (actions tomorrow that the emerging version of you would do (two or three), min 2, max 3)</span></li></ol>
 <h2>SKILL.md</h2><p class='sched'>verbatim copy · sha256 <code>8179af0d35928a8da3e1dd91b5f041fbe66a04165dfa85ecb3acabe0ef3181d8</code> · save as <code>SKILL.md</code></p><pre data-file="SKILL.md" data-sha256="8179af0d35928a8da3e1dd91b5f041fbe66a04165dfa85ecb3acabe0ef3181d8">---
 name: get-what-you-want-flow
@@ -2370,7 +2370,7 @@ def main(argv=None):
 
 if __name__ == &quot;__main__&quot;:
     sys.exit(main())
-</pre><h2>reply_obligations.py</h2><p class='sched'>verbatim copy · sha256 <code>f766eda7e41932b89edc27be20561af23ebfff544329848c91aabed76630bbfa</code> · save as <code>reply_obligations.py</code></p><pre data-file="reply_obligations.py" data-sha256="f766eda7e41932b89edc27be20561af23ebfff544329848c91aabed76630bbfa">#!/usr/bin/env python3
+</pre><h2>reply_obligations.py</h2><p class='sched'>verbatim copy · sha256 <code>08373c4da4097d9562f5dad51cacd5617094a69995f2bc33a0f54b83d705f206</code> · save as <code>reply_obligations.py</code></p><pre data-file="reply_obligations.py" data-sha256="08373c4da4097d9562f5dad51cacd5617094a69995f2bc33a0f54b83d705f206">#!/usr/bin/env python3
 &quot;&quot;&quot;Durable reply obligations, outbox, reconciler, and delivery gate.
 
 What this is: the durable guarantee that every accepted Get What You Want
@@ -3065,7 +3065,7 @@ class ObligationStore:
             return {}
         try:
             data = json.loads(path.read_text(encoding=&quot;utf-8&quot;))
-        except (OSError, json.JSONDecodeError) as exc:
+        except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
             raise ObligationError(
                 f&quot;cannot read obligation state {path} (error: {exc}).&quot;,
                 &quot;a corrupt obligation ledger cannot safely deliver replies.&quot;,
@@ -5143,7 +5143,7 @@ def main(argv=None):
 
 if __name__ == &quot;__main__&quot;:
     sys.exit(main())
-</pre><h2>playback_confirmation.py</h2><p class='sched'>verbatim copy · sha256 <code>03a9a270d0b57bb555783b9d76b0f2f82995f59112867bd1572f8695ea22b71a</code> · save as <code>playback_confirmation.py</code></p><pre data-file="playback_confirmation.py" data-sha256="03a9a270d0b57bb555783b9d76b0f2f82995f59112867bd1572f8695ea22b71a">#!/usr/bin/env python3
+</pre><h2>playback_confirmation.py</h2><p class='sched'>verbatim copy · sha256 <code>97c4937cf55bdaaeb35eb5cb88e71235799cf274530a652c3008ce7a1bdc606c</code> · save as <code>playback_confirmation.py</code></p><pre data-file="playback_confirmation.py" data-sha256="97c4937cf55bdaaeb35eb5cb88e71235799cf274530a652c3008ce7a1bdc606c">#!/usr/bin/env python3
 &quot;&quot;&quot;Playback confirmation and channel fallback for Get What You Want.
 
 What this is: the rule that a reply is satisfied only when there is proof the
@@ -5455,6 +5455,7 @@ class TurnDelivery:
         )
         self.fallback = fallback
         self._bound = {}  # prompt_id -&gt; obligation_id
+        self._problem = None  # first state failure in the current call
 
     # ------------------------------------------------------------- helpers
     def _voice_obligation(self):
@@ -5466,6 +5467,34 @@ class TurnDelivery:
         if state[&quot;prompts&quot;][prompt_id][&quot;status&quot;] not in va.ACTIVE_PROMPT_STATES:
             return None
         return self._bound.get(prompt_id)
+
+    def _note_problem(self, exc):
+        &quot;&quot;&quot;Keep the first state failure so the current call can report it.&quot;&quot;&quot;
+        text = str(exc)
+        if not isinstance(exc, ro.ObligationError):
+            text = str(
+                ConfirmationError(
+                    f&quot;cannot use the saved reply state (error: {exc}).&quot;,
+                    &quot;proof of receipt must be saved before a turn is satisfied.&quot;,
+                    &quot;make the .reply-obligations folder readable and writable, &quot;
+                    &quot;then call resume().&quot;,
+                )
+            )
+        self._problem = self._problem or text
+
+    def _mark(self, *attempt):
+        &quot;&quot;&quot;Record a delivery attempt; False if it could not be saved.
+
+        Never raises. The adapter has already acted by now, so the host must
+        still get its commands. An unsaved attempt cannot be confirmed, which
+        leaves the turn owed.
+        &quot;&quot;&quot;
+        try:
+            self.ledger.mark_attempt(*attempt)
+            return True
+        except (ro.ObligationError, OSError) as exc:
+            self._note_problem(exc)
+            return False
 
     def _feed(self, event, obligation_id=None):
         &quot;&quot;&quot;Send one event to the adapter and record what it did to attempts.&quot;&quot;&quot;
@@ -5482,7 +5511,7 @@ class TurnDelivery:
             status = statuses.get(command[&quot;type&quot;])
             owner = self._bound.get(command.get(&quot;prompt_id&quot;))
             if status and owner:
-                self.ledger.mark_attempt(
+                self._mark(
                     owner,
                     command[&quot;generation_id&quot;],
                     VOICE_CHANNEL,
@@ -5499,8 +5528,9 @@ class TurnDelivery:
         &quot;&quot;&quot;
         try:
             return self.ledger.owed(self.date), None
-        except ro.ObligationError as exc:
-            return [], str(exc)
+        except (ro.ObligationError, OSError) as exc:
+            self._note_problem(exc)
+            return [], self._problem
 
     def _drop_unowed(self):
         &quot;&quot;&quot;Cancel a voice prompt whose turn is satisfied or replaced.
@@ -5517,7 +5547,8 @@ class TurnDelivery:
         return self._feed({&quot;type&quot;: &quot;cancel&quot;, &quot;reason&quot;: &quot;no_longer_owed&quot;})[&quot;commands&quot;]
 
     def _report(self, commands, **extra):
-        owed, problem = self._owed()
+        owed, _unreadable = self._owed()
+        problem, self._problem = self._problem, None
         return {
             &quot;ok&quot;: problem is None,
             &quot;problem&quot;: problem,
@@ -5540,7 +5571,13 @@ class TurnDelivery:
             }
         attempt_id = f&quot;fallback-{uuid.uuid4().hex}&quot;
         channel = &quot;fallback&quot;
-        self.ledger.mark_attempt(obligation_id, attempt_id, channel, &quot;sent&quot;)
+        if not self._mark(obligation_id, attempt_id, channel, &quot;sent&quot;):
+            # Sending now could never be confirmed, so it would be sent again.
+            return {
+                &quot;obligation_id&quot;: obligation_id,
+                &quot;confirmed&quot;: False,
+                &quot;reason&quot;: &quot;attempt_not_saved&quot;,
+            }
         try:
             receipt = self.fallback(
                 {
@@ -5571,7 +5608,7 @@ class TurnDelivery:
                 text_sha256=receipt.get(&quot;text_sha256&quot;),
             )
         except Exception as exc:  # an unproven send must stay owed, not crash
-            self.ledger.mark_attempt(
+            self._mark(
                 obligation_id,
                 attempt_id,
                 &quot;fallback&quot;,
@@ -5583,7 +5620,7 @@ class TurnDelivery:
                 &quot;confirmed&quot;: False,
                 &quot;reason&quot;: f&quot;{type(exc).__name__}: {exc}&quot;,
             }
-        self.ledger.mark_attempt(obligation_id, attempt_id, &quot;fallback&quot;, &quot;confirmed&quot;)
+        self._mark(obligation_id, attempt_id, &quot;fallback&quot;, &quot;confirmed&quot;)
         return {
             &quot;obligation_id&quot;: obligation_id,
             &quot;confirmed&quot;: True,
@@ -5615,7 +5652,10 @@ class TurnDelivery:
             fallback = [
                 self._send_fallback(i) for i in owed if i[&quot;reply_kind&quot;] == &quot;refusal&quot;
             ]
-        if turn and not self.ledger.is_satisfied(turn[&quot;obligation_id&quot;]):
+        if turn and not any(
+            r[&quot;confirmed&quot;] and r[&quot;obligation_id&quot;] == turn[&quot;obligation_id&quot;]
+            for r in fallback
+        ):
             if self._voice_obligation() == turn[&quot;obligation_id&quot;]:
                 held = not self.adapter.liveness()[&quot;route_enabled&quot;]
                 return self._report(
@@ -5668,14 +5708,16 @@ class TurnDelivery:
         if event_type == &quot;playback_finished&quot; and payload.get(&quot;completed&quot;):
             obligation_id = self._bound.get(payload[&quot;prompt_id&quot;])
             if obligation_id:
-                confirmed = self.ledger.confirm(
-                    obligation_id,
-                    channel=VOICE_CHANNEL,
-                    evidence_id=payload[&quot;generation_id&quot;],
-                    text_sha256=self.adapter.prompt(payload[&quot;prompt_id&quot;])[
-                        &quot;text_sha256&quot;
-                    ],
-                )
+                prompt = self.adapter.prompt(payload[&quot;prompt_id&quot;])
+                try:
+                    confirmed = self.ledger.confirm(
+                        obligation_id,
+                        channel=VOICE_CHANNEL,
+                        evidence_id=payload[&quot;generation_id&quot;],
+                        text_sha256=prompt[&quot;text_sha256&quot;],
+                    )
+                except (ro.ObligationError, OSError) as exc:
+                    self._note_problem(exc)
         fallback = None
         if event_type == &quot;set_route&quot;:
             if not event.get(&quot;enabled&quot;):
@@ -5684,6 +5726,7 @@ class TurnDelivery:
                 resumed = self.present()
                 commands += resumed[&quot;commands&quot;]
                 fallback = resumed[&quot;fallback&quot;]
+                self._problem = self._problem or resumed[&quot;problem&quot;]
         return self._report(
             commands,
             status=&quot;event_handled&quot;,
@@ -5790,16 +5833,16 @@ if __name__ == &quot;__main__&quot;:
       "bytes": 22825
     },
     "reply_obligations.py": {
-      "sha256": "f766eda7e41932b89edc27be20561af23ebfff544329848c91aabed76630bbfa",
-      "bytes": 59762
+      "sha256": "08373c4da4097d9562f5dad51cacd5617094a69995f2bc33a0f54b83d705f206",
+      "bytes": 59782
     },
     "voice_adapter.py": {
       "sha256": "01346768a66ffdcf998aad89509086eb75a57e17de152013f8cc2b2e6301e400",
       "bytes": 53340
     },
     "playback_confirmation.py": {
-      "sha256": "03a9a270d0b57bb555783b9d76b0f2f82995f59112867bd1572f8695ea22b71a",
-      "bytes": 25956
+      "sha256": "97c4937cf55bdaaeb35eb5cb88e71235799cf274530a652c3008ce7a1bdc606c",
+      "bytes": 27713
     }
   }
 }</script>

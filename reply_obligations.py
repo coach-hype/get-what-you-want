@@ -693,7 +693,7 @@ class ObligationStore:
             return {}
         try:
             data = json.loads(path.read_text(encoding="utf-8"))
-        except (OSError, json.JSONDecodeError) as exc:
+        except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
             raise ObligationError(
                 f"cannot read obligation state {path} (error: {exc}).",
                 "a corrupt obligation ledger cannot safely deliver replies.",

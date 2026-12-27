@@ -44,7 +44,7 @@ result = delivery.resume()           # after an interruption with no new turn
 ```
 
 - Every result lists `ok`, `problem`, `commands`, `confirmed`, `fallback`, `owed_obligation_ids`, and `satisfied`.
-- If the saved state cannot be read, `ok` is false, `problem` says why with one fix, and nothing is reported as satisfied. Voice commands still come back, so speech can always stop the audio.
+- If the saved state cannot be read or written, `ok` is false, `problem` says why with one fix, and nothing is reported as satisfied. Voice commands still come back, so speech can always stop the audio.
 - Two extra events are accepted: `generation_failed` and `playback_failed`, each with a `generation_id` and optional `reason`. They cancel that audio and try the fallback.
 - Turning the voice route off tries the fallback at once. Turning it back on brings back a turn that is still owed.
 - Real speech does not replay the question by itself, because the speech may be the answer. Call `resume()` when no new turn came.

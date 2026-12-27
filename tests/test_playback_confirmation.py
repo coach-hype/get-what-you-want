@@ -609,6 +609,113 @@ class AuditRegressionTests(DeliveryTestBase):
         self.assertEqual(shown["status"], "cannot_read_state")
         self.assertFalse(shown["satisfied"])
 
+    def break_state(self):
+        """Yield each way the saved state can fail, with its repair."""
+        state = self.store.state_dir
+        for name in ("receipts.json", "obligations.json", ro.CONFIRMATIONS_FILE):
+            path = state / name
+            for bad in (b"{bad", b"\xff\xfe"):
+                def damage(path=path, bad=bad):
+                    good = path.read_bytes() if path.exists() else b"{}"
+                    path.write_bytes(bad)
+                    return lambda: path.write_bytes(good)
+                yield f"{name} {bad!r}", damage
+
+        def lock_out():
+            state.chmod(0o500)
+            return lambda: state.chmod(0o700)
+        yield "read-only folder", lock_out
+
+    def test_state_failure_never_loses_a_command_or_the_owed_turn(self):
+        moments = {
+            "speech": (SPEECH, "cancel_playback"),
+            "cancel": ({"type": "cancel"}, "cancel_playback"),
+            "route off": ({"type": "set_route", "enabled": False}, "route_disabled"),
+            "finished": (None, None),
+            "present": ("present", "start_generation"),
+        }
+        self.runner("--next")
+        for moment, (event, command) in moments.items():
+            for failure, damage in self.break_state():
+                with self.subTest(moment=moment, failure=failure):
+                    self.store._save_map(ro.CONFIRMATIONS_FILE, {})
+                    delivery = self.delivery()
+                    gid = None
+                    if event != "present":
+                        gid = self.play(delivery, delivery.present()["commands"])
+                    repair = damage()
+                    try:
+                        if event == "present":
+                            out = delivery.present()
+                        elif event is None:
+                            out = self.finish(delivery, gid)
+                        else:
+                            out = delivery.handle_event(event)
+                            self.assertIn(command, [c["type"] for c in out["commands"]])
+                        self.assertFalse(out["satisfied"])
+                        self.assertFalse(out["ok"])
+                        self.assertEqual(out["problem"].count("Fix:"), 1)
+                    finally:
+                        repair()
+                    if out["confirmed"]:
+                        # Audio finished and its proof was saved, even though
+                        # receipts.json could not be read at that moment.
+                        self.assertEqual(moment, "finished")
+                        self.assertIn("receipts.json", failure)
+                        self.assertEqual(self.owed_ids(), [])
+                        continue
+                    self.assertEqual(len(self.owed_ids()), 1)
+                    # Whatever failed, the person hears the question again.
+                    heard = list(out["commands"])
+                    if event == SPEECH:
+                        delivery.handle_event(SILENCE)
+                    if moment == "route off":
+                        heard = delivery.handle_event(
+                            {"type": "set_route", "enabled": True}
+                        )["commands"]
+                    starts = [c for c in heard if c["type"] == "start_generation"]
+                    if not starts:
+                        starts = [
+                            c for c in delivery.resume()["commands"]
+                            if c["type"] == "start_generation"
+                        ]
+                    self.assertEqual(starts[0]["text"], self.wording["pain_tolerate"])
+                    done = self.finish(delivery, self.play(delivery, starts))
+                    self.assertTrue(done["satisfied"])
+                    self.assertTrue(done["ok"])
+
+    def test_noise_replay_survives_a_state_failure(self):
+        self.runner("--next")
+        for failure, damage in self.break_state():
+            with self.subTest(failure):
+                self.store._save_map(ro.CONFIRMATIONS_FILE, {})
+                delivery = self.delivery()
+                self.play(delivery, delivery.present()["commands"])
+                delivery.handle_event(NOISE)
+                repair = damage()
+                try:
+                    out = delivery.handle_event(SILENCE)
+                finally:
+                    repair()
+                self.assertTrue(
+                    self.finish(delivery, self.play(delivery, out["commands"]))[
+                        "satisfied"
+                    ]
+                )
+
+    def test_fallback_is_not_sent_when_it_could_not_be_confirmed(self):
+        self.runner("--next")
+        sent = []
+        delivery = self.delivery(fallback=good_fallback(sent))
+        self.store.state_dir.chmod(0o500)
+        try:
+            out = delivery.handle_event({"type": "set_route", "enabled": False})
+        finally:
+            self.store.state_dir.chmod(0o700)
+        self.assertEqual((sent, out["satisfied"]), ([], False))
+        self.assertTrue(delivery.present()["satisfied"])
+        self.assertEqual(len(sent), 1)
+
     def test_impossible_dates_are_refused(self):
         for date in ("2026-13-99", "2026-1-2", "20261227", "", None):
             with self.subTest(date):
