@@ -29,6 +29,7 @@ CORE_CODE_FILES = [
     ROOT / "flow_runner.py",
     ROOT / "registry.py",
     ROOT / "dialogue_state.py",
+    ROOT / "reply_obligations.py",
     ROOT / "baseline" / "measure.py",
 ] + sorted((ROOT / "scripts").glob("*.py"))
 

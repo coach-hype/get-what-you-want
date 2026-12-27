@@ -6,13 +6,13 @@
 <p><strong>Why it exists:</strong> LLM turns are stateless and context dilutes, so agents improvise questions. This system holds state in files: one questions single-source-of-truth, an append-only answers file, and a fail-closed runner.</p>
 <p><strong>Attribution:</strong> adapted from Dan Koe, “How to fix your entire life in 1 day” (<a href="https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1">letter</a> · <a href="https://x.com/thedankoe/status/2010751592346030461">X</a>), via Ariana Pineda’s <a href="https://www.instagram.com/share/BAgcXOvWs7">Instagram breakdown</a>. Wording below is an adaptation, not Dan Koe verbatim.</p>
 <p><strong>Logging (one leg):</strong> the answers file written by <code>flow_runner.py</code>, confirmed by its hash receipt, is the sole source of truth. Space mirror <code>fix-your-life-in-1-day</code> is optional and may lag; it never blocks logging. No Dropbox state patch is part of logging.</p>
-<p><strong>How to use it:</strong> 1) Save the 6 blocks at the bottom as <code>SKILL.md</code>, <code>registry.json</code>, <code>config.example.json</code>, <code>registry.py</code>, <code>flow_runner.py</code>, <code>dialogue_state.py</code> in one folder (keep the bundle's <code>scripts/</code> and <code>INSTALL.md</code> too when sharing the full skill; this page embeds the canonical SSOT files). 2) Point your agent at <code>SKILL.md</code>. 3) Each session it runs <code>flow_runner.py --date YYYY-MM-DD --next</code>, asks only that exact question, and logs your verbatim answer (multi-part questions: <code>--partial</code> per required slot until all slots fill, then <code>--log</code>; missed question: <code>--nudge</code> once, <code>--skip</code>, backfill with <code>--late</code>). <strong>Next step:</strong> run <code>python3 flow_runner.py --date $(TZ=America/New_York date +%F) --next</code> and answer the exact question it prints.</p>
+<p><strong>How to use it:</strong> 1) Save the 7 blocks at the bottom as <code>SKILL.md</code>, <code>registry.json</code>, <code>config.example.json</code>, <code>registry.py</code>, <code>flow_runner.py</code>, <code>dialogue_state.py</code>, <code>reply_obligations.py</code> in one folder (keep the bundle's <code>scripts/</code> and <code>INSTALL.md</code> too when sharing the full skill; this page embeds the canonical SSOT files). 2) Point your agent at <code>SKILL.md</code>. 3) Each session it runs <code>flow_runner.py --date YYYY-MM-DD --next</code>, asks only that exact question, and logs your verbatim answer (multi-part questions: <code>--partial</code> per required slot until all slots fill, then <code>--log</code>; missed question: <code>--nudge</code> once, <code>--skip</code>, backfill with <code>--late</code>). <strong>Next step:</strong> run <code>python3 flow_runner.py --date $(TZ=America/New_York date +%F) --next</code> and answer the exact question it prints.</p>
 <p><button onclick="const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([document.documentElement.outerHTML],{type:'text/html'}));a.download='get-what-you-want-setup.html';a.click()">Download this setup page</button></p>
 <h2>Hash manifest</h2>
 <p class='sched'>bundle version 2.4.0 · questions version 2.0.0 · verify an extracted copy with <code>sha256sum</code> against this table, or run <code>scripts/mirror_setup.py --check-only</code>.</p>
-<table><tr><td><strong>file</strong></td><td><strong>bytes</strong></td><td><strong>sha256</strong></td></tr><tr><td><code>SKILL.md</code></td><td>16400</td><td><code>cd5ff57b230f1ae6314a80a48497dbee7bfad3910c9c62aaa176553deffb332d</code></td></tr><tr><td><code>registry.json</code></td><td>13726</td><td><code>bca5e987dc12356676535fa626b5ea4c3329903db6091199ea2e2bc24ecba4bc</code></td></tr><tr><td><code>config.example.json</code></td><td>2259</td><td><code>6145dc12f7e0b6f6d9310aa4427ffc0d673664276dfb6041ec15c886d7170395</code></td></tr><tr><td><code>registry.py</code></td><td>16060</td><td><code>a479b2a75873b67fbe0d7534c6cc70aa8b627651775c4ebdb642b889243b3da5</code></td></tr><tr><td><code>flow_runner.py</code></td><td>32251</td><td><code>eedff45e289a58815e192163e7cbf7bb7fd52ba1ad585f7e68b92ef30eddf3ec</code></td></tr><tr><td><code>dialogue_state.py</code></td><td>22825</td><td><code>09b3eac8dabe403a9ca4aa69f08fa8d559c957d0d4c6ae47280804df4898743c</code></td></tr></table>
+<table><tr><td><strong>file</strong></td><td><strong>bytes</strong></td><td><strong>sha256</strong></td></tr><tr><td><code>SKILL.md</code></td><td>17635</td><td><code>601cd959aaca2d380dcf04cf0068c725561318979f9688fee46ed19bf9cef3b8</code></td></tr><tr><td><code>registry.json</code></td><td>13726</td><td><code>bca5e987dc12356676535fa626b5ea4c3329903db6091199ea2e2bc24ecba4bc</code></td></tr><tr><td><code>config.example.json</code></td><td>2259</td><td><code>6145dc12f7e0b6f6d9310aa4427ffc0d673664276dfb6041ec15c886d7170395</code></td></tr><tr><td><code>registry.py</code></td><td>16060</td><td><code>a479b2a75873b67fbe0d7534c6cc70aa8b627651775c4ebdb642b889243b3da5</code></td></tr><tr><td><code>flow_runner.py</code></td><td>34700</td><td><code>de63c1bb6bb3967015d331c5a10047f35272d27701d512405adb43ef7d365c46</code></td></tr><tr><td><code>dialogue_state.py</code></td><td>22825</td><td><code>09b3eac8dabe403a9ca4aa69f08fa8d559c957d0d4c6ae47280804df4898743c</code></td></tr><tr><td><code>reply_obligations.py</code></td><td>56497</td><td><code>24619e3fd99988b60149d2bc3c8ca5d2f33b7bb94b9c75310040fde28e56017d</code></td></tr></table>
 <h2>Morning excavation</h2><p class='sched'>first thing ET</p><ol><li><strong>M01 · pain_tolerate</strong><br>What is the dull, persistent dissatisfaction you have learned to tolerate?</li><li><strong>M02 · pain_complaints</strong><br>What are the three complaints you have repeated most over the past year, and what has not changed about them?<br><span class='sched'>slots: complaints (complaints repeated most over the past year, min 3, max 3); unchanged (what has not changed about them, min 1, max 1)</span></li><li><strong>M03 · pain_behavior</strong><br>For each of those complaints, what would someone watching your behavior conclude you actually want?<br><span class='sched'>slots: behavior_conclusion (what someone watching your behavior would conclude you actually want, one per complaint, min 3, max 3)</span></li><li><strong>M04 · pain_truth</strong><br>What is the truth that would be unbearable to admit to someone you deeply respect?</li><li><strong>M05 · anti_5y</strong><br>If nothing changes for five years, what does an average Tuesday look like in detail: where you wake up, your body, your first thought, the people around you, your day from nine to six, and how you feel at ten at night?<br><span class='sched'>slots: wake_up (where you wake up, min 1, max 1); body (your body, min 1, max 1); first_thought (your first thought, min 1, max 1); people (the people around you, min 1, max 1); day_nine_to_six (your day from nine to six, min 1, max 1); feeling_ten_at_night (how you feel at ten at night, min 1, max 1)</span></li><li><strong>M06 · anti_10y</strong><br>If nothing changes for ten years, what have you missed, what doors have closed, who has given up on you, and what is said about you when you are not in the room?<br><span class='sched'>slots: missed (what you have missed, min 1, max 1); doors_closed (what doors have closed, min 1, max 1); given_up (who has given up on you, min 1, max 1); said_when_absent (what is said about you when you are not in the room, min 1, max 1)</span></li><li><strong>M07 · anti_end</strong><br>At the end of your life, if you played the safe version and never broke the pattern, what did it cost you, and what did you never get to feel, try, or become?<br><span class='sched'>slots: cost (what it cost you, min 1, max 1); never_feel_try_become (what you never got to feel, try, or become, min 1, max 1)</span></li><li><strong>M08 · anti_person</strong><br>Who is already living the future you want, five, ten, or twenty years ahead of you, and how do you feel about becoming them?<br><span class='sched'>slots: person (who is already living the future you want, min 1, max 1); feeling_about_becoming (how you feel about becoming them, min 1, max 1)</span></li><li><strong>M09 · anti_identity</strong><br>What identity would you have to give up to change, and what is the social cost of no longer being that person?<br><span class='sched'>slots: identity_to_give_up (identity you would have to give up to change, min 1, max 1); social_cost (social cost of no longer being that person, min 1, max 1)</span></li><li><strong>M10 · anti_embarrassing</strong><br>What is the most embarrassing reason you have not changed?</li><li><strong>M11 · anti_protecting</strong><br>If your behavior is self-protection, what is being protected, and what does that protection cost you?<br><span class='sched'>slots: protected (what is being protected, min 1, max 1); protection_cost (what that protection costs you, min 1, max 1)</span></li><li><strong>M12 · vision_tuesday</strong><br>Practicality aside, three years from now, what does an average Tuesday look like in detail?</li><li><strong>M13 · vision_week</strong><br>What belief about yourself would make that life feel natural, in the form &#x27;I am the type of person who...&#x27;, and what is one thing you would do this week if you were already that person?<br><span class='sched'>slots: belief (belief, in the form &#x27;I am the type of person who...&#x27;, min 1, max 1); one_action_this_week (one thing you would do this week if you were already that person, min 1, max 1)</span></li></ol><h2>Daytime interrupts</h2><p class='sched'>timed ET, one at a time</p><ol><li><strong>D1100 · day_1100</strong> · 11:00 ET<br>What am I avoiding right now by doing what I&#x27;m doing?</li><li><strong>D1330 · day_1330</strong> · 13:30 ET<br>If someone filmed the last two hours, what would they conclude I want from my life?</li><li><strong>D1515 · day_1515</strong> · 15:15 ET<br>Am I moving toward the life I hate or the life I want?</li><li><strong>D1700 · day_1700</strong> · 17:00 ET<br>What&#x27;s the most important thing I&#x27;m pretending isn&#x27;t important?</li><li><strong>D1930 · day_1930</strong> · 19:30 ET<br>What did I do today out of identity protection rather than genuine desire?</li><li><strong>D2100 · day_2100</strong> · 21:00 ET<br>When did I feel most alive today? When did I feel most dead?<br><span class='sched'>slots: most_alive (when you felt most alive today, min 1, max 1); most_dead (when you felt most dead today, min 1, max 1)</span></li></ol><h2>Night-before plan</h2><p class='sched'>20:45 ET, plan_date = tomorrow ET</p><ol><li><strong>NB1 · nb_fixed</strong><br>Look at tomorrow&#x27;s calendar: what is already fixed?</li><li><strong>NB2 · nb_nonnegotiables</strong><br>What are tomorrow&#x27;s non-negotiables? (max 3)<br><span class='sched'>slots: nonnegotiable (tomorrow&#x27;s non-negotiables (max 3), min 1, max 3)</span></li><li><strong>NB3 · nb_blocks</strong><br>Where does each non-negotiable go in tomorrow&#x27;s blocks? (Muse proposes; Oliver confirms by voice)</li><li><strong>NB4 · nb_rest_first</strong><br>What rest/play/walk blocks are locked first? (Fiore Unschedule)</li></ol><h2>Evening synthesis</h2><p class='sched'>after 21:00 ET</p><ol><li><strong>EVE1 · eve_stuck</strong><br>What feels most true about why you are stuck?</li><li><strong>EVE2 · eve_enemy</strong><br>What is the enemy: the internal pattern or belief, not the circumstances or the people?</li><li><strong>EVE3 · eve_anti_sentence</strong><br>What is your anti-vision in one sentence?</li><li><strong>EVE4 · eve_vision_sentence</strong><br>What is your vision in one sentence?</li><li><strong>EVE5 · eve_lens_year</strong><br>What would have to be true in one year for you to know the pattern is broken?</li><li><strong>EVE6 · eve_lens_month</strong><br>What would have to be true in thirty days for that year to stay possible?</li><li><strong>EVE7 · eve_lens_daily</strong><br>What are the two or three actions tomorrow that the emerging version of you would do?<br><span class='sched'>slots: action (actions tomorrow that the emerging version of you would do (two or three), min 2, max 3)</span></li></ol>
-<h2>SKILL.md</h2><p class='sched'>verbatim copy · sha256 <code>cd5ff57b230f1ae6314a80a48497dbee7bfad3910c9c62aaa176553deffb332d</code> · save as <code>SKILL.md</code></p><pre data-file="SKILL.md" data-sha256="cd5ff57b230f1ae6314a80a48497dbee7bfad3910c9c62aaa176553deffb332d">---
+<h2>SKILL.md</h2><p class='sched'>verbatim copy · sha256 <code>601cd959aaca2d380dcf04cf0068c725561318979f9688fee46ed19bf9cef3b8</code> · save as <code>SKILL.md</code></p><pre data-file="SKILL.md" data-sha256="601cd959aaca2d380dcf04cf0068c725561318979f9688fee46ed19bf9cef3b8">---
 name: get-what-you-want-flow
 description: &quot;Canonical Get What You Want daily identity flow for Oliver: morning excavation, daytime interrupts, night-before plan, evening synthesis. Use when logging or asking any Get What You Want question, checking position, slot-filling partial answers, nudging, skipping, or re-mirroring setup.html/Space. Holds exact wording, keys, order, and attribution; fail-closed stdlib runner; never invents questions or times.&quot;
 ---
@@ -32,6 +32,7 @@ Adapted from **Dan Koe**, &quot;How to fix your entire life in 1 day&quot; — l
 - **External state, not memory:** position is derived from the append-only answers file `~/workspace/daily-questions/answers-YYYY-MM-DD.md` (created on first log; override dir with `GET_WHAT_YOU_WANT_ANSWERS_DIR`). A fresh/amnesiac agent runs `--status` and knows exactly where the day stands in one read.
 - **Fail-closed runner:** `flow_runner.py` refuses out-of-order, duplicate, unknown-key, and empty logging, and its error says what failed, why, and the one fix. It prints a receipt (file + answer SHA-256, next question) after every log.
 - **Turn envelope + dialogue state (COA-1408):** every JSON output from `flow_runner.py` keeps its existing fields and adds `dialogue_state` plus a `turn_envelope` carrying `acknowledgement`, `progress`, and exactly one `next_action` (`ask`, `log`, `phase_complete`, or `complete`). The composer builds question actions from `registry.json` and rejects any wording that is not byte-for-byte the canonical question. Verify with `bash scripts/check-dialogue-envelope.sh`; details in `docs/dialogue-turn-envelope.md`.
+- **Durable reply obligations + reconciliation (COA-1409):** every accepted runner input/commit and refusal records a durable receipt, obligation, and outbox entry under `.reply-obligations/` beside the answers file. The delivery gate accepts only four reply endings — `prompt` (exact question), `confirmation`, `refusal` with exactly one `Fix:`, or `explicit_close` — and creates one idempotent delivery effect. If a process dies after committing an answer, or a commit hook fires twice, `python3 reply_obligations.py --answers-dir &lt;dir&gt; reconcile` rebuilds the owed turn from receipts/answers-file commit blocks and delivers it exactly once in effect without rewriting answers; a failing primary sink falls back to a durable fallback copy. Verify with `bash scripts/check-reply-obligations.sh`; details in `docs/reply-obligations.md`.
 - **Slot filling (registry v1.0.0 / questions v2.0.0):** multi-part questions carry required `slots` (name, label, min, max) in `registry.json` — M02, M03, M05, M06, M07, M08, M09, M11, M13, D2100, NB2 (1–3), EVE7 (2–3); `python3 registry.py` derives and prints the counts without hardcoding them. A slot is one required part, e.g. M02 = 3 `complaints` + 1 `unchanged`. Partial fragments are appended verbatim with `--partial &lt;key&gt; --slot &lt;name&gt; --actual-et HH:MM --answer-file &lt;file&gt;` under `#### partial` headers in the same answers file, the question stays open across turns/calls/compaction, and `--next`/`--status` print exactly what remains (&quot;need 2 more complaints + 1 more unchanged&quot;). `--log` refuses until every slot reaches its minimum, then logs the complete answer once (assembled verbatim from fragments, or `--answer-file` if given) with the hash receipt. Never log a partial as complete, never split or paraphrase a fragment to fill a slot — if one spoken answer covers several parts, file each part verbatim under its slot.
 - **One question at a time, exact wording.** Never shorthand, never invent times or order, never summarize an answer. Answers are verbatim, meandering included, with the configured schedule label and a timezone-aware ISO-8601 actual timestamp plus configured IANA zone (for example `actual 2026-12-26T07:50:00-05:00 America/New_York`). Legacy answer files carrying old fixed-zone `HH:MM` headers still parse unchanged (dual-read).
 - **Daytime interrupts may be logged even if a morning question is partial** (interleaving allowed; position still derives from the answers file).
@@ -93,6 +94,7 @@ Every refusal is exit 1 with one `REFUSED: ... Fix: ...` line. Agent reads the F
 - If duplicate `--log`/`--skip` → refused. Never append a second complete answer for the same key.
 - If the Space mirror fails → it may lag; the answers file remains the source of truth; retry readback is optional and never blocks logging.
 - If setup.html embedded copies are stale after a runner/SKILL change → re-mirror and verify byte-exact before sharing; never share stale copies.
+- If a commit was accepted but the reply was interrupted (kill-after-commit) or a commit hook fired twice → run `python3 reply_obligations.py --answers-dir &lt;answers dir&gt; reconcile`; it rebuilds the owed turn from receipts/answers-file commit blocks and delivers exactly once in effect without rewriting answers. Never roll back or re-append the answer to force a reply.
 
 ## Scheduler (dry-run spec, then create jobs from it)
 One command, safe to run twice, installs nothing by itself:
@@ -103,7 +105,7 @@ It reads `config.json` (else `config.example.json`), validates schedule times an
 
 ## Scripts (one command each)
 - `scripts/install_scheduler.py` — dry-run scheduler spec from config; `--write-spec PATH` is the only write; never silently installs.
-- `scripts/mirror_setup.py` — regenerate `setup.html` embedded copies from the canonical SSOT files (SKILL.md, registry.json, config.example.json, registry.py, flow_runner.py, dialogue_state.py) with a version + SHA-256 manifest, verify byte-exact; `--check-only` verifies without writing.
+- `scripts/mirror_setup.py` — regenerate `setup.html` embedded copies from the canonical SSOT files (SKILL.md, registry.json, config.example.json, registry.py, flow_runner.py, dialogue_state.py, reply_obligations.py) with a version + SHA-256 manifest, verify byte-exact; `--check-only` verifies without writing.
   Run after any change to those files and before sharing.
 
 ## Product bundle (v2.4.0)
@@ -956,7 +958,7 @@ def main(argv=None):
 
 if __name__ == &quot;__main__&quot;:
     sys.exit(main())
-</pre><h2>flow_runner.py</h2><p class='sched'>verbatim copy · sha256 <code>eedff45e289a58815e192163e7cbf7bb7fd52ba1ad585f7e68b92ef30eddf3ec</code> · save as <code>flow_runner.py</code></p><pre data-file="flow_runner.py" data-sha256="eedff45e289a58815e192163e7cbf7bb7fd52ba1ad585f7e68b92ef30eddf3ec">#!/usr/bin/env python3
+</pre><h2>flow_runner.py</h2><p class='sched'>verbatim copy · sha256 <code>de63c1bb6bb3967015d331c5a10047f35272d27701d512405adb43ef7d365c46</code> · save as <code>flow_runner.py</code></p><pre data-file="flow_runner.py" data-sha256="de63c1bb6bb3967015d331c5a10047f35272d27701d512405adb43ef7d365c46">#!/usr/bin/env python3
 &quot;&quot;&quot;Get What You Want flow runner — deterministic session state machine.
 
 What this is: the only way to ask/log Get What You Want questions.
@@ -1021,6 +1023,7 @@ if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 import registry as registry_mod
 import dialogue_state as dialogue_state_mod
+import reply_obligations as reply_obligations_mod
 
 try:
     REGISTRY = registry_mod.load_registry(HERE)
@@ -1059,12 +1062,22 @@ TZ_NAME = SCHEDULE[&quot;timezone&quot;]
 TZ = ZoneInfo(TZ_NAME)
 TZ_LABEL = SCHEDULE[&quot;timezone_label&quot;]
 
+def _record_refusal_obligation(final_text):
+    &quot;&quot;&quot;Best-effort durable refusal; the refusal line itself still prints.&quot;&quot;&quot;
+    try:
+        store = reply_obligations_mod.ObligationStore(ANSWERS_DIR)
+        reply_obligations_mod.record_refusal(store, final_text)
+    except (OSError, reply_obligations_mod.ObligationError):
+        pass
+
 def refuse(msg):
     if &quot;Why:&quot; not in msg:
         head, _, fix = msg.partition(&quot;Fix:&quot;)
         msg = (f&quot;{head.strip()} Why: the runner fails closed so answers stay verbatim and in order. &quot;
                f&quot;Fix:{fix}&quot; if fix else f&quot;{msg} Why: the runner fails closed so answers stay verbatim and in order.&quot;)
-    sys.exit(f&quot;REFUSED: {msg}&quot;)
+    final = f&quot;REFUSED: {msg}&quot;
+    _record_refusal_obligation(final)
+    sys.exit(final)
 
 def now_local():
     return datetime.now(TZ).replace(microsecond=0)
@@ -1124,10 +1137,12 @@ def parse_logged_rest(rest):
 
 class Parser(argparse.ArgumentParser):
     def error(self, message):
-        self.exit(1, f&quot;REFUSED: invalid arguments ({message}). &quot;
-                     f&quot;Why: the runner needs a real --date (YYYY-MM-DD), valid &quot;
-                     f&quot;--actual-at/--actual-et time, and exactly one mode flag. &quot;
-                     f&quot;Fix: correct the named argument and re-run; --help shows the shape.\n&quot;)
+        final = (f&quot;REFUSED: invalid arguments ({message}). &quot;
+                 f&quot;Why: the runner needs a real --date (YYYY-MM-DD), valid &quot;
+                 f&quot;--actual-at/--actual-et time, and exactly one mode flag. &quot;
+                 f&quot;Fix: correct the named argument and re-run; --help shows the shape.&quot;)
+        _record_refusal_obligation(final)
+        self.exit(1, final + &quot;\n&quot;)
 
 def valid_date(s):
     if not re.fullmatch(r&quot;\d{4}-\d{2}-\d{2}&quot;, s):
@@ -1307,6 +1322,36 @@ def attach_turn(
     return payload
 
 
+def record_reply_obligation(
+    payload,
+    date,
+    mode,
+    *,
+    request=None,
+    commit_path=None,
+    sink=None,
+):
+    &quot;&quot;&quot;Persist the durable reply obligation and deliver it through the gate.&quot;&quot;&quot;
+    store = reply_obligations_mod.ObligationStore(ANSWERS_DIR)
+    commit = None
+    receipt_id = None
+    if commit_path is not None:
+        commit = reply_obligations_mod.latest_commit_identity(
+            commit_path, date
+        )
+        receipt_id = commit[&quot;receipt_id&quot;]
+    return reply_obligations_mod.record_turn(
+        store,
+        date=date,
+        mode=mode,
+        payload=payload,
+        receipt_id=receipt_id,
+        commit=commit,
+        request=request,
+        sink=sink,
+    )
+
+
 def status(date):
     done = logged(date)
     phases = []
@@ -1337,10 +1382,14 @@ def status(date):
         completed_questions=state[&quot;completed_questions&quot;],
         total_questions=state[&quot;total_questions&quot;],
     )
-    return attach_turn(
+    attach_turn(
         payload, date, turn=&quot;status&quot;, outcome=&quot;status_reported&quot;,
         acknowledgement=ack, warnings=payload[&quot;warnings&quot;], state=state,
     )
+    record_reply_obligation(
+        payload, date, &quot;status&quot;, request={&quot;mode&quot;: &quot;status&quot;, &quot;date&quot;: date}
+    )
+    return payload
 
 
 def next_question(date, phase=None):
@@ -1469,6 +1518,11 @@ def log_partial(date, key, slot, actual_dt, fragment, late=False):
         acknowledgement=ack, slot_progress=prog, next_action=action,
         warnings=receipt[&quot;warnings&quot;], state=state,
     )
+    record_reply_obligation(
+        receipt, date, &quot;partial&quot;, commit_path=p,
+        request={&quot;mode&quot;: &quot;partial&quot;, &quot;date&quot;: date, &quot;key&quot;: key, &quot;slot&quot;: slot,
+                 &quot;late&quot;: bool(late)},
+    )
     print(json.dumps(receipt, indent=2))
 
 def assemble_from_partials(date, q):
@@ -1522,6 +1576,11 @@ def log_answer(date, key, actual_dt, answer, late=False):
         receipt, date, turn=&quot;log&quot;, outcome=&quot;answer_logged&quot;,
         acknowledgement=ack, warnings=receipt[&quot;warnings&quot;], state=state,
     )
+    record_reply_obligation(
+        receipt, date, &quot;log&quot;, commit_path=p,
+        request={&quot;mode&quot;: &quot;log&quot;, &quot;date&quot;: date, &quot;key&quot;: key,
+                 &quot;late&quot;: bool(late)},
+    )
     print(json.dumps(receipt, indent=2))
 
 def skip_answer(date, key):
@@ -1553,6 +1612,10 @@ def skip_answer(date, key):
         receipt, date, turn=&quot;skip&quot;, outcome=&quot;question_skipped&quot;,
         acknowledgement=ack, warnings=receipt[&quot;warnings&quot;], state=state,
     )
+    record_reply_obligation(
+        receipt, date, &quot;skip&quot;, commit_path=p,
+        request={&quot;mode&quot;: &quot;skip&quot;, &quot;date&quot;: date, &quot;key&quot;: key},
+    )
     print(json.dumps(receipt, indent=2))
 
 def nudge(date):
@@ -1567,6 +1630,10 @@ def nudge(date):
         attach_turn(
             payload, date, turn=&quot;nudge&quot;, outcome=&quot;day_complete&quot;,
             acknowledgement=ack, state=state,
+        )
+        record_reply_obligation(
+            payload, date, &quot;nudge&quot;,
+            request={&quot;mode&quot;: &quot;nudge&quot;, &quot;date&quot;: date},
         )
         print(json.dumps(payload, indent=2))
         return
@@ -1584,10 +1651,16 @@ def nudge(date):
             payload, date, turn=&quot;nudge&quot;, outcome=&quot;nudge_already_sent&quot;,
             acknowledgement=ack, state=state,
         )
+        record_reply_obligation(
+            payload, date, &quot;nudge&quot;,
+            request={&quot;mode&quot;: &quot;nudge&quot;, &quot;date&quot;: date},
+        )
         print(json.dumps(payload, indent=2))
         return
     sent_at = now_local()
-    append_block(date, f&quot;\n#### nudge {key} — {format_actual(sent_at)}\n&quot;)
+    block_path = append_block(
+        date, f&quot;\n#### nudge {key} — {format_actual(sent_at)}\n&quot;
+    )
     payload = {&quot;nudge&quot;: &quot;sent&quot;, &quot;date&quot;: date,
                &quot;next_id&quot;: nxt[&quot;next_id&quot;], &quot;next_key&quot;: key,
                &quot;actual_et&quot;: sent_at.strftime(&quot;%H:%M&quot;),
@@ -1603,6 +1676,10 @@ def nudge(date):
     attach_turn(
         payload, date, turn=&quot;nudge&quot;, outcome=&quot;nudge_sent&quot;,
         acknowledgement=ack, state=state,
+    )
+    record_reply_obligation(
+        payload, date, &quot;nudge&quot;, commit_path=block_path,
+        request={&quot;mode&quot;: &quot;nudge&quot;, &quot;date&quot;: date, &quot;key&quot;: key},
     )
     print(json.dumps(payload, indent=2))
 
@@ -1668,6 +1745,10 @@ if __name__ == &quot;__main__&quot;:
             payload, a.date, turn=&quot;next&quot;, outcome=outcome,
             acknowledgement=ack, phase_scope=a.phase,
             next_action=action, state=state,
+        )
+        record_reply_obligation(
+            payload, a.date, &quot;next&quot;,
+            request={&quot;mode&quot;: &quot;next&quot;, &quot;date&quot;: a.date, &quot;phase&quot;: a.phase},
         )
         print(json.dumps(payload, indent=2))
     elif a.nudge:
@@ -2271,6 +2352,1438 @@ def main(argv=None):
 
 if __name__ == &quot;__main__&quot;:
     sys.exit(main())
+</pre><h2>reply_obligations.py</h2><p class='sched'>verbatim copy · sha256 <code>24619e3fd99988b60149d2bc3c8ca5d2f33b7bb94b9c75310040fde28e56017d</code> · save as <code>reply_obligations.py</code></p><pre data-file="reply_obligations.py" data-sha256="24619e3fd99988b60149d2bc3c8ca5d2f33b7bb94b9c75310040fde28e56017d">#!/usr/bin/env python3
+&quot;&quot;&quot;Durable reply obligations, outbox, reconciler, and delivery gate.
+
+What this is: the durable guarantee that every accepted Get What You Want
+input or commit ends in exactly one of four replies:
+  - prompt         (an exact registry question or slot ask/log instruction)
+  - confirmation   (acknowledgement of a commit/status)
+  - refusal        (a refusal with exactly one fix)
+  - explicit_close (day complete or phase complete)
+
+Why it exists: flow_runner.py commits answers to the append-only answers file
+before it can print a receipt. If the process dies after that commit, or a
+commit hook fires twice, the person can be left without the owed reply or can
+receive it twice. This module records durable receipts, obligations, an outbox,
+and exactly-once delivery effects, and its reconciler rebuilds missing state
+from receipts and answers-file commit blocks without ever rewriting the
+answers file.
+
+How to use:
+  python3 reply_obligations.py --answers-dir DIR reconcile
+  python3 reply_obligations.py --answers-dir DIR deliver
+  python3 reply_obligations.py --answers-dir DIR outbox
+  python3 reply_obligations.py --answers-dir DIR hook
+  from reply_obligations import ObligationStore, record_turn, record_refusal
+State lives in &lt;answers_dir&gt;/.reply-obligations (override with
+GET_WHAT_YOU_WANT_OBLIGATIONS_DIR). The answers file is never modified by
+reconciliation or delivery. Portable: Python 3 stdlib only.
+&quot;&quot;&quot;
+from __future__ import annotations
+
+import argparse
+import copy
+import fcntl
+import hashlib
+import json
+import os
+import re
+import sys
+import uuid
+from contextlib import contextmanager
+from datetime import datetime, timezone
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
+import dialogue_state as dialogue_state_mod  # noqa: E402
+import registry as registry_mod  # noqa: E402
+
+REPLY_OBLIGATION_VERSION = &quot;1.0.0&quot;
+STATE_DIR_NAME = &quot;.reply-obligations&quot;
+STATE_DIR_ENV = &quot;GET_WHAT_YOU_WANT_OBLIGATIONS_DIR&quot;
+REPLY_KINDS = (&quot;prompt&quot;, &quot;confirmation&quot;, &quot;refusal&quot;, &quot;explicit_close&quot;)
+CONFIRMATION_OUTCOMES = frozenset(
+    {
+        &quot;answer_logged&quot;,
+        &quot;partial_logged&quot;,
+        &quot;question_skipped&quot;,
+        &quot;nudge_already_sent&quot;,
+    }
+)
+CLOSE_ACTION_TYPES = frozenset({&quot;complete&quot;, &quot;phase_complete&quot;})
+QUESTION_ACTION_TYPES = frozenset({&quot;ask&quot;, &quot;log&quot;})
+
+ANSWER_FILE_RE = re.compile(r&quot;^answers-(\d{4}-\d{2}-\d{2})\.md$&quot;)
+BLOCK_SPLIT_RE = re.compile(r&quot;(?m)(?=^### |^#### partial |^#### nudge )&quot;)
+LOG_HEADER_RE = re.compile(r&quot;^### (\S+) (\S+) — (.+)$&quot;)
+PARTIAL_HEADER_RE = re.compile(
+    r&quot;^#### partial (\S+) (\S+) slot=(\S+) — actual (.+?)(?:\s+\(late\))?$&quot;
+)
+NUDGE_HEADER_RE = re.compile(r&quot;^#### nudge (\S+) — (.+?)(?:\s+\(late\))?$&quot;)
+
+
+class ObligationError(Exception):
+    &quot;&quot;&quot;Fail-closed error naming what failed, why, and the one fix.&quot;&quot;&quot;
+
+    def __init__(self, message, why, fix):
+        super().__init__(f&quot;{message} Why: {why} Fix: {fix}&quot;)
+        self.message = message
+        self.why = why
+        self.fix = fix
+
+
+def utc_now():
+    return datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+
+
+def canonical_json(obj):
+    return json.dumps(
+        obj, sort_keys=True, separators=(&quot;,&quot;, &quot;:&quot;), ensure_ascii=False
+    )
+
+
+def sha256_text(text):
+    return hashlib.sha256(text.encode(&quot;utf-8&quot;)).hexdigest()
+
+
+def sha256_json(obj):
+    return sha256_text(canonical_json(obj))
+
+
+def obligation_id_for(receipt_id):
+    return &quot;obl_&quot; + sha256_text(receipt_id)
+
+
+def make_input_receipt_id(date, mode):
+    stamp = utc_now().replace(&quot;:&quot;, &quot;&quot;).replace(&quot;-&quot;, &quot;&quot;).replace(&quot;+&quot;, &quot;_&quot;)
+    return (
+        f&quot;input:{date or &#x27;nodate&#x27;}:{mode}:{stamp}:&quot;
+        f&quot;{os.getpid()}:{uuid.uuid4().hex[:12]}&quot;
+    )
+
+
+def parse_answer_blocks(text):
+    &quot;&quot;&quot;Return ordered answers-file event blocks with exact raw text.&quot;&quot;&quot;
+    parts = BLOCK_SPLIT_RE.split(text)
+    blocks = []
+    for part in parts:
+        first_line = part.split(&quot;\n&quot;, 1)[0]
+        if not (
+            first_line.startswith(&quot;### &quot;)
+            or first_line.startswith(&quot;#### partial &quot;)
+            or first_line.startswith(&quot;#### nudge &quot;)
+        ):
+            continue
+        blocks.append(_parse_block(part, len(blocks) + 1))
+    return [block for block in blocks if block is not None]
+
+
+def _parse_block(raw, block_index):
+    # Canonicalize trailing newlines so a later append (which inserts a blank
+    # separator line before the next block) never changes an earlier block&#x27;s
+    # deterministic receipt identity.
+    raw = raw.rstrip(&quot;\n&quot;) + &quot;\n&quot;
+    first_line, _, body = raw.partition(&quot;\n&quot;)
+    if first_line.startswith(&quot;#### partial &quot;):
+        match = PARTIAL_HEADER_RE.match(first_line.rstrip())
+        if not match:
+            return None
+        qid, key, slot, _actual = match.groups()
+        return {
+            &quot;block_index&quot;: block_index,
+            &quot;kind&quot;: &quot;partial&quot;,
+            &quot;question_id&quot;: qid,
+            &quot;key&quot;: key,
+            &quot;slot&quot;: slot,
+            &quot;late&quot;: first_line.rstrip().endswith(&quot;(late)&quot;),
+            &quot;raw&quot;: raw,
+            &quot;fragment&quot;: body.strip(),
+        }
+    if first_line.startswith(&quot;#### nudge &quot;):
+        match = NUDGE_HEADER_RE.match(first_line.rstrip())
+        if not match:
+            return None
+        key, _actual = match.groups()
+        return {
+            &quot;block_index&quot;: block_index,
+            &quot;kind&quot;: &quot;nudge&quot;,
+            &quot;question_id&quot;: None,
+            &quot;key&quot;: key,
+            &quot;slot&quot;: None,
+            &quot;late&quot;: first_line.rstrip().endswith(&quot;(late)&quot;),
+            &quot;raw&quot;: raw,
+            &quot;fragment&quot;: body.strip(),
+        }
+    match = LOG_HEADER_RE.match(first_line.rstrip())
+    if not match:
+        return None
+    qid, key, rest = match.groups()
+    if rest.lower().startswith(&quot;skipped&quot;):
+        kind = &quot;skip&quot;
+    else:
+        kind = &quot;log&quot;
+    return {
+        &quot;block_index&quot;: block_index,
+        &quot;kind&quot;: kind,
+        &quot;question_id&quot;: qid,
+        &quot;key&quot;: key,
+        &quot;slot&quot;: None,
+        &quot;late&quot;: rest.rstrip().endswith(&quot;(late)&quot;),
+        &quot;raw&quot;: raw,
+        &quot;fragment&quot;: body.strip(),
+    }
+
+
+def candidate_from_block(date, block):
+    &quot;&quot;&quot;Stable receipt metadata for one answers-file commit block.
+
+    Raw answer/fragment text is deliberately never stored in a receipt.
+    &quot;&quot;&quot;
+    raw = block[&quot;raw&quot;]
+    block_sha = sha256_text(raw)
+    return {
+        &quot;receipt_id&quot;: f&quot;commit:{date}:{block[&#x27;block_index&#x27;]}:{block_sha}&quot;,
+        &quot;date&quot;: date,
+        &quot;commit_kind&quot;: block[&quot;kind&quot;],
+        &quot;question_id&quot;: block.get(&quot;question_id&quot;),
+        &quot;key&quot;: block[&quot;key&quot;],
+        &quot;slot&quot;: block.get(&quot;slot&quot;),
+        &quot;late&quot;: bool(block.get(&quot;late&quot;)),
+        &quot;block_index&quot;: block[&quot;block_index&quot;],
+        &quot;block_sha256&quot;: block_sha,
+    }
+
+
+def answer_commit_candidates(path):
+    path = Path(path)
+    match = ANSWER_FILE_RE.match(path.name)
+    if not match:
+        return None, [], []
+    date = match.group(1)
+    try:
+        text = path.read_text(encoding=&quot;utf-8&quot;)
+    except OSError as exc:
+        raise ObligationError(
+            f&quot;cannot read answers file {path} (error: {exc}).&quot;,
+            &quot;obligations rebuild from answers-file commit receipts and &quot;
+            &quot;cannot read a commit file.&quot;,
+            &quot;check permissions on the answers directory and re-run reconcile.&quot;,
+        )
+    blocks = parse_answer_blocks(text)
+    candidates = [candidate_from_block(date, block) for block in blocks]
+    return date, blocks, candidates
+
+
+def latest_commit_identity(path, date):
+    &quot;&quot;&quot;Return the deterministic receipt identity of the last commit block.&quot;&quot;&quot;
+    _date, _blocks, candidates = answer_commit_candidates(path)
+    if not candidates:
+        raise ObligationError(
+            f&quot;no commit block found in {path}.&quot;,
+            &quot;a committed answer must leave an answers-file block receipt.&quot;,
+            &quot;restore the answers file and re-run the runner.&quot;,
+        )
+    candidate = dict(candidates[-1])
+    if candidate[&quot;date&quot;] != date:
+        raise ObligationError(
+            f&quot;commit block date {candidate[&#x27;date&#x27;]!r} does not match {date!r}.&quot;,
+            &quot;receipt identities must bind to the answers file they came from.&quot;,
+            &quot;use the date named by the answers filename and re-run.&quot;,
+        )
+    return candidate
+
+
+def parse_refusal_text(text):
+    &quot;&quot;&quot;Split a REFUSED line into code/message/why/one fix.&quot;&quot;&quot;
+    final = &quot; &quot;.join(str(text).strip().split())
+    body = final
+    if body.startswith(&quot;REFUSED:&quot;):
+        body = body[len(&quot;REFUSED:&quot;):].strip()
+    why_idx = body.find(&quot;Why:&quot;)
+    fix_idx = body.find(&quot;Fix:&quot;)
+    markers = [idx for idx in (why_idx, fix_idx) if idx != -1]
+    if not markers:
+        raise ObligationError(
+            f&quot;refusal has no Fix clause: {final!r}.&quot;,
+            &quot;every refusal must end with exactly one fix.&quot;,
+            &quot;build refusals as &#x27;REFUSED: &lt;problem&gt;. Why: &lt;why&gt;. Fix: &lt;one fix&gt;.&#x27;&quot;,
+        )
+    first = min(markers)
+    message = body[:first].strip()
+    rest = body[first:]
+    if why_idx == first:
+        rest = rest[len(&quot;Why:&quot;):].strip()
+        if &quot;Fix:&quot; in rest:
+            why, fix = rest.split(&quot;Fix:&quot;, 1)
+        else:
+            raise ObligationError(
+                f&quot;refusal has no Fix clause: {final!r}.&quot;,
+                &quot;every refusal must end with exactly one fix.&quot;,
+                &quot;add &#x27;Fix: &lt;one fix&gt;&#x27; to the refusal line.&quot;,
+            )
+    else:
+        why, fix = &quot;&quot;, rest[len(&quot;Fix:&quot;):]
+        fix, extra = (fix.split(&quot;Why:&quot;, 1) + [&quot;&quot;])[:2] if &quot;Why:&quot; in fix else (fix, &quot;&quot;)
+        why = extra
+    why = why.strip()
+    fix = fix.strip()
+    if not message:
+        message = &quot;input refused&quot;
+    if not why:
+        why = &quot;the runner fails closed on invalid or unsafe input.&quot;
+    if not fix:
+        raise ObligationError(
+            f&quot;refusal has an empty Fix clause: {final!r}.&quot;,
+            &quot;every refusal must end with exactly one concrete fix.&quot;,
+            &quot;name the exact correction after &#x27;Fix:&#x27; and re-run.&quot;,
+        )
+    one_line = f&quot;REFUSED: {message} Why: {why} Fix: {fix}&quot;
+    if one_line.count(&quot;Fix:&quot;) != 1:
+        raise ObligationError(
+            f&quot;refusal must carry exactly one fix, got: {one_line!r}.&quot;,
+            &quot;multiple fixes make the next action ambiguous.&quot;,
+            &quot;keep one problem and one concrete Fix clause.&quot;,
+        )
+    return {
+        &quot;code&quot;: &quot;refused&quot;,
+        &quot;message&quot;: message,
+        &quot;why&quot;: why,
+        &quot;fix&quot;: fix,
+        &quot;one_line&quot;: one_line,
+    }
+
+
+def classify_turn_envelope(envelope):
+    &quot;&quot;&quot;Classify a validated turn envelope into one reply kind.&quot;&quot;&quot;
+    if not isinstance(envelope, dict):
+        raise ObligationError(
+            &quot;turn envelope is not an object.&quot;,
+            &quot;every accepted turn must end in a prompt, confirmation, &quot;
+            &quot;refusal with one fix, or explicit close.&quot;,
+            &quot;compose the reply with dialogue_state.compose_turn_envelope().&quot;,
+        )
+    action = envelope.get(&quot;next_action&quot;)
+    action_type = action.get(&quot;type&quot;) if isinstance(action, dict) else None
+    if action_type in CLOSE_ACTION_TYPES:
+        return &quot;explicit_close&quot;
+    if envelope.get(&quot;outcome&quot;) in CONFIRMATION_OUTCOMES:
+        return &quot;confirmation&quot;
+    if action_type in QUESTION_ACTION_TYPES:
+        return &quot;prompt&quot;
+    raise ObligationError(
+        f&quot;turn envelope outcome {envelope.get(&#x27;outcome&#x27;)!r} with next_action &quot;
+        f&quot;{action_type!r} is not a prompt, confirmation, refusal, or explicit close.&quot;,
+        &quot;the delivery gate only accepts the four closed reply endings.&quot;,
+        &quot;recompose the turn envelope from dialogue_state and registry.json.&quot;,
+    )
+
+
+def validate_reply(reply, *, registry=None):
+    &quot;&quot;&quot;Delivery gate: fail closed unless reply is one valid closed ending.&quot;&quot;&quot;
+    if not isinstance(reply, dict):
+        raise ObligationError(
+            &quot;reply is not a JSON object.&quot;,
+            &quot;the delivery gate emits only structured reply records.&quot;,
+            &quot;build the reply with record_turn() or record_refusal().&quot;,
+        )
+    if reply.get(&quot;reply_version&quot;) != REPLY_OBLIGATION_VERSION:
+        raise ObligationError(
+            f&quot;unsupported reply version {reply.get(&#x27;reply_version&#x27;)!r}.&quot;,
+            &quot;only versioned reply records pass the delivery gate.&quot;,
+            f&quot;use reply_version {REPLY_OBLIGATION_VERSION!r}.&quot;,
+        )
+    for field in (&quot;obligation_id&quot;, &quot;receipt_id&quot;):
+        if not isinstance(reply.get(field), str) or not reply[field].strip():
+            raise ObligationError(
+                f&quot;reply is missing {field}.&quot;,
+                &quot;every delivery effect binds to one durable obligation and receipt.&quot;,
+                &quot;build the reply from a persisted receipt.&quot;,
+            )
+    kind = reply.get(&quot;reply_kind&quot;)
+    if kind not in REPLY_KINDS:
+        raise ObligationError(
+            f&quot;unknown reply kind {kind!r}.&quot;,
+            &quot;every accepted input or commit ends in a prompt, confirmation, &quot;
+            &quot;refusal with one fix, or explicit close.&quot;,
+            &quot;use one of: &quot; + &quot;, &quot;.join(REPLY_KINDS) + &quot;.&quot;,
+        )
+    if kind == &quot;refusal&quot;:
+        refusal = reply.get(&quot;refusal&quot;)
+        if not isinstance(refusal, dict):
+            raise ObligationError(
+                &quot;refusal reply has no refusal block.&quot;,
+                &quot;a refusal must name the problem, why, and exactly one fix.&quot;,
+                &quot;record refusals with record_refusal().&quot;,
+            )
+        for field in (&quot;code&quot;, &quot;message&quot;, &quot;why&quot;, &quot;fix&quot;):
+            if not isinstance(refusal.get(field), str) or not refusal[field].strip():
+                raise ObligationError(
+                    f&quot;refusal is missing {field}.&quot;,
+                    &quot;a refusal must name the problem, why, and exactly one fix.&quot;,
+                    &quot;record refusals with record_refusal().&quot;,
+                )
+        one_line = refusal.get(&quot;one_line&quot;)
+        if not isinstance(one_line, str) or one_line.count(&quot;Fix:&quot;) != 1:
+            raise ObligationError(
+                &quot;refusal does not carry exactly one Fix clause.&quot;,
+                &quot;every refusal must end with one concrete fix.&quot;,
+                &quot;build refusals with parse_refusal_text().&quot;,
+            )
+        if reply.get(&quot;turn_envelope&quot;) is not None:
+            raise ObligationError(
+                &quot;refusal reply also carries a turn envelope.&quot;,
+                &quot;each reply has exactly one closed ending.&quot;,
+                &quot;omit turn_envelope on refusal replies.&quot;,
+            )
+        return True
+    envelope = reply.get(&quot;turn_envelope&quot;)
+    if not isinstance(envelope, dict):
+        raise ObligationError(
+            f&quot;{kind} reply has no turn_envelope.&quot;,
+            &quot;prompt, confirmation, and explicit_close replies use the &quot;
+            &quot;COA-1408 turn envelope.&quot;,
+            &quot;record the turn with record_turn().&quot;,
+        )
+    try:
+        dialogue_state_mod.validate_turn_envelope(envelope, registry=registry)
+    except dialogue_state_mod.DialogueStateError as exc:
+        raise ObligationError(
+            f&quot;turn envelope failed validation: {exc.message}&quot;,
+            exc.why,
+            exc.fix,
+        )
+    expected = classify_turn_envelope(envelope)
+    if kind != expected:
+        raise ObligationError(
+            f&quot;reply kind {kind!r} does not match envelope outcome &quot;
+            f&quot;{expected!r}.&quot;,
+            &quot;the delivery gate classifies every envelope from its one next action.&quot;,
+            &quot;recompute reply_kind with classify_turn_envelope().&quot;,
+        )
+    return True
+
+
+def _slot_progress_from_counts(partials_counts, question):
+    if not question.get(&quot;slots&quot;):
+        return None
+    have = partials_counts.get(question[&quot;key&quot;], {})
+    slots = []
+    remaining = []
+    for spec in question[&quot;slots&quot;]:
+        count = have.get(spec[&quot;name&quot;], 0)
+        slots.append(
+            {
+                &quot;name&quot;: spec[&quot;name&quot;],
+                &quot;label&quot;: spec[&quot;label&quot;],
+                &quot;filled&quot;: count,
+                &quot;min&quot;: spec[&quot;min&quot;],
+                &quot;max&quot;: spec[&quot;max&quot;],
+            }
+        )
+        if count &lt; spec[&quot;min&quot;]:
+            remaining.append(
+                f&quot;{spec[&#x27;min&#x27;] - count} more {spec[&#x27;name&#x27;]} ({spec[&#x27;label&#x27;]})&quot;
+            )
+    return {
+        &quot;slots&quot;: slots,
+        &quot;complete&quot;: not remaining,
+        &quot;remaining&quot;: remaining,
+        &quot;remaining_text&quot;: (
+            &quot;all slots full&quot;
+            if not remaining
+            else &quot;need &quot; + &quot; + &quot;.join(remaining)
+        ),
+    }
+
+
+class RecoveryBuilder:
+    &quot;&quot;&quot;Rebuild an owed commit reply by replaying an answers-file prefix.
+
+    Replay is read-only. It derives position from the exact blocks in the file
+    up to and including the commit block, so recovery never rolls back or
+    rewrites an answer and later commits do not alter an earlier owed turn.
+    &quot;&quot;&quot;
+
+    def __init__(self, base_dir=None):
+        self.registry = registry_mod.load_registry(base_dir or HERE)
+        self.config, self.config_path = registry_mod.load_config(base_dir or HERE)
+        self.schedule = registry_mod.schedule_config(self.config, self.registry)
+        self.phases = registry_mod.phases_with_schedule(
+            self.registry, self.schedule
+        )
+        self.counts = registry_mod.derive_counts(self.registry)
+        self.entries = []
+        for phase in self.phases:
+            pid = phase[&quot;phase&quot;]
+            label = phase.get(&quot;label&quot;, pid)
+            for question in phase[&quot;questions&quot;]:
+                self.entries.append((pid, label, question))
+        self.by_key = {
+            question[&quot;key&quot;]: (pid, label, question)
+            for pid, label, question in self.entries
+        }
+
+    def _state_after(self, date, prefix_blocks):
+        done = {}
+        partials_counts = {}
+        for block in prefix_blocks:
+            kind = block[&quot;kind&quot;]
+            if kind in (&quot;log&quot;, &quot;skip&quot;):
+                done[block[&quot;key&quot;]] = {
+                    &quot;id&quot;: block.get(&quot;question_id&quot;),
+                    &quot;skipped&quot;: kind == &quot;skip&quot;,
+                }
+            elif kind == &quot;partial&quot;:
+                by_slot = partials_counts.setdefault(block[&quot;key&quot;], {})
+                by_slot[block[&quot;slot&quot;]] = by_slot.get(block[&quot;slot&quot;], 0) + 1
+        next_info = {
+            &quot;date&quot;: date,
+            &quot;phase&quot;: None,
+            &quot;next_id&quot;: None,
+            &quot;next_key&quot;: None,
+            &quot;next_question&quot;: None,
+        }
+        for pid, label, question in self.entries:
+            if question[&quot;key&quot;] not in done:
+                next_info = {
+                    &quot;date&quot;: date,
+                    &quot;phase&quot;: pid,
+                    &quot;phase_label&quot;: label,
+                    &quot;next_id&quot;: question[&quot;id&quot;],
+                    &quot;next_key&quot;: question[&quot;key&quot;],
+                    &quot;scheduled&quot;: question.get(&quot;scheduled&quot;) or &quot;&quot;,
+                    &quot;next_question&quot;: question[&quot;question&quot;],
+                }
+                progress = _slot_progress_from_counts(
+                    partials_counts, question
+                )
+                if progress:
+                    next_info[&quot;slot_progress&quot;] = progress
+                break
+        state = dialogue_state_mod.build_dialogue_state(
+            date=date,
+            timezone=self.schedule[&quot;timezone&quot;],
+            questions_version=self.registry.get(&quot;version&quot;),
+            phases=self.phases,
+            done=done,
+            next_info=next_info,
+            counts=self.counts,
+            warnings=[],
+            registry=self.registry,
+        )
+        return state, partials_counts
+
+    def build_envelope(self, date, prefix_blocks):
+        if not prefix_blocks:
+            raise ObligationError(
+                &quot;cannot rebuild an owed turn from an empty block prefix.&quot;,
+                &quot;commit recovery needs the commit block and its answers-file prefix.&quot;,
+                &quot;re-run reconcile against the answers file that holds the commit.&quot;,
+            )
+        target = prefix_blocks[-1]
+        state, partials_counts = self._state_after(date, prefix_blocks)
+        kind = target[&quot;kind&quot;]
+        key = target[&quot;key&quot;]
+        qid = target.get(&quot;question_id&quot;)
+        late = bool(target.get(&quot;late&quot;))
+        if key not in self.by_key:
+            raise ObligationError(
+                f&quot;commit block references unknown question key {key!r}.&quot;,
+                &quot;recovered replies may only address canonical registry questions.&quot;,
+                &quot;restore registry.json or repair the answers file before reconcile.&quot;,
+            )
+        phase_id, phase_label, question = self.by_key[key]
+        qid = qid or question[&quot;id&quot;]
+        if kind == &quot;log&quot;:
+            ack = dialogue_state_mod.make_acknowledgement(
+                &quot;answer_logged&quot;,
+                f&quot;Logged {qid} {key}&quot; + (&quot; (late).&quot; if late else &quot;.&quot;),
+                question_id=qid,
+                question_key=key,
+                late=late,
+            )
+            return dialogue_state_mod.compose_turn_envelope(
+                turn=&quot;log&quot;,
+                outcome=&quot;answer_logged&quot;,
+                dialogue_state=state,
+                acknowledgement=ack,
+                registry=self.registry,
+            )
+        if kind == &quot;skip&quot;:
+            ack = dialogue_state_mod.make_acknowledgement(
+                &quot;question_skipped&quot;,
+                f&quot;Skipped {qid} {key}.&quot;,
+                question_id=qid,
+                question_key=key,
+            )
+            return dialogue_state_mod.compose_turn_envelope(
+                turn=&quot;skip&quot;,
+                outcome=&quot;question_skipped&quot;,
+                dialogue_state=state,
+                acknowledgement=ack,
+                registry=self.registry,
+            )
+        if kind == &quot;partial&quot;:
+            progress = _slot_progress_from_counts(
+                partials_counts, question
+            )
+            slot = target[&quot;slot&quot;]
+            ack = dialogue_state_mod.make_acknowledgement(
+                &quot;partial_logged&quot;,
+                f&quot;Partial recorded for {qid} {key} slot={slot}&quot;
+                + (&quot; (late).&quot; if late else &quot;.&quot;),
+                question_id=qid,
+                question_key=key,
+                slot=slot,
+                late=late,
+                slots_complete=bool(progress[&quot;complete&quot;]),
+            )
+            action = dialogue_state_mod.question_action(
+                self.registry,
+                key,
+                scheduled=question.get(&quot;scheduled&quot;),
+                slot_progress=progress,
+                action_type=&quot;log&quot; if progress[&quot;complete&quot;] else &quot;ask&quot;,
+                phase=phase_id,
+                phase_label=phase_label,
+            )
+            return dialogue_state_mod.compose_turn_envelope(
+                turn=&quot;partial&quot;,
+                outcome=&quot;partial_logged&quot;,
+                dialogue_state=state,
+                acknowledgement=ack,
+                slot_progress=progress,
+                next_action=action,
+                registry=self.registry,
+            )
+        if kind == &quot;nudge&quot;:
+            ack = dialogue_state_mod.make_acknowledgement(
+                &quot;nudge_sent&quot;,
+                f&quot;Nudge sent for {qid} {key}.&quot;,
+                question_id=qid,
+                question_key=key,
+            )
+            return dialogue_state_mod.compose_turn_envelope(
+                turn=&quot;nudge&quot;,
+                outcome=&quot;nudge_sent&quot;,
+                dialogue_state=state,
+                acknowledgement=ack,
+                registry=self.registry,
+            )
+        raise ObligationError(
+            f&quot;unsupported commit block kind {kind!r}.&quot;,
+            &quot;only log, partial, skip, and nudge commits create obligations.&quot;,
+            &quot;repair the answers file header and re-run reconcile.&quot;,
+        )
+
+
+class ObligationStore:
+    &quot;&quot;&quot;Durable obligations and outbox rooted at the answers directory.&quot;&quot;&quot;
+
+    def __init__(self, answers_dir, state_dir=None, registry=None):
+        self.answers_dir = Path(answers_dir).expanduser()
+        env_state = os.environ.get(STATE_DIR_ENV)
+        if state_dir is not None:
+            self.state_dir = Path(state_dir).expanduser()
+        elif env_state:
+            self.state_dir = Path(env_state).expanduser()
+        else:
+            self.state_dir = self.answers_dir / STATE_DIR_NAME
+        self._registry = registry
+
+    def registry(self):
+        if self._registry is None:
+            self._registry = registry_mod.load_registry(HERE)
+        return self._registry
+
+    def _path(self, name):
+        return self.state_dir / name
+
+    @property
+    def effects_dir(self):
+        return self.state_dir / &quot;effects&quot;
+
+    @property
+    def fallback_dir(self):
+        return self.state_dir / &quot;fallback&quot;
+
+    @contextmanager
+    def _locked(self):
+        try:
+            self.state_dir.mkdir(parents=True, exist_ok=True)
+        except OSError as exc:
+            raise ObligationError(
+                f&quot;cannot create obligation state directory {self.state_dir} &quot;
+                f&quot;(error: {exc}).&quot;,
+                &quot;durable replies cannot be recorded without a writable state &quot;
+                &quot;directory.&quot;,
+                &quot;fix permissions on the answers directory or set &quot;
+                f&quot;{STATE_DIR_ENV} to a writable directory.&quot;,
+            )
+        lock_path = self._path(&quot;lock&quot;)
+        try:
+            lock_file = lock_path.open(&quot;a+&quot;)
+        except OSError as exc:
+            raise ObligationError(
+                f&quot;cannot open obligation lock {lock_path} (error: {exc}).&quot;,
+                &quot;concurrent duplicate hooks must be serialized for exactly-once &quot;
+                &quot;delivery.&quot;,
+                &quot;fix permissions on the obligation state directory.&quot;,
+            )
+        with lock_file:
+            fcntl.flock(lock_file.fileno(), fcntl.LOCK_EX)
+            try:
+                yield
+            finally:
+                fcntl.flock(lock_file.fileno(), fcntl.LOCK_UN)
+
+    def _read_map(self, name):
+        path = self._path(name)
+        if not path.exists():
+            return {}
+        try:
+            data = json.loads(path.read_text(encoding=&quot;utf-8&quot;))
+        except (OSError, json.JSONDecodeError) as exc:
+            raise ObligationError(
+                f&quot;cannot read obligation state {path} (error: {exc}).&quot;,
+                &quot;a corrupt obligation ledger cannot safely deliver replies.&quot;,
+                &quot;repair or remove the corrupt state file and re-run reconcile &quot;
+                &quot;so obligations rebuild from receipts.&quot;,
+            )
+        if not isinstance(data, dict):
+            raise ObligationError(
+                f&quot;obligation state {path} is not a JSON object.&quot;,
+                &quot;durable state files map ids to records.&quot;,
+                &quot;repair or remove the corrupt state file and re-run reconcile.&quot;,
+            )
+        return data
+
+    def _write_json(self, path, data):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = path.with_name(
+            f&quot;.{path.name}.{os.getpid()}.{uuid.uuid4().hex}.tmp&quot;
+        )
+        try:
+            with tmp.open(&quot;w&quot;, encoding=&quot;utf-8&quot;) as handle:
+                json.dump(data, handle, indent=2, sort_keys=True)
+                handle.write(&quot;\n&quot;)
+                handle.flush()
+                os.fsync(handle.fileno())
+            os.replace(tmp, path)
+        finally:
+            if tmp.exists():
+                tmp.unlink()
+
+    def _save_map(self, name, data):
+        self._write_json(self._path(name), data)
+
+    def _read_effect(self, obligation_id):
+        path = self.effects_dir / f&quot;{obligation_id}.json&quot;
+        if not path.exists():
+            return None
+        try:
+            return json.loads(path.read_text(encoding=&quot;utf-8&quot;))
+        except (OSError, json.JSONDecodeError) as exc:
+            raise ObligationError(
+                f&quot;cannot read delivery effect {path} (error: {exc}).&quot;,
+                &quot;the delivery effect is the exactly-once receipt.&quot;,
+                &quot;restore the effect file from a backup before reconciling.&quot;,
+            )
+
+    def _effect_ids(self):
+        if not self.effects_dir.exists():
+            return set()
+        return {path.stem for path in self.effects_dir.glob(&quot;*.json&quot;)}
+
+    def _effects(self):
+        effects = []
+        if not self.effects_dir.exists():
+            return effects
+        for path in sorted(self.effects_dir.glob(&quot;*.json&quot;)):
+            try:
+                effects.append(json.loads(path.read_text(encoding=&quot;utf-8&quot;)))
+            except (OSError, json.JSONDecodeError) as exc:
+                raise ObligationError(
+                    f&quot;cannot read delivery effect {path} (error: {exc}).&quot;,
+                    &quot;the delivery effect is the exactly-once receipt.&quot;,
+                    &quot;restore the effect file before reading the outbox.&quot;,
+                )
+        return effects
+
+    def _create_effect(self, effect):
+        self.effects_dir.mkdir(parents=True, exist_ok=True)
+        oid = effect[&quot;obligation_id&quot;]
+        target = self.effects_dir / f&quot;{oid}.json&quot;
+        tmp = self.effects_dir / f&quot;.{oid}.{os.getpid()}.{uuid.uuid4().hex}.tmp&quot;
+        try:
+            with tmp.open(&quot;w&quot;, encoding=&quot;utf-8&quot;) as handle:
+                json.dump(effect, handle, indent=2, sort_keys=True)
+                handle.write(&quot;\n&quot;)
+                handle.flush()
+                os.fsync(handle.fileno())
+            try:
+                os.link(tmp, target)
+                return True
+            except FileExistsError:
+                return False
+        finally:
+            if tmp.exists():
+                tmp.unlink()
+
+    def _write_fallback(self, obligation_id, payload):
+        self.fallback_dir.mkdir(parents=True, exist_ok=True)
+        target = self.fallback_dir / f&quot;{obligation_id}.json&quot;
+        self._write_json(target, payload)
+        return target
+
+    def _reply_from_receipt(self, receipt):
+        oid = obligation_id_for(receipt[&quot;receipt_id&quot;])
+        kind = receipt[&quot;reply_kind&quot;]
+        reply = {
+            &quot;reply_version&quot;: REPLY_OBLIGATION_VERSION,
+            &quot;obligation_id&quot;: oid,
+            &quot;receipt_id&quot;: receipt[&quot;receipt_id&quot;],
+            &quot;date&quot;: receipt.get(&quot;date&quot;),
+            &quot;reply_kind&quot;: kind,
+            &quot;recovered&quot;: bool(receipt.get(&quot;recovered&quot;)),
+        }
+        response = receipt.get(&quot;response&quot;) or {}
+        if kind == &quot;refusal&quot;:
+            reply[&quot;refusal&quot;] = copy.deepcopy(response.get(&quot;refusal&quot;))
+            reply[&quot;turn_envelope&quot;] = None
+        else:
+            reply[&quot;turn_envelope&quot;] = copy.deepcopy(
+                response.get(&quot;turn_envelope&quot;)
+            )
+        validate_reply(reply, registry=self.registry())
+        return reply
+
+    def _ensure_for_receipt(self, obligations, outbox, receipt, now):
+        created_obligation = False
+        created_outbox = False
+        oid = obligation_id_for(receipt[&quot;receipt_id&quot;])
+        reply = self._reply_from_receipt(receipt)
+        effect = self._read_effect(oid)
+        if oid not in obligations:
+            obligations[oid] = {
+                &quot;obligation_version&quot;: REPLY_OBLIGATION_VERSION,
+                &quot;obligation_id&quot;: oid,
+                &quot;receipt_id&quot;: receipt[&quot;receipt_id&quot;],
+                &quot;date&quot;: receipt.get(&quot;date&quot;),
+                &quot;mode&quot;: receipt.get(&quot;mode&quot;),
+                &quot;reply_kind&quot;: receipt[&quot;reply_kind&quot;],
+                &quot;receipt_kind&quot;: receipt.get(&quot;receipt_kind&quot;),
+                &quot;recovered&quot;: bool(receipt.get(&quot;recovered&quot;)),
+                &quot;commit&quot;: copy.deepcopy(receipt.get(&quot;commit&quot;)),
+                &quot;created_at&quot;: receipt.get(&quot;recorded_at&quot;) or now,
+                &quot;status&quot;: &quot;delivered&quot; if effect else &quot;owed&quot;,
+                &quot;delivered_at&quot;: effect.get(&quot;delivered_at&quot;) if effect else None,
+                &quot;reply&quot;: reply,
+            }
+            created_obligation = True
+        if oid not in outbox:
+            outbox[oid] = {
+                &quot;obligation_id&quot;: oid,
+                &quot;receipt_id&quot;: receipt[&quot;receipt_id&quot;],
+                &quot;reply_kind&quot;: receipt[&quot;reply_kind&quot;],
+                &quot;idempotency_key&quot;: oid,
+                &quot;created_at&quot;: receipt.get(&quot;recorded_at&quot;) or now,
+                &quot;status&quot;: &quot;delivered&quot; if effect else &quot;pending&quot;,
+                &quot;delivery_attempts&quot;: 0,
+                &quot;delivered_at&quot;: effect.get(&quot;delivered_at&quot;) if effect else None,
+                &quot;delivery_channel&quot;: (
+                    effect.get(&quot;delivery_channel&quot;) if effect else None
+                ),
+            }
+            created_outbox = True
+        elif effect:
+            entry = outbox[oid]
+            if entry.get(&quot;status&quot;) != &quot;delivered&quot;:
+                entry[&quot;status&quot;] = &quot;delivered&quot;
+                entry[&quot;delivered_at&quot;] = effect.get(&quot;delivered_at&quot;)
+                entry[&quot;delivery_channel&quot;] = effect.get(&quot;delivery_channel&quot;)
+            obligation = obligations[oid]
+            if obligation.get(&quot;status&quot;) != &quot;delivered&quot;:
+                obligation[&quot;status&quot;] = &quot;delivered&quot;
+                obligation[&quot;delivered_at&quot;] = effect.get(&quot;delivered_at&quot;)
+        return created_obligation, created_outbox
+
+    def _deliver_locked(self, obligations, outbox, oid, sink=None):
+        obligation = obligations.get(oid)
+        entry = outbox.get(oid)
+        if obligation is None or entry is None:
+            raise ObligationError(
+                f&quot;no durable obligation/outbox entry for {oid}.&quot;,
+                &quot;the delivery gate never sends an untracked reply.&quot;,
+                &quot;run reconcile to rebuild obligations from receipts first.&quot;,
+            )
+        existing = self._read_effect(oid)
+        now = utc_now()
+        if existing:
+            entry[&quot;delivery_attempts&quot;] = int(
+                entry.get(&quot;delivery_attempts&quot;) or 0
+            ) + 1
+            entry[&quot;status&quot;] = &quot;delivered&quot;
+            entry[&quot;delivered_at&quot;] = existing.get(&quot;delivered_at&quot;) or now
+            entry[&quot;delivery_channel&quot;] = existing.get(&quot;delivery_channel&quot;)
+            obligation[&quot;status&quot;] = &quot;delivered&quot;
+            obligation[&quot;delivered_at&quot;] = existing.get(&quot;delivered_at&quot;) or now
+            return {
+                &quot;obligation_id&quot;: oid,
+                &quot;delivered&quot;: False,
+                &quot;duplicate_suppressed&quot;: True,
+                &quot;effect_count&quot;: 1,
+                &quot;delivery_channel&quot;: existing.get(&quot;delivery_channel&quot;),
+                &quot;effect&quot;: existing,
+            }
+        reply = obligation.get(&quot;reply&quot;)
+        validate_reply(reply, registry=self.registry())
+        reply_sha = sha256_json(reply)
+        channel = &quot;durable_outbox&quot;
+        primary_error = None
+        if sink is not None:
+            try:
+                sink(copy.deepcopy(reply))
+                channel = &quot;primary_sink&quot;
+            except Exception as exc:  # fallback delivery must still land
+                primary_error = f&quot;{type(exc).__name__}: {exc}&quot;
+                self._write_fallback(
+                    oid,
+                    {
+                        &quot;obligation_id&quot;: oid,
+                        &quot;receipt_id&quot;: obligation[&quot;receipt_id&quot;],
+                        &quot;reply_kind&quot;: obligation[&quot;reply_kind&quot;],
+                        &quot;recorded_at&quot;: now,
+                        &quot;primary_error&quot;: primary_error,
+                        &quot;reply&quot;: copy.deepcopy(reply),
+                    },
+                )
+                channel = &quot;fallback&quot;
+        effect = {
+            &quot;effect_version&quot;: REPLY_OBLIGATION_VERSION,
+            &quot;effect_id&quot;: oid,
+            &quot;obligation_id&quot;: oid,
+            &quot;receipt_id&quot;: obligation[&quot;receipt_id&quot;],
+            &quot;reply_kind&quot;: obligation[&quot;reply_kind&quot;],
+            &quot;reply_sha256&quot;: reply_sha,
+            &quot;delivered_at&quot;: now,
+            &quot;delivery_channel&quot;: channel,
+            &quot;primary_error&quot;: primary_error,
+        }
+        created = self._create_effect(effect)
+        if not created:
+            existing = self._read_effect(oid)
+            entry[&quot;delivery_attempts&quot;] = int(
+                entry.get(&quot;delivery_attempts&quot;) or 0
+            ) + 1
+            entry[&quot;status&quot;] = &quot;delivered&quot;
+            entry[&quot;delivered_at&quot;] = existing.get(&quot;delivered_at&quot;) or now
+            entry[&quot;delivery_channel&quot;] = existing.get(&quot;delivery_channel&quot;)
+            obligation[&quot;status&quot;] = &quot;delivered&quot;
+            obligation[&quot;delivered_at&quot;] = existing.get(&quot;delivered_at&quot;) or now
+            return {
+                &quot;obligation_id&quot;: oid,
+                &quot;delivered&quot;: False,
+                &quot;duplicate_suppressed&quot;: True,
+                &quot;effect_count&quot;: 1,
+                &quot;delivery_channel&quot;: existing.get(&quot;delivery_channel&quot;),
+                &quot;effect&quot;: existing,
+            }
+        entry[&quot;delivery_attempts&quot;] = int(
+            entry.get(&quot;delivery_attempts&quot;) or 0
+        ) + 1
+        entry[&quot;status&quot;] = &quot;delivered&quot;
+        entry[&quot;delivered_at&quot;] = now
+        entry[&quot;delivery_channel&quot;] = channel
+        if primary_error:
+            entry[&quot;primary_error&quot;] = primary_error
+        obligation[&quot;status&quot;] = &quot;delivered&quot;
+        obligation[&quot;delivered_at&quot;] = now
+        return {
+            &quot;obligation_id&quot;: oid,
+            &quot;delivered&quot;: True,
+            &quot;duplicate_suppressed&quot;: False,
+            &quot;effect_count&quot;: 1,
+            &quot;delivery_channel&quot;: channel,
+            &quot;effect&quot;: effect,
+        }
+
+    def record_turn(
+        self,
+        *,
+        date,
+        mode,
+        payload,
+        receipt_id=None,
+        commit=None,
+        request=None,
+        sink=None,
+    ):
+        &quot;&quot;&quot;Persist a turn receipt/obligation/outbox entry and deliver once.&quot;&quot;&quot;
+        if not isinstance(payload, dict) or not isinstance(
+            payload.get(&quot;turn_envelope&quot;), dict
+        ):
+            raise ObligationError(
+                &quot;accepted turn has no turn_envelope.&quot;,
+                &quot;every accepted input or commit must end in a structured reply.&quot;,
+                &quot;compose the turn with dialogue_state before recording it.&quot;,
+            )
+        envelope = payload[&quot;turn_envelope&quot;]
+        try:
+            dialogue_state_mod.validate_turn_envelope(
+                envelope, registry=self.registry()
+            )
+        except dialogue_state_mod.DialogueStateError as exc:
+            raise ObligationError(
+                f&quot;turn envelope failed validation: {exc.message}&quot;,
+                exc.why,
+                exc.fix,
+            )
+        reply_kind = classify_turn_envelope(envelope)
+        rid = receipt_id or make_input_receipt_id(date, mode)
+        now = utc_now()
+        with self._locked():
+            receipts = self._read_map(&quot;receipts.json&quot;)
+            obligations = self._read_map(&quot;obligations.json&quot;)
+            outbox = self._read_map(&quot;outbox.json&quot;)
+            receipts_changed = False
+            if rid not in receipts:
+                receipt = {
+                    &quot;receipt_version&quot;: REPLY_OBLIGATION_VERSION,
+                    &quot;receipt_id&quot;: rid,
+                    &quot;receipt_kind&quot;: &quot;commit&quot; if commit else &quot;turn&quot;,
+                    &quot;date&quot;: date,
+                    &quot;mode&quot;: mode,
+                    &quot;recorded_at&quot;: now,
+                    &quot;request&quot;: copy.deepcopy(request or {&quot;mode&quot;: mode}),
+                    &quot;commit&quot;: copy.deepcopy(commit),
+                    &quot;reply_kind&quot;: reply_kind,
+                    &quot;response&quot;: {&quot;turn_envelope&quot;: copy.deepcopy(envelope)},
+                    &quot;recovered&quot;: False,
+                }
+                # Validate the reply through the same gate before persisting.
+                self._reply_from_receipt(receipt)
+                receipts[rid] = receipt
+                receipts_changed = True
+            receipt = receipts[rid]
+            oid = obligation_id_for(rid)
+            obligation_created, outbox_created = self._ensure_for_receipt(
+                obligations, outbox, receipt, now
+            )
+            if receipts_changed:
+                self._save_map(&quot;receipts.json&quot;, receipts)
+            if obligation_created or outbox_created or (
+                outbox[oid].get(&quot;status&quot;) != &quot;delivered&quot;
+            ):
+                self._save_map(&quot;obligations.json&quot;, obligations)
+                self._save_map(&quot;outbox.json&quot;, outbox)
+            delivery = self._deliver_locked(
+                obligations, outbox, oid, sink=sink
+            )
+            self._save_map(&quot;obligations.json&quot;, obligations)
+            self._save_map(&quot;outbox.json&quot;, outbox)
+            summary = {
+                &quot;obligation_id&quot;: oid,
+                &quot;receipt_id&quot;: rid,
+                &quot;reply_kind&quot;: reply_kind,
+                &quot;status&quot;: outbox[oid][&quot;status&quot;],
+                &quot;delivered&quot;: delivery[&quot;delivered&quot;],
+                &quot;duplicate_suppressed&quot;: delivery[&quot;duplicate_suppressed&quot;],
+                &quot;effect_count&quot;: delivery[&quot;effect_count&quot;],
+                &quot;delivery_channel&quot;: delivery[&quot;delivery_channel&quot;],
+            }
+        return {
+            &quot;receipt&quot;: receipt,
+            &quot;obligation&quot;: obligations[oid],
+            &quot;outbox&quot;: outbox[oid],
+            &quot;summary&quot;: summary,
+            &quot;delivery&quot;: delivery,
+        }
+
+    def record_refusal(self, message, *, date=None, receipt_id=None, sink=None):
+        &quot;&quot;&quot;Persist a refusal-with-one-fix receipt/obligation and deliver once.&quot;&quot;&quot;
+        refusal = parse_refusal_text(message)
+        rid = receipt_id or make_input_receipt_id(date, &quot;refusal&quot;)
+        now = utc_now()
+        with self._locked():
+            receipts = self._read_map(&quot;receipts.json&quot;)
+            obligations = self._read_map(&quot;obligations.json&quot;)
+            outbox = self._read_map(&quot;outbox.json&quot;)
+            receipts_changed = False
+            if rid not in receipts:
+                receipt = {
+                    &quot;receipt_version&quot;: REPLY_OBLIGATION_VERSION,
+                    &quot;receipt_id&quot;: rid,
+                    &quot;receipt_kind&quot;: &quot;refusal&quot;,
+                    &quot;date&quot;: date,
+                    &quot;mode&quot;: &quot;refusal&quot;,
+                    &quot;recorded_at&quot;: now,
+                    &quot;request&quot;: {&quot;mode&quot;: &quot;refusal&quot;, &quot;message&quot;: refusal[&quot;one_line&quot;]},
+                    &quot;commit&quot;: None,
+                    &quot;reply_kind&quot;: &quot;refusal&quot;,
+                    &quot;response&quot;: {&quot;refusal&quot;: copy.deepcopy(refusal)},
+                    &quot;recovered&quot;: False,
+                }
+                self._reply_from_receipt(receipt)
+                receipts[rid] = receipt
+                receipts_changed = True
+            receipt = receipts[rid]
+            oid = obligation_id_for(rid)
+            obligation_created, outbox_created = self._ensure_for_receipt(
+                obligations, outbox, receipt, now
+            )
+            if receipts_changed:
+                self._save_map(&quot;receipts.json&quot;, receipts)
+            if obligation_created or outbox_created or (
+                outbox[oid].get(&quot;status&quot;) != &quot;delivered&quot;
+            ):
+                self._save_map(&quot;obligations.json&quot;, obligations)
+                self._save_map(&quot;outbox.json&quot;, outbox)
+            delivery = self._deliver_locked(
+                obligations, outbox, oid, sink=sink
+            )
+            self._save_map(&quot;obligations.json&quot;, obligations)
+            self._save_map(&quot;outbox.json&quot;, outbox)
+            summary = {
+                &quot;obligation_id&quot;: oid,
+                &quot;receipt_id&quot;: rid,
+                &quot;reply_kind&quot;: &quot;refusal&quot;,
+                &quot;status&quot;: outbox[oid][&quot;status&quot;],
+                &quot;delivered&quot;: delivery[&quot;delivered&quot;],
+                &quot;duplicate_suppressed&quot;: delivery[&quot;duplicate_suppressed&quot;],
+                &quot;effect_count&quot;: delivery[&quot;effect_count&quot;],
+                &quot;delivery_channel&quot;: delivery[&quot;delivery_channel&quot;],
+            }
+        return {
+            &quot;receipt&quot;: receipt,
+            &quot;obligation&quot;: obligations[oid],
+            &quot;outbox&quot;: outbox[oid],
+            &quot;summary&quot;: summary,
+            &quot;delivery&quot;: delivery,
+        }
+
+    def _answer_hashes(self):
+        hashes = {}
+        if not self.answers_dir.exists():
+            return hashes
+        for path in sorted(self.answers_dir.glob(&quot;answers-*.md&quot;)):
+            try:
+                data = path.read_bytes()
+            except OSError as exc:
+                raise ObligationError(
+                    f&quot;cannot read answers file {path} (error: {exc}).&quot;,
+                    &quot;reconciliation must verify answers stayed untouched.&quot;,
+                    &quot;check permissions on the answers directory and retry.&quot;,
+                )
+            hashes[path.name] = hashlib.sha256(data).hexdigest()
+        return hashes
+
+    def reconcile(self, *, date=None, deliver=True, sink=None):
+        &quot;&quot;&quot;Rebuild missing obligations from receipts/answer blocks and deliver.&quot;&quot;&quot;
+        with self._locked():
+            now = utc_now()
+            hashes_before = self._answer_hashes()
+            receipts = self._read_map(&quot;receipts.json&quot;)
+            obligations = self._read_map(&quot;obligations.json&quot;)
+            outbox = self._read_map(&quot;outbox.json&quot;)
+            receipts_changed = False
+            receipts_recovered = 0
+            answer_commits_seen = 0
+            answer_files_checked = 0
+            builder = None
+            answer_paths = []
+            if self.answers_dir.exists():
+                answer_paths = sorted(self.answers_dir.glob(&quot;answers-*.md&quot;))
+            for path in answer_paths:
+                if date and path.name != f&quot;answers-{date}.md&quot;:
+                    continue
+                match = ANSWER_FILE_RE.match(path.name)
+                if not match:
+                    continue
+                answer_files_checked += 1
+                file_date, blocks, candidates = answer_commit_candidates(path)
+                for idx, candidate in enumerate(candidates, 1):
+                    answer_commits_seen += 1
+                    rid = candidate[&quot;receipt_id&quot;]
+                    if rid in receipts:
+                        continue
+                    if builder is None:
+                        builder = RecoveryBuilder(HERE)
+                    envelope = builder.build_envelope(
+                        file_date, blocks[:idx]
+                    )
+                    reply_kind = classify_turn_envelope(envelope)
+                    receipt = {
+                        &quot;receipt_version&quot;: REPLY_OBLIGATION_VERSION,
+                        &quot;receipt_id&quot;: rid,
+                        &quot;receipt_kind&quot;: &quot;commit&quot;,
+                        &quot;date&quot;: file_date,
+                        &quot;mode&quot;: candidate[&quot;commit_kind&quot;],
+                        &quot;recorded_at&quot;: now,
+                        &quot;request&quot;: {
+                            &quot;mode&quot;: candidate[&quot;commit_kind&quot;],
+                            &quot;date&quot;: file_date,
+                            &quot;key&quot;: candidate[&quot;key&quot;],
+                            &quot;slot&quot;: candidate.get(&quot;slot&quot;),
+                            &quot;late&quot;: candidate.get(&quot;late&quot;),
+                        },
+                        &quot;commit&quot;: candidate,
+                        &quot;reply_kind&quot;: reply_kind,
+                        &quot;response&quot;: {&quot;turn_envelope&quot;: envelope},
+                        &quot;recovered&quot;: True,
+                        &quot;recovery&quot;: {
+                            &quot;source_file&quot;: path.name,
+                            &quot;block_index&quot;: candidate[&quot;block_index&quot;],
+                            &quot;block_sha256&quot;: candidate[&quot;block_sha256&quot;],
+                        },
+                    }
+                    self._reply_from_receipt(receipt)
+                    receipts[rid] = receipt
+                    receipts_changed = True
+                    receipts_recovered += 1
+            if receipts_changed:
+                self._save_map(&quot;receipts.json&quot;, receipts)
+            obligations_created = 0
+            outbox_created = 0
+            ordered_receipts = sorted(
+                receipts.values(),
+                key=lambda item: (
+                    item.get(&quot;date&quot;) or &quot;&quot;,
+                    item.get(&quot;recorded_at&quot;) or &quot;&quot;,
+                    item.get(&quot;receipt_id&quot;) or &quot;&quot;,
+                ),
+            )
+            for receipt in ordered_receipts:
+                if date and receipt.get(&quot;date&quot;) not in (date, None):
+                    continue
+                created_obligation, created_outbox = self._ensure_for_receipt(
+                    obligations, outbox, receipt, now
+                )
+                if created_obligation:
+                    obligations_created += 1
+                if created_outbox:
+                    outbox_created += 1
+            self._save_map(&quot;obligations.json&quot;, obligations)
+            self._save_map(&quot;outbox.json&quot;, outbox)
+            delivered = 0
+            duplicate_suppressed = 0
+            fallback_deliveries = 0
+            delivery_results = []
+            if deliver:
+                for oid in sorted(outbox):
+                    entry = outbox[oid]
+                    effect_exists = (
+                        self.effects_dir / f&quot;{oid}.json&quot;
+                    ).exists()
+                    if effect_exists and entry.get(&quot;status&quot;) == &quot;delivered&quot;:
+                        continue
+                    result = self._deliver_locked(
+                        obligations, outbox, oid, sink=sink
+                    )
+                    delivery_results.append(
+                        {
+                            &quot;obligation_id&quot;: oid,
+                            &quot;receipt_id&quot;: entry.get(&quot;receipt_id&quot;),
+                            &quot;delivered&quot;: result[&quot;delivered&quot;],
+                            &quot;duplicate_suppressed&quot;: result[
+                                &quot;duplicate_suppressed&quot;
+                            ],
+                            &quot;delivery_channel&quot;: result[&quot;delivery_channel&quot;],
+                        }
+                    )
+                    if result[&quot;delivered&quot;]:
+                        delivered += 1
+                        if result[&quot;delivery_channel&quot;] == &quot;fallback&quot;:
+                            fallback_deliveries += 1
+                    elif result[&quot;duplicate_suppressed&quot;]:
+                        duplicate_suppressed += 1
+                self._save_map(&quot;obligations.json&quot;, obligations)
+                self._save_map(&quot;outbox.json&quot;, outbox)
+            hashes_after = self._answer_hashes()
+            if hashes_before != hashes_after:
+                raise ObligationError(
+                    &quot;answers files changed during obligation reconciliation.&quot;,
+                    &quot;recovery must never roll back or rewrite accepted answers.&quot;,
+                    &quot;restore the answers files and report this as a reconciler bug.&quot;,
+                )
+            pending = sum(
+                1 for entry in outbox.values() if entry.get(&quot;status&quot;) != &quot;delivered&quot;
+            )
+            effects = self._effects()
+            report = {
+                &quot;ok&quot;: pending == 0,
+                &quot;reconcile_version&quot;: REPLY_OBLIGATION_VERSION,
+                &quot;answers_dir&quot;: str(self.answers_dir),
+                &quot;state_dir&quot;: str(self.state_dir),
+                &quot;answer_files_checked&quot;: answer_files_checked,
+                &quot;answer_commits_seen&quot;: answer_commits_seen,
+                &quot;receipts_total&quot;: len(receipts),
+                &quot;receipts_recovered&quot;: receipts_recovered,
+                &quot;obligations_total&quot;: len(obligations),
+                &quot;obligations_created&quot;: obligations_created,
+                &quot;outbox_total&quot;: len(outbox),
+                &quot;outbox_created&quot;: outbox_created,
+                &quot;effects_total&quot;: len(effects),
+                &quot;delivered&quot;: delivered,
+                &quot;duplicate_suppressed&quot;: duplicate_suppressed,
+                &quot;fallback_deliveries&quot;: fallback_deliveries,
+                &quot;pending&quot;: pending,
+                &quot;delivery_results&quot;: delivery_results,
+                &quot;answers_unchanged&quot;: hashes_before == hashes_after,
+                &quot;answer_file_hashes&quot;: hashes_after,
+            }
+            return report
+
+    def deliver_pending(self, *, sink=None):
+        &quot;&quot;&quot;Fallback delivery: send every pending/effectless obligation once.&quot;&quot;&quot;
+        with self._locked():
+            obligations = self._read_map(&quot;obligations.json&quot;)
+            outbox = self._read_map(&quot;outbox.json&quot;)
+            delivered = 0
+            duplicate_suppressed = 0
+            fallback_deliveries = 0
+            results = []
+            for oid in sorted(outbox):
+                entry = outbox[oid]
+                effect_exists = (self.effects_dir / f&quot;{oid}.json&quot;).exists()
+                if effect_exists and entry.get(&quot;status&quot;) == &quot;delivered&quot;:
+                    continue
+                result = self._deliver_locked(
+                    obligations, outbox, oid, sink=sink
+                )
+                results.append(
+                    {
+                        &quot;obligation_id&quot;: oid,
+                        &quot;receipt_id&quot;: entry.get(&quot;receipt_id&quot;),
+                        &quot;delivered&quot;: result[&quot;delivered&quot;],
+                        &quot;duplicate_suppressed&quot;: result[&quot;duplicate_suppressed&quot;],
+                        &quot;delivery_channel&quot;: result[&quot;delivery_channel&quot;],
+                    }
+                )
+                if result[&quot;delivered&quot;]:
+                    delivered += 1
+                    if result[&quot;delivery_channel&quot;] == &quot;fallback&quot;:
+                        fallback_deliveries += 1
+                elif result[&quot;duplicate_suppressed&quot;]:
+                    duplicate_suppressed += 1
+            self._save_map(&quot;obligations.json&quot;, obligations)
+            self._save_map(&quot;outbox.json&quot;, outbox)
+            pending = sum(
+                1 for entry in outbox.values() if entry.get(&quot;status&quot;) != &quot;delivered&quot;
+            )
+            return {
+                &quot;ok&quot;: pending == 0,
+                &quot;delivered&quot;: delivered,
+                &quot;duplicate_suppressed&quot;: duplicate_suppressed,
+                &quot;fallback_deliveries&quot;: fallback_deliveries,
+                &quot;pending&quot;: pending,
+                &quot;effects_total&quot;: len(self._effect_ids()),
+                &quot;delivery_results&quot;: results,
+            }
+
+    def snapshot(self):
+        &quot;&quot;&quot;Return receipts, obligations, outbox, and effects for inspection.&quot;&quot;&quot;
+        with self._locked():
+            receipts = self._read_map(&quot;receipts.json&quot;)
+            obligations = self._read_map(&quot;obligations.json&quot;)
+            outbox = self._read_map(&quot;outbox.json&quot;)
+            effects = self._effects()
+            return {
+                &quot;ok&quot;: True,
+                &quot;reply_obligation_version&quot;: REPLY_OBLIGATION_VERSION,
+                &quot;answers_dir&quot;: str(self.answers_dir),
+                &quot;state_dir&quot;: str(self.state_dir),
+                &quot;receipts&quot;: [receipts[key] for key in sorted(receipts)],
+                &quot;obligations&quot;: [
+                    obligations[key] for key in sorted(obligations)
+                ],
+                &quot;outbox&quot;: [outbox[key] for key in sorted(outbox)],
+                &quot;effects&quot;: effects,
+            }
+
+
+def record_turn(
+    store,
+    *,
+    date,
+    mode,
+    payload,
+    receipt_id=None,
+    commit=None,
+    request=None,
+    sink=None,
+):
+    &quot;&quot;&quot;Module-level hook so runner/test failpoints can wrap recording.&quot;&quot;&quot;
+    return store.record_turn(
+        date=date,
+        mode=mode,
+        payload=payload,
+        receipt_id=receipt_id,
+        commit=commit,
+        request=request,
+        sink=sink,
+    )
+
+
+def record_refusal(store, message, *, date=None, receipt_id=None, sink=None):
+    return store.record_refusal(
+        message, date=date, receipt_id=receipt_id, sink=sink
+    )
+
+
+def resolve_answers_dir(arg):
+    if arg:
+        return Path(arg).expanduser()
+    env_dir = os.environ.get(&quot;GET_WHAT_YOU_WANT_ANSWERS_DIR&quot;)
+    if env_dir:
+        return Path(env_dir).expanduser()
+    config, _path = registry_mod.load_config(HERE)
+    configured = (config.get(&quot;paths&quot;) or {}).get(&quot;answers_dir&quot;)
+    if not configured:
+        raise ObligationError(
+            &quot;no answers directory configured.&quot;,
+            &quot;obligations live beside the answers file and must use a real &quot;
+            &quot;directory.&quot;,
+            &quot;pass --answers-dir or set GET_WHAT_YOU_WANT_ANSWERS_DIR.&quot;,
+        )
+    return Path(configured).expanduser()
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(&quot;command&quot;, choices=(&quot;reconcile&quot;, &quot;hook&quot;, &quot;deliver&quot;, &quot;outbox&quot;))
+    parser.add_argument(&quot;--answers-dir&quot;, help=&quot;answers directory holding state&quot;)
+    parser.add_argument(
+        &quot;--date&quot;, help=&quot;optional YYYY-MM-DD filter for reconcile&quot;
+    )
+    args = parser.parse_args(argv)
+    try:
+        answers_dir = resolve_answers_dir(args.answers_dir)
+        if not answers_dir.exists() and args.command != &quot;outbox&quot;:
+            raise ObligationError(
+                f&quot;answers directory does not exist: {answers_dir}.&quot;,
+                &quot;the reconciler never invents an empty answers directory.&quot;,
+                &quot;pass the real answers directory or create it first.&quot;,
+            )
+        store = ObligationStore(answers_dir)
+        if args.command in (&quot;reconcile&quot;, &quot;hook&quot;):
+            result = store.reconcile(date=args.date, deliver=True)
+        elif args.command == &quot;deliver&quot;:
+            result = store.deliver_pending()
+        else:
+            result = store.snapshot()
+    except (ObligationError, registry_mod.RegistryError) as exc:
+        print(f&quot;REFUSED: {exc}&quot;, file=sys.stderr)
+        return 1
+    print(json.dumps(result, indent=2))
+    return 0 if result.get(&quot;ok&quot;, False) else 1
+
+
+if __name__ == &quot;__main__&quot;:
+    sys.exit(main())
 </pre>
 <script type="application/json" id="bundle-manifest">{
   "bundle": "get-what-you-want-flow",
@@ -2280,8 +3793,8 @@ if __name__ == &quot;__main__&quot;:
   "attribution": "Adapted from Dan Koe, 'How to fix your entire life in 1 day', via Ariana Pineda's Instagram breakdown. Wording is an adaptation, not Dan Koe verbatim.",
   "files": {
     "SKILL.md": {
-      "sha256": "cd5ff57b230f1ae6314a80a48497dbee7bfad3910c9c62aaa176553deffb332d",
-      "bytes": 16400
+      "sha256": "601cd959aaca2d380dcf04cf0068c725561318979f9688fee46ed19bf9cef3b8",
+      "bytes": 17635
     },
     "registry.json": {
       "sha256": "bca5e987dc12356676535fa626b5ea4c3329903db6091199ea2e2bc24ecba4bc",
@@ -2296,12 +3809,16 @@ if __name__ == &quot;__main__&quot;:
       "bytes": 16060
     },
     "flow_runner.py": {
-      "sha256": "eedff45e289a58815e192163e7cbf7bb7fd52ba1ad585f7e68b92ef30eddf3ec",
-      "bytes": 32251
+      "sha256": "de63c1bb6bb3967015d331c5a10047f35272d27701d512405adb43ef7d365c46",
+      "bytes": 34700
     },
     "dialogue_state.py": {
       "sha256": "09b3eac8dabe403a9ca4aa69f08fa8d559c957d0d4c6ae47280804df4898743c",
       "bytes": 22825
+    },
+    "reply_obligations.py": {
+      "sha256": "24619e3fd99988b60149d2bc3c8ca5d2f33b7bb94b9c75310040fde28e56017d",
+      "bytes": 56497
     }
   }
 }</script>

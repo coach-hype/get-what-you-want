@@ -210,3 +210,21 @@ question string is compared byte-for-byte against `registry.json` and fails
 closed on drift. Verify with `python3 dialogue_state.py --check` and
 `bash scripts/check-dialogue-envelope.sh`; details in
 `docs/dialogue-turn-envelope.md`.
+
+## 9. Durable reply obligations and reconciliation (COA-1409)
+
+`reply_obligations.py` records every accepted runner input/commit and refusal
+as a durable receipt, obligation, and outbox entry under the answers
+directory's `.reply-obligations/` state directory. Every accepted reply is
+validated by the delivery gate to end in exactly one of `prompt`,
+`confirmation`, `refusal` (with exactly one `Fix:`), or `explicit_close`, and
+delivery creates one atomic effect keyed by the deterministic obligation id.
+Commit receipt ids derive from the answers-file block (`commit:<date>:<block
+index>:<block sha256>`), so the reconciler can rebuild missing obligations
+from receipts or from answers-file commit blocks after a kill-after-commit.
+Reconciliation never writes answers files, verifies their SHA-256 hashes
+before and after, and duplicate or concurrent hooks suppress further delivery
+effects. A failing primary sink falls back to a durable fallback copy. Verify
+with `python3 -m unittest tests.test_reply_obligations -v` and
+`bash scripts/check-reply-obligations.sh`; details in
+`docs/reply-obligations.md`.
