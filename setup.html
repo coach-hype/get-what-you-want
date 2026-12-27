@@ -10,7 +10,7 @@
 <p><button onclick="const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([document.documentElement.outerHTML],{type:'text/html'}));a.download='get-what-you-want-setup.html';a.click()">Download this setup page</button></p>
 <h2>Hash manifest</h2>
 <p class='sched'>bundle version 2.4.0 · questions version 2.0.0 · verify an extracted copy with <code>sha256sum</code> against this table, or run <code>scripts/mirror_setup.py --check-only</code>.</p>
-<table><tr><td><strong>file</strong></td><td><strong>bytes</strong></td><td><strong>sha256</strong></td></tr><tr><td><code>SKILL.md</code></td><td>19166</td><td><code>8179af0d35928a8da3e1dd91b5f041fbe66a04165dfa85ecb3acabe0ef3181d8</code></td></tr><tr><td><code>registry.json</code></td><td>13726</td><td><code>bca5e987dc12356676535fa626b5ea4c3329903db6091199ea2e2bc24ecba4bc</code></td></tr><tr><td><code>config.example.json</code></td><td>2259</td><td><code>6145dc12f7e0b6f6d9310aa4427ffc0d673664276dfb6041ec15c886d7170395</code></td></tr><tr><td><code>registry.py</code></td><td>16060</td><td><code>a479b2a75873b67fbe0d7534c6cc70aa8b627651775c4ebdb642b889243b3da5</code></td></tr><tr><td><code>flow_runner.py</code></td><td>35302</td><td><code>a2807dfa110945c54a8a9ff0a64fdde6373c99cd62ae822c7590936d4bc3758f</code></td></tr><tr><td><code>dialogue_state.py</code></td><td>22825</td><td><code>09b3eac8dabe403a9ca4aa69f08fa8d559c957d0d4c6ae47280804df4898743c</code></td></tr><tr><td><code>reply_obligations.py</code></td><td>59782</td><td><code>08373c4da4097d9562f5dad51cacd5617094a69995f2bc33a0f54b83d705f206</code></td></tr><tr><td><code>voice_adapter.py</code></td><td>53340</td><td><code>01346768a66ffdcf998aad89509086eb75a57e17de152013f8cc2b2e6301e400</code></td></tr><tr><td><code>playback_confirmation.py</code></td><td>27713</td><td><code>97c4937cf55bdaaeb35eb5cb88e71235799cf274530a652c3008ce7a1bdc606c</code></td></tr></table>
+<table><tr><td><strong>file</strong></td><td><strong>bytes</strong></td><td><strong>sha256</strong></td></tr><tr><td><code>SKILL.md</code></td><td>19166</td><td><code>8179af0d35928a8da3e1dd91b5f041fbe66a04165dfa85ecb3acabe0ef3181d8</code></td></tr><tr><td><code>registry.json</code></td><td>13726</td><td><code>bca5e987dc12356676535fa626b5ea4c3329903db6091199ea2e2bc24ecba4bc</code></td></tr><tr><td><code>config.example.json</code></td><td>2259</td><td><code>6145dc12f7e0b6f6d9310aa4427ffc0d673664276dfb6041ec15c886d7170395</code></td></tr><tr><td><code>registry.py</code></td><td>16060</td><td><code>a479b2a75873b67fbe0d7534c6cc70aa8b627651775c4ebdb642b889243b3da5</code></td></tr><tr><td><code>flow_runner.py</code></td><td>35302</td><td><code>a2807dfa110945c54a8a9ff0a64fdde6373c99cd62ae822c7590936d4bc3758f</code></td></tr><tr><td><code>dialogue_state.py</code></td><td>22825</td><td><code>09b3eac8dabe403a9ca4aa69f08fa8d559c957d0d4c6ae47280804df4898743c</code></td></tr><tr><td><code>reply_obligations.py</code></td><td>60248</td><td><code>1592f39a04b5b5735906ae39da762585c6d4d120ea3e5fec5d2ca0736260999b</code></td></tr><tr><td><code>voice_adapter.py</code></td><td>53340</td><td><code>01346768a66ffdcf998aad89509086eb75a57e17de152013f8cc2b2e6301e400</code></td></tr><tr><td><code>playback_confirmation.py</code></td><td>28136</td><td><code>53696c1b68e18cd6a7feb1ddd1a1f235de0fd2f2da88675de715d93ce238d578</code></td></tr></table>
 <h2>Morning excavation</h2><p class='sched'>first thing ET</p><ol><li><strong>M01 · pain_tolerate</strong><br>What is the dull, persistent dissatisfaction you have learned to tolerate?</li><li><strong>M02 · pain_complaints</strong><br>What are the three complaints you have repeated most over the past year, and what has not changed about them?<br><span class='sched'>slots: complaints (complaints repeated most over the past year, min 3, max 3); unchanged (what has not changed about them, min 1, max 1)</span></li><li><strong>M03 · pain_behavior</strong><br>For each of those complaints, what would someone watching your behavior conclude you actually want?<br><span class='sched'>slots: behavior_conclusion (what someone watching your behavior would conclude you actually want, one per complaint, min 3, max 3)</span></li><li><strong>M04 · pain_truth</strong><br>What is the truth that would be unbearable to admit to someone you deeply respect?</li><li><strong>M05 · anti_5y</strong><br>If nothing changes for five years, what does an average Tuesday look like in detail: where you wake up, your body, your first thought, the people around you, your day from nine to six, and how you feel at ten at night?<br><span class='sched'>slots: wake_up (where you wake up, min 1, max 1); body (your body, min 1, max 1); first_thought (your first thought, min 1, max 1); people (the people around you, min 1, max 1); day_nine_to_six (your day from nine to six, min 1, max 1); feeling_ten_at_night (how you feel at ten at night, min 1, max 1)</span></li><li><strong>M06 · anti_10y</strong><br>If nothing changes for ten years, what have you missed, what doors have closed, who has given up on you, and what is said about you when you are not in the room?<br><span class='sched'>slots: missed (what you have missed, min 1, max 1); doors_closed (what doors have closed, min 1, max 1); given_up (who has given up on you, min 1, max 1); said_when_absent (what is said about you when you are not in the room, min 1, max 1)</span></li><li><strong>M07 · anti_end</strong><br>At the end of your life, if you played the safe version and never broke the pattern, what did it cost you, and what did you never get to feel, try, or become?<br><span class='sched'>slots: cost (what it cost you, min 1, max 1); never_feel_try_become (what you never got to feel, try, or become, min 1, max 1)</span></li><li><strong>M08 · anti_person</strong><br>Who is already living the future you want, five, ten, or twenty years ahead of you, and how do you feel about becoming them?<br><span class='sched'>slots: person (who is already living the future you want, min 1, max 1); feeling_about_becoming (how you feel about becoming them, min 1, max 1)</span></li><li><strong>M09 · anti_identity</strong><br>What identity would you have to give up to change, and what is the social cost of no longer being that person?<br><span class='sched'>slots: identity_to_give_up (identity you would have to give up to change, min 1, max 1); social_cost (social cost of no longer being that person, min 1, max 1)</span></li><li><strong>M10 · anti_embarrassing</strong><br>What is the most embarrassing reason you have not changed?</li><li><strong>M11 · anti_protecting</strong><br>If your behavior is self-protection, what is being protected, and what does that protection cost you?<br><span class='sched'>slots: protected (what is being protected, min 1, max 1); protection_cost (what that protection costs you, min 1, max 1)</span></li><li><strong>M12 · vision_tuesday</strong><br>Practicality aside, three years from now, what does an average Tuesday look like in detail?</li><li><strong>M13 · vision_week</strong><br>What belief about yourself would make that life feel natural, in the form &#x27;I am the type of person who...&#x27;, and what is one thing you would do this week if you were already that person?<br><span class='sched'>slots: belief (belief, in the form &#x27;I am the type of person who...&#x27;, min 1, max 1); one_action_this_week (one thing you would do this week if you were already that person, min 1, max 1)</span></li></ol><h2>Daytime interrupts</h2><p class='sched'>timed ET, one at a time</p><ol><li><strong>D1100 · day_1100</strong> · 11:00 ET<br>What am I avoiding right now by doing what I&#x27;m doing?</li><li><strong>D1330 · day_1330</strong> · 13:30 ET<br>If someone filmed the last two hours, what would they conclude I want from my life?</li><li><strong>D1515 · day_1515</strong> · 15:15 ET<br>Am I moving toward the life I hate or the life I want?</li><li><strong>D1700 · day_1700</strong> · 17:00 ET<br>What&#x27;s the most important thing I&#x27;m pretending isn&#x27;t important?</li><li><strong>D1930 · day_1930</strong> · 19:30 ET<br>What did I do today out of identity protection rather than genuine desire?</li><li><strong>D2100 · day_2100</strong> · 21:00 ET<br>When did I feel most alive today? When did I feel most dead?<br><span class='sched'>slots: most_alive (when you felt most alive today, min 1, max 1); most_dead (when you felt most dead today, min 1, max 1)</span></li></ol><h2>Night-before plan</h2><p class='sched'>20:45 ET, plan_date = tomorrow ET</p><ol><li><strong>NB1 · nb_fixed</strong><br>Look at tomorrow&#x27;s calendar: what is already fixed?</li><li><strong>NB2 · nb_nonnegotiables</strong><br>What are tomorrow&#x27;s non-negotiables? (max 3)<br><span class='sched'>slots: nonnegotiable (tomorrow&#x27;s non-negotiables (max 3), min 1, max 3)</span></li><li><strong>NB3 · nb_blocks</strong><br>Where does each non-negotiable go in tomorrow&#x27;s blocks? (Muse proposes; Oliver confirms by voice)</li><li><strong>NB4 · nb_rest_first</strong><br>What rest/play/walk blocks are locked first? (Fiore Unschedule)</li></ol><h2>Evening synthesis</h2><p class='sched'>after 21:00 ET</p><ol><li><strong>EVE1 · eve_stuck</strong><br>What feels most true about why you are stuck?</li><li><strong>EVE2 · eve_enemy</strong><br>What is the enemy: the internal pattern or belief, not the circumstances or the people?</li><li><strong>EVE3 · eve_anti_sentence</strong><br>What is your anti-vision in one sentence?</li><li><strong>EVE4 · eve_vision_sentence</strong><br>What is your vision in one sentence?</li><li><strong>EVE5 · eve_lens_year</strong><br>What would have to be true in one year for you to know the pattern is broken?</li><li><strong>EVE6 · eve_lens_month</strong><br>What would have to be true in thirty days for that year to stay possible?</li><li><strong>EVE7 · eve_lens_daily</strong><br>What are the two or three actions tomorrow that the emerging version of you would do?<br><span class='sched'>slots: action (actions tomorrow that the emerging version of you would do (two or three), min 2, max 3)</span></li></ol>
 <h2>SKILL.md</h2><p class='sched'>verbatim copy · sha256 <code>8179af0d35928a8da3e1dd91b5f041fbe66a04165dfa85ecb3acabe0ef3181d8</code> · save as <code>SKILL.md</code></p><pre data-file="SKILL.md" data-sha256="8179af0d35928a8da3e1dd91b5f041fbe66a04165dfa85ecb3acabe0ef3181d8">---
 name: get-what-you-want-flow
@@ -2370,7 +2370,7 @@ def main(argv=None):
 
 if __name__ == &quot;__main__&quot;:
     sys.exit(main())
-</pre><h2>reply_obligations.py</h2><p class='sched'>verbatim copy · sha256 <code>08373c4da4097d9562f5dad51cacd5617094a69995f2bc33a0f54b83d705f206</code> · save as <code>reply_obligations.py</code></p><pre data-file="reply_obligations.py" data-sha256="08373c4da4097d9562f5dad51cacd5617094a69995f2bc33a0f54b83d705f206">#!/usr/bin/env python3
+</pre><h2>reply_obligations.py</h2><p class='sched'>verbatim copy · sha256 <code>1592f39a04b5b5735906ae39da762585c6d4d120ea3e5fec5d2ca0736260999b</code> · save as <code>reply_obligations.py</code></p><pre data-file="reply_obligations.py" data-sha256="1592f39a04b5b5735906ae39da762585c6d4d120ea3e5fec5d2ca0736260999b">#!/usr/bin/env python3
 &quot;&quot;&quot;Durable reply obligations, outbox, reconciler, and delivery gate.
 
 What this is: the durable guarantee that every accepted Get What You Want
@@ -3072,9 +3072,11 @@ class ObligationStore:
                 &quot;repair or remove the corrupt state file and re-run reconcile &quot;
                 &quot;so obligations rebuild from receipts.&quot;,
             )
-        if not isinstance(data, dict):
+        if not isinstance(data, dict) or not all(
+            isinstance(record, dict) for record in data.values()
+        ):
             raise ObligationError(
-                f&quot;obligation state {path} is not a JSON object.&quot;,
+                f&quot;obligation state {path} is not a JSON object of records.&quot;,
                 &quot;durable state files map ids to records.&quot;,
                 &quot;repair or remove the corrupt state file and re-run reconcile.&quot;,
             )
@@ -3170,7 +3172,7 @@ class ObligationStore:
         _date, _blocks, candidates = answer_commit_candidates(path)
         return candidates[-1][&quot;block_index&quot;] if candidates else 0
 
-    def _stamp_order(self, receipts, receipt, position=None):
+    def _stamp_order(self, receipts, obligations, receipt, position=None):
         &quot;&quot;&quot;Give a new receipt its durable order.
 
         `position` is the answers-file block count the reply was built from, so
@@ -3188,7 +3190,11 @@ class ObligationStore:
                 else position
             )
         receipt[&quot;sequence&quot;] = 1 + max(
-            (int(item.get(&quot;sequence&quot;) or 0) for item in receipts.values()),
+            (
+                int(item.get(&quot;sequence&quot;) or 0)
+                for records in (receipts, obligations)
+                for item in records.values()
+            ),
             default=0,
         )
 
@@ -3255,6 +3261,10 @@ class ObligationStore:
                 &quot;recovered&quot;: bool(receipt.get(&quot;recovered&quot;)),
                 &quot;commit&quot;: copy.deepcopy(receipt.get(&quot;commit&quot;)),
                 &quot;created_at&quot;: receipt.get(&quot;recorded_at&quot;) or now,
+                # Order is kept here too, so losing receipts.json cannot hide
+                # an owed turn.
+                &quot;position&quot;: receipt.get(&quot;position&quot;),
+                &quot;sequence&quot;: receipt.get(&quot;sequence&quot;),
                 &quot;status&quot;: &quot;delivered&quot; if effect else &quot;owed&quot;,
                 &quot;delivered_at&quot;: effect.get(&quot;delivered_at&quot;) if effect else None,
                 &quot;reply&quot;: reply,
@@ -3447,7 +3457,7 @@ class ObligationStore:
                 }
                 # Validate the reply through the same gate before persisting.
                 self._reply_from_receipt(receipt)
-                self._stamp_order(receipts, receipt, position)
+                self._stamp_order(receipts, obligations, receipt, position)
                 receipts[rid] = receipt
                 receipts_changed = True
             receipt = receipts[rid]
@@ -3510,7 +3520,7 @@ class ObligationStore:
                     &quot;recovered&quot;: False,
                 }
                 self._reply_from_receipt(receipt)
-                self._stamp_order(receipts, receipt)
+                self._stamp_order(receipts, obligations, receipt)
                 receipts[rid] = receipt
                 receipts_changed = True
             receipt = receipts[rid]
@@ -3624,7 +3634,7 @@ class ObligationStore:
                         },
                     }
                     self._reply_from_receipt(receipt)
-                    self._stamp_order(receipts, receipt)
+                    self._stamp_order(receipts, obligations, receipt)
                     receipts[rid] = receipt
                     receipts_changed = True
                     receipts_recovered += 1
@@ -5143,7 +5153,7 @@ def main(argv=None):
 
 if __name__ == &quot;__main__&quot;:
     sys.exit(main())
-</pre><h2>playback_confirmation.py</h2><p class='sched'>verbatim copy · sha256 <code>97c4937cf55bdaaeb35eb5cb88e71235799cf274530a652c3008ce7a1bdc606c</code> · save as <code>playback_confirmation.py</code></p><pre data-file="playback_confirmation.py" data-sha256="97c4937cf55bdaaeb35eb5cb88e71235799cf274530a652c3008ce7a1bdc606c">#!/usr/bin/env python3
+</pre><h2>playback_confirmation.py</h2><p class='sched'>verbatim copy · sha256 <code>53696c1b68e18cd6a7feb1ddd1a1f235de0fd2f2da88675de715d93ce238d578</code> · save as <code>playback_confirmation.py</code></p><pre data-file="playback_confirmation.py" data-sha256="53696c1b68e18cd6a7feb1ddd1a1f235de0fd2f2da88675de715d93ce238d578">#!/usr/bin/env python3
 &quot;&quot;&quot;Playback confirmation and channel fallback for Get What You Want.
 
 What this is: the rule that a reply is satisfied only when there is proof the
@@ -5177,6 +5187,7 @@ files are only ever read. Portable: Python 3 stdlib only.
 from __future__ import annotations
 
 import argparse
+import functools
 import json
 import sys
 import uuid
@@ -5224,10 +5235,30 @@ def require_date(date):
     )
 
 
-def recorded_order(receipt):
-    &quot;&quot;&quot;Order receipts were recorded in; receipts with no sequence are older.&quot;&quot;&quot;
-    sequence = receipt.get(&quot;sequence&quot;)
-    return (1, sequence, &quot;&quot;) if sequence else (0, 0, receipt.get(&quot;recorded_at&quot;) or &quot;&quot;)
+def recorded_order(obligation):
+    &quot;&quot;&quot;Order turns were recorded in; those with no sequence are older.&quot;&quot;&quot;
+    sequence = obligation.get(&quot;sequence&quot;)
+    return (1, sequence, &quot;&quot;) if sequence else (0, 0, obligation.get(&quot;created_at&quot;) or &quot;&quot;)
+
+
+def refuses_damaged_state(method):
+    &quot;&quot;&quot;Turn records of the wrong shape into one clear refusal, not a crash.&quot;&quot;&quot;
+
+    @functools.wraps(method)
+    def wrapper(*args, **kwargs):
+        try:
+            return method(*args, **kwargs)
+        except ro.ObligationError:
+            raise
+        except (AttributeError, KeyError, TypeError, ValueError) as exc:
+            raise ConfirmationError(
+                f&quot;saved reply state is damaged ({type(exc).__name__}: {exc}).&quot;,
+                &quot;a damaged record cannot show what the person has received.&quot;,
+                &quot;repair or remove the damaged file in .reply-obligations and &quot;
+                &quot;run reply_obligations.py reconcile.&quot;,
+            ) from exc
+
+    return wrapper
 
 
 class ConfirmationLedger:
@@ -5256,6 +5287,7 @@ class ConfirmationLedger:
             )
         return obligation
 
+    @refuses_damaged_state
     def owed(self, date):
         &quot;&quot;&quot;Return unsatisfied current replies for a date, in speaking order.
 
@@ -5266,64 +5298,57 @@ class ConfirmationLedger:
         &quot;&quot;&quot;
         self.store.recover_unrecorded(require_date(date))
         with self.store._locked():
-            receipts = self.store._read_map(&quot;receipts.json&quot;)
             obligations = self.store._read_map(&quot;obligations.json&quot;)
             ledger = self.store._read_map(ro.CONFIRMATIONS_FILE)
 
         turns = []
         refusals = []
-        for obligation_id, obligation in obligations.items():
-            receipt = receipts.get(obligation[&quot;receipt_id&quot;])
-            if receipt is None:
-                continue
-            row = (receipt, obligation_id, obligation)
-            if obligation[&quot;reply_kind&quot;] != &quot;refusal&quot;:
-                turns.append(row)
-            elif receipt.get(&quot;date&quot;) in (date, None):
-                refusals.append(row)
+        for item in obligations.values():
+            if item[&quot;reply_kind&quot;] != &quot;refusal&quot;:
+                turns.append(item)
+            elif item.get(&quot;date&quot;) in (date, None):
+                refusals.append(item)
 
-        def position(receipt):
+        def position(item):
             &quot;&quot;&quot;(answers position, input after commit, recorded order).&quot;&quot;&quot;
-            commit = receipt.get(&quot;commit&quot;)
+            commit = item.get(&quot;commit&quot;)
             if commit:
-                return (commit[&quot;block_index&quot;], 0, recorded_order(receipt))
-            place = receipt.get(&quot;position&quot;)
-            if place is None:  # written before receipts carried a position
+                return (commit[&quot;block_index&quot;], 0, recorded_order(item))
+            place = item.get(&quot;position&quot;)
+            if place is None:  # written before obligations carried a position
                 place = max(
                     (
-                        row[0][&quot;commit&quot;][&quot;block_index&quot;]
-                        for row in turns
-                        if row[0].get(&quot;commit&quot;)
-                        and row[0].get(&quot;date&quot;) == receipt.get(&quot;date&quot;)
-                        and not row[0].get(&quot;recovered&quot;)
-                        and recorded_order(row[0]) &lt;= recorded_order(receipt)
+                        other[&quot;commit&quot;][&quot;block_index&quot;]
+                        for other in turns
+                        if other.get(&quot;commit&quot;)
+                        and other.get(&quot;date&quot;) == item.get(&quot;date&quot;)
+                        and not other.get(&quot;recovered&quot;)
+                        and recorded_order(other) &lt;= recorded_order(item)
                     ),
                     default=0,
                 )
-            return (place, 1, recorded_order(receipt))
+            return (place, 1, recorded_order(item))
 
         turn = max(
-            (row for row in turns if row[0].get(&quot;date&quot;) == date),
-            key=lambda row: position(row[0]),
+            (item for item in turns if item.get(&quot;date&quot;) == date),
+            key=position,
             default=None,
         )
-        refusal = max(
-            refusals, key=lambda row: recorded_order(row[0]), default=None
-        )
+        refusal = max(refusals, key=recorded_order, default=None)
         # A later turn answers a refusal. A recovered commit does not count:
         # it was recorded late, so it says nothing about what came after.
         if refusal and any(
-            recorded_order(row[0]) &gt; recorded_order(refusal[0])
-            for row in turns
-            if not row[0].get(&quot;recovered&quot;)
-            and refusal[0].get(&quot;date&quot;) in (row[0].get(&quot;date&quot;), None)
+            recorded_order(item) &gt; recorded_order(refusal)
+            for item in turns
+            if not item.get(&quot;recovered&quot;)
+            and refusal.get(&quot;date&quot;) in (item.get(&quot;date&quot;), None)
         ):
             refusal = None
         items = []
-        for row in (refusal, turn):
-            if row is None:
+        for obligation in (refusal, turn):
+            if obligation is None:
                 continue
-            receipt, obligation_id, obligation = row
+            obligation_id = obligation[&quot;obligation_id&quot;]
             entry = ledger.get(obligation_id) or {}
             if entry.get(&quot;confirmation&quot;):
                 continue
@@ -5331,8 +5356,8 @@ class ConfirmationLedger:
             items.append(
                 {
                     &quot;obligation_id&quot;: obligation_id,
-                    &quot;receipt_id&quot;: receipt[&quot;receipt_id&quot;],
-                    &quot;date&quot;: receipt.get(&quot;date&quot;),
+                    &quot;receipt_id&quot;: obligation[&quot;receipt_id&quot;],
+                    &quot;date&quot;: obligation.get(&quot;date&quot;),
                     &quot;reply_kind&quot;: obligation[&quot;reply_kind&quot;],
                     &quot;text&quot;: text,
                     &quot;text_sha256&quot;: va.sha256_text(text),
@@ -5342,15 +5367,11 @@ class ConfirmationLedger:
             )
         return items
 
-    def is_satisfied(self, obligation_id):
-        with self.store._locked():
-            entry = self.store._read_map(ro.CONFIRMATIONS_FILE).get(obligation_id)
-        return bool(entry and entry.get(&quot;confirmation&quot;))
-
     def entry(self, obligation_id):
         with self.store._locked():
             return self.store._read_map(ro.CONFIRMATIONS_FILE).get(obligation_id)
 
+    @refuses_damaged_state
     def mark_attempt(self, obligation_id, attempt_id, channel, status, reason=None):
         &quot;&quot;&quot;Create or advance one delivery attempt. Never satisfies the turn.&quot;&quot;&quot;
         with self.store._locked():
@@ -5373,6 +5394,7 @@ class ConfirmationLedger:
             attempt[&quot;updated_at&quot;] = ro.utc_now()
             self.store._save_map(ro.CONFIRMATIONS_FILE, ledger)
 
+    @refuses_damaged_state
     def confirm(self, obligation_id, *, channel, evidence_id, text_sha256):
         &quot;&quot;&quot;Satisfy one obligation from proof of receipt, exactly once.
 
@@ -5636,6 +5658,7 @@ class TurnDelivery:
     # -------------------------------------------------------------- public
     def present(self):
         &quot;&quot;&quot;Present what is owed: by voice when possible, else by fallback.&quot;&quot;&quot;
+        self._problem = None  # a past call may have raised before reporting
         commands = self._drop_unowed()
         owed, problem = self._owed()
         if problem:
@@ -5689,6 +5712,7 @@ class TurnDelivery:
         Accepts every voice_adapter event plus generation_failed and
         playback_failed ({&quot;generation_id&quot;, optional &quot;reason&quot;}).
         &quot;&quot;&quot;
+        self._problem = None
         event_type = event.get(&quot;type&quot;) if isinstance(event, dict) else None
         if event_type == &quot;turn&quot;:
             raise ConfirmationError(
@@ -5723,10 +5747,11 @@ class TurnDelivery:
             if not event.get(&quot;enabled&quot;):
                 fallback = self._fallback_all(commands)
             elif self._voice_obligation() is None and self._owed()[0]:
+                earlier = self._problem
                 resumed = self.present()
                 commands += resumed[&quot;commands&quot;]
                 fallback = resumed[&quot;fallback&quot;]
-                self._problem = self._problem or resumed[&quot;problem&quot;]
+                self._problem = earlier or resumed[&quot;problem&quot;]
         return self._report(
             commands,
             status=&quot;event_handled&quot;,
@@ -5833,16 +5858,16 @@ if __name__ == &quot;__main__&quot;:
       "bytes": 22825
     },
     "reply_obligations.py": {
-      "sha256": "08373c4da4097d9562f5dad51cacd5617094a69995f2bc33a0f54b83d705f206",
-      "bytes": 59782
+      "sha256": "1592f39a04b5b5735906ae39da762585c6d4d120ea3e5fec5d2ca0736260999b",
+      "bytes": 60248
     },
     "voice_adapter.py": {
       "sha256": "01346768a66ffdcf998aad89509086eb75a57e17de152013f8cc2b2e6301e400",
       "bytes": 53340
     },
     "playback_confirmation.py": {
-      "sha256": "97c4937cf55bdaaeb35eb5cb88e71235799cf274530a652c3008ce7a1bdc606c",
-      "bytes": 27713
+      "sha256": "53696c1b68e18cd6a7feb1ddd1a1f235de0fd2f2da88675de715d93ce238d578",
+      "bytes": 28136
     }
   }
 }</script>

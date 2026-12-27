@@ -700,9 +700,11 @@ class ObligationStore:
                 "repair or remove the corrupt state file and re-run reconcile "
                 "so obligations rebuild from receipts.",
             )
-        if not isinstance(data, dict):
+        if not isinstance(data, dict) or not all(
+            isinstance(record, dict) for record in data.values()
+        ):
             raise ObligationError(
-                f"obligation state {path} is not a JSON object.",
+                f"obligation state {path} is not a JSON object of records.",
                 "durable state files map ids to records.",
                 "repair or remove the corrupt state file and re-run reconcile.",
             )
@@ -798,7 +800,7 @@ class ObligationStore:
         _date, _blocks, candidates = answer_commit_candidates(path)
         return candidates[-1]["block_index"] if candidates else 0
 
-    def _stamp_order(self, receipts, receipt, position=None):
+    def _stamp_order(self, receipts, obligations, receipt, position=None):
         """Give a new receipt its durable order.
 
         `position` is the answers-file block count the reply was built from, so
@@ -816,7 +818,11 @@ class ObligationStore:
                 else position
             )
         receipt["sequence"] = 1 + max(
-            (int(item.get("sequence") or 0) for item in receipts.values()),
+            (
+                int(item.get("sequence") or 0)
+                for records in (receipts, obligations)
+                for item in records.values()
+            ),
             default=0,
         )
 
@@ -883,6 +889,10 @@ class ObligationStore:
                 "recovered": bool(receipt.get("recovered")),
                 "commit": copy.deepcopy(receipt.get("commit")),
                 "created_at": receipt.get("recorded_at") or now,
+                # Order is kept here too, so losing receipts.json cannot hide
+                # an owed turn.
+                "position": receipt.get("position"),
+                "sequence": receipt.get("sequence"),
                 "status": "delivered" if effect else "owed",
                 "delivered_at": effect.get("delivered_at") if effect else None,
                 "reply": reply,
@@ -1075,7 +1085,7 @@ class ObligationStore:
                 }
                 # Validate the reply through the same gate before persisting.
                 self._reply_from_receipt(receipt)
-                self._stamp_order(receipts, receipt, position)
+                self._stamp_order(receipts, obligations, receipt, position)
                 receipts[rid] = receipt
                 receipts_changed = True
             receipt = receipts[rid]
@@ -1138,7 +1148,7 @@ class ObligationStore:
                     "recovered": False,
                 }
                 self._reply_from_receipt(receipt)
-                self._stamp_order(receipts, receipt)
+                self._stamp_order(receipts, obligations, receipt)
                 receipts[rid] = receipt
                 receipts_changed = True
             receipt = receipts[rid]
@@ -1252,7 +1262,7 @@ class ObligationStore:
                         },
                     }
                     self._reply_from_receipt(receipt)
-                    self._stamp_order(receipts, receipt)
+                    self._stamp_order(receipts, obligations, receipt)
                     receipts[rid] = receipt
                     receipts_changed = True
                     receipts_recovered += 1

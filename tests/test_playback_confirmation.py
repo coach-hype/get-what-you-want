@@ -527,15 +527,17 @@ class AuditRegressionTests(DeliveryTestBase):
         self.log("pain_tolerate")
         self.runner("--log", "vision_week", ok=False)
         self.runner("--next")
-        receipts = self.store._read_map("receipts.json")
-        ranked = sorted(receipts.values(), key=lambda r: r["sequence"])
-        for index, receipt in enumerate(ranked):
-            receipt.pop("sequence")
-            receipt.pop("position", None)
-            receipt["recorded_at"] = f"2026-12-27T10:00:0{index}Z"
-            if receipt["reply_kind"] == "refusal":
-                receipt["date"] = None
-        self.store._save_map("receipts.json", receipts)
+        for name in ("receipts.json", "obligations.json"):
+            records = self.store._read_map(name)
+            ranked = sorted(records.values(), key=lambda r: r["sequence"])
+            for index, record in enumerate(ranked):
+                record.pop("sequence")
+                record.pop("position", None)
+                stamp = "recorded_at" if name == "receipts.json" else "created_at"
+                record[stamp] = f"2026-12-27T10:00:0{index}Z"
+                if record["reply_kind"] == "refusal":
+                    record["date"] = None
+            self.store._save_map(name, records)
         [item] = self.ledger.owed(DATE)
         self.assertEqual(item["receipt_id"], ranked[-1]["receipt_id"])
         self.assertEqual(self.ledger.owed("2026-12-28"), [])
@@ -612,9 +614,12 @@ class AuditRegressionTests(DeliveryTestBase):
     def break_state(self):
         """Yield each way the saved state can fail, with its repair."""
         state = self.store.state_dir
+        self.store._save_map(ro.CONFIRMATIONS_FILE, {})
+        [oid] = self.owed_ids()
         for name in ("receipts.json", "obligations.json", ro.CONFIRMATIONS_FILE):
             path = state / name
-            for bad in (b"{bad", b"\xff\xfe"):
+            wrong_shape = json.dumps({oid: {}}).encode()
+            for bad in (b"{bad", b"\xff\xfe", b'{"x": 1}', wrong_shape):
                 def damage(path=path, bad=bad):
                     good = path.read_bytes() if path.exists() else b"{}"
                     path.write_bytes(bad)
@@ -715,6 +720,46 @@ class AuditRegressionTests(DeliveryTestBase):
         self.assertEqual((sent, out["satisfied"]), ([], False))
         self.assertTrue(delivery.present()["satisfied"])
         self.assertEqual(len(sent), 1)
+
+    def test_following_the_printed_fix_never_loses_the_turn(self):
+        """Damage a file, remove it as told, reconcile: the turn is still owed."""
+        for name in ("receipts.json", "obligations.json", ro.CONFIRMATIONS_FILE):
+            with self.subTest(name):
+                self.setUp()
+                self.log("pain_tolerate")
+                self.runner("--next")
+                delivery = self.delivery()
+                delivery.present()
+                [before] = self.owed_ids()
+                path = self.store.state_dir / name
+                path.write_bytes(b"{bad")
+                self.assertIn("remove", delivery.present()["problem"])
+                path.unlink()
+                subprocess.run(
+                    [sys.executable, str(ROOT / "reply_obligations.py"),
+                     "reconcile", "--answers-dir", str(self.answers)],
+                    env=self.env, check=True, capture_output=True,
+                )
+                self.assertEqual(self.owed_ids(), [before])
+                # Order still works for what is recorded after the repair.
+                self.runner("--log", "vision_week", ok=False)
+                self.assertEqual(len(self.owed_ids()), 2)
+                self.runner("--next")
+                self.assertEqual(len(self.owed_ids()), 1)
+                self.confirm_by_text()
+                self.assertEqual(self.owed_ids(), [])
+
+    def test_problem_does_not_leak_into_a_later_call(self):
+        self.runner("--next")
+        delivery = self.delivery()
+        self.play(delivery, delivery.present()["commands"])
+        path = self.store.state_dir / "receipts.json"
+        good = path.read_bytes()
+        path.write_bytes(b"{bad")
+        with self.assertRaises(va.VoiceAdapterError):
+            delivery.handle_event({"type": "audio_frame", "speech": "yes"})
+        path.write_bytes(good)
+        self.assertTrue(delivery.handle_event({"type": "heartbeat"})["ok"])
 
     def test_impossible_dates_are_refused(self):
         for date in ("2026-13-99", "2026-1-2", "20261227", "", None):

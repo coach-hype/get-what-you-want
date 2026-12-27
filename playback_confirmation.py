@@ -32,6 +32,7 @@ files are only ever read. Portable: Python 3 stdlib only.
 from __future__ import annotations
 
 import argparse
+import functools
 import json
 import sys
 import uuid
@@ -79,10 +80,30 @@ def require_date(date):
     )
 
 
-def recorded_order(receipt):
-    """Order receipts were recorded in; receipts with no sequence are older."""
-    sequence = receipt.get("sequence")
-    return (1, sequence, "") if sequence else (0, 0, receipt.get("recorded_at") or "")
+def recorded_order(obligation):
+    """Order turns were recorded in; those with no sequence are older."""
+    sequence = obligation.get("sequence")
+    return (1, sequence, "") if sequence else (0, 0, obligation.get("created_at") or "")
+
+
+def refuses_damaged_state(method):
+    """Turn records of the wrong shape into one clear refusal, not a crash."""
+
+    @functools.wraps(method)
+    def wrapper(*args, **kwargs):
+        try:
+            return method(*args, **kwargs)
+        except ro.ObligationError:
+            raise
+        except (AttributeError, KeyError, TypeError, ValueError) as exc:
+            raise ConfirmationError(
+                f"saved reply state is damaged ({type(exc).__name__}: {exc}).",
+                "a damaged record cannot show what the person has received.",
+                "repair or remove the damaged file in .reply-obligations and "
+                "run reply_obligations.py reconcile.",
+            ) from exc
+
+    return wrapper
 
 
 class ConfirmationLedger:
@@ -111,6 +132,7 @@ class ConfirmationLedger:
             )
         return obligation
 
+    @refuses_damaged_state
     def owed(self, date):
         """Return unsatisfied current replies for a date, in speaking order.
 
@@ -121,64 +143,57 @@ class ConfirmationLedger:
         """
         self.store.recover_unrecorded(require_date(date))
         with self.store._locked():
-            receipts = self.store._read_map("receipts.json")
             obligations = self.store._read_map("obligations.json")
             ledger = self.store._read_map(ro.CONFIRMATIONS_FILE)
 
         turns = []
         refusals = []
-        for obligation_id, obligation in obligations.items():
-            receipt = receipts.get(obligation["receipt_id"])
-            if receipt is None:
-                continue
-            row = (receipt, obligation_id, obligation)
-            if obligation["reply_kind"] != "refusal":
-                turns.append(row)
-            elif receipt.get("date") in (date, None):
-                refusals.append(row)
+        for item in obligations.values():
+            if item["reply_kind"] != "refusal":
+                turns.append(item)
+            elif item.get("date") in (date, None):
+                refusals.append(item)
 
-        def position(receipt):
+        def position(item):
             """(answers position, input after commit, recorded order)."""
-            commit = receipt.get("commit")
+            commit = item.get("commit")
             if commit:
-                return (commit["block_index"], 0, recorded_order(receipt))
-            place = receipt.get("position")
-            if place is None:  # written before receipts carried a position
+                return (commit["block_index"], 0, recorded_order(item))
+            place = item.get("position")
+            if place is None:  # written before obligations carried a position
                 place = max(
                     (
-                        row[0]["commit"]["block_index"]
-                        for row in turns
-                        if row[0].get("commit")
-                        and row[0].get("date") == receipt.get("date")
-                        and not row[0].get("recovered")
-                        and recorded_order(row[0]) <= recorded_order(receipt)
+                        other["commit"]["block_index"]
+                        for other in turns
+                        if other.get("commit")
+                        and other.get("date") == item.get("date")
+                        and not other.get("recovered")
+                        and recorded_order(other) <= recorded_order(item)
                     ),
                     default=0,
                 )
-            return (place, 1, recorded_order(receipt))
+            return (place, 1, recorded_order(item))
 
         turn = max(
-            (row for row in turns if row[0].get("date") == date),
-            key=lambda row: position(row[0]),
+            (item for item in turns if item.get("date") == date),
+            key=position,
             default=None,
         )
-        refusal = max(
-            refusals, key=lambda row: recorded_order(row[0]), default=None
-        )
+        refusal = max(refusals, key=recorded_order, default=None)
         # A later turn answers a refusal. A recovered commit does not count:
         # it was recorded late, so it says nothing about what came after.
         if refusal and any(
-            recorded_order(row[0]) > recorded_order(refusal[0])
-            for row in turns
-            if not row[0].get("recovered")
-            and refusal[0].get("date") in (row[0].get("date"), None)
+            recorded_order(item) > recorded_order(refusal)
+            for item in turns
+            if not item.get("recovered")
+            and refusal.get("date") in (item.get("date"), None)
         ):
             refusal = None
         items = []
-        for row in (refusal, turn):
-            if row is None:
+        for obligation in (refusal, turn):
+            if obligation is None:
                 continue
-            receipt, obligation_id, obligation = row
+            obligation_id = obligation["obligation_id"]
             entry = ledger.get(obligation_id) or {}
             if entry.get("confirmation"):
                 continue
@@ -186,8 +201,8 @@ class ConfirmationLedger:
             items.append(
                 {
                     "obligation_id": obligation_id,
-                    "receipt_id": receipt["receipt_id"],
-                    "date": receipt.get("date"),
+                    "receipt_id": obligation["receipt_id"],
+                    "date": obligation.get("date"),
                     "reply_kind": obligation["reply_kind"],
                     "text": text,
                     "text_sha256": va.sha256_text(text),
@@ -197,15 +212,11 @@ class ConfirmationLedger:
             )
         return items
 
-    def is_satisfied(self, obligation_id):
-        with self.store._locked():
-            entry = self.store._read_map(ro.CONFIRMATIONS_FILE).get(obligation_id)
-        return bool(entry and entry.get("confirmation"))
-
     def entry(self, obligation_id):
         with self.store._locked():
             return self.store._read_map(ro.CONFIRMATIONS_FILE).get(obligation_id)
 
+    @refuses_damaged_state
     def mark_attempt(self, obligation_id, attempt_id, channel, status, reason=None):
         """Create or advance one delivery attempt. Never satisfies the turn."""
         with self.store._locked():
@@ -228,6 +239,7 @@ class ConfirmationLedger:
             attempt["updated_at"] = ro.utc_now()
             self.store._save_map(ro.CONFIRMATIONS_FILE, ledger)
 
+    @refuses_damaged_state
     def confirm(self, obligation_id, *, channel, evidence_id, text_sha256):
         """Satisfy one obligation from proof of receipt, exactly once.
 
@@ -491,6 +503,7 @@ class TurnDelivery:
     # -------------------------------------------------------------- public
     def present(self):
         """Present what is owed: by voice when possible, else by fallback."""
+        self._problem = None  # a past call may have raised before reporting
         commands = self._drop_unowed()
         owed, problem = self._owed()
         if problem:
@@ -544,6 +557,7 @@ class TurnDelivery:
         Accepts every voice_adapter event plus generation_failed and
         playback_failed ({"generation_id", optional "reason"}).
         """
+        self._problem = None
         event_type = event.get("type") if isinstance(event, dict) else None
         if event_type == "turn":
             raise ConfirmationError(
@@ -578,10 +592,11 @@ class TurnDelivery:
             if not event.get("enabled"):
                 fallback = self._fallback_all(commands)
             elif self._voice_obligation() is None and self._owed()[0]:
+                earlier = self._problem
                 resumed = self.present()
                 commands += resumed["commands"]
                 fallback = resumed["fallback"]
-                self._problem = self._problem or resumed["problem"]
+                self._problem = earlier or resumed["problem"]
         return self._report(
             commands,
             status="event_handled",
