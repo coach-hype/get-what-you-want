@@ -294,3 +294,18 @@ verbatim in append-only `captures-DATE.jsonl` under `.reply-obligations/` and
 never fills a question until `apply-capture --confirm` runs the runner for the
 exact current question. Verify with `bash scripts/check-repair-amend.sh`;
 details in `docs/repair-amend.md`.
+
+## 14. Meta/control router and design pause (COA-1414)
+
+`meta_router.py` classifies each utterance through the allowlist `answer`,
+`meta`, `control`, `design_talk` before any logging. Non-answer turns are
+appended to `<answers_dir>/.reply-obligations/meta-DATE.jsonl` with verbatim
+utterance text, intent, matched pattern, position before/after, and
+`answer_written: false` and `fills_answer_slot: false`; they never write the
+answers file or fill a slot. Control routing leaves position unchanged unless
+`--execute` is passed for an explicit control command, which calls the runner
+for the current exact question (skip) or updates `router-DATE.json` pause
+state. Design talk sets `paused: true` with `build_authorized: false` and fires
+no prompt command; resume clears it without moving position. Low-confidence or
+non-allowlisted classifier labels return one clarifying question. Verify with
+`bash scripts/check-meta-router.sh`; details in `docs/meta-control.md`.

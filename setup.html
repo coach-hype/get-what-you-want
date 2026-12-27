@@ -6,13 +6,13 @@
 <p><strong>Why it exists:</strong> LLM turns are stateless and context dilutes, so agents improvise questions. This system holds state in files: one questions single-source-of-truth, an append-only answers file, and a fail-closed runner.</p>
 <p><strong>Attribution:</strong> adapted from Dan Koe, “How to fix your entire life in 1 day” (<a href="https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1">letter</a> · <a href="https://x.com/thedankoe/status/2010751592346030461">X</a>), via Ariana Pineda’s <a href="https://www.instagram.com/share/BAgcXOvWs7">Instagram breakdown</a>. Wording below is an adaptation, not Dan Koe verbatim.</p>
 <p><strong>Logging (one leg):</strong> the answers file written by <code>flow_runner.py</code>, confirmed by its hash receipt, is the sole source of truth. Space mirror <code>fix-your-life-in-1-day</code> is optional and may lag; it never blocks logging. No Dropbox state patch is part of logging.</p>
-<p><strong>How to use it:</strong> 1) Save the 11 blocks at the bottom as <code>SKILL.md</code>, <code>registry.json</code>, <code>config.example.json</code>, <code>registry.py</code>, <code>flow_runner.py</code>, <code>dialogue_state.py</code>, <code>reply_obligations.py</code>, <code>voice_adapter.py</code>, <code>playback_confirmation.py</code>, <code>watchdog.py</code>, <code>repair_amend.py</code> in one folder (keep the bundle's <code>scripts/</code> and <code>INSTALL.md</code> too when sharing the full skill; this page embeds the canonical SSOT files). 2) Point your agent at <code>SKILL.md</code>. 3) Each session it runs <code>flow_runner.py --date YYYY-MM-DD --next</code>, asks only that exact question, and logs your verbatim answer (multi-part questions: <code>--partial</code> per required slot until all slots fill, then <code>--log</code>; missed question: <code>--nudge</code> once, <code>--skip</code>, backfill with <code>--late</code>). <strong>Next step:</strong> run <code>python3 flow_runner.py --date $(TZ=America/New_York date +%F) --next</code> and answer the exact question it prints.</p>
+<p><strong>How to use it:</strong> 1) Save the 12 blocks at the bottom as <code>SKILL.md</code>, <code>registry.json</code>, <code>config.example.json</code>, <code>registry.py</code>, <code>flow_runner.py</code>, <code>dialogue_state.py</code>, <code>reply_obligations.py</code>, <code>voice_adapter.py</code>, <code>playback_confirmation.py</code>, <code>watchdog.py</code>, <code>repair_amend.py</code>, <code>meta_router.py</code> in one folder (keep the bundle's <code>scripts/</code> and <code>INSTALL.md</code> too when sharing the full skill; this page embeds the canonical SSOT files). 2) Point your agent at <code>SKILL.md</code>. 3) Each session it runs <code>flow_runner.py --date YYYY-MM-DD --next</code>, asks only that exact question, and logs your verbatim answer (multi-part questions: <code>--partial</code> per required slot until all slots fill, then <code>--log</code>; missed question: <code>--nudge</code> once, <code>--skip</code>, backfill with <code>--late</code>). <strong>Next step:</strong> run <code>python3 flow_runner.py --date $(TZ=America/New_York date +%F) --next</code> and answer the exact question it prints.</p>
 <p><button onclick="const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([document.documentElement.outerHTML],{type:'text/html'}));a.download='get-what-you-want-setup.html';a.click()">Download this setup page</button></p>
 <h2>Hash manifest</h2>
 <p class='sched'>bundle version 2.4.0 · questions version 2.0.0 · verify an extracted copy with <code>sha256sum</code> against this table, or run <code>scripts/mirror_setup.py --check-only</code>.</p>
-<table><tr><td><strong>file</strong></td><td><strong>bytes</strong></td><td><strong>sha256</strong></td></tr><tr><td><code>SKILL.md</code></td><td>20608</td><td><code>143da365138119bd53ef2300a14e5fdb69d714695a0c7a4510b19be0fbdc43bc</code></td></tr><tr><td><code>registry.json</code></td><td>13726</td><td><code>bca5e987dc12356676535fa626b5ea4c3329903db6091199ea2e2bc24ecba4bc</code></td></tr><tr><td><code>config.example.json</code></td><td>2259</td><td><code>6145dc12f7e0b6f6d9310aa4427ffc0d673664276dfb6041ec15c886d7170395</code></td></tr><tr><td><code>registry.py</code></td><td>16060</td><td><code>a479b2a75873b67fbe0d7534c6cc70aa8b627651775c4ebdb642b889243b3da5</code></td></tr><tr><td><code>flow_runner.py</code></td><td>35302</td><td><code>a2807dfa110945c54a8a9ff0a64fdde6373c99cd62ae822c7590936d4bc3758f</code></td></tr><tr><td><code>dialogue_state.py</code></td><td>22825</td><td><code>09b3eac8dabe403a9ca4aa69f08fa8d559c957d0d4c6ae47280804df4898743c</code></td></tr><tr><td><code>reply_obligations.py</code></td><td>60621</td><td><code>6ff1d949d2369182f9671f664bd0cd4551565336dd765b76541ed4bd78535363</code></td></tr><tr><td><code>voice_adapter.py</code></td><td>53340</td><td><code>01346768a66ffdcf998aad89509086eb75a57e17de152013f8cc2b2e6301e400</code></td></tr><tr><td><code>playback_confirmation.py</code></td><td>30930</td><td><code>f3c458bd7715dfe66ac2803526b46268fa9b1c33815c0b7969299b34acd9dc24</code></td></tr><tr><td><code>watchdog.py</code></td><td>31219</td><td><code>8edbbfd98a4f2bbc72de2c27754515a0f3e6386fdb4154a72d0d6de0addbe941</code></td></tr><tr><td><code>repair_amend.py</code></td><td>41134</td><td><code>06fbda5234d6d52d8c61d765ea67117dc150a3e486569aa76307740b969b3951</code></td></tr></table>
+<table><tr><td><strong>file</strong></td><td><strong>bytes</strong></td><td><strong>sha256</strong></td></tr><tr><td><code>SKILL.md</code></td><td>21401</td><td><code>f8a787cf2244996aa02f5e27c9a5b02118057a5ecba03f5f7b6dd5304f81d1da</code></td></tr><tr><td><code>registry.json</code></td><td>13726</td><td><code>bca5e987dc12356676535fa626b5ea4c3329903db6091199ea2e2bc24ecba4bc</code></td></tr><tr><td><code>config.example.json</code></td><td>2259</td><td><code>6145dc12f7e0b6f6d9310aa4427ffc0d673664276dfb6041ec15c886d7170395</code></td></tr><tr><td><code>registry.py</code></td><td>16060</td><td><code>a479b2a75873b67fbe0d7534c6cc70aa8b627651775c4ebdb642b889243b3da5</code></td></tr><tr><td><code>flow_runner.py</code></td><td>35302</td><td><code>a2807dfa110945c54a8a9ff0a64fdde6373c99cd62ae822c7590936d4bc3758f</code></td></tr><tr><td><code>dialogue_state.py</code></td><td>22825</td><td><code>09b3eac8dabe403a9ca4aa69f08fa8d559c957d0d4c6ae47280804df4898743c</code></td></tr><tr><td><code>reply_obligations.py</code></td><td>60621</td><td><code>6ff1d949d2369182f9671f664bd0cd4551565336dd765b76541ed4bd78535363</code></td></tr><tr><td><code>voice_adapter.py</code></td><td>53340</td><td><code>01346768a66ffdcf998aad89509086eb75a57e17de152013f8cc2b2e6301e400</code></td></tr><tr><td><code>playback_confirmation.py</code></td><td>30930</td><td><code>f3c458bd7715dfe66ac2803526b46268fa9b1c33815c0b7969299b34acd9dc24</code></td></tr><tr><td><code>watchdog.py</code></td><td>31219</td><td><code>8edbbfd98a4f2bbc72de2c27754515a0f3e6386fdb4154a72d0d6de0addbe941</code></td></tr><tr><td><code>repair_amend.py</code></td><td>41134</td><td><code>06fbda5234d6d52d8c61d765ea67117dc150a3e486569aa76307740b969b3951</code></td></tr><tr><td><code>meta_router.py</code></td><td>28465</td><td><code>ab6e605b3191b24e3f71bee73b3281297038dbbce28805f57073ad3f48d72d84</code></td></tr></table>
 <h2>Morning excavation</h2><p class='sched'>first thing ET</p><ol><li><strong>M01 · pain_tolerate</strong><br>What is the dull, persistent dissatisfaction you have learned to tolerate?</li><li><strong>M02 · pain_complaints</strong><br>What are the three complaints you have repeated most over the past year, and what has not changed about them?<br><span class='sched'>slots: complaints (complaints repeated most over the past year, min 3, max 3); unchanged (what has not changed about them, min 1, max 1)</span></li><li><strong>M03 · pain_behavior</strong><br>For each of those complaints, what would someone watching your behavior conclude you actually want?<br><span class='sched'>slots: behavior_conclusion (what someone watching your behavior would conclude you actually want, one per complaint, min 3, max 3)</span></li><li><strong>M04 · pain_truth</strong><br>What is the truth that would be unbearable to admit to someone you deeply respect?</li><li><strong>M05 · anti_5y</strong><br>If nothing changes for five years, what does an average Tuesday look like in detail: where you wake up, your body, your first thought, the people around you, your day from nine to six, and how you feel at ten at night?<br><span class='sched'>slots: wake_up (where you wake up, min 1, max 1); body (your body, min 1, max 1); first_thought (your first thought, min 1, max 1); people (the people around you, min 1, max 1); day_nine_to_six (your day from nine to six, min 1, max 1); feeling_ten_at_night (how you feel at ten at night, min 1, max 1)</span></li><li><strong>M06 · anti_10y</strong><br>If nothing changes for ten years, what have you missed, what doors have closed, who has given up on you, and what is said about you when you are not in the room?<br><span class='sched'>slots: missed (what you have missed, min 1, max 1); doors_closed (what doors have closed, min 1, max 1); given_up (who has given up on you, min 1, max 1); said_when_absent (what is said about you when you are not in the room, min 1, max 1)</span></li><li><strong>M07 · anti_end</strong><br>At the end of your life, if you played the safe version and never broke the pattern, what did it cost you, and what did you never get to feel, try, or become?<br><span class='sched'>slots: cost (what it cost you, min 1, max 1); never_feel_try_become (what you never got to feel, try, or become, min 1, max 1)</span></li><li><strong>M08 · anti_person</strong><br>Who is already living the future you want, five, ten, or twenty years ahead of you, and how do you feel about becoming them?<br><span class='sched'>slots: person (who is already living the future you want, min 1, max 1); feeling_about_becoming (how you feel about becoming them, min 1, max 1)</span></li><li><strong>M09 · anti_identity</strong><br>What identity would you have to give up to change, and what is the social cost of no longer being that person?<br><span class='sched'>slots: identity_to_give_up (identity you would have to give up to change, min 1, max 1); social_cost (social cost of no longer being that person, min 1, max 1)</span></li><li><strong>M10 · anti_embarrassing</strong><br>What is the most embarrassing reason you have not changed?</li><li><strong>M11 · anti_protecting</strong><br>If your behavior is self-protection, what is being protected, and what does that protection cost you?<br><span class='sched'>slots: protected (what is being protected, min 1, max 1); protection_cost (what that protection costs you, min 1, max 1)</span></li><li><strong>M12 · vision_tuesday</strong><br>Practicality aside, three years from now, what does an average Tuesday look like in detail?</li><li><strong>M13 · vision_week</strong><br>What belief about yourself would make that life feel natural, in the form &#x27;I am the type of person who...&#x27;, and what is one thing you would do this week if you were already that person?<br><span class='sched'>slots: belief (belief, in the form &#x27;I am the type of person who...&#x27;, min 1, max 1); one_action_this_week (one thing you would do this week if you were already that person, min 1, max 1)</span></li></ol><h2>Daytime interrupts</h2><p class='sched'>timed ET, one at a time</p><ol><li><strong>D1100 · day_1100</strong> · 11:00 ET<br>What am I avoiding right now by doing what I&#x27;m doing?</li><li><strong>D1330 · day_1330</strong> · 13:30 ET<br>If someone filmed the last two hours, what would they conclude I want from my life?</li><li><strong>D1515 · day_1515</strong> · 15:15 ET<br>Am I moving toward the life I hate or the life I want?</li><li><strong>D1700 · day_1700</strong> · 17:00 ET<br>What&#x27;s the most important thing I&#x27;m pretending isn&#x27;t important?</li><li><strong>D1930 · day_1930</strong> · 19:30 ET<br>What did I do today out of identity protection rather than genuine desire?</li><li><strong>D2100 · day_2100</strong> · 21:00 ET<br>When did I feel most alive today? When did I feel most dead?<br><span class='sched'>slots: most_alive (when you felt most alive today, min 1, max 1); most_dead (when you felt most dead today, min 1, max 1)</span></li></ol><h2>Night-before plan</h2><p class='sched'>20:45 ET, plan_date = tomorrow ET</p><ol><li><strong>NB1 · nb_fixed</strong><br>Look at tomorrow&#x27;s calendar: what is already fixed?</li><li><strong>NB2 · nb_nonnegotiables</strong><br>What are tomorrow&#x27;s non-negotiables? (max 3)<br><span class='sched'>slots: nonnegotiable (tomorrow&#x27;s non-negotiables (max 3), min 1, max 3)</span></li><li><strong>NB3 · nb_blocks</strong><br>Where does each non-negotiable go in tomorrow&#x27;s blocks? (Muse proposes; Oliver confirms by voice)</li><li><strong>NB4 · nb_rest_first</strong><br>What rest/play/walk blocks are locked first? (Fiore Unschedule)</li></ol><h2>Evening synthesis</h2><p class='sched'>after 21:00 ET</p><ol><li><strong>EVE1 · eve_stuck</strong><br>What feels most true about why you are stuck?</li><li><strong>EVE2 · eve_enemy</strong><br>What is the enemy: the internal pattern or belief, not the circumstances or the people?</li><li><strong>EVE3 · eve_anti_sentence</strong><br>What is your anti-vision in one sentence?</li><li><strong>EVE4 · eve_vision_sentence</strong><br>What is your vision in one sentence?</li><li><strong>EVE5 · eve_lens_year</strong><br>What would have to be true in one year for you to know the pattern is broken?</li><li><strong>EVE6 · eve_lens_month</strong><br>What would have to be true in thirty days for that year to stay possible?</li><li><strong>EVE7 · eve_lens_daily</strong><br>What are the two or three actions tomorrow that the emerging version of you would do?<br><span class='sched'>slots: action (actions tomorrow that the emerging version of you would do (two or three), min 2, max 3)</span></li></ol>
-<h2>SKILL.md</h2><p class='sched'>verbatim copy · sha256 <code>143da365138119bd53ef2300a14e5fdb69d714695a0c7a4510b19be0fbdc43bc</code> · save as <code>SKILL.md</code></p><pre data-file="SKILL.md" data-sha256="143da365138119bd53ef2300a14e5fdb69d714695a0c7a4510b19be0fbdc43bc">---
+<h2>SKILL.md</h2><p class='sched'>verbatim copy · sha256 <code>f8a787cf2244996aa02f5e27c9a5b02118057a5ecba03f5f7b6dd5304f81d1da</code> · save as <code>SKILL.md</code></p><pre data-file="SKILL.md" data-sha256="f8a787cf2244996aa02f5e27c9a5b02118057a5ecba03f5f7b6dd5304f81d1da">---
 name: get-what-you-want-flow
 description: &quot;Canonical Get What You Want daily identity flow for Oliver: morning excavation, daytime interrupts, night-before plan, evening synthesis. Use when logging or asking any Get What You Want question, checking position, slot-filling partial answers, nudging, skipping, or re-mirroring setup.html/Space. Holds exact wording, keys, order, and attribution; fail-closed stdlib runner; never invents questions or times.&quot;
 ---
@@ -36,6 +36,7 @@ Adapted from **Dan Koe**, &quot;How to fix your entire life in 1 day&quot; — l
 - **Voice endpointing + barge-in (COA-1410):** `voice_adapter.py` speaks only validated `turn_envelope` prompts via its exact question/message text, cancels playback and in-flight generation on speech onset with unique generation/epoch tokens, requeues the interrupted prompt only for sub-threshold noise, ignores stale `playback_finished` and late generation callbacks, and keeps liveness explicitly `alive: true` / `status: degraded` with a named warning when the adapter route is disabled. It never mutates or writes core dialogue state or answers files. Verify with `python3 voice_adapter.py --check` and `bash scripts/check-voice-adapter.sh`; details in `docs/voice-adapter.md`.
 - **Playback confirmation + fallback (COA-1411):** `playback_confirmation.py` counts a reply as satisfied only with proof the person received it. Outbox `delivered` is a handoff, not proof. Voice hosts drive turns through `TurnDelivery` and call `resume()` when an interruption brings no new turn. Text hosts run `owed`, send that exact text, then run `confirm` with the channel&#x27;s message id. Never confirm a send that returned no id. Details in `docs/playback-confirmation.md`.
 - **Repair, overflow, amendments (COA-1413):** `repair_amend.py` holds stacked overflow verbatim without writing answers or moving position, applies a capture only to the current exact question after `--confirm`, and appends amendment records for corrections. Amendments never rewrite history or change position; `effective` replays original plus amendments into one effective answer with `original_sha256` and `effective_sha256`. Invalid amendments refuse with one fix and write nothing. Details in `docs/repair-amend.md`.
+- **Meta/control router + design pause (COA-1414):** `meta_router.py` routes each utterance through the allowlist `answer`/`meta`/`control`/`design_talk` before logging. Meta talk is annotated and retained verbatim without filling a slot; position stays unchanged unless an explicit control command is executed with `--execute` (skip calls the runner for the current exact question; pause/resume update router state). Design talk pauses the flow, fires no prompt command, and never authorizes a build. Low-confidence classifier labels ask one clarifying question. Details in `docs/meta-control.md`.
 - **Watchdogs (COA-1412):** `watchdog.py` asks the same question again when it did not arrive (delivery) or got no answer (response), then pauses or escalates after a set number of retries. Voice hosts drive `Watchdog` and call `tick()` every few seconds. Text hosts run `tick` on a schedule, send each text in `send`, and confirm it. Pass on every `notice` word for word, then run `confirm-notice` with the channel&#x27;s message id. When the person says pause or resume, run `pause` or `resume`. Watchdogs never log, skip, or advance. Details in `docs/watchdogs.md`.
 - **Slot filling (registry v1.0.0 / questions v2.0.0):** multi-part questions carry required `slots` (name, label, min, max) in `registry.json` — M02, M03, M05, M06, M07, M08, M09, M11, M13, D2100, NB2 (1–3), EVE7 (2–3); `python3 registry.py` derives and prints the counts without hardcoding them. A slot is one required part, e.g. M02 = 3 `complaints` + 1 `unchanged`. Partial fragments are appended verbatim with `--partial &lt;key&gt; --slot &lt;name&gt; --actual-et HH:MM --answer-file &lt;file&gt;` under `#### partial` headers in the same answers file, the question stays open across turns/calls/compaction, and `--next`/`--status` print exactly what remains (&quot;need 2 more complaints + 1 more unchanged&quot;). `--log` refuses until every slot reaches its minimum, then logs the complete answer once (assembled verbatim from fragments, or `--answer-file` if given) with the hash receipt. Never log a partial as complete, never split or paraphrase a fragment to fill a slot — if one spoken answer covers several parts, file each part verbatim under its slot.
 - **One question at a time, exact wording.** Never shorthand, never invent times or order, never summarize an answer. Answers are verbatim, meandering included, with the configured schedule label and a timezone-aware ISO-8601 actual timestamp plus configured IANA zone (for example `actual 2026-12-26T07:50:00-05:00 America/New_York`). Legacy answer files carrying old fixed-zone `HH:MM` headers still parse unchanged (dual-read).
@@ -109,11 +110,12 @@ It reads `config.json` (else `config.example.json`), validates schedule times an
 
 ## Scripts (one command each)
 - `scripts/install_scheduler.py` — dry-run scheduler spec from config; `--write-spec PATH` is the only write; never silently installs.
-- `scripts/mirror_setup.py` — regenerate `setup.html` embedded copies from the canonical SSOT files (SKILL.md, registry.json, config.example.json, registry.py, flow_runner.py, dialogue_state.py, reply_obligations.py, voice_adapter.py, playback_confirmation.py, watchdog.py, repair_amend.py) with a version + SHA-256 manifest, verify byte-exact; `--check-only` verifies without writing.
+- `scripts/mirror_setup.py` — regenerate `setup.html` embedded copies from the canonical SSOT files (SKILL.md, registry.json, config.example.json, registry.py, flow_runner.py, dialogue_state.py, reply_obligations.py, voice_adapter.py, playback_confirmation.py, watchdog.py, repair_amend.py, meta_router.py) with a version + SHA-256 manifest, verify byte-exact; `--check-only` verifies without writing.
 - `scripts/check-voice-adapter.sh` — full COA-1410 acceptance verification (barge-in matrix zero stale plays + resume, liveness when route disabled, voice adapter tests).
 - `scripts/check-playback-confirmation.sh` — full COA-1411 acceptance verification (no turn satisfied without proof, owed turn kept after a cancel).
 - `scripts/check-watchdogs.sh` — full COA-1412 acceptance verification (silent, speaking, paused, and unavailable-channel cases; no answer state written).
 - `scripts/check-repair-amend.sh` — full COA-1413 acceptance verification (incomplete, stacked, late, and amendment scenarios preserve original bytes and position).
+- `scripts/check-meta-router.sh` — full COA-1414 acceptance verification (position unchanged across status/skip/pause/change/design talk; meta retained without filling slots).
   Run after any change to those files and before sharing.
 
 ## Product bundle (v2.4.0)
@@ -7672,6 +7674,688 @@ def main(argv=None):
 
 if __name__ == &quot;__main__&quot;:
     sys.exit(main())
+</pre><h2>meta_router.py</h2><p class='sched'>verbatim copy · sha256 <code>ab6e605b3191b24e3f71bee73b3281297038dbbce28805f57073ad3f48d72d84</code> · save as <code>meta_router.py</code></p><pre data-file="meta_router.py" data-sha256="ab6e605b3191b24e3f71bee73b3281297038dbbce28805f57073ad3f48d72d84">#!/usr/bin/env python3
+&quot;&quot;&quot;Meta-talk and control router with design pause.
+
+What this is: a deterministic allowlisted router in `meta_router.py` that
+separates process talk from answers before any answer logging happens. It
+recognizes status, repeat, skip, pause/resume, change, why/attribution, help,
+and design talk; anything else routes as an answer candidate for the runner.
+
+Why it exists: a person asks &quot;what&#x27;s left?&quot;, &quot;can I skip this?&quot;, or talks about
+how the system is designed. If that talk is logged as an answer, verbatim
+answers and position break. If design talk silently builds something, the flow
+and repository change without approval.
+
+Benefits: meta talk is annotated and retained verbatim in an append-only
+journal without filling an answer slot, position stays unchanged unless an
+explicit control command is executed through the runner, and design talk
+pauses the flow and records that no build is authorized.
+
+How to use:
+  python3 meta_router.py --answers-dir DIR --date DATE route \\
+    --utterance-file FILE [--execute] [--key KEY]
+  python3 meta_router.py --answers-dir DIR --date DATE status
+  python3 meta_router.py --answers-dir DIR --date DATE records
+Next step: route the next utterance with `route` before logging; if it returns
+intent `answer`, pass the verbatim words to flow_runner.py. Portable: Python 3
+stdlib only.
+Attribution: adapted from Dan Koe, &quot;How to fix your entire life in 1 day&quot;;
+see registry.json _about.
+&quot;&quot;&quot;
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import re
+import subprocess
+import sys
+import uuid
+from datetime import datetime, timezone
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
+import registry as registry_mod  # noqa: E402
+import repair_amend as ra  # noqa: E402
+import reply_obligations as ro  # noqa: E402
+
+META_ROUTER_VERSION = &quot;1.0.0&quot;
+ALLOWED_INTENTS = (&quot;answer&quot;, &quot;meta&quot;, &quot;control&quot;, &quot;design_talk&quot;)
+ALLOWED_CONTROLS = (&quot;status&quot;, &quot;repeat&quot;, &quot;skip&quot;, &quot;pause&quot;, &quot;resume&quot;, &quot;change&quot;)
+LOW_CONFIDENCE = 0.6
+ATTRIBUTION_LINKS = {
+    &quot;letter&quot;: &quot;https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1&quot;,
+    &quot;x_post&quot;: &quot;https://x.com/thedankoe/status/2010751592346030461&quot;,
+    &quot;instagram&quot;: &quot;https://www.instagram.com/share/BAgcXOvWs7&quot;,
+}
+ATTRIBUTION_TEXT = (
+    &quot;This repository was inspired by Dan Koe&#x27;s \&quot;How to fix your entire life &quot;
+    &quot;in 1 day\&quot; via Ariana Pineda&#x27;s Instagram breakdown. The wording is an &quot;
+    &quot;adaptation, not verbatim. Letter: &quot; + ATTRIBUTION_LINKS[&quot;letter&quot;]
+    + &quot; X post: &quot; + ATTRIBUTION_LINKS[&quot;x_post&quot;]
+    + &quot; Instagram: &quot; + ATTRIBUTION_LINKS[&quot;instagram&quot;]
+)
+HELP_TEXT = (
+    &quot;This is a voice-first daily identity flow adapted from Dan Koe via Ariana &quot;
+    &quot;Pineda. Use: ask only the runner&#x27;s exact question, log each answer &quot;
+    &quot;verbatim, and meta talk is retained without filling a slot. Next step: &quot;
+    &quot;answer the current exact question or run status.&quot;
+)
+DESIGN_PAUSE_TEXT = (
+    &quot;Design talk noted. The flow is paused and nothing is being built or &quot;
+    &quot;changed. No answer was logged and your place is saved. Say resume when &quot;
+    &quot;you are ready to continue the flow.&quot;
+)
+PAUSE_TEXT = (
+    &quot;Flow paused. No answer was logged and your place is saved. &quot;
+    &quot;Say resume when you are ready.&quot;
+)
+RESUME_TEXT = (
+    &quot;Flow resumed. Your place is unchanged; the current exact question stands.&quot;
+)
+UNSURE_TEXT = (
+    &quot;I am not sure whether that is an answer or process talk, so I have not &quot;
+    &quot;logged it. Please answer the current exact question, or say status, &quot;
+    &quot;pause, or skip explicitly.&quot;
+)
+
+
+class MetaRouterError(ro.ObligationError):
+    &quot;&quot;&quot;Fail-closed error naming what failed, why, and the one fix.&quot;&quot;&quot;
+
+
+def utc_now():
+    return datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+
+
+def sha256_text(text):
+    return hashlib.sha256(text.encode(&quot;utf-8&quot;)).hexdigest()
+
+
+def _normalize(text):
+    return re.sub(r&quot;\s+&quot;, &quot; &quot;, text.strip().lower()).strip(&quot; \t\n.!?,;:\&quot;&#x27;&quot;)
+
+
+def _registry_question(key):
+    registry = registry_mod.load_registry(HERE)
+    for phase in registry[&quot;phases&quot;]:
+        for question in phase[&quot;questions&quot;]:
+            if question[&quot;key&quot;] == key:
+                return phase, question
+    return None, None
+
+
+def _position(answers_dir, date):
+    state = ra.effective_state(answers_dir, date)
+    return state[&quot;position&quot;]
+
+
+def _current_action(answers_dir, date, registry):
+    state = ra.effective_state(answers_dir, date)
+    pos = state[&quot;position&quot;]
+    key = pos[&quot;next_key&quot;]
+    if key is None:
+        return pos, {
+            &quot;type&quot;: &quot;complete&quot;,
+            &quot;message&quot;: f&quot;Day complete for {date} — all questions are done.&quot;,
+        }
+    phase, question = _registry_question(key)
+    action = {
+        &quot;type&quot;: &quot;ask&quot;,
+        &quot;id&quot;: question[&quot;id&quot;],
+        &quot;key&quot;: question[&quot;key&quot;],
+        &quot;phase&quot;: phase[&quot;phase&quot;],
+        &quot;phase_label&quot;: phase.get(&quot;label&quot;, phase[&quot;phase&quot;]),
+        &quot;question&quot;: question[&quot;question&quot;],
+    }
+    if question.get(&quot;slots&quot;):
+        have = state[&quot;partials&quot;].get(key, {}).get(&quot;slots&quot;, {})
+        remaining = []
+        slots = []
+        for slot in question[&quot;slots&quot;]:
+            n = len(have.get(slot[&quot;name&quot;], []))
+            slots.append({
+                &quot;name&quot;: slot[&quot;name&quot;], &quot;filled&quot;: n, &quot;min&quot;: slot[&quot;min&quot;],
+                &quot;max&quot;: slot[&quot;max&quot;],
+            })
+            if n &lt; slot[&quot;min&quot;]:
+                remaining.append(
+                    f&quot;{slot[&#x27;min&#x27;] - n} more {slot[&#x27;name&#x27;]} ({slot[&#x27;label&#x27;]})&quot;
+                )
+        progress = {
+            &quot;slots&quot;: slots, &quot;complete&quot;: not remaining,
+            &quot;remaining&quot;: remaining,
+            &quot;remaining_text&quot;: (
+                &quot;all slots full&quot; if not remaining
+                else &quot;need &quot; + &quot; + &quot;.join(remaining)
+            ),
+        }
+        action[&quot;slot_progress&quot;] = progress
+        action[&quot;ask_for&quot;] = progress[&quot;remaining_text&quot;]
+    return pos, action
+
+
+class MetaJournal:
+    &quot;&quot;&quot;Append-only meta/control talk journal beside answers (no answer text).&quot;&quot;&quot;
+
+    def __init__(self, store, date):
+        self.store = store
+        self.date = ra.require_date(date)
+        self.path = store.state_dir / f&quot;meta-{self.date}.jsonl&quot;
+        self.state_path = store.state_dir / f&quot;router-{self.date}.json&quot;
+
+    def read(self):
+        try:
+            data = self.path.read_bytes()
+        except FileNotFoundError:
+            return []
+        except OSError as exc:
+            raise MetaRouterError(
+                f&quot;cannot read meta journal {self.path} (error: {exc}).&quot;,
+                &quot;meta talk must remain readable without touching answers.&quot;,
+                &quot;check permissions on the answers directory and retry.&quot;,
+            ) from exc
+        events = []
+        complete = data[: data.rfind(b&quot;\n&quot;) + 1]
+        for line in complete.decode(&quot;utf-8&quot;).splitlines():
+            if line.strip():
+                events.append(json.loads(line))
+        return events
+
+    def append(self, record):
+        self.store.state_dir.mkdir(parents=True, exist_ok=True)
+        line = json.dumps(record, sort_keys=True, ensure_ascii=False) + &quot;\n&quot;
+        with self.path.open(&quot;ab+&quot;) as handle:
+            handle.seek(0)
+            data = handle.read()
+            complete = data.rfind(b&quot;\n&quot;) + 1
+            if complete != len(data):
+                handle.truncate(complete)
+            handle.write(line.encode(&quot;utf-8&quot;))
+            handle.flush()
+            os.fsync(handle.fileno())
+
+    def read_state(self):
+        if not self.state_path.exists():
+            return {&quot;paused&quot;: False, &quot;pause_reason&quot;: None, &quot;updated_at&quot;: None}
+        try:
+            data = json.loads(self.state_path.read_text(encoding=&quot;utf-8&quot;))
+        except (OSError, json.JSONDecodeError) as exc:
+            raise MetaRouterError(
+                f&quot;cannot read router pause state {self.state_path} (error: {exc}).&quot;,
+                &quot;design pause must be known before a prompt can fire.&quot;,
+                &quot;repair or move the damaged router state file aside, then run status.&quot;,
+            ) from exc
+        return {
+            &quot;paused&quot;: bool(data.get(&quot;paused&quot;)),
+            &quot;pause_reason&quot;: data.get(&quot;pause_reason&quot;),
+            &quot;updated_at&quot;: data.get(&quot;updated_at&quot;),
+        }
+
+    def write_state(self, *, paused, reason):
+        self.store.state_dir.mkdir(parents=True, exist_ok=True)
+        data = {
+            &quot;paused&quot;: bool(paused),
+            &quot;pause_reason&quot;: reason if paused else None,
+            &quot;updated_at&quot;: utc_now(),
+        }
+        tmp = self.state_path.with_name(
+            f&quot;.{self.state_path.name}.{os.getpid()}.{uuid.uuid4().hex}.tmp&quot;
+        )
+        tmp.write_text(json.dumps(data, indent=2, sort_keys=True) + &quot;\n&quot;,
+                       encoding=&quot;utf-8&quot;)
+        os.replace(tmp, self.state_path)
+        return data
+
+
+def classify(utterance):
+    &quot;&quot;&quot;Deterministic allowlist classifier. Returns (intent, control, matched).&quot;&quot;&quot;
+    if not isinstance(utterance, str) or not utterance.strip():
+        return &quot;unclear&quot;, None, &quot;empty&quot;
+    text = _normalize(utterance)
+    # Design talk is checked before generic meta so it always pauses the flow.
+    design_patterns = (
+        r&quot;^design talk\b&quot;,
+        r&quot;\b(talk|speak) (about|on) the design\b&quot;,
+        r&quot;\bthe design of (this|the) (system|flow|app|repo)\b&quot;,
+        r&quot;^how would you (build|design|architect)\b&quot;,
+        r&quot;\bsystem (design|architecture)\b&quot;,
+        r&quot;\b(architecture|implementation) (plan|of this|for this)\b&quot;,
+        r&quot;\b(build|redesign) (the )?(app|system|flow|repo|website)\b&quot;,
+        r&quot;^can we design\b&quot;,
+        r&quot;\bdesign (talk|pause)\b&quot;,
+    )
+    if any(re.search(pattern, text) for pattern in design_patterns):
+        return &quot;design_talk&quot;, None, &quot;design_talk&quot;
+    # Meta questions about process/talk never become controls or answers.
+    meta_patterns = (
+        r&quot;^can i skip\b&quot;,
+        r&quot;^should i skip\b&quot;,
+        r&quot;^what does .+ mean\b&quot;,
+        r&quot;^what is this (question|asking)\b&quot;,
+        r&quot;^why (are you|is this|do you) (asking|ask)\b&quot;,
+        r&quot;^where (is this|does this come) from\b&quot;,
+        r&quot;^who (made|wrote|created) this\b&quot;,
+        r&quot;^what&#x27;?s left\b&quot;,
+        r&quot;^what is left\b&quot;,
+        r&quot;^how many (questions )?(are )?(left|remain)\b&quot;,
+        r&quot;^where am i\b&quot;,
+        r&quot;^(status|progress)\b$&quot;,
+        r&quot;^help\b&quot;,
+        r&quot;^how (do|does) (i|this) (use|work)\b&quot;,
+        r&quot;^what&#x27;?s next\b&quot;,
+        r&quot;^what is the next question\b&quot;,
+        r&quot;^can you repeat\b&quot;,
+        r&quot;^say that again\b&quot;,
+        r&quot;^repeat\b&quot;,
+        r&quot;^why this question\b&quot;,
+    )
+    for pattern in meta_patterns:
+        if re.search(pattern, text):
+            if re.search(r&quot;^(can i skip|should i skip)&quot;, text):
+                return &quot;meta&quot;, &quot;skip_meta&quot;, &quot;meta_skip&quot;
+            if re.search(r&quot;^(where (is this|does this come) from|who (made|wrote|created) this)&quot;, text):
+                return &quot;meta&quot;, &quot;attribution&quot;, &quot;meta_attribution&quot;
+            if re.search(r&quot;^(what&#x27;?s left|what is left|how many (questions )?(are )?(left|remain)|where am i|status|progress)&quot;, text):
+                return &quot;control&quot;, &quot;status&quot;, &quot;status&quot;
+            if re.search(r&quot;^(repeat|can you repeat|say that again|what was the question|what is the next question)&quot;, text):
+                return &quot;control&quot;, &quot;repeat&quot;, &quot;repeat&quot;
+            if re.search(r&quot;^(help|how (do|does) (i|this) (use|work))&quot;, text):
+                return &quot;meta&quot;, &quot;help&quot;, &quot;meta_help&quot;
+            if re.search(r&quot;^(why this question|what does .+ mean|what is this (question|asking))&quot;, text):
+                return &quot;meta&quot;, &quot;explain&quot;, &quot;meta_explain&quot;
+            if re.search(r&quot;^(why (are you|is this|do you) (asking|ask))&quot;, text):
+                return &quot;meta&quot;, &quot;explain&quot;, &quot;meta_explain&quot;
+            return &quot;meta&quot;, &quot;process&quot;, &quot;meta&quot;
+    control_map = {
+        &quot;skip&quot;: &quot;skip&quot;,
+        &quot;skip this&quot;: &quot;skip&quot;,
+        &quot;skip it&quot;: &quot;skip&quot;,
+        &quot;skip this question&quot;: &quot;skip&quot;,
+        &quot;pause&quot;: &quot;pause&quot;,
+        &quot;pause the flow&quot;: &quot;pause&quot;,
+        &quot;resume&quot;: &quot;resume&quot;,
+        &quot;resume the flow&quot;: &quot;resume&quot;,
+        &quot;continue&quot;: &quot;resume&quot;,
+        &quot;status&quot;: &quot;status&quot;,
+        &quot;what&#x27;s left&quot;: &quot;status&quot;,
+        &quot;whats left&quot;: &quot;status&quot;,
+        &quot;progress&quot;: &quot;status&quot;,
+        &quot;repeat&quot;: &quot;repeat&quot;,
+        &quot;repeat that&quot;: &quot;repeat&quot;,
+        &quot;say that again&quot;: &quot;repeat&quot;,
+        &quot;change&quot;: &quot;change&quot;,
+        &quot;change that&quot;: &quot;change&quot;,
+        &quot;change my answer&quot;: &quot;change&quot;,
+        &quot;change answer&quot;: &quot;change&quot;,
+        &quot;amend that&quot;: &quot;change&quot;,
+        &quot;fix my answer&quot;: &quot;change&quot;,
+        &quot;why this question&quot;: &quot;meta&quot;,
+        &quot;help&quot;: &quot;control_help&quot;,
+        &quot;design talk&quot;: &quot;design_talk&quot;,
+    }
+    if text in control_map:
+        value = control_map[text]
+        if value in ALLOWED_CONTROLS:
+            return &quot;control&quot;, value, &quot;control_exact&quot;
+        if value in (&quot;meta&quot;, &quot;control_help&quot;):
+            return &quot;meta&quot;, value, &quot;meta_exact&quot;
+        if value == &quot;design_talk&quot;:
+            return &quot;design_talk&quot;, None, &quot;design_talk&quot;
+    skip_key = re.match(r&quot;^skip ([a-z0-9_]+)$&quot;, text)
+    if skip_key and skip_key.group(1) not in (&quot;this&quot;, &quot;it&quot;, &quot;question&quot;):
+        if _registry_question(skip_key.group(1))[1] is not None:
+            return &quot;control&quot;, &quot;skip&quot;, &quot;control_skip_key&quot;
+    change_key = re.match(r&quot;^(change|amend) ([a-z0-9_]+)$&quot;, text)
+    if change_key:
+        return &quot;control&quot;, &quot;change&quot;, &quot;control_change_key&quot;
+    return &quot;answer&quot;, None, &quot;default_answer&quot;
+
+
+class MetaRouter:
+    &quot;&quot;&quot;Route one utterance without logging meta talk as an answer.&quot;&quot;&quot;
+
+    def __init__(self, answers_dir, *, date):
+        self.answers_dir = Path(answers_dir).expanduser()
+        self.date = ra.require_date(date)
+        self.store = ro.ObligationStore(self.answers_dir)
+        self.journal = MetaJournal(self.store, self.date)
+        self.registry = registry_mod.load_registry(HERE)
+
+    def _record(self, utterance, utt_sha, intent, control, matched, *, confidence,
+                position_before, position_after, design_talk, paused,
+                response, builds_authorized=False):
+        record = {
+            &quot;meta_version&quot;: META_ROUTER_VERSION,
+            &quot;record_id&quot;: &quot;meta_&quot; + uuid.uuid4().hex[:16],
+            &quot;date&quot;: self.date,
+            &quot;at&quot;: utc_now(),
+            &quot;intent&quot;: intent,
+            &quot;control&quot;: control,
+            &quot;matched&quot;: matched,
+            &quot;confidence&quot;: confidence,
+            &quot;design_talk&quot;: bool(design_talk),
+            &quot;flow_paused&quot;: bool(paused),
+            &quot;position_before&quot;: position_before,
+            &quot;position_after&quot;: position_after,
+            &quot;position_unchanged&quot;: position_before == position_after,
+            &quot;answer_written&quot;: False,
+            &quot;fills_answer_slot&quot;: False,
+            &quot;builds_authorized&quot;: bool(builds_authorized),
+            &quot;response&quot;: response,
+            &quot;utterance&quot;: utterance,
+            &quot;utterance_sha256&quot;: utt_sha,
+        }
+        self.journal.append(record)
+        return record
+
+    def route(self, utterance, *, classifier=None, execute=False, key=None):
+        &quot;&quot;&quot;Classify and annotate one utterance. Never writes an answer.&quot;&quot;&quot;
+        if not isinstance(utterance, str) or not utterance.strip():
+            raise MetaRouterError(
+                &quot;empty utterance.&quot;,
+                &quot;a router turn needs spoken or written words to route.&quot;,
+                &quot;pass the verbatim utterance, then retry.&quot;,
+            )
+        utt_sha = sha256_text(utterance)
+        pos_before = _position(self.answers_dir, self.date)
+        intent, control, matched = classify(utterance)
+        confidence = 1.0 if matched != &quot;default_answer&quot; else 0.5
+        clarify = None
+        if classifier is not None:
+            try:
+                result = classifier(utterance)
+                label = result.get(&quot;label&quot;) if isinstance(result, dict) else None
+                conf = float(result.get(&quot;confidence&quot;, 0)) if isinstance(result, dict) else 0.0
+            except Exception:
+                label, conf = None, 0.0
+            if label not in ALLOWED_INTENTS or conf &lt; LOW_CONFIDENCE:
+                clarify = UNSURE_TEXT
+                intent, control, matched = &quot;clarify&quot;, None, &quot;low_confidence&quot;
+                confidence = conf
+            elif intent == &quot;answer&quot;:
+                intent, confidence = label, conf
+                if label == &quot;control&quot;:
+                    control = None
+                    matched = &quot;classifier_control&quot;
+                elif label == &quot;meta&quot;:
+                    matched = &quot;classifier_meta&quot;
+                elif label == &quot;design_talk&quot;:
+                    matched = &quot;classifier_design_talk&quot;
+        paused_before = self.journal.read_state()[&quot;paused&quot;]
+        response = &quot;&quot;
+        design_talk = intent == &quot;design_talk&quot;
+        executed = False
+        runner_receipt = None
+        status_after = None
+        next_action = None
+        commands = []
+        build_authorized = False
+        if intent == &quot;answer&quot;:
+            response = &quot;Answer candidate routed for normal logging.&quot;
+        elif clarify is not None:
+            response = clarify
+        elif intent == &quot;design_talk&quot;:
+            with self.store._locked():
+                status_after = self.journal.write_state(
+                    paused=True, reason=&quot;design_talk&quot;
+                )
+            response = DESIGN_PAUSE_TEXT
+            commands = []
+        elif intent == &quot;meta&quot;:
+            if control == &quot;help&quot;:
+                response = HELP_TEXT
+            elif control == &quot;attribution&quot;:
+                response = ATTRIBUTION_TEXT
+            elif control == &quot;skip_meta&quot;:
+                response = (
+                    &quot;You can skip only when you give an explicit skip command &quot;
+                    &quot;for the current question; this question was not skipped.&quot;
+                )
+            elif control == &quot;explain&quot;:
+                response = (
+                    &quot;Meta question retained, not logged as an answer. I will &quot;
+                    &quot;keep the exact current question and your place.&quot;
+                )
+            else:
+                response = (
+                    &quot;Process talk retained, not logged as an answer. &quot;
+                    &quot;Your place is unchanged.&quot;
+                )
+        elif intent == &quot;control&quot;:
+            if control == &quot;status&quot;:
+                pos, action = _current_action(
+                    self.answers_dir, self.date, self.registry
+                )
+                response = (
+                    f&quot;Status for {self.date}: next is {action.get(&#x27;id&#x27;)} &quot;
+                    f&quot;{action.get(&#x27;key&#x27;)}.&quot; if action.get(&quot;type&quot;) == &quot;ask&quot;
+                    else action.get(&quot;message&quot;, &quot;Day complete.&quot;)
+                )
+            elif control == &quot;repeat&quot;:
+                pos, action = _current_action(
+                    self.answers_dir, self.date, self.registry
+                )
+                if action.get(&quot;type&quot;) == &quot;ask&quot;:
+                    response = action[&quot;question&quot;]
+                else:
+                    response = action.get(&quot;message&quot;, &quot;Day complete.&quot;)
+            elif control == &quot;pause&quot;:
+                if execute:
+                    with self.store._locked():
+                        status_after = self.journal.write_state(
+                            paused=True, reason=&quot;user_pause&quot;
+                        )
+                    executed = True
+                response = PAUSE_TEXT
+            elif control == &quot;resume&quot;:
+                if execute:
+                    with self.store._locked():
+                        status_after = self.journal.write_state(
+                            paused=False, reason=None
+                        )
+                    executed = True
+                response = RESUME_TEXT
+            elif control == &quot;change&quot;:
+                response = (
+                    &quot;No answer was changed and your place is unchanged. &quot;
+                    &quot;Fix: use repair_amend.py amend with the exact target and &quot;
+                    &quot;reason, or reopen the question when a required slot is missing.&quot;
+                )
+            elif control == &quot;skip&quot;:
+                target_key = key
+                if target_key is None:
+                    m = re.match(r&quot;^skip ([a-z0-9_]+)$&quot;, _normalize(utterance))
+                    if m and _registry_question(m.group(1))[1] is not None:
+                        target_key = m.group(1)
+                if execute:
+                    if self.journal.read_state()[&quot;paused&quot;]:
+                        raise MetaRouterError(
+                            f&quot;cannot skip on {self.date}: the flow is paused.&quot;,
+                            &quot;design talk or an explicit pause holds the flow.&quot;,
+                            &quot;say resume and run resume --execute first, then skip.&quot;,
+                        )
+                    pos, action = _current_action(
+                        self.answers_dir, self.date, self.registry
+                    )
+                    if action.get(&quot;type&quot;) != &quot;ask&quot;:
+                        raise MetaRouterError(
+                            f&quot;cannot skip on {self.date}: the day is complete.&quot;,
+                            &quot;there is no current question to skip.&quot;,
+                            f&quot;run flow_runner.py --date {self.date} --status.&quot;,
+                        )
+                    target_key = target_key or action[&quot;key&quot;]
+                    env = dict(os.environ)
+                    env[&quot;GET_WHAT_YOU_WANT_ANSWERS_DIR&quot;] = str(self.answers_dir)
+                    proc = subprocess.run(
+                        [sys.executable, str(HERE / &quot;flow_runner.py&quot;),
+                         &quot;--date&quot;, self.date, &quot;--skip&quot;, target_key],
+                        env=env, capture_output=True, text=True,
+                    )
+                    if proc.returncode != 0:
+                        raise MetaRouterError(
+                            f&quot;runner refused skip {target_key}: {proc.stderr.strip()}&quot;,
+                            &quot;only the runner changes position, and only for the current question.&quot;,
+                            &quot;run status, then skip the exact current key explicitly.&quot;,
+                        )
+                    runner_receipt = json.loads(proc.stdout)
+                    executed = True
+                    response = f&quot;Skipped {runner_receipt.get(&#x27;skipped&#x27;)} as commanded.&quot;
+                else:
+                    response = (
+                        &quot;Skip recognized. No answer was logged and position is &quot;
+                        &quot;unchanged until the explicit command is executed.&quot;
+                    )
+            else:
+                response = (
+                    &quot;Control recognized. Nothing was logged and position is unchanged.&quot;
+                )
+        pos_after = _position(self.answers_dir, self.date)
+        paused_after = (
+            status_after[&quot;paused&quot;] if isinstance(status_after, dict)
+            else self.journal.read_state()[&quot;paused&quot;]
+        )
+        if intent == &quot;answer&quot; or clarify is not None:
+            # Answer candidates are not retained in the meta journal.
+            pass
+        else:
+            self._record(
+                utterance, utt_sha, intent, control, matched, confidence=confidence,
+                position_before=pos_before, position_after=pos_after,
+                design_talk=design_talk, paused=paused_after,
+                response=response, builds_authorized=build_authorized,
+            )
+        if paused_after and not design_talk:
+            commands = []
+            next_action = None
+        elif intent in (&quot;meta&quot;, &quot;control&quot;, &quot;design_talk&quot;, &quot;clarify&quot;):
+            if intent == &quot;design_talk&quot;:
+                next_action = None
+            else:
+                _pos, next_action = _current_action(
+                    self.answers_dir, self.date, self.registry
+                )
+        result = {
+            &quot;ok&quot;: True,
+            &quot;meta_router_version&quot;: META_ROUTER_VERSION,
+            &quot;date&quot;: self.date,
+            &quot;intent&quot;: intent,
+            &quot;control&quot;: control,
+            &quot;matched&quot;: matched,
+            &quot;confidence&quot;: confidence,
+            &quot;utterance_sha256&quot;: utt_sha,
+            &quot;annotated&quot;: intent != &quot;answer&quot;,
+            &quot;meta_retained&quot;: intent != &quot;answer&quot;,
+            &quot;answer_written&quot;: False,
+            &quot;fills_answer_slot&quot;: False,
+            &quot;position_before&quot;: pos_before,
+            &quot;position_after&quot;: pos_after,
+            &quot;position_unchanged&quot;: pos_before == pos_after,
+            &quot;flow_paused&quot;: bool(paused_after),
+            &quot;paused&quot;: bool(paused_after),
+            &quot;design_talk&quot;: bool(design_talk),
+            &quot;build_authorized&quot;: build_authorized,
+            &quot;executed&quot;: executed,
+            &quot;response&quot;: response,
+            &quot;clarifying_question&quot;: clarify,
+            &quot;commands&quot;: commands,
+            &quot;next_action&quot;: next_action,
+            &quot;runner_receipt&quot;: runner_receipt,
+        }
+        return result
+
+    def status(self):
+        pos, action = _current_action(self.answers_dir, self.date, self.registry)
+        state = self.journal.read_state()
+        return {
+            &quot;ok&quot;: True,
+            &quot;meta_router_version&quot;: META_ROUTER_VERSION,
+            &quot;date&quot;: self.date,
+            &quot;paused&quot;: state[&quot;paused&quot;],
+            &quot;pause_reason&quot;: state[&quot;pause_reason&quot;],
+            &quot;updated_at&quot;: state[&quot;updated_at&quot;],
+            &quot;position&quot;: pos,
+            &quot;next_action&quot;: action,
+            &quot;meta_records&quot;: len(self.journal.read()),
+        }
+
+    def records(self):
+        return {
+            &quot;ok&quot;: True,
+            &quot;meta_router_version&quot;: META_ROUTER_VERSION,
+            &quot;date&quot;: self.date,
+            &quot;records&quot;: self.journal.read(),
+            &quot;state&quot;: self.journal.read_state(),
+        }
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(&quot;command&quot;, choices=(&quot;route&quot;, &quot;status&quot;, &quot;records&quot;))
+    parser.add_argument(&quot;--answers-dir&quot;, help=&quot;answers directory holding state&quot;)
+    parser.add_argument(&quot;--date&quot;, required=True, help=&quot;YYYY-MM-DD&quot;)
+    parser.add_argument(&quot;--utterance-file&quot;, help=&quot;verbatim utterance file&quot;)
+    parser.add_argument(&quot;--key&quot;, help=&quot;explicit question key for a skip command&quot;)
+    parser.add_argument(&quot;--execute&quot;, action=&quot;store_true&quot;,
+                        help=&quot;execute an explicit control command through the runner&quot;)
+    parser.add_argument(&quot;--classifier-label&quot;, choices=ALLOWED_INTENTS,
+                        help=&quot;optional LLM/classifier label from the allowlist&quot;)
+    parser.add_argument(&quot;--confidence&quot;, type=float,
+                        help=&quot;confidence for --classifier-label&quot;)
+    args = parser.parse_args(argv)
+    try:
+        answers_dir = ro.resolve_answers_dir(args.answers_dir)
+        if not answers_dir.exists():
+            raise MetaRouterError(
+                f&quot;answers directory does not exist: {answers_dir}.&quot;,
+                &quot;meta records and position live beside the answers file.&quot;,
+                &quot;pass the real answers directory or create it first.&quot;,
+            )
+        router = MetaRouter(answers_dir, date=args.date)
+        if args.command == &quot;status&quot;:
+            result = router.status()
+        elif args.command == &quot;records&quot;:
+            result = router.records()
+        else:
+            if not args.utterance_file:
+                raise MetaRouterError(
+                    &quot;route needs --utterance-file.&quot;,
+                    &quot;verbatim words must be passed safely without shell mangling.&quot;,
+                    &quot;write the utterance to a file and pass --utterance-file.&quot;,
+                )
+            path = Path(args.utterance_file)
+            if not path.exists() or not path.is_file():
+                raise MetaRouterError(
+                    f&quot;utterance file not found: {path}.&quot;,
+                    &quot;meta routing reads the exact spoken words from a real file.&quot;,
+                    &quot;write the utterance to a file and retry.&quot;,
+                )
+            classifier = None
+            if args.classifier_label:
+                label = args.classifier_label
+                conf = args.confidence if args.confidence is not None else 1.0
+                classifier = lambda _text, l=label, c=conf: {
+                    &quot;label&quot;: l, &quot;confidence&quot;: c
+                }
+            result = router.route(
+                path.read_text(encoding=&quot;utf-8&quot;),
+                classifier=classifier,
+                execute=args.execute,
+                key=args.key,
+            )
+    except (ro.ObligationError, registry_mod.RegistryError) as exc:
+        print(f&quot;REFUSED: {exc}&quot;, file=sys.stderr)
+        return 1
+    print(json.dumps(result, indent=2, ensure_ascii=False))
+    return 0 if result.get(&quot;ok&quot;, False) else 1
+
+
+if __name__ == &quot;__main__&quot;:
+    sys.exit(main())
 </pre>
 <script type="application/json" id="bundle-manifest">{
   "bundle": "get-what-you-want-flow",
@@ -7681,8 +8365,8 @@ if __name__ == &quot;__main__&quot;:
   "attribution": "Adapted from Dan Koe, 'How to fix your entire life in 1 day', via Ariana Pineda's Instagram breakdown. Wording is an adaptation, not Dan Koe verbatim.",
   "files": {
     "SKILL.md": {
-      "sha256": "143da365138119bd53ef2300a14e5fdb69d714695a0c7a4510b19be0fbdc43bc",
-      "bytes": 20608
+      "sha256": "f8a787cf2244996aa02f5e27c9a5b02118057a5ecba03f5f7b6dd5304f81d1da",
+      "bytes": 21401
     },
     "registry.json": {
       "sha256": "bca5e987dc12356676535fa626b5ea4c3329903db6091199ea2e2bc24ecba4bc",
@@ -7723,6 +8407,10 @@ if __name__ == &quot;__main__&quot;:
     "repair_amend.py": {
       "sha256": "06fbda5234d6d52d8c61d765ea67117dc150a3e486569aa76307740b969b3951",
       "bytes": 41134
+    },
+    "meta_router.py": {
+      "sha256": "ab6e605b3191b24e3f71bee73b3281297038dbbce28805f57073ad3f48d72d84",
+      "bytes": 28465
     }
   }
 }</script>
