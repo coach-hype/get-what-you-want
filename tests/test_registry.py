@@ -34,6 +34,7 @@ CORE_CODE_FILES = [
     ROOT / "playback_confirmation.py",
     ROOT / "watchdog.py",
     ROOT / "repair_amend.py",
+    ROOT / "meta_router.py",
     ROOT / "baseline" / "measure.py",
 ] + sorted((ROOT / "scripts").glob("*.py"))
 

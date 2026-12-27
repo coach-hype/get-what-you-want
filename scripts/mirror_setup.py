@@ -52,6 +52,7 @@ SSOT_FILES = [
     "playback_confirmation.py",
     "watchdog.py",
     "repair_amend.py",
+    "meta_router.py",
 ]
 BUNDLE_VERSION = "2.4.0"
 PRE_RE = re.compile(
