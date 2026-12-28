@@ -349,3 +349,44 @@ class CheckinAnswerRow(SsotModel):
     late: bool
     answer: str
     answer_sha256: Sha256
+
+
+class CommitmentRow(SsotModel):
+    """One commitment on the ledger, with provenance to its check-in."""
+
+    id: Text
+    date: IsoDate
+    question_id: Text
+    key: Text
+    block_index: PositiveInt
+    block_sha256: Sha256
+    slot: str
+    item_index: int
+    text: Text
+    normalized_text: str
+    owner: Text
+    next_step: Text
+    state: Literal["open", "stalled", "closed"]
+    lane: Text
+    park_reason: str
+    calendar_stopgap: bool
+    approval: Literal["not_needed", "waiting", "approved"]
+    due_at: str | None = None
+    last_moved_at: Text
+    stalled_at: str | None = None
+    receipt: str | None = None
+
+
+class CommitmentCandidateRow(SsotModel):
+    """One proposed commitment waiting for a yes or no."""
+
+    id: Text
+    date: IsoDate
+    question_id: Text
+    key: Text
+    block_index: PositiveInt
+    block_sha256: Sha256
+    text: Text
+    decision: Literal["pending", "yes", "no"]
+    created_at: Text
+    decided_at: str | None = None
