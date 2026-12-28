@@ -25,7 +25,7 @@ from ssot import loader  # noqa: E402
 
 
 def write_config(tmp, answers_dir):
-    config = json.loads(loader.read_ssot_bytes(loader.CONFIG_FILE))
+    config = loader.spoken_view(json.loads(loader.read_ssot_bytes(loader.CONFIG_FILE)))
     config["timezone"] = "Europe/London"
     config["timezone_label"] = "GMT"
     config["paths"]["answers_dir"] = str(answers_dir)
@@ -77,7 +77,7 @@ class SpaceContractDriftTests(unittest.TestCase):
     def test_contract_keys_are_read_from_registry_not_hardcoded(self):
         with tempfile.TemporaryDirectory() as td:
             tmp = Path(td)
-            registry = json.loads(loader.read_ssot_bytes(loader.REGISTRY_FILE))
+            registry = loader.spoken_view(json.loads(loader.read_ssot_bytes(loader.REGISTRY_FILE)))
             registry["phases"][0]["questions"][0]["key"] = "pain_tolerate_drifted"
             copy = loader.ssot_paths(tmp)[loader.REGISTRY_FILE]
             copy.parent.mkdir()

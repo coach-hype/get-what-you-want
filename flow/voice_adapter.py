@@ -1003,7 +1003,8 @@ def _synthetic_envelope(registry, key, *, turn="next", outcome="question_ready")
     )
     ack = dialogue_state_mod.make_acknowledgement(
         "question_presented",
-        f"Next question ready: {target['id']} {target['key']}.",
+        loader.load_config().replies.question_ready.format(
+            id=target["id"], key=target["key"], phase=phase_info["phase"]),
         question_id=target["id"],
         question_key=target["key"],
     )

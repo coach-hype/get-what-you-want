@@ -72,7 +72,7 @@ If the person talks about ending their life or hurting themselves, stop the flow
 > It sounds like you are carrying a deeply overwhelming load right now. While I am here to help with daily structure, I am an AI assistant, not a crisis counselor or medical professional.
 >
 > Please connect with dedicated, confidential support right away:
-> - 988 Suicide & Crisis Lifeline: Call or text 988 (Free, confidential, 24/7)
+> - 988 Suicide & Crisis Lifeline: Call or text 988. Free, confidential, 24/7.
 > - Crisis Text Line: Text HOME to 741741
 > - SAMHSA National Helpline: Call 1-800-662-4357
 >

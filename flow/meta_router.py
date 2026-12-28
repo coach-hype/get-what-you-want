@@ -54,6 +54,7 @@ ALLOWED_INTENTS = ("answer", "meta", "control", "design_talk")
 ALLOWED_CONTROLS = ("status", "repeat", "skip", "pause", "resume", "change")
 _CONFIG = loader.load_config()
 _WORDING = _CONFIG.wording
+_REPLIES = _CONFIG.replies
 _LAUNCH = _CONFIG.launch
 LOW_CONFIDENCE = _CONFIG.router.low_confidence
 # Which route each list of whole-sentence patterns in the SSOT leads to.
@@ -118,7 +119,7 @@ def _current_action(answers_dir, date, registry):
     if key is None:
         return pos, {
             "type": "complete",
-            "message": f"Day complete for {date} — all questions are done.",
+            "message": _REPLIES.day_complete_all_done.format(date=date),
         }
     phase, question = _registry_question(key)
     action = {
@@ -416,7 +417,7 @@ class MetaRouter:
         commands = []
         build_authorized = False
         if intent == "answer":
-            response = "Answer candidate routed for normal logging."
+            response = _REPLIES.answer_routed
         elif clarify is not None:
             response = clarify
         elif intent == "design_talk":
@@ -432,29 +433,22 @@ class MetaRouter:
             elif control == "attribution":
                 response = ATTRIBUTION_TEXT
             elif control == "skip_meta":
-                response = (
-                    "You can skip only when you give an explicit skip command "
-                    "for the current question; this question was not skipped."
-                )
+                response = _REPLIES.skip_needs_command
             elif control == "explain":
-                response = (
-                    "Meta question retained, not logged as an answer. I will "
-                    "keep the exact current question and your place."
-                )
+                response = _REPLIES.meta_retained
             else:
-                response = (
-                    "Process talk retained, not logged as an answer. "
-                    "Your place is unchanged."
-                )
+                response = _REPLIES.process_talk_retained
         elif intent == "control":
             if control == "status":
                 pos, action = _current_action(
                     self.answers_dir, self.date, self.registry
                 )
                 response = (
-                    f"Status for {self.date}: next is {action.get('id')} "
-                    f"{action.get('key')}." if action.get("type") == "ask"
-                    else action.get("message", "Day complete.")
+                    _REPLIES.status_next.format(
+                        date=self.date, id=action.get("id"),
+                        key=action.get("key"))
+                    if action.get("type") == "ask"
+                    else action.get("message", _REPLIES.day_complete_short)
                 )
             elif control == "repeat":
                 pos, action = _current_action(
@@ -463,7 +457,8 @@ class MetaRouter:
                 if action.get("type") == "ask":
                     response = action["question"]
                 else:
-                    response = action.get("message", "Day complete.")
+                    response = action.get(
+                        "message", _REPLIES.day_complete_short)
             elif control == "pause":
                 if execute:
                     with self.store._locked():
@@ -481,11 +476,8 @@ class MetaRouter:
                     executed = True
                 response = RESUME_TEXT
             elif control == "change":
-                response = (
-                    "No answer was changed and your place is unchanged. "
-                    "Fix: use flow/repair_amend.py amend with the exact target and "
-                    "reason, or reopen the question when a required slot is missing."
-                )
+                response = _REPLIES.change_needs_target
+                commands = ["python3 flow/repair_amend.py amend"]
             elif control == "skip":
                 target_key = key
                 if target_key is None:
@@ -524,16 +516,12 @@ class MetaRouter:
                         )
                     runner_receipt = json.loads(proc.stdout)
                     executed = True
-                    response = f"Skipped {runner_receipt.get('skipped')} as commanded."
+                    response = _REPLIES.skipped_as_commanded.format(
+                        key=runner_receipt.get("skipped"))
                 else:
-                    response = (
-                        "Skip recognized. No answer was logged and position is "
-                        "unchanged until the explicit command is executed."
-                    )
+                    response = _REPLIES.skip_recognized
             else:
-                response = (
-                    "Control recognized. Nothing was logged and position is unchanged."
-                )
+                response = _REPLIES.control_recognized
         pos_after = _position(self.answers_dir, self.date)
         paused_after = (
             status_after["paused"] if isinstance(status_after, dict)

@@ -318,10 +318,8 @@ def next_action_from_state(state, *, registry=None, force_type=None):
         if state.get("day_complete"):
             return {
                 "type": "complete",
-                "message": (
-                    f"Day complete for {state['date']} — all "
-                    f"{state['total_questions']} questions logged or skipped."
-                ),
+                "message": loader.load_config().replies.day_complete_counted.format(
+                    date=state["date"], total=state["total_questions"]),
             }
         phase_scope = state.get("phase_scope")
         if phase_scope:
@@ -334,7 +332,8 @@ def next_action_from_state(state, *, registry=None, force_type=None):
                 "type": "phase_complete",
                 "phase": phase_scope,
                 "phase_label": label,
-                "message": f"{label} is complete for {state['date']}.",
+                "message": loader.load_config().replies.scope_complete.format(
+                    label=label, date=state["date"]),
             }
         raise DialogueStateError(
             f"dialogue state for {state.get('date')} has no current question but "

@@ -387,7 +387,8 @@ class PatternTests(TaskTypesCase):
         kind, items = self.setup_drops()
         reset_time = self.now + timedelta(hours=1)
         out = task_types.clean_slate(self.answers, now=reset_time)
-        self.assertEqual(out["say"], "Clean slate.")
+        self.assertEqual(out["say"],
+                         loader.load_config().replies.clean_slate)
         self.assertEqual(
             set(out), {"ok", "command", "say", "next_step"})
         state = self.state_row()
@@ -409,7 +410,8 @@ class PatternTests(TaskTypesCase):
         self.assertEqual(after["type"]["id"], kind["id"])
         again = task_types.clean_slate(
             self.answers, now=reset_time + timedelta(hours=2))
-        self.assertEqual(again["say"], "Clean slate.")
+        self.assertEqual(again["say"],
+                         loader.load_config().replies.clean_slate)
         self.assertEqual(
             self.state_row()["clean_slate_reset_count"], 2)
 

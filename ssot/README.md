@@ -18,6 +18,7 @@
 | `config.example.json` | Timezone, schedule, paths, spoken-turn timing, wording, commitments, launch copy, onboarding window, unschedule rules |
 | `models.py` | The shape of both files. Unknown keys are refused |
 | `loader.py` | The only code that opens either file |
+| `language_rules.json` | What spoken words may not hold, and the why card for each rule |
 | `schema/` | Generated from `models.py`. Never edited by hand |
 
 Your own settings go in `config.json` at the repo root. Git ignores that file.

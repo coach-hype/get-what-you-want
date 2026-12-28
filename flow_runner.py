@@ -70,6 +70,7 @@ for _folder in (HERE / "flow", HERE):
 import registry as registry_mod  # noqa: E402
 import dialogue_state as dialogue_state_mod  # noqa: E402
 import reply_obligations as reply_obligations_mod  # noqa: E402
+from ssot import loader  # noqa: E402
 
 try:
     REGISTRY = registry_mod.load_registry(HERE)
@@ -90,6 +91,7 @@ def _answers_dir():
     return Path(configured).expanduser()
 
 ANSWERS_DIR = _answers_dir()
+REPLIES = loader.load_config().replies
 ALL = [(p["phase"], p["label"], q) for p in PHASES for q in p["questions"]]
 KEY_INDEX = {q["key"]: i for i, (_, _, q) in enumerate(ALL)}
 KEY_BY_KEY = {q["key"]: q for _, _, q in ALL}
@@ -445,8 +447,9 @@ def status(date):
     )
     ack = dialogue_state_mod.make_acknowledgement(
         "status_reported",
-        f"Status for {date}: {state['completed_questions']} of "
-        f"{state['total_questions']} questions complete.",
+        REPLIES.status_report.format(
+            date=date, done=state["completed_questions"],
+            total=state["total_questions"]),
         completed_questions=state["completed_questions"],
         total_questions=state["total_questions"],
     )
@@ -578,8 +581,9 @@ def log_partial(date, key, slot, actual_dt, fragment, late=False):
     state = build_turn_state(date, next_question(date), warnings=receipt["warnings"])
     ack = dialogue_state_mod.make_acknowledgement(
         "partial_logged",
-        f"Partial recorded for {q['id']} {key} slot={slot}"
-        + (" (late)." if late else "."),
+        (REPLIES.partial_recorded_late if late
+         else REPLIES.partial_recorded).format(
+             id=q["id"], key=key, slot=slot),
         question_id=q["id"], question_key=key, slot=slot, late=bool(late),
         slots_complete=bool(prog["complete"]),
     )
@@ -725,7 +729,8 @@ def log_answer(date, key, actual_dt, answer, late=False):
     state = build_turn_state(date, next_question(date), warnings=receipt["warnings"])
     ack = dialogue_state_mod.make_acknowledgement(
         "answer_logged",
-        f"Logged {q['id']} {key}" + (" (late)." if late else "."),
+        (REPLIES.answer_logged_late if late
+         else REPLIES.answer_logged).format(id=q["id"], key=key),
         question_id=q["id"], question_key=key, late=bool(late),
     )
     attach_turn(
@@ -763,7 +768,7 @@ def skip_answer(date, key):
     state = build_turn_state(date, next_question(date), warnings=receipt["warnings"])
     ack = dialogue_state_mod.make_acknowledgement(
         "question_skipped",
-        f"Skipped {q['id']} {key}.",
+        REPLIES.question_skipped.format(id=q["id"], key=key),
         question_id=q["id"], question_key=key,
     )
     attach_turn(
@@ -801,11 +806,12 @@ def nudge(date):
         return
     nxt = next_question(date)
     if nxt["next_key"] is None:
-        payload = {"nudge": None, "message": "day complete", "date": date}
+        payload = {"nudge": None, "message": REPLIES.day_complete_short,
+                   "date": date}
         state = build_turn_state(date, nxt)
         ack = dialogue_state_mod.make_acknowledgement(
             "day_complete",
-            f"Day complete for {date} — no question to nudge.",
+            REPLIES.day_complete_no_nudge.format(date=date),
         )
         attach_turn(
             payload, date, turn="nudge", outcome="day_complete",
@@ -824,7 +830,7 @@ def nudge(date):
                    "next_id": nxt["next_id"], "next_key": key}
         ack = dialogue_state_mod.make_acknowledgement(
             "nudge_already_sent",
-            f"Nudge for {nxt['next_id']} {key} was already sent today.",
+            REPLIES.nudge_already_sent.format(id=nxt["next_id"], key=key),
             question_id=nxt["next_id"], question_key=key,
         )
         attach_turn(
@@ -850,7 +856,7 @@ def nudge(date):
                "slot_progress": nxt.get("slot_progress")}
     ack = dialogue_state_mod.make_acknowledgement(
         "nudge_sent",
-        f"Nudge sent for {nxt['next_id']} {key}.",
+        REPLIES.nudge_sent.format(id=nxt["next_id"], key=key),
         question_id=nxt["next_id"], question_key=key,
     )
     attach_turn(
@@ -917,21 +923,21 @@ if __name__ == "__main__":
             outcome = "question_ready"
             ack = dialogue_state_mod.make_acknowledgement(
                 "question_presented",
-                f"Next question ready: {action['id']} {action['key']} "
-                f"({action['phase']}).",
+                REPLIES.question_ready.format(
+                    id=action["id"], key=action["key"], phase=action["phase"]),
                 question_id=action["id"], question_key=action["key"],
             )
         elif action["type"] == "complete":
             outcome = "day_complete"
             ack = dialogue_state_mod.make_acknowledgement(
                 "day_complete",
-                f"Day complete for {a.date} — no questions remaining.",
+                REPLIES.day_complete.format(date=a.date),
             )
         else:
             outcome = "phase_complete"
             ack = dialogue_state_mod.make_acknowledgement(
                 "phase_complete",
-                f"Phase {action['phase']} is complete for {a.date}.",
+                REPLIES.phase_complete.format(phase=action["phase"], date=a.date),
                 phase=action["phase"],
             )
         attach_turn(

@@ -259,7 +259,7 @@ class SingleDoorTests(unittest.TestCase):
 
     def test_f_no_copied_values(self):
         owned = distinctive_values(
-            *(json.loads(loader.read_ssot_bytes(name))
+            *(loader.spoken_view(json.loads(loader.read_ssot_bytes(name)))
               for name in (loader.CONFIG_FILE, loader.REGISTRY_FILE)))
         found = [f"{path.relative_to(ROOT)}:{line} copies {key}. "
                  f"Fix: read {key} through ssot/loader.py"
@@ -275,10 +275,10 @@ class SingleDoorTests(unittest.TestCase):
         self.assertEqual(
             list(copied_values("x = 2.5  # ssot-ok: unrelated ratio", owned)), [])
 
-    def test_ssot_folder_holds_only_the_two_data_files(self):
+    def test_ssot_folder_holds_only_the_declared_data_files(self):
         data = {p.relative_to(ROOT).as_posix() for p in (ROOT / "ssot").glob("*")
                 if p.suffix in {".json", ".yaml", ".yml", ".toml"}}
-        self.assertEqual(data, set(loader.SSOT_FILES))
+        self.assertEqual(data, {*loader.SSOT_FILES, loader.RULES_FILE})
         self.assertEqual((ROOT / "questions.json").resolve(),
                          loader.ssot_paths()[loader.REGISTRY_FILE].resolve())
 

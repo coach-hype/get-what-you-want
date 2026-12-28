@@ -110,7 +110,7 @@ def build_report(bundle_dir, bundle_only=False):
                and "inspired" in text.lower()
                and "adaptation" in text.lower())
 
-    registry = json.loads(loader.read_ssot_bytes(loader.REGISTRY_FILE, bundle))
+    registry = loader.spoken_view(json.loads(loader.read_ssot_bytes(loader.REGISTRY_FILE, bundle)))
     questions = {}
     order = []
     for phase in registry["phases"]:
@@ -124,7 +124,7 @@ def build_report(bundle_dir, bundle_only=False):
         work = Path(td)
         answers = work / "answers"
         answers.mkdir()
-        config = json.loads(loader.read_ssot_bytes(loader.CONFIG_FILE, bundle))
+        config = loader.spoken_view(json.loads(loader.read_ssot_bytes(loader.CONFIG_FILE, bundle)))
         config["timezone"] = "Europe/London"
         config["timezone_label"] = "GMT"
         config["paths"]["answers_dir"] = str(answers)

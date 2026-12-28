@@ -68,6 +68,7 @@ Each page has one right folder. [triADiC Governance](TRIADIC.md) says which.
 ## 2. Docs: understand
 
 - [The aim, and the principles behind it](4-explanation/aim-and-principles.md)
+- [Anatomy of this repo](4-explanation/anatomy-of-this-repo.md)
 - [Research](4-explanation/evidence/README.md)
 - [Capacity mode step-down](4-explanation/evidence/capacity-mode.md)
 - [Database and retrieval](4-explanation/evidence/database-and-retrieval.md)
@@ -76,6 +77,11 @@ Each page has one right folder. [triADiC Governance](TRIADIC.md) says which.
 - [Tagline test results](4-explanation/evidence/tagline-tests.md)
 - [Task-type avoidance tracking](4-explanation/evidence/task-type-avoidance.md)
 - [Unschedule and guilt-free play](4-explanation/evidence/unschedule-and-guilt-free-play.md)
+- [Why spoken words are never typed into code](4-explanation/why/lines-live-in-ssot.md)
+- [Why spoken questions name no author](4-explanation/why/no-author-names.md)
+- [Why builder notes stay out of spoken lines](4-explanation/why/no-builder-notes.md)
+- [Why the assistant never says "should"](4-explanation/why/no-should.md)
+- [Why spoken lines name no agent or tool](4-explanation/why/no-tool-names.md)
 - [A simulated first day with seven ADHD users](4-explanation/evidence/adhd-dry-run/README.md)
 - [The seven simulated users](4-explanation/evidence/adhd-dry-run/profiles.md)
 - [Sources behind the profiles](4-explanation/evidence/adhd-dry-run/sources.md)

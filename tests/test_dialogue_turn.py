@@ -28,7 +28,7 @@ from ssot import loader  # noqa: E402
 
 
 def write_config(tmp, answers_dir):
-    config = json.loads(loader.read_ssot_bytes(loader.CONFIG_FILE))
+    config = loader.spoken_view(json.loads(loader.read_ssot_bytes(loader.CONFIG_FILE)))
     config["timezone"] = "Europe/London"
     config["timezone_label"] = "GMT"
     config["paths"]["answers_dir"] = str(answers_dir)

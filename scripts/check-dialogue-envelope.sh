@@ -44,7 +44,7 @@ answers = work / "answers"
 answers.mkdir()
 sys.path[:0] = [str(root), str(root / "flow")]
 from ssot import loader
-config = json.loads(loader.read_ssot_bytes(loader.CONFIG_FILE, root))
+config = loader.spoken_view(json.loads(loader.read_ssot_bytes(loader.CONFIG_FILE, root)))
 config["timezone"] = "Europe/London"
 config["timezone_label"] = "GMT"
 config["paths"]["answers_dir"] = str(answers)
