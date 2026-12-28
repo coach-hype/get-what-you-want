@@ -1,6 +1,9 @@
 # Per-task git worktrees
 .worktrees/
 
+# Your own private words for scripts/check-private.mjs
+.private-terms
+
 # Local database beside the answers files
 store.db*
 
