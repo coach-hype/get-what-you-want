@@ -1,6 +1,9 @@
 # Per-task git worktrees
 .worktrees/
 
+# Local database beside the answers files
+store.db*
+
 # Private answers and local state — never commit
 answers/
 answers-*.md

@@ -290,6 +290,28 @@ class Launch(SsotModel):
     walkthroughs: tuple[Walkthrough, ...] = ()
 
 
+class StoreQueries(SsotModel):
+    """Default windows and limits for the store's named queries."""
+
+    recent_answers_days: PositiveInt
+    answers_for_question_days: PositiveInt
+    search_answers_limit: PositiveInt
+    search_answers_max_limit: PositiveInt
+
+    @model_validator(mode="after")
+    def _default_inside_max(self) -> "StoreQueries":
+        if self.search_answers_limit > self.search_answers_max_limit:
+            raise ValueError("search_answers_limit is above search_answers_max_limit")
+        return self
+
+
+class Store(SsotModel):
+    """The local database that sits beside the answers files."""
+
+    file_name: Annotated[str, StringConstraints(pattern=r"^[\w-]+\.db$")]
+    queries: StoreQueries
+
+
 class ConfigModel(SsotModel):
     """ssot/config.example.json, or a person's own config.json."""
 
@@ -306,3 +328,24 @@ class ConfigModel(SsotModel):
     wording: Wording
     commitments: Commitments
     launch: Launch
+    store: Store
+
+
+# -------------------------------------------------------------- store rows
+# Shapes of rows in the local database. store.py validates every row it
+# writes and reads with these. They hold no shared values.
+
+IsoDate = Annotated[str, StringConstraints(pattern=r"^\d{4}-\d{2}-\d{2}$")]
+Sha256 = Annotated[str, StringConstraints(pattern=r"^[0-9a-f]{64}$")]
+
+
+class CheckinAnswerRow(SsotModel):
+    """One logged answer, copied from an answers file for search."""
+
+    date: IsoDate
+    block_index: PositiveInt
+    question_id: Text
+    key: Text
+    late: bool
+    answer: str
+    answer_sha256: Sha256
