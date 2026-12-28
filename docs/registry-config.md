@@ -1,5 +1,11 @@
 # Canonical registry and configuration (COA-1406)
 
+**What this is:** a map of which value lives in which file.
+**Why it exists:** each question and each setting has one home, so copies cannot disagree.
+**Benefits:** you know where to change something, and the whole system follows.
+**How to use it:** find your value in the lists below, then edit only that file.
+**One next step:** run `python3 registry.py` and read the counts it prints.
+
 ## What moved
 
 - **Question registry:** `ssot/registry.json` is the canonical question content:

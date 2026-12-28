@@ -1,9 +1,10 @@
 # Build your Space — Get What You Want
 
-> **What this is:** a complete description of the Get What You Want Space (web page/app) so your Muse can build your own copy from this bundle alone. Nothing here assumes prior conversation, memory, or Oliver's files.
-> **Why it exists:** the bundle ships the flow (SKILL.md, questions.json, flow_runner.py), the design spec (SPACE-SPEC.md), the data contract (DATA-CONTRACT.md), and verbatim source for wordCloud.ts / analysis.ts / data.ts / theme.css (space-src/). It does not ship App.tsx or brand images. This file describes those missing pieces completely enough to rebuild them.
-> **How to use it:** paste the prompt in §1 to your Muse with this bundle attached or in your workspace. It builds the Space, then verifies against §9.
-> **Next step:** copy ssot/config.example.json to config.json, fill in your values, paste §1.
+**What this is:** a full guide for your assistant to build your own copy of the companion Space.
+**Why it exists:** the rest of this folder holds the parts, and this page puts them together.
+**Benefits:** you get your own Space with your own values, and nothing from an earlier chat is needed.
+**How to use it:** give your assistant this folder and the prompt in section 1. It builds the Space, then checks it with section 9.
+**One next step:** copy `ssot/config.example.json` to `config.json`, fill in your values, then paste section 1.
 
 **Attribution — keep on every surface, including the built Space:** adapted from Dan Koe, "How to fix your entire life in 1 day" (https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1 · https://x.com/thedankoe/status/2010751592346030461), via Ariana Pineda's Instagram breakdown (https://www.instagram.com/share/BAgcXOvWs7). Question wording is an adaptation, not Dan Koe verbatim.
 

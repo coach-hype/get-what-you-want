@@ -1,10 +1,10 @@
 # Voice endpointing and barge-in handling (COA-1410)
 
-> **What this is:** the deterministic voice adapter in `voice_adapter.py` that speaks validated turn envelopes, computes each turn's silence wait from the SSOT, and handles barge-in, cancel, requeue, and liveness.
-> **Why it exists:** a fixed pause cuts people off while they think, and stale playback or generation callbacks can start audio over the person or after a newer turn.
-> **Benefits:** the wait fits the kind of turn, a shorter host wait is refused, stale audio never plays, and liveness stays explicit when the route is disabled.
-> **How to use it:** create `VoiceAdapter()`, submit validated envelopes with `handle_event`, and read its commands; run `python3 voice_adapter.py --check` to verify the matrix.
-> **One next step:** open `voice_adapter.py` at `endpoint_threshold_ms` to see the rule, or run `python3 -m unittest tests.test_open_question_hold -v`.
+**What this is:** how the voice part knows when you are done talking, and what it does when you cut in.
+**Why it exists:** people pause to think, and a voice that jumps in too soon breaks the thought.
+**Benefits:** it waits for you, stops when you speak, and never plays an old line again.
+**How to use it:** send it the events below and do the commands it gives back.
+**One next step:** run `bash scripts/check-voice-adapter.sh` and see each case pass.
 
 ## Attribution
 

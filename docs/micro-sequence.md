@@ -11,7 +11,9 @@
 - The person hears only the current step, never the whole list.
 - Finishing the first step stamps an honest start on the ledger item and counts as a full win.
 
-**How to use it:**
+**How to use it:** run the command for the step you are on and read its JSON reply.
+
+**One next step:** run `python3 micro_sequence.py evaluate --date DATE --question-key KEY --text-file FILE` on the current check-in.
 
 ```bash
 python3 micro_sequence.py evaluate --date DATE --question-key KEY --text-file FILE

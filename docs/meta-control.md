@@ -1,10 +1,10 @@
 # Meta-talk and control router (COA-1414)
 
-> **What this is:** an allowlisted deterministic router in `meta_router.py` that separates process talk from answers before logging. It recognizes status, repeat, skip, pause/resume, change, why/attribution, help, and design talk.
-> **Why it exists:** process questions and design discussion can otherwise be logged as answers, fill a slot, or trigger an unapproved build.
-> **Benefits:** meta talk is annotated and retained verbatim in an append-only journal without filling answer slots; routing leaves the current question and its slots unchanged; position stays unchanged unless an explicit control command is executed through the runner; design talk pauses the flow and records that no build is authorized.
-> **How to use it:** route each utterance with `meta_router.py route --utterance-file FILE`. If the result intent is `answer`, pass the same verbatim words to `flow_runner.py`.
-> **One next step:** run `bash scripts/check-meta-router.sh` from the repo root and confirm it exits 0.
+**What this is:** how the system tells talk about the flow apart from an answer.
+**Why it exists:** "wait, why this question?" is not an answer and should never be saved as one.
+**Benefits:** you can ask, pause or repeat, and your place stays the same.
+**How to use it:** run `meta_router.py route` with the person's words in a file.
+**One next step:** run `bash scripts/check-meta-router.sh` and see it pass.
 
 ## Attribution
 

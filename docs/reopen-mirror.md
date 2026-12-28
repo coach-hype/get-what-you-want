@@ -1,10 +1,10 @@
 # Reopen path and effective-answer mirror (COA-1415)
 
-> **What this is:** the reopen path plus effective-answer mirror integration across `repair_amend.py`, `flow_runner.py`, `meta_router.py`, and `space_mirror.py`. A reopen is an append-only record that puts a closed question back in open position; the mirror replays original answers plus amendments into one effective answer and hash.
-> **Why it exists:** a correction that would drop a required slot below minimum must not silently close a multi-part answer early, and the Space mirror must show the effective answer rather than stale original words.
-> **Benefits:** reopen refusal and success are deterministic, position integrity holds across runner/meta/repair/mirror surfaces, and the mirror effective hash always matches the effective answer state while the mirror stays non-authoritative.
-> **How to use it:** run `repair_amend.py reopen --key KEY --reason TEXT --actor NAME` before an amendment that drops required slots. Run `space_mirror.py --answers-file PATH` to inspect effective mirror payloads and hashes.
-> **Next step:** run `bash scripts/check-reopen-mirror.sh` from the repo root and confirm it exits 0.
+**What this is:** how to open an answered question again, and what the copy on the Space does then.
+**Why it exists:** people change their minds, and the old words have to stay readable.
+**Benefits:** a new answer counts, the old one is kept, and your place is correct.
+**How to use it:** run `repair_amend.py reopen` with the question key and a reason.
+**One next step:** run `bash scripts/check-reopen-mirror.sh` and see it pass.
 
 ## Attribution
 

@@ -1,16 +1,15 @@
 # Local store
 
-**What this is:** one small SQLite file, `store.db`, that sits beside your answers files.
-
-**Why it exists:** the answers files hold one day each. The store lets the assistant look across days.
-
-**Benefits:**
+**What this is:** a small local database that sits beside your answers files.
+**Why it exists:** answers live in one file per day, so looking across days was slow.
+**Benefits:** your assistant can find what you said last week in one step, and the answers files stay the truth.
+**How to use it:** ask with `store.py`. It fills itself in after each logged answer.
+**One next step:** run `python3 store.py recent-answers` and read the result.
 
 - Finds what you said last week in one command.
 - Stays on your machine. Git ignores it.
 - Can be rebuilt at any time. Your answers files are always the authority.
 
-**How to use it:**
 
 ```bash
 python3 store.py init

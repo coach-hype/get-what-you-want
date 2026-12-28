@@ -1,5 +1,11 @@
 # Durable reply obligations and reconciliation (COA-1409)
 
+**What this is:** how the system keeps track of each reply it still owes you.
+**Why it exists:** a crash or a dropped message used to leave a person waiting in silence.
+**Benefits:** each thing you say ends in a reply, and nothing is sent twice.
+**How to use it:** the runner records replies by itself. Use `reply_obligations.py reconcile` after a crash.
+**One next step:** run `bash scripts/check-reply-obligations.sh` and see it pass.
+
 ## What this is
 
 `reply_obligations.py` makes the reply owed for every accepted Get What You
