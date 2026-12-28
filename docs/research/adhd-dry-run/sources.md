@@ -1,0 +1,108 @@
+# Sources behind the profiles
+
+**What this is:** the source title behind each citation number in [profiles.md](profiles.md).
+**Why it exists:** so a claim can be traced to what it came from.
+**Benefits:** you can tell a published study from a working note.
+**How to use it:** find the number from the answer in this list. Titles are as the library holds them, and many are working notes, not peer-reviewed papers.
+**One next step:** check any claim you plan to build on against its original study.
+
+- 1: ADHD Assessments and Career Alignment.md
+- Hide additional citations
+- 2: ADHD Assessments and Career Alignment.md
+- 3: ADHD Interventions and Career Success.md
+- 4: Adult ADHD Types  Taxonomy, Correlates, Interventi....md
+- 5: All notes 2/7/2026
+- 6: The Color-Coded Calculus of ADHD Energy Management
+- 7: ADHD Time Management for Job Search.md
+- 8: Micro-Sequencing: Overcoming Activation Energy and ADHD Task Paralysis
+- 9: ADHD Scheduling Playbook  Evidence-Based Strategies.md
+- 10: All notes 2/7/2026
+- 11: ADHD Reward Blueprint
+- 12: ADHD Planner Design
+- 13: ADHD Reward Blueprint
+- 14: (PDF) Attenuated Tonic and Enhanced Phasic Release of Dopamine in Attention Deficit Hyperactivity Disorder - ResearchGate
+- 15: Evaluating Dopamine Reward Pathway in ADHD: Clinical Implications - PMC - NIH
+- 16: ADHD Interface Design
+- 17: AuDHD Dashboard Design
+- 18: The Unschedule: Architecting Dopamine for ADHD Productivity
+- 19: Adult ADHD Types  Taxonomy, Correlates, Interventi....md
+- 20: Adult ADHD Impacts and Management.md
+- 21: Adult ADHD Types  Taxonomy, Correlates, Interventi....md
+- 22: Neuro-Optimization  Architecting the High-Performance Workplace for the ADHD Adult .md
+- 23: RSD Research Review ADHD Interventions.md
+- 24: ADHD Scheduling Playbook EvidenceBased Strategies.md
+- 25: ADHD and the Crash After Hyperfocus: What's Going On? - Myndlift
+- 26: Adult ADHD Impacts and Management.md
+- 27: ADHD Time Management Suite Unschedule.md
+- 28: The ADHD Interest-Based Nervous System and Neural Hacks
+- 29: RSD Research Review  ADHD Interventions.md
+- 30: RSD Research Review  ADHD Interventions.md
+- 31: AuDHD Dashboard Design
+- 32: AuDHD Capacity Framework
+- 33: ADHD Schedule Design
+- 34: ADHD Reward Blueprint
+- 35: ADHD Scheduling Playbook  Evidence-Based Strategies.md
+- 36: ADHD Scheduling Playbook EvidenceBased Strategies.md
+- 37: The Unschedule: Architecting Dopamine for ADHD Productivity
+- 38: AuDHD Capacity Framework
+- 39: RSD Research Review  ADHD Interventions.md
+- 40: AuDHD Capacity Framework
+- 41: AuDHD Dashboard Design
+- 42: Procrastination, ADHD, Productivity Experts .md
+- 43: ADHD Interface Design
+- 44: ADHD and Sensory Processing
+- 45: AuDHD Dashboard Design
+- 46: AuDHD Operations
+- 47: ADHD Schedule Design
+- 48: AuDHD Operations
+- 49: AuDHD Capacity Framework
+- 50: ADHD and Career Success Strategies.md
+- 51: Adult ADHD Impacts and Management.md
+- 52: AuDHD Capacity Framework
+- 53: AuDHD Capacity Framework
+- 54: AuDHD Operations
+- 55: Producer's Console
+- 56: AuDHD Dashboard Design
+- 57: AuDHD Operations
+- 58: AuDHD Capacity Framework
+- 59: AuDHD Dashboard Design
+- 60: AuDHD Operations
+- 61: ADHD Time Design
+- 62: AuDHD Capacity Framework
+- 63: ADHD Schedule Design
+- 64: ADHD & Sensory Overload In Adults: Managing Overstimulation - Simply Psychology
+- 65: ADHD and Sensory Processing
+- 66: The Dopamine Seesaw: Phasic and Tonic Dynamics in ADHD
+- 67: ADHD Scheduling Playbook  Evidence-Based Strategies.md
+- 68: ADHD Scheduling Playbook EvidenceBased Strategies.md
+- 69: ADHD Schedule Design
+- 70: ADHD Schedule Design
+- 71: ADHD Schedule Design
+- 72: Adult ADHD Impacts and Management.md
+- 73: AuDHD Capacity Framework
+- 74: ADHD Schedule Design
+- 75: ADHD Schedule Design
+- 76: AuDHD Capacity Framework
+- 77: Adult ADHD Types  Taxonomy, Correlates, Interventi....md
+- 78: The ADHD Interest-Based Nervous System and Neural Hacks
+- 79: ADHD Time Management Suite Unschedule.md
+- 80: ADHD and Sensory Processing
+- 81: The ADHD Advantage: Achieving Strategic Career Alignment
+- 82: Procrastination, ADHD, Productivity Experts .md
+- 83: ADHD Time Design
+- 84: Architecting Executive Function Prosthetics for ADHD Users
+- 85: The Architecture of Time Blindness and Neurodivergent Scheduling
+- 86: ADHD Reward Blueprint
+- 87: ADHD Scheduling Playbook  Evidence-Based Strategies.md
+- 88: Neuro-Ergonomic AI Architecture for ADHD Management
+- 89: All notes 2/7/2026
+- 90: The Architecture of Time Blindness and Neurodivergent Scheduling
+- 91: The Unschedule: Harnessing Reverse Psychology to Overcome Procrastination
+- 92: The Experiential Genome: A Prosthetic Memory for ADHD
+- 93: Architectural Innovations for Adult ADHD Management
+- 94: The Architecture of Time Blindness and Neurodivergent Scheduling
+- 95: ADHD_Executive_Function_Playbook.md
+- 96: Gamified Learning Design for ADHD.md
+- 97: Gamified Learning Design for ADHD.md
+- 98: The Experiential Genome: A Prosthetic Memory for ADHD
+- 99: JobCoffin: Neuro-Ergonomic Career Architecture for the ADHD Brain

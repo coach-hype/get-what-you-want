@@ -85,6 +85,7 @@ This is an achievement framework, not a model wrapper. It makes no model calls a
 
 - [Why it is built this way](docs/aim-and-principles.md)
 - [Map of the code](docs/repository-map.md)
+- [Where a simulated first day got stuck](docs/research/adhd-dry-run/README.md)
 - [The one home for every value](ssot/README.md)
 - [How a turn works](docs/dialogue-turn-envelope.md)
 
