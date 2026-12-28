@@ -22,8 +22,9 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
+for _folder in (ROOT / "flow", ROOT):
+    if str(_folder) not in sys.path:
+        sys.path.insert(0, str(_folder))
 
 import dialogue_state  # noqa: E402
 import registry as registry_mod  # noqa: E402
@@ -78,7 +79,7 @@ class BargeInMatrixTests(unittest.TestCase):
 
     def test_cli_check_reports_matrix_pass(self):
         proc = subprocess.run(
-            [sys.executable, str(ROOT / "voice_adapter.py"), "--check"],
+            [sys.executable, str(ROOT / "flow/voice_adapter.py"), "--check"],
             capture_output=True,
             text=True,
         )
@@ -92,7 +93,7 @@ class BargeInMatrixTests(unittest.TestCase):
 
     def test_cli_matrix_includes_full_case_details(self):
         proc = subprocess.run(
-            [sys.executable, str(ROOT / "voice_adapter.py"), "--matrix"],
+            [sys.executable, str(ROOT / "flow/voice_adapter.py"), "--matrix"],
             capture_output=True,
             text=True,
         )

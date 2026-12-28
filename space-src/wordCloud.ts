@@ -2,7 +2,7 @@
 // Why it exists: the page must stay self-contained.
 // Benefits: no outside service sees your words.
 // How to use it: the Space page imports it.
-// One next step: run `python3 space_mirror.py --check`.
+// One next step: run `python3 flow/space_mirror.py --check`.
 //
 // Word-cloud layout: the d3-cloud algorithm (Jason Davies,
 // https://github.com/jasondavies/d3-cloud), implemented in-page so the

@@ -23,7 +23,7 @@ mkdir -p "$TMP/home" "$TMP/answers"
 export HOME="$TMP/home" GET_WHAT_YOU_WANT_ANSWERS_DIR="$TMP/answers"
 unset GET_WHAT_YOU_WANT_OBLIGATIONS_DIR
 DATE="1999-01-01"
-PC=(python3 "$ROOT/playback_confirmation.py" --answers-dir "$TMP/answers" --date "$DATE")
+PC=(python3 "$ROOT/flow/playback_confirmation.py" --answers-dir "$TMP/answers" --date "$DATE")
 python3 "$ROOT/flow_runner.py" --date "$DATE" --next > /dev/null
 read -r OID SHA < <("${PC[@]}" owed | python3 -c '
 import json, sys

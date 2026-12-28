@@ -20,8 +20,9 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
+for _folder in (ROOT / "flow", ROOT):
+    if str(_folder) not in sys.path:
+        sys.path.insert(0, str(_folder))
 
 import reply_obligations as ro  # noqa: E402
 from ssot import loader  # noqa: E402
@@ -55,7 +56,7 @@ class ConformanceCase(StoreCase):
 
     def check(self, date=DAY):
         return self.run_tool(
-            "conformance.py",
+            "flow/conformance.py",
             "--answers-dir", str(self.answers),
             "--date", date,
         )
@@ -211,7 +212,7 @@ class ProvenanceAndWordingTests(ConformanceCase):
         utterance = self.tmp / "utterance.txt"
         utterance.write_text("what's left?", encoding="utf-8")
         meta = self.run_tool(
-            "meta_router.py", "--answers-dir", str(self.answers), "--date", DAY,
+            "flow/meta_router.py", "--answers-dir", str(self.answers), "--date", DAY,
             "route", "--utterance-file", str(utterance),
         )
         self.assertEqual(meta.returncode, 0, meta.stderr)
@@ -221,7 +222,7 @@ class ProvenanceAndWordingTests(ConformanceCase):
     def run_python(self, code, stdin_text=None):
         proc = subprocess.run(
             [sys.executable, "-c", code],
-            cwd=ROOT, env=os.environ.copy(), input=stdin_text,
+            cwd=ROOT, env=dict(os.environ, PYTHONPATH=str(ROOT / "flow")), input=stdin_text,
             capture_output=True, text=True,
         )
         self.assertEqual(proc.returncode, 0, proc.stderr)
@@ -338,7 +339,7 @@ class ProvenanceAndWordingTests(ConformanceCase):
             )
             self.assertNotIn('"provenance"', path.read_text(encoding="utf-8"))
         reconcile = self.run_tool(
-            "reply_obligations.py", "--answers-dir", str(self.answers),
+            "flow/reply_obligations.py", "--answers-dir", str(self.answers),
             "reconcile",
         )
         self.assertEqual(reconcile.returncode, 0, reconcile.stderr)
@@ -346,7 +347,7 @@ class ProvenanceAndWordingTests(ConformanceCase):
         self.assertTrue(report["ok"])
         self.assertTrue(report["answers_unchanged"])
         owed_proc = self.run_tool(
-            "playback_confirmation.py", "--answers-dir", str(self.answers),
+            "flow/playback_confirmation.py", "--answers-dir", str(self.answers),
             "--date", DAY, "owed",
         )
         self.assertEqual(owed_proc.returncode, 0, owed_proc.stderr)

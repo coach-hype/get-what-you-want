@@ -16,7 +16,7 @@ cd "$ROOT"
 echo "[1/3] Space mirror contract key drift check"
 TMP_CONTRACT="$(mktemp "${TMPDIR:-/tmp}/gwyw-space-contract.XXXXXX")"
 trap 'rm -f "$TMP_CONTRACT"' EXIT
-python3 "$ROOT/space_mirror.py" --check > "$TMP_CONTRACT"
+python3 "$ROOT/flow/space_mirror.py" --check > "$TMP_CONTRACT"
 python3 - "$TMP_CONTRACT" <<'PY'
 import json, sys
 from pathlib import Path

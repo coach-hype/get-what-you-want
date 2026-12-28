@@ -3,17 +3,43 @@
 **Free, open-source, voice-first. Built for ADHD brains.**
 
 **What this is:** a daily check-in you talk to. It asks short questions, keeps your words, and turns what you say you'll do into a small list.
+
 **Why it exists:** a famous plan asked for alarms, notes and a good memory. Some of us think out loud and lose the notes.
+
 **Benefits:** you talk, it keeps your place, and nothing depends on you or the AI remembering.
+
 **How to use it:** give this folder to an AI assistant you can talk to. It reads [SKILL.md](SKILL.md) and asks the first question.
+
 **One next step:** follow [Start here](#start-here). It takes about ten minutes.
+
+**Credit:** inspired by Dan Koe ([letter](https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1), [X post](https://x.com/thedankoe/status/2010751592346030461)), via Ariana Pineda ([breakdown](https://www.instagram.com/share/BAgcXOvWs7)).
+
+## See it work
+
+A real run, with made-up answers. Try it yourself: `python3 examples/demo.py`
+
+```text
+   GeeViz | What is the dull, persistent dissatisfaction you have learned to
+          | tolerate?
+      You | A kitchen I can't cook in. ACTION: Clear one shelf
+  program | Logged M01 pain_tolerate. Receipt 8fc7892e.
+   GeeViz | What are the three complaints you have repeated most over the
+          | past year, and what has not changed about them?
+      You | I'm always tired.
+
+  -- the chat is lost. A new assistant opens the folder. --
+
+  program | Still on M02. Missing: 2 more complaints (complaints repeated
+          | most over the past year); 1 more unchanged (what has not changed
+          | about them)
+your list | [ ] Clear one shelf (open)
+```
 
 ## Inspired by Dan Koe, via Ariana Pineda
 
 Dan Koe's "How to fix your entire life in 1 day" went viral. I tried it. And here's what happened. And here's what I did about the parts that didn't work for me.
 
-- Read the source: [Dan Koe's letter](https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1) and [his X post](https://x.com/thedankoe/status/2010751592346030461).
-- Watch the version that got me started: [Ariana Pineda's breakdown](https://www.instagram.com/share/BAgcXOvWs7).
+Read his letter, then watch the breakdown that got me started. Both are linked at the top of this page.
 
 The six daytime check-in times are Dan Koe's own. The question wording here is an adaptation, not his text, and this is not his product. Please keep both names on every copy.
 
@@ -62,16 +88,33 @@ You need a computer with [Python](https://www.python.org/downloads/) and an AI a
 
 Its name is GeeViz, as in Grand Vizier. "Gee whiz" works too.
 
+## Copy one good idea
+
+You don't have to use the whole thing. Each of these is one short file. It runs by itself, and you may take it.
+
+| Your problem | Copy this |
+|---|---|
+| The same value is typed in two places | [one_home.py](examples/good-habits/one_home.py) |
+| It said "saved," and it wasn't | [receipt_first.py](examples/good-habits/receipt_first.py) |
+| A fix wiped out what was there before | [add_never_erase.py](examples/good-habits/add_never_erase.py) |
+| It loses its place after a restart | [ask_the_file.py](examples/good-habits/ask_the_file.py) |
+| The error message doesn't help | [refuse_with_a_fix.py](examples/good-habits/refuse_with_a_fix.py) |
+| Running it twice makes a mess | [safe_twice.py](examples/good-habits/safe_twice.py) |
+| I want to write an AI skill | [a blank skill](skills/template/SKILL.md) and [a lesson](docs/1-tutorials/make-your-first-skill.md) |
+| Nobody can find anything in our docs | [triADiC](docs/TRIADIC.md), a layout that checks itself |
+
+[See what each one prints](examples/good-habits/README.md).
+
 ## Need help with something smaller first?
 
 This project is one door into the same house. Pick the one that fits the problem you have today. Each page takes one small problem and fixes it.
 
 | If this is you | Try | See it work |
 |---|---|---|
-| "I have nine things to do and can't start one." | [Flourishing Engine](https://www.coachhype.com/#flourish-engine) | [Walkthrough](docs/walkthroughs/flourishing-engine.md) |
-| "My AI coder keeps forgetting my rules." | [The Antidote](https://sloppyxbaby.com) | [Walkthrough](docs/walkthroughs/the-antidote.md) |
-| "They read my text and said nothing." | [Rel8r](https://rel8r.me) | [Walkthrough](docs/walkthroughs/rel8r.md) |
-| "My character's face changes in each picture." | [Continuity Bible](https://github.com/enclave402/continuity-bible) | [Walkthrough](docs/walkthroughs/continuity-bible.md) |
+| "I have nine things to do and can't start one." | [Flourishing Engine](https://www.coachhype.com/#flourish-engine) | [Walkthrough](docs/2-how-to/flourishing-engine.md) |
+| "My AI coder keeps forgetting my rules." | [The Antidote](https://sloppyxbaby.com) | [Walkthrough](docs/2-how-to/the-antidote.md) |
+| "They read my text and said nothing." | [Rel8r](https://rel8r.me) | [Walkthrough](docs/2-how-to/rel8r.md) |
+| "My character's face changes in each picture." | [Continuity Bible](https://github.com/enclave402/continuity-bible) | [Walkthrough](docs/2-how-to/continuity-bible.md) |
 
 ## Privacy
 
@@ -83,19 +126,20 @@ Get What You Want is a voice-first, task-oriented dialogue system that runs a da
 
 This is an achievement framework, not a model wrapper. It makes no model calls and is tied to no vendor. It works best with full-duplex voice hosts, the kind you can talk over: Claude Duo, ChatGPT DOTS, Grok Bot and Muse Bot. Hosts that take turns work too.
 
-- [Why it is built this way](docs/aim-and-principles.md)
-- [Map of the code](docs/repository-map.md)
-- [The one home for every value](ssot/README.md)
-- [How a turn works](docs/dialogue-turn-envelope.md)
+Start with a picture: [who uses it](docs/c4/context.md), [the parts](docs/c4/parts.md), or [one turn](docs/c4/one-turn.md). Then [the map of the code](docs/3-reference/repository-map.md), [the one home for every value](ssot/README.md), and [what was decided and why](docs/arc42/decisions.md).
 
 ## How this repo is built
 
 We assume nobody knows anything, and we have no ego about it. We also hold a high bar. Both are on purpose.
 
 - **Four plain rules.** Say what you assume. Keep it simple. Change only what you came to change. Set a goal you can check. The rules come from [Forrest Chang's repo](https://github.com/forrestchang/andrej-karpathy-skills), which is based on Andrej Karpathy's posts about where AI coders go wrong. Karpathy did not write them and has no link to this project.
+- **Docs with one place for each page.** The layout is called triADiC: Agreed, Docs, Charts. [How it works](docs/TRIADIC.md).
 - **Free to use.** The license is MIT, held by Coach Hype LLC, 2026. See [LICENSE](LICENSE).
-- **Scanned skills.** Each `SKILL.md` here scores 0 on NVIDIA's [SkillSpector](https://github.com/NVIDIA/skillspector), version 2.14.0, checked 2026-12-27. Zero means it found nothing risky.
-- **Checks run on your own computer.** No cloud bill, no hidden step. Two commands run them all.
+- **Scanned skills.** Each `SKILL.md` here scores 0 on NVIDIA's [SkillSpector](https://github.com/NVIDIA/skillspector), version 2.14.0, checked 2026-12-28. Zero means it found nothing risky.
+- **Checks run on your own computer.** No cloud bill, no hidden step. [CONTRIBUTING.md](CONTRIBUTING.md) has the commands.
+- **Scored in the open.** We checked this repo against five projects we admire, and wrote down where it still falls short. [The scorecard](docs/3-reference/repo-scorecard.md).
 
-Want to help? Start with [CONTRIBUTING.md](CONTRIBUTING.md). You can send feedback without writing any code.
+<a href="docs/TRIADIC.md"><img src="docs/triadic.svg" width="600" alt="triADiC: A is Agreed, the choices and why. D is Docs, help for a reader. C is Charts, the pictures."></a>
+
+Want to help? Start with [CONTRIBUTING.md](CONTRIBUTING.md). You can send feedback without writing any code. Found a security problem? Read [SECURITY.md](SECURITY.md). What changed lately is in [CHANGELOG.md](CHANGELOG.md).
 

@@ -7,8 +7,9 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent.parent
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
+for _folder in (ROOT / "flow", ROOT):
+    if str(_folder) not in sys.path:
+        sys.path.insert(0, str(_folder))
 
 import capacity  # noqa: E402
 import commitment_ledger  # noqa: E402
@@ -36,7 +37,7 @@ class MicroCase(StoreCase):
 
     def micro_proc(self, *args):
         return self.run_tool(
-            "micro_sequence.py", "--answers-dir", str(self.answers),
+            "flow/micro_sequence.py", "--answers-dir", str(self.answers),
             *map(str, args),
         )
 
@@ -71,7 +72,7 @@ class MicroCase(StoreCase):
         )
         self.assertEqual(proc.returncode, 0, proc.stderr)
         listed = json.loads(self.run_tool(
-            "commitment_ledger.py", "--answers-dir", str(self.answers),
+            "flow/commitment_ledger.py", "--answers-dir", str(self.answers),
             "list",
         ).stdout)["items"]
         rows = []

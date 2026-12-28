@@ -23,7 +23,7 @@ export HOME="$TMP/home" GET_WHAT_YOU_WANT_ANSWERS_DIR="$TMP/answers"
 unset GET_WHAT_YOU_WANT_OBLIGATIONS_DIR
 DATE="1999-01-01"
 RUN=(python3 "$ROOT/flow_runner.py" --date "$DATE")
-DOG=(python3 "$ROOT/watchdog.py" --answers-dir "$TMP/answers" --date "$DATE" --delivery-wait 0.001 --delivery-retries 1)
+DOG=(python3 "$ROOT/flow/watchdog.py" --answers-dir "$TMP/answers" --date "$DATE" --delivery-wait 0.001 --delivery-retries 1)
 printf 'synthetic answer\n' > "$TMP/answer.txt"
 "${RUN[@]}" --log pain_tolerate --answer-file "$TMP/answer.txt" > /dev/null
 position() { "${RUN[@]}" --status | python3 -c 'import json,sys; print(json.load(sys.stdin)["next"]["next_key"])'; }

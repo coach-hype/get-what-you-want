@@ -2,7 +2,7 @@
 // Why it exists: every number shown must come from your own words.
 // Benefits: no model and no invented scores.
 // How to use it: the Space page imports it.
-// One next step: run `python3 space_mirror.py --check`.
+// One next step: run `python3 flow/space_mirror.py --check`.
 //
 // Deterministic analysis over saved answers. Every number shown in the UI
 // comes from counting the person's actual words — no model, no invented scores.

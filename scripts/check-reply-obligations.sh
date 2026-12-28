@@ -27,7 +27,7 @@ root = Path(sys.argv[1])
 work = Path(sys.argv[2])
 answers = work / "answers"
 answers.mkdir()
-sys.path.insert(0, str(root))
+sys.path[:0] = [str(root), str(root / "flow")]
 from ssot import loader
 config = json.loads(loader.read_ssot_bytes(loader.CONFIG_FILE, root))
 config["timezone"] = "Europe/London"
@@ -56,11 +56,11 @@ before_hash = hashlib.sha256(before).hexdigest()
 
 def run(*args):
     proc = subprocess.run(
-        [sys.executable, str(root / "reply_obligations.py"), *args],
+        [sys.executable, str(root / "flow/reply_obligations.py"), *args],
         env=env, capture_output=True, text=True,
     )
     if proc.returncode != 0:
-        raise SystemExit(f"FAIL: reply_obligations.py {args} refused: {proc.stderr}")
+        raise SystemExit(f"FAIL: flow/reply_obligations.py {args} refused: {proc.stderr}")
     return json.loads(proc.stdout)
 
 report = run("reconcile")

@@ -33,8 +33,9 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
+for _folder in (ROOT / "flow", ROOT):
+    if str(_folder) not in sys.path:
+        sys.path.insert(0, str(_folder))
 from ssot import loader  # noqa: E402
 
 DATE = "2026-12-27"
@@ -88,9 +89,9 @@ def build_report(bundle_dir, bundle_only=False):
         _bundle_clean(bundle)
     required = [
         "README.md", "INSTALL.md", "SKILL.md", "requirements.txt",
-        *loader.SSOT_FILES, "ssot/loader.py", "ssot/models.py", "flow_runner.py", "dialogue_state.py",
-        "reply_obligations.py", "voice_adapter.py", "playback_confirmation.py",
-        "watchdog.py", "repair_amend.py", "meta_router.py", "space_mirror.py",
+        *loader.SSOT_FILES, "ssot/loader.py", "ssot/models.py", "flow_runner.py", "flow/dialogue_state.py",
+        "flow/reply_obligations.py", "flow/voice_adapter.py", "flow/playback_confirmation.py",
+        "flow/watchdog.py", "flow/repair_amend.py", "flow/meta_router.py", "flow/space_mirror.py",
         "setup.html", "scripts/mirror_setup.py", "scripts/final_metrics.py",
     ]
     for name in required:
@@ -162,7 +163,7 @@ def build_report(bundle_dir, bundle_only=False):
             return _read_json(call(
                 ["--answers-dir", str(answers), "--date", DATE, "route",
                  "--utterance-file", str(path), *extra],
-                module="meta_router.py",
+                module="flow/meta_router.py",
             ))
 
         def answers_path():
@@ -226,7 +227,7 @@ def build_report(bundle_dir, bundle_only=False):
         responses.append(logged2)
         state_proc = call(
             ["--answers-dir", str(answers), "--date", DATE, "effective",
-             "--key", "pain_complaints"], module="repair_amend.py"
+             "--key", "pain_complaints"], module="flow/repair_amend.py"
         )
         eff_m02 = _read_json(state_proc)["answer"]["text"]
         _check(checks, "m02_assembled_verbatim",
@@ -246,11 +247,11 @@ def build_report(bundle_dir, bundle_only=False):
         shutil.rmtree(answers / ".reply-obligations")
         reconcile = _read_json(call(
             ["--answers-dir", str(answers), "--date", DATE, "reconcile"],
-            module="reply_obligations.py",
+            module="flow/reply_obligations.py",
         ))
         owed_proc = call(
             ["--answers-dir", str(answers), "--date", DATE, "owed"],
-            module="playback_confirmation.py",
+            module="flow/playback_confirmation.py",
         )
         owed = _read_json(owed_proc)
         _check(checks, "crash_recovery_swallowed_prompt",
@@ -266,7 +267,7 @@ def build_report(bundle_dir, bundle_only=False):
         # never builds; resume restores flow with the same place.
         pos_before_meta = _read_json(call(
             ["--answers-dir", str(answers), "--date", DATE, "position"],
-            module="repair_amend.py",
+            module="flow/repair_amend.py",
         ))["position"]
         meta = route("what does this question mean?")
         _check(checks, "meta_talk_retained_not_answer",
@@ -292,14 +293,14 @@ def build_report(bundle_dir, bundle_only=False):
              "--key", "pain_tolerate", "--answer-file",
              _write_answer(work, "amend.txt", amend_text),
              "--reason", "fresh-agent amendment", "--actor", "fresh-agent"],
-            module="repair_amend.py",
+            module="flow/repair_amend.py",
         ))
         eff_state = _read_json(call(
             ["--answers-dir", str(answers), "--date", DATE, "effective"],
-            module="repair_amend.py",
+            module="flow/repair_amend.py",
         ))
         plan = _read_json(call(
-            ["--answers-file", str(answers_path())], module="space_mirror.py"
+            ["--answers-file", str(answers_path())], module="flow/space_mirror.py"
         ))
         _check(checks, "amend_without_rewriting_and_mirror_hash",
                amended["original_bytes_preserved"]
@@ -357,7 +358,7 @@ def build_report(bundle_dir, bundle_only=False):
                and skips == 28)
 
         # 10. Space drift gate from the bundle alone.
-        drift = _read_json(call(["--check"], module="space_mirror.py"))
+        drift = _read_json(call(["--check"], module="flow/space_mirror.py"))
         _check(checks, "space_drift_gate_zero",
                drift["ok"] and drift["key_drift"] == 0
                and drift["authoritative"] is False and drift["may_lag"] is True

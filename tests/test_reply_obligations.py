@@ -22,8 +22,9 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
+for _folder in (ROOT / "flow", ROOT):
+    if str(_folder) not in sys.path:
+        sys.path.insert(0, str(_folder))
 
 import dialogue_state  # noqa: E402
 import registry as registry_mod  # noqa: E402
@@ -64,7 +65,7 @@ def run_runner(env, *args, check=True):
 
 def run_obligations_cli(env, *args, check=True):
     proc = subprocess.run(
-        [sys.executable, str(ROOT / "reply_obligations.py"), *args],
+        [sys.executable, str(ROOT / "flow/reply_obligations.py"), *args],
         env=env,
         capture_output=True,
         text=True,
@@ -80,7 +81,7 @@ def sha256_file(path):
 
 KILL_WRAPPER = r"""
 import os, sys
-sys.path.insert(0, sys.argv[1])
+sys.path[:0] = [sys.argv[1], sys.argv[1] + "/flow"]
 import flow_runner
 
 original_append = flow_runner.append_block
@@ -298,7 +299,7 @@ class KillAfterCommitRecoveryTests(ObligationTestBase):
                 sys.executable, "-c",
                 r"""
 import os, sys, json
-sys.path.insert(0, sys.argv[1])
+sys.path[:0] = [sys.argv[1], sys.argv[1] + "/flow"]
 import flow_runner
 orig = flow_runner.append_block
 def append_then_die(date, block):
@@ -394,7 +395,7 @@ class DuplicateHookAndReceiptRebuildTests(ObligationTestBase):
         before = self.answers_path().read_bytes()
         procs = [
             subprocess.Popen(
-                [sys.executable, str(ROOT / "reply_obligations.py"), "hook"],
+                [sys.executable, str(ROOT / "flow/reply_obligations.py"), "hook"],
                 env=self.env,
                 stdout=subprocess.PIPE,
                 stderr=subprocess.PIPE,

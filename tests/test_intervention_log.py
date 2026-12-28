@@ -10,13 +10,13 @@ from zoneinfo import ZoneInfo
 from pydantic import ValidationError
 
 ROOT = Path(__file__).resolve().parent.parent
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
+for _folder in (ROOT / "flow", ROOT):
+    if str(_folder) not in sys.path:
+        sys.path.insert(0, str(_folder))
 
 import capacity  # noqa: E402
 import intervention_log  # noqa: E402
 import store  # noqa: E402
-from ssot import loader  # noqa: E402
 from ssot.models import InterventionTelemetryEvent  # noqa: E402
 from tests.test_store import StoreCase  # noqa: E402
 
@@ -127,7 +127,7 @@ class RefusalTests(LogCase):
 
     def test_cli_refusal_is_one_line_with_a_fix(self):
         proc = self.run_tool(
-            "intervention_log.py", "--answers-dir", str(self.answers),
+            "flow/intervention_log.py", "--answers-dir", str(self.answers),
             "record", "--state", self.state_ids[0],
             "--intervention-id", self.intervention_ids[0],
             "--response", "ACCEPTED", "--outcome", "HONEST_START_WIN",
@@ -138,7 +138,7 @@ class RefusalTests(LogCase):
 
     def test_cli_record_and_summary_round_trip(self):
         proc = self.run_tool(
-            "intervention_log.py", "--answers-dir", str(self.answers),
+            "flow/intervention_log.py", "--answers-dir", str(self.answers),
             "record", "--state", self.state_ids[0],
             "--intervention-id", self.intervention_ids[0],
             "--response", "ACCEPTED", "--outcome", "HONEST_START_WIN",
@@ -150,7 +150,7 @@ class RefusalTests(LogCase):
         self.assertEqual(
             saved["event"]["detected_state"], self.state_ids[0])
         summary = self.run_tool(
-            "intervention_log.py", "--answers-dir", str(self.answers),
+            "flow/intervention_log.py", "--answers-dir", str(self.answers),
             "summary")
         self.assertEqual(summary.returncode, 0, summary.stderr)
         counts = json.loads(summary.stdout)

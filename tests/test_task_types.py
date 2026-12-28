@@ -8,8 +8,9 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent.parent
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
+for _folder in (ROOT / "flow", ROOT):
+    if str(_folder) not in sys.path:
+        sys.path.insert(0, str(_folder))
 
 import commitment_ledger  # noqa: E402
 import micro_sequence  # noqa: E402
@@ -51,7 +52,7 @@ class TaskTypesCase(StoreCase):
 
     def tt(self, *args, code=0):
         proc = self.run_tool(
-            "task_types.py", "--answers-dir", str(self.answers),
+            "flow/task_types.py", "--answers-dir", str(self.answers),
             *map(str, args),
         )
         if code == 0:
@@ -74,7 +75,7 @@ class TaskTypesCase(StoreCase):
         )
         self.assertEqual(proc.returncode, 0, proc.stderr)
         listed = json.loads(self.run_tool(
-            "commitment_ledger.py", "--answers-dir", str(self.answers),
+            "flow/commitment_ledger.py", "--answers-dir", str(self.answers),
             "list",
         ).stdout)["items"]
         return [next(item for item in listed if item["text"] == text)
@@ -241,14 +242,14 @@ class TagTests(TaskTypesCase):
         proposed = task_types.suggest(text)
         self.assertIsNotNone(proposed["type"])
         proc = self.run_tool(
-            "commitment_ledger.py", "--answers-dir", str(self.answers),
+            "flow/commitment_ledger.py", "--answers-dir", str(self.answers),
             "propose", "--date", item["date"], "--key", item["key"],
             "--text", text,
         )
         self.assertEqual(proc.returncode, 0, proc.stderr)
         candidate = json.loads(proc.stdout)["candidate"]
         proc = self.run_tool(
-            "commitment_ledger.py", "--answers-dir", str(self.answers),
+            "flow/commitment_ledger.py", "--answers-dir", str(self.answers),
             "assent", "--candidate-id", candidate["id"], "--decision", "yes",
         )
         self.assertEqual(proc.returncode, 0, proc.stderr)

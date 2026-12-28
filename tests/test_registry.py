@@ -19,8 +19,9 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
+for _folder in (ROOT / "flow", ROOT):
+    if str(_folder) not in sys.path:
+        sys.path.insert(0, str(_folder))
 
 import registry as registry_mod  # noqa: E402
 from baseline import measure  # noqa: E402
@@ -28,14 +29,14 @@ from ssot import loader  # noqa: E402
 
 CORE_CODE_FILES = [
     ROOT / "flow_runner.py",
-    ROOT / "registry.py",
-    ROOT / "dialogue_state.py",
-    ROOT / "reply_obligations.py",
-    ROOT / "voice_adapter.py",
-    ROOT / "playback_confirmation.py",
-    ROOT / "watchdog.py",
-    ROOT / "repair_amend.py",
-    ROOT / "meta_router.py",
+    ROOT / "flow/registry.py",
+    ROOT / "flow/dialogue_state.py",
+    ROOT / "flow/reply_obligations.py",
+    ROOT / "flow/voice_adapter.py",
+    ROOT / "flow/playback_confirmation.py",
+    ROOT / "flow/watchdog.py",
+    ROOT / "flow/repair_amend.py",
+    ROOT / "flow/meta_router.py",
     ROOT / "baseline" / "measure.py",
 ] + sorted((ROOT / "scripts").glob("*.py"))
 

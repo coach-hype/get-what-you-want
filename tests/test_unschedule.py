@@ -11,8 +11,9 @@ from zoneinfo import ZoneInfo
 from pydantic import ValidationError
 
 ROOT = Path(__file__).resolve().parent.parent
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
+for _folder in (ROOT / "flow", ROOT):
+    if str(_folder) not in sys.path:
+        sys.path.insert(0, str(_folder))
 
 import registry as registry_mod  # noqa: E402
 import space_mirror  # noqa: E402
@@ -149,7 +150,7 @@ class UnscheduleCase(StoreCase):
 
     def plan_proc(self, *args):
         return self.run_tool(
-            "unschedule.py", "--answers-dir", str(self.answers),
+            "flow/unschedule.py", "--answers-dir", str(self.answers),
             *map(str, args),
         )
 
@@ -278,7 +279,7 @@ class OnboardingCommandTests(UnscheduleCase):
         self.assertNotIn("reset", earlier["next_step"])
 
     def test_help_lists_the_docstring_parts(self):
-        proc = self.run_tool("unschedule.py", "--help")
+        proc = self.run_tool("flow/unschedule.py", "--help")
         self.assertEqual(proc.returncode, 0, proc.stderr)
         for part in ("NAME", "PURPOSE", "USAGE", "RECOMMENDED NEXT STEP"):
             self.assertIn(part, proc.stdout)
@@ -608,7 +609,7 @@ class DayOffTests(UnscheduleCase):
         monday = self.today - timedelta(days=self.today.weekday())
         wednesday = monday + timedelta(days=2)
         off_proc = self.run_tool(
-            "conformance.py", "--answers-dir", str(self.answers),
+            "flow/conformance.py", "--answers-dir", str(self.answers),
             "--date", wednesday.isoformat())
         self.assertEqual(off_proc.returncode, 0, off_proc.stderr)
         off_report = json.loads(off_proc.stdout)
@@ -616,7 +617,7 @@ class DayOffTests(UnscheduleCase):
         self.assertTrue(off_report["ok"])
         self.assertEqual(off_report["missing"], [])
         normal_proc = self.run_tool(
-            "conformance.py", "--answers-dir", str(self.answers),
+            "flow/conformance.py", "--answers-dir", str(self.answers),
             "--date", monday.isoformat())
         self.assertEqual(normal_proc.returncode, 1)
         normal_report = json.loads(normal_proc.stdout)
