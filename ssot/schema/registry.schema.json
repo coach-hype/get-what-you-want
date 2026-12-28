@@ -93,9 +93,15 @@
           "type": "string"
         },
         "question": {
-          "minLength": 1,
-          "title": "Question",
-          "type": "string"
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SpokenLine"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Question"
         }
       },
       "required": [
@@ -151,9 +157,15 @@
           "type": "string"
         },
         "question": {
-          "minLength": 1,
-          "title": "Question",
-          "type": "string"
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SpokenLine"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Question"
         },
         "slots": {
           "default": [],
@@ -184,6 +196,11 @@
         "how_to_use": {
           "minLength": 1,
           "title": "How To Use",
+          "type": "string"
+        },
+        "anatomy": {
+          "default": "",
+          "title": "Anatomy",
           "type": "string"
         },
         "next_step": {
@@ -246,9 +263,15 @@
           "type": "string"
         },
         "label": {
-          "minLength": 1,
-          "title": "Label",
-          "type": "string"
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SpokenLine"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Label"
         },
         "min": {
           "exclusiveMinimum": 0,
@@ -268,6 +291,27 @@
         "max"
       ],
       "title": "Slot",
+      "type": "object"
+    },
+    "SpokenLine": {
+      "additionalProperties": false,
+      "description": "One line the assistant reads aloud, kept apart from notes for builders.",
+      "properties": {
+        "spoken": {
+          "minLength": 1,
+          "title": "Spoken",
+          "type": "string"
+        },
+        "builder_note": {
+          "default": "",
+          "title": "Builder Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "spoken"
+      ],
+      "title": "SpokenLine",
       "type": "object"
     }
   },

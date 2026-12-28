@@ -36,7 +36,7 @@ class StoreCase(unittest.TestCase):
         self.tmp = Path(temp.name)
         self.answers = self.tmp / "answers"
         self.answers.mkdir()
-        self.config = json.loads(loader.read_ssot_bytes(loader.CONFIG_FILE))
+        self.config = loader.spoken_view(json.loads(loader.read_ssot_bytes(loader.CONFIG_FILE)))
         self.config["timezone"] = "Europe/London"
         self.config["timezone_label"] = "GMT"
         self.config["paths"]["answers_dir"] = str(self.answers)

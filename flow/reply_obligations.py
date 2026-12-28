@@ -557,7 +557,8 @@ class RecoveryBuilder:
         if kind == "log":
             ack = dialogue_state_mod.make_acknowledgement(
                 "answer_logged",
-                f"Logged {qid} {key}" + (" (late)." if late else "."),
+                (loader.load_config().replies.answer_logged_late if late
+                 else loader.load_config().replies.answer_logged).format(id=qid, key=key),
                 question_id=qid,
                 question_key=key,
                 late=late,
@@ -572,7 +573,7 @@ class RecoveryBuilder:
         if kind == "skip":
             ack = dialogue_state_mod.make_acknowledgement(
                 "question_skipped",
-                f"Skipped {qid} {key}.",
+                loader.load_config().replies.question_skipped.format(id=qid, key=key),
                 question_id=qid,
                 question_key=key,
             )
@@ -590,8 +591,9 @@ class RecoveryBuilder:
             slot = target["slot"]
             ack = dialogue_state_mod.make_acknowledgement(
                 "partial_logged",
-                f"Partial recorded for {qid} {key} slot={slot}"
-                + (" (late)." if late else "."),
+                (loader.load_config().replies.partial_recorded_late if late
+                 else loader.load_config().replies.partial_recorded).format(
+                     id=qid, key=key, slot=slot),
                 question_id=qid,
                 question_key=key,
                 slot=slot,
@@ -619,7 +621,7 @@ class RecoveryBuilder:
         if kind == "nudge":
             ack = dialogue_state_mod.make_acknowledgement(
                 "nudge_sent",
-                f"Nudge sent for {qid} {key}.",
+                loader.load_config().replies.nudge_sent.format(id=qid, key=key),
                 question_id=qid,
                 question_key=key,
             )

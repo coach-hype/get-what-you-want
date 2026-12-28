@@ -14,6 +14,21 @@ This project adapts Dan Koe's "How to fix your entire life in 1 day" ([letter](h
 
 Ticket ids (COA-1403 and its children) are labels for where a line came from. Issue links inside copied text are written as plain ids. Times ending in Z are UTC.
 
+## Spoken words, builder notes and why cards
+
+**What this is:** the owner's design from a call on 2026-12-28.
+**Why it exists:** so a fork cannot quietly break the structure or the way of talking.
+**How to use it:** follow the five points below.
+**One next step:** run `python3 scripts/check_spoken_copy.py`.
+
+1. Every line the assistant reads aloud lives in the settings files under `ssot/`, never in code. Each line has a `spoken` field and a `builder_note` field. The loader hands code only `spoken`.
+2. A local check, with the commit checks and no paid CI minutes, refuses builder-note signs, tool names, author names, banned words and lines typed into code.
+3. [Anatomy of this repo](../4-explanation/anatomy-of-this-repo.md) names each part in plain words. Each settings file opens with the same short explanation.
+4. Each language rule has a why card in `docs/4-explanation/why/` with its source and the research word for word.
+5. Every refusal names the rule, its why card and the anatomy page.
+
+Choices made while building it. This newer design replaces the older rule that question wording is never edited. NB2 now says "Pick up to three." instead of "(max 3)". Four research offers lost "just" or "need to"; the research wording is kept in each builder note. An older `config.json` with plain strings still loads. Research that was once in `docs/research/corpus/` is in `docs/4-explanation/evidence/`.
+
 ## The whole build
 
 COA-1403, epic description, approved 2026-12-26:

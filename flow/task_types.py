@@ -465,7 +465,7 @@ def clean_slate(answers_dir, now=None):
     return {
         "ok": True,
         "command": "clean-slate",
-        "say": "Clean slate.",
+        "say": loader.load_config().replies.clean_slate,
         "next_step": "Run python3 flow/task_types.py pattern at the next check-in.",
     }
 

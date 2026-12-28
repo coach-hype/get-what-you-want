@@ -1,0 +1,57 @@
+{
+  "_about": {
+    "anatomy": "Spoken words are what the assistant says out loud. A builder note is for people who build, and is never read aloud. Put words for the listener in \"spoken\" and everything else in \"builder_note\". Each part of this repo is explained in docs/4-explanation/anatomy-of-this-repo.md.",
+    "what_this_is": "The rules every spoken line is checked against.",
+    "why_it_exists": "A copy of this project should not lose its way of talking by accident.",
+    "how_to_use": "Each rule names a why card. Read the card before you change a rule. Banned words live in the playbook's banned_language list, not here.",
+    "next_step": "Run python3 scripts/check_spoken_copy.py."
+  },
+  "anatomy_page": "docs/4-explanation/anatomy-of-this-repo.md",
+  "rules": [
+    {
+      "id": "no-should",
+      "title": "Spoken words never tell a person what they should do",
+      "words_from_banned_language": true,
+      "why_card": "docs/4-explanation/why/no-should.md"
+    },
+    {
+      "id": "no-parentheses",
+      "title": "No parentheses in spoken words",
+      "pattern": "[()]",
+      "why_card": "docs/4-explanation/why/no-builder-notes.md"
+    },
+    {
+      "id": "no-tool-names",
+      "title": "No agent or tool names in spoken words",
+      "words": [
+        "Muse",
+        "Claude",
+        "ChatGPT",
+        "Codex",
+        "Gemini",
+        "Grok",
+        "Hermes"
+      ],
+      "why_card": "docs/4-explanation/why/no-tool-names.md"
+    },
+    {
+      "id": "no-author-names",
+      "title": "No author names in spoken words, except where credit is the point",
+      "words": [
+        "Fiore",
+        "Koe",
+        "Pineda"
+      ],
+      "allowed_lines": [
+        "wording.attribution",
+        "wording.help"
+      ],
+      "why_card": "docs/4-explanation/why/no-author-names.md"
+    },
+    {
+      "id": "no-lines-in-code",
+      "title": "Spoken words live in ssot/, never in code",
+      "why_card": "docs/4-explanation/why/lines-live-in-ssot.md"
+    }
+  ]
+}

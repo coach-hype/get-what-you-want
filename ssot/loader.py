@@ -13,7 +13,9 @@ Next step: to add a value, edit ssot/models.py and the JSON file, then run
 python3 -m ssot.export_schema.
 """
 import hashlib
+import json
 import os
+from functools import partial
 from pathlib import Path
 
 try:
@@ -28,12 +30,16 @@ except ModuleNotFoundError as exc:
         "re-run."
     ) from exc
 
-from ssot.models import ConfigModel, RegistryModel
+from ssot.models import ConfigModel, LanguageRulesModel, RegistryModel
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 REGISTRY_FILE = "ssot/registry.json"
 CONFIG_FILE = "ssot/config.example.json"
 SSOT_FILES = (REGISTRY_FILE, CONFIG_FILE)
+RULES_FILE = "ssot/language_rules.json"
+# A section added after people made their own config.json. When their file has
+# none, the shipped one is used.
+SHIPPED_SECTIONS = ("replies",)
 LOCAL_CONFIG_NAME = "config.json"
 CONFIG_ENV = "GET_WHAT_YOU_WANT_CONFIG"
 
@@ -86,10 +92,10 @@ def read_ssot_bytes(name: str, root: Path | None = None) -> bytes:
     return _read(paths[name], name)
 
 
-def _parse(model, raw, name):
+def _parse(model, raw, name, context=None):
     """Validate raw JSON, turning Pydantic errors into one plain message."""
     try:
-        return model.model_validate_json(raw)
+        return model.model_validate_json(raw, context=context)
     except ValidationError as exc:
         problems = "; ".join(
             f"{'.'.join(str(part) for part in error['loc']) or 'file'}: "
@@ -144,5 +150,66 @@ def load_registry(root: Path | None = None) -> RegistryModel:
 def load_config(path: Path | None = None, root: Path | None = None) -> ConfigModel:
     """Load and validate the configuration chosen by config_path()."""
     chosen = config_path(path, root)
-    name = CONFIG_FILE if chosen == ssot_paths(root)[CONFIG_FILE] else str(chosen)
-    return _load(parse_config, chosen, _read(chosen, name), name)
+    shipped = ssot_paths(root)[CONFIG_FILE]
+    name = CONFIG_FILE if chosen == shipped else str(chosen)
+    raw = _read(chosen, name)
+    if chosen != shipped:
+        raw = _with_shipped_sections(raw, root)
+    return _load(parse_config, chosen, raw, name)
+
+
+def _with_shipped_sections(raw, root):
+    """Fill a section an older own config.json does not have yet."""
+    try:
+        own = json.loads(raw)
+    except ValueError:
+        return raw
+    if not isinstance(own, dict) or all(key in own for key in SHIPPED_SECTIONS):
+        return raw
+    shipped = json.loads(read_ssot_bytes(CONFIG_FILE, root))
+    for key in SHIPPED_SECTIONS:
+        own.setdefault(key, shipped[key])
+    return json.dumps(own).encode("utf-8")
+
+
+def spoken_view(data):
+    """Return raw settings data with each spoken line cut to its spoken words."""
+    if isinstance(data, dict):
+        if set(data) <= {"spoken", "builder_note"} and "spoken" in data:
+            return data["spoken"]
+        return {key: spoken_view(value) for key, value in data.items()}
+    if isinstance(data, list):
+        return [spoken_view(value) for value in data]
+    return data
+
+
+def spoken_lines(data, path=""):
+    """Yield (dotted path, spoken words) for each two-field line in raw data."""
+    if isinstance(data, dict) and "spoken" in data:
+        yield path, data["spoken"]
+        return
+    items = (data.items() if isinstance(data, dict)
+             else enumerate(data) if isinstance(data, list) else ())
+    for key, value in items:
+        yield from spoken_lines(value, f"{path}.{key}" if path else str(key))
+
+
+def check_shipped(root: Path | None = None) -> dict[str, list]:
+    """Refuse a shipped file with a spoken line lacking two fields.
+
+    Returns each shipped file's (path, spoken words) pairs.
+    """
+    found = {}
+    for name, model in ((REGISTRY_FILE, RegistryModel),
+                        (CONFIG_FILE, ConfigModel)):
+        raw = read_ssot_bytes(name, root)
+        _parse(model, raw, name, context={"notes_required": True})
+        found[name] = list(spoken_lines(json.loads(raw)))
+    return found
+
+
+def load_language_rules(root: Path | None = None) -> LanguageRulesModel:
+    """Load the rules for spoken words."""
+    path = _root(root) / RULES_FILE
+    return _load(partial(_parse, LanguageRulesModel), path,
+                 _read(path, RULES_FILE), RULES_FILE)

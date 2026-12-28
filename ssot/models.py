@@ -17,6 +17,7 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 from pydantic import (
     AfterValidator,
     BaseModel,
+    BeforeValidator,
     ConfigDict,
     Field,
     StringConstraints,
@@ -58,6 +59,65 @@ class SsotModel(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True, strict=True)
 
 
+class SpokenLine(SsotModel):
+    """One line the assistant reads aloud, kept apart from notes for builders."""
+
+    spoken: Text
+    builder_note: str = ""
+
+
+def _spoken_only(value, info):
+    """Keep the spoken words and drop the builder note, so code never sees it."""
+    if isinstance(value, dict):
+        return SpokenLine.model_validate(value).spoken
+    if isinstance(value, str) and (info.context or {}).get("notes_required"):
+        raise ValueError(
+            'write it as {"spoken": "...", "builder_note": "..."}')
+    return value
+
+
+# A spoken field. A plain string still loads, so an older config.json works.
+Spoken = Annotated[
+    Text, BeforeValidator(_spoken_only, json_schema_input_type=SpokenLine | str)]
+
+
+def _spoken_with(pattern):
+    """A spoken field that must hold a placeholder."""
+    return Annotated[
+        str, StringConstraints(pattern=pattern),
+        BeforeValidator(_spoken_only, json_schema_input_type=SpokenLine | str)]
+
+
+class LanguageRule(SsotModel):
+    """One rule for spoken words, with the card that says why."""
+
+    id: Text
+    title: Text
+    why_card: Text
+    words: tuple[Text, ...] = ()
+    pattern: Text | None = None
+    words_from_banned_language: bool = False
+    allowed_lines: tuple[Text, ...] = ()
+
+
+class RulesAbout(SsotModel):
+    """Header text of ssot/language_rules.json."""
+
+    anatomy: Text
+    what_this_is: Text
+    why_it_exists: Text
+    how_to_use: Text
+    next_step: Text
+
+
+class LanguageRulesModel(SsotModel):
+    """ssot/language_rules.json: what spoken words may not hold."""
+
+    about: RulesAbout = Field(alias="_about")
+    anatomy_page: Text
+    rules: Annotated[tuple[LanguageRule, ...], Field(min_length=1)]
+
+
 # ---------------------------------------------------------------- registry
 
 
@@ -66,6 +126,7 @@ class RegistryAbout(SsotModel):
 
     attribution: Text
     how_to_use: Text
+    anatomy: str = ""
     next_step: Text
     portable: Text
     what_this_is: Text
@@ -99,7 +160,7 @@ class Slot(SsotModel):
     """One required part of a multi-part question."""
 
     name: Text
-    label: Text
+    label: Spoken
     min: PositiveInt
     max: PositiveInt
 
@@ -115,7 +176,7 @@ class Question(SsotModel):
 
     id: Text
     key: Text
-    question: Text
+    question: Spoken
     slots: tuple[Slot, ...] = ()
 
 
@@ -132,7 +193,7 @@ class OnboardingQuestion(SsotModel):
 
     id: Text
     key: Text
-    question: Text
+    question: Spoken
 
 
 class RegistryModel(SsotModel):
@@ -166,6 +227,7 @@ class ConfigAbout(SsotModel):
     """Header text of ssot/config.example.json."""
 
     how_to_use: Text
+    anatomy: str = ""
     known_limit: Text
     next_step: Text
     what_this_is: Text
@@ -297,19 +359,51 @@ class Router(SsotModel):
 class Wording(SsotModel):
     """Fixed phrases the framework says around a question."""
 
-    spoken_lead_in: Text
-    place_unchanged: Text
+    spoken_lead_in: Spoken
+    place_unchanged: Spoken
     provenance: Text
-    attribution: Text
-    help: Text
-    design_paused: Text
-    paused: Text
-    resumed: Text
-    unsure: Text
-    watchdog_safe: Text
-    watchdog_paused_by_user: Text
-    watchdog_paused_no_response: Text
-    watchdog_escalated: Text
+    attribution: Spoken
+    help: Spoken
+    design_paused: Spoken
+    paused: Spoken
+    resumed: Spoken
+    unsure: Spoken
+    watchdog_safe: Spoken
+    watchdog_paused_by_user: Spoken
+    watchdog_paused_no_response: Spoken
+    watchdog_escalated: Spoken
+
+
+class Replies(SsotModel):
+    """Short lines the assistant says back after a command."""
+
+    status_report: Spoken
+    partial_recorded: Spoken
+    partial_recorded_late: Spoken
+    answer_logged: Spoken
+    answer_logged_late: Spoken
+    question_skipped: Spoken
+    nudge_sent: Spoken
+    nudge_already_sent: Spoken
+    question_ready: Spoken
+    day_complete: Spoken
+    day_complete_short: Spoken
+    day_complete_no_nudge: Spoken
+    day_complete_all_done: Spoken
+    day_complete_counted: Spoken
+    phase_complete: Spoken
+    scope_complete: Spoken
+    status_next: Spoken
+    skipped_as_commanded: Spoken
+    answer_routed: Spoken
+    skip_needs_command: Spoken
+    meta_retained: Spoken
+    process_talk_retained: Spoken
+    change_needs_target: Spoken
+    skip_recognized: Spoken
+    control_recognized: Spoken
+    no_season: Spoken
+    clean_slate: Spoken
 
 
 class StructuredField(SsotModel):
@@ -326,7 +420,7 @@ class Commitments(SsotModel):
     structured_fields: Annotated[tuple[StructuredField, ...], Field(min_length=1)]
     lanes: Annotated[tuple[Text, ...], Field(min_length=1)]
     commitment_stall_days: PositiveInt
-    assent_prompt: Annotated[str, StringConstraints(pattern=r"\{item\}")]
+    assent_prompt: _spoken_with(r"\{item\}")
 
 
 class Companion(SsotModel):
@@ -422,7 +516,7 @@ class PlaybookState(SsotModel):
     typical_phrases: tuple[Text, ...]
     voice_and_behavioral_cues: tuple[Text, ...]
     confidence_threshold: Annotated[float, Field(ge=0, le=1)]
-    gentle_clarification_question: Text
+    gentle_clarification_question: Spoken
 
 
 class Intervention(SsotModel):
@@ -434,7 +528,7 @@ class Intervention(SsotModel):
     mechanism: Text
     exact_steps: tuple[Text, ...]
     time_duration: Text
-    example_spoken_offers: tuple[Text, ...]
+    example_spoken_offers: tuple[Spoken, ...]
     contraindications: Text
     evidence_strength: Text
     source: Literal["playbook", "authored"]
@@ -462,15 +556,15 @@ class Playbook(SsotModel):
     states: tuple[PlaybookState, ...]
     interventions: tuple[Intervention, ...]
     screen_only_phrases: tuple[Text, ...]
-    spoken_equivalents: dict[str, Text]
+    spoken_equivalents: dict[str, Spoken]
     offering: Offering
     low_capacity_first: tuple[Text, ...]
-    decline_reply: Text
-    follow_up_line: Text
+    decline_reply: Spoken
+    follow_up_line: Spoken
     banned_language: tuple[BannedGroup, ...]
     framework_spoken_paths: tuple[Text, ...]
     crisis_phrases: tuple[Text, ...]
-    crisis_protocol: Text
+    crisis_protocol: Spoken
 
     @model_validator(mode="after")
     def _unique_ids_and_references(self) -> "Playbook":
@@ -520,7 +614,7 @@ class Capacity(SsotModel):
     owner_only_mode: CapacityMode
     owner_reason: Text
     step_down: tuple[StepDown, ...]
-    offers: dict[str, Text]
+    offers: dict[str, Spoken]
 
 
 class Skill(SsotModel):
@@ -663,7 +757,7 @@ class DayOff(SsotModel):
     """The weekly day off status line."""
 
     standby_line_time: ClockTime
-    standby_line: Text
+    standby_line: Spoken
 
 
 class Onboarding(SsotModel):
@@ -678,13 +772,13 @@ class Unschedule(SsotModel):
     play_min_minutes_per_day: PositiveInt
     days_off_per_week: PositiveInt
     work_void_rules: WorkVoidRules
-    break_line: Text
-    break_offer_line: Text
-    movement_line: Text
+    break_line: Spoken
+    break_offer_line: Spoken
+    movement_line: Spoken
     day_off: DayOff
-    reset_line: Text
-    early_reset_line: Text | None = None
-    parked_label: Text
+    reset_line: Spoken
+    early_reset_line: Spoken | None = None
+    parked_label: Spoken
     example_season: Season
 
     @model_validator(mode="after")
@@ -696,10 +790,10 @@ class Unschedule(SsotModel):
 class PhaseLines(SsotModel):
     """The four spoken lines of the micro-sequencing protocol."""
 
-    intercept: Text
-    shrink: Text
-    confirm: Text
-    action_lock: Text
+    intercept: Spoken
+    shrink: Spoken
+    confirm: Spoken
+    action_lock: Spoken
 
 
 class PlaybookCue(SsotModel):
@@ -724,9 +818,9 @@ class MicroSequence(SsotModel):
     min_step_minutes: PositiveInt
     max_step_minutes: PositiveInt
     intervention_id: Text
-    offer_line: Annotated[str, StringConstraints(pattern=r"\{item\}")]
+    offer_line: _spoken_with(r"\{item\}")
     phase_lines: PhaseLines
-    win_line: Text
+    win_line: Spoken
 
     @model_validator(mode="after")
     def _patterns_compile(self) -> "MicroSequence":
@@ -753,7 +847,7 @@ class TaskType(SsotModel):
 
     id: Text
     label: Text
-    spoken_name: Text
+    spoken_name: Spoken
     keywords: Annotated[tuple[Text, ...], Field(min_length=1)]
     intervention_id: Text
 
@@ -768,10 +862,10 @@ class TaskTypes(SsotModel):
     drop_threshold: PositiveInt
     drop_window_days: PositiveInt
     question_cadence_days: PositiveInt
-    suggest_line: Annotated[str, StringConstraints(pattern=r"\{type_name\}")]
-    choice_prompt: Text
-    question_line: Annotated[str, StringConstraints(pattern=r"\{type_name\}")]
-    skip_line: Text
+    suggest_line: _spoken_with(r"\{type_name\}")
+    choice_prompt: Spoken
+    question_line: _spoken_with(r"\{type_name\}")
+    skip_line: Spoken
     ask_in: Annotated[tuple[Text, ...], Field(min_length=1)]
 
     @model_validator(mode="after")
@@ -798,6 +892,7 @@ class ConfigModel(SsotModel):
     timezone_label: Text | None = None
     endpointing: Endpointing
     wording: Wording
+    replies: Replies
     watchdog: Watchdog
     router: Router
     commitments: Commitments

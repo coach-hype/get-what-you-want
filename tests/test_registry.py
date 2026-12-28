@@ -43,7 +43,7 @@ CORE_CODE_FILES = [
 
 def write_config(tmp, *, timezone="Europe/London", label="GMT", answers_dir=None,
                  daytime=None):
-    config = json.loads(loader.read_ssot_bytes(loader.CONFIG_FILE))
+    config = loader.spoken_view(json.loads(loader.read_ssot_bytes(loader.CONFIG_FILE)))
     config["timezone"] = timezone
     config["timezone_label"] = label
     if answers_dir is not None:
@@ -116,7 +116,7 @@ class RegistryCountTests(unittest.TestCase):
 class ConfigurationScheduleTests(unittest.TestCase):
     def test_schedule_labels_come_from_config_timezone_and_times(self):
         registry = registry_mod.load_registry(ROOT)
-        cfg = json.loads(loader.read_ssot_bytes(loader.CONFIG_FILE))
+        cfg = loader.spoken_view(json.loads(loader.read_ssot_bytes(loader.CONFIG_FILE)))
         cfg["timezone"] = "Europe/London"
         cfg["timezone_label"] = "GMT"
         cfg["schedule"]["daytime_check_ins"] = [
@@ -143,14 +143,14 @@ class ConfigurationScheduleTests(unittest.TestCase):
 
     def test_missing_timezone_fails_closed_not_defaulted(self):
         registry = registry_mod.load_registry(ROOT)
-        cfg = json.loads(loader.read_ssot_bytes(loader.CONFIG_FILE))
+        cfg = loader.spoken_view(json.loads(loader.read_ssot_bytes(loader.CONFIG_FILE)))
         cfg.pop("timezone")
         with self.assertRaises(registry_mod.RegistryError):
             registry_mod.schedule_config(cfg, registry)
 
     def test_daytime_count_mismatch_fails_closed(self):
         registry = registry_mod.load_registry(ROOT)
-        cfg = json.loads(loader.read_ssot_bytes(loader.CONFIG_FILE))
+        cfg = loader.spoken_view(json.loads(loader.read_ssot_bytes(loader.CONFIG_FILE)))
         cfg["schedule"]["daytime_check_ins"] = ["09:00", "10:00"]
         with self.assertRaises(registry_mod.RegistryError):
             registry_mod.schedule_config(cfg, registry)
@@ -283,7 +283,7 @@ synthetic legacy unchanged detail
         with tempfile.TemporaryDirectory() as td:
             tmp = Path(td)
             config_path = write_config(tmp, answers_dir=tmp / "answers")
-            cfg = json.loads(config_path.read_text(encoding="utf-8"))
+            cfg = loader.spoken_view(json.loads(config_path.read_text(encoding="utf-8")))
             cfg["schedule"]["morning_excavation"] = "07:30"
             config_path.write_text(json.dumps(cfg, indent=2), encoding="utf-8")
             proc = subprocess.run(

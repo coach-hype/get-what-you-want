@@ -57,7 +57,7 @@ def _run_json(cmd, env, cwd, ok=True):
 
 def build_report(bundle_dir):
     bundle = Path(bundle_dir).resolve()
-    registry = json.loads(loader.read_ssot_bytes(loader.REGISTRY_FILE, bundle))
+    registry = loader.spoken_view(json.loads(loader.read_ssot_bytes(loader.REGISTRY_FILE, bundle)))
     questions = {
         q["key"]: q for phase in registry["phases"] for q in phase["questions"]
     }
@@ -65,7 +65,7 @@ def build_report(bundle_dir):
         work = Path(td)
         answers = work / "answers"
         answers.mkdir()
-        config = json.loads(loader.read_ssot_bytes(loader.CONFIG_FILE, bundle))
+        config = loader.spoken_view(json.loads(loader.read_ssot_bytes(loader.CONFIG_FILE, bundle)))
         config["timezone"] = "Europe/London"
         config["timezone_label"] = "GMT"
         config["paths"]["answers_dir"] = str(answers)

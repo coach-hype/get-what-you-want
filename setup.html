@@ -2,17 +2,17 @@
 <title>Get What You Want flow — self-contained setup</title>
 <style>body{font-family:Georgia,serif;max-width:760px;margin:2rem auto;padding:0 1rem;line-height:1.55;color:#1c1917;background:#faf7f2}h1{font-style:italic}code,pre{font-family:ui-monospace,monospace;font-size:.85em}pre{background:#1c1917;color:#faf7f2;padding:1rem;overflow:auto;border-radius:8px;white-space:pre-wrap;word-break:break-word}li{margin:.6rem 0}.sched{color:#78716c}button{padding:.6rem 1rem;border-radius:999px;border:1px solid #1c1917;background:#fff;cursor:pointer}table{border-collapse:collapse;font-size:.8em}td{border-top:1px solid #d6d3d1;padding:.35rem .5rem;vertical-align:top;word-break:break-all}</style></head><body>
 <h1>what you want.</h1>
-<p><strong>What this is:</strong> a self-contained setup page for the Get What You Want daily flow — morning excavation, daytime interrupts, night-before plan, evening synthesis (30 exact questions, 27 slots across 12 questions). No external assets; save this one file and it works offline, with any LLM. Bundle version 3.1.0; questions version 2.0.0; registry version 1.0.0. Configured for Alex in America/New_York. Host: your assistant.</p>
+<p><strong>What this is:</strong> a self-contained setup page for the Get What You Want daily flow — morning excavation, daytime interrupts, night-before plan, evening synthesis (30 exact questions, 27 slots across 12 questions). No external assets; save this one file and it works offline, with any LLM. Bundle version 3.2.0; questions version 2.0.0; registry version 1.0.0. Configured for Alex in America/New_York. Host: your assistant.</p>
 <p><strong>Why it exists:</strong> LLM turns are stateless and context dilutes, so agents improvise questions. This system holds state in files: one questions single-source-of-truth, an append-only answers file, and a fail-closed runner.</p>
 <p><strong>Attribution:</strong> adapted from Dan Koe, “How to fix your entire life in 1 day” (<a href="https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1">letter</a> · <a href="https://x.com/thedankoe/status/2010751592346030461">X</a>), via Ariana Pineda’s <a href="https://www.instagram.com/share/BAgcXOvWs7">Instagram breakdown</a>. Wording below is an adaptation, not Dan Koe verbatim.</p>
 <p><strong>Logging (one leg):</strong> the answers file written by <code>flow_runner.py</code>, confirmed by its hash receipt, is the sole source of truth. Space mirror <code>fix-your-life-in-1-day</code> is optional and may lag; it never blocks logging. No Dropbox state patch is part of logging.</p>
 <p><strong>How to use it:</strong> 1) Save the 18 blocks at the bottom as <code>SKILL.md</code>, <code>ssot/registry.json</code>, <code>ssot/config.example.json</code>, <code>ssot/__init__.py</code>, <code>ssot/models.py</code>, <code>ssot/loader.py</code>, <code>ssot/export_schema.py</code>, <code>requirements.txt</code>, <code>flow/registry.py</code>, <code>flow_runner.py</code>, <code>flow/dialogue_state.py</code>, <code>flow/reply_obligations.py</code>, <code>flow/store.py</code>, <code>flow/voice_adapter.py</code>, <code>flow/playback_confirmation.py</code>, <code>flow/watchdog.py</code>, <code>flow/repair_amend.py</code>, <code>flow/meta_router.py</code> in one folder, keeping the <code>ssot/</code> subfolder (keep the bundle's <code>scripts/</code> and <code>INSTALL.md</code> too when sharing the full skill; this page embeds the canonical SSOT files). 2) Install the one dependency, Pydantic, in that folder: <code>python3 -m venv .venv &amp;&amp; . .venv/bin/activate &amp;&amp; pip install -r requirements.txt</code>. 3) Point your agent at <code>SKILL.md</code>. 4) Each session it runs <code>flow_runner.py --date YYYY-MM-DD --next</code>, asks only that exact question, and logs your verbatim answer (multi-part questions: <code>--partial</code> per required slot until all slots fill, then <code>--log</code>; missed question: <code>--nudge</code> once, <code>--skip</code>, backfill with <code>--late</code>). <strong>Next step:</strong> run <code>python3 flow_runner.py --date $(TZ=America/New_York date +%F) --next</code> and answer the exact question it prints.</p>
 <p><button onclick="const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([document.documentElement.outerHTML],{type:'text/html'}));a.download='get-what-you-want-setup.html';a.click()">Download this setup page</button></p>
 <h2>Hash manifest</h2>
-<p class='sched'>bundle version 3.1.0 · questions version 2.0.0 · verify an extracted copy with <code>sha256sum</code> against this table, or run <code>scripts/mirror_setup.py --check-only</code>.</p>
-<table><tr><td><strong>file</strong></td><td><strong>bytes</strong></td><td><strong>sha256</strong></td></tr><tr><td><code>SKILL.md</code></td><td>6572</td><td><code>673eec627bd372e3ddc95e3e491ac388bed82d1f9b0ca75c952bd25126045214</code></td></tr><tr><td><code>ssot/registry.json</code></td><td>14481</td><td><code>c05fa3ad89b9fccdcd23ba137a667464421f85ba716fb212f1cd9a340f16e7e2</code></td></tr><tr><td><code>ssot/config.example.json</code></td><td>51276</td><td><code>e22f25d2d657d2ee0ebb58cf7a1150753908fc05254468810d4974247709748b</code></td></tr><tr><td><code>ssot/__init__.py</code></td><td>359</td><td><code>3255c3da506c1330e141a40ad45f08dec36e9ea10932bfca343c4f50f37c4702</code></td></tr><tr><td><code>ssot/models.py</code></td><td>28066</td><td><code>b7a6c4f7bf7ab70a36cbe21c6e3b061f050cb238de172d72f5bc951c5a9b9d43</code></td></tr><tr><td><code>ssot/loader.py</code></td><td>5129</td><td><code>ccb0255c2aa63682b61d448393e893b6a7cb66a5333ddff17717c4298a69bee0</code></td></tr><tr><td><code>ssot/export_schema.py</code></td><td>1277</td><td><code>be00e8bbd062e0ac4feb21a92a2efbb31617340138b35a72d9e900121c21acc8</code></td></tr><tr><td><code>requirements.txt</code></td><td>260</td><td><code>56d1afc757d98cbc0ba8dd31bb9fd07b49b39537a81c1b76b7b5e45c38956180</code></td></tr><tr><td><code>flow/registry.py</code></td><td>10035</td><td><code>adf691888877b96a1de6c56eda563d2ee22a7f94c1335126778ad948cbca54be</code></td></tr><tr><td><code>flow_runner.py</code></td><td>40615</td><td><code>39d602a0e96d9cc0c62a77e814f8c38a5537023ef10e5fef4a9fa1e9a68c781a</code></td></tr><tr><td><code>flow/dialogue_state.py</code></td><td>23501</td><td><code>bcce3c5295bf38499b3b50409fda202d1a59208621dd6346447f0bd0d429585d</code></td></tr><tr><td><code>flow/reply_obligations.py</code></td><td>61409</td><td><code>17b1f5d3b8caf3036f18233e2e104765d4b867af1cd1d674506a5b06786b774a</code></td></tr><tr><td><code>flow/store.py</code></td><td>18076</td><td><code>c72f3a39078fa75a9ebdc84e17c90176459b5e0b0faf809f94ede36175389cae</code></td></tr><tr><td><code>flow/voice_adapter.py</code></td><td>60589</td><td><code>c5ad3ddc40d9ebb1e8be737dd4b7db116586862131cde958a7ced976afa4d66c</code></td></tr><tr><td><code>flow/playback_confirmation.py</code></td><td>31380</td><td><code>7be3ab954e77166581124b08f8f56546ec372ee465feb05c977038312d542fd0</code></td></tr><tr><td><code>flow/watchdog.py</code></td><td>31431</td><td><code>16d8f4b72a50175b9b156e4b2d65f7d80f5d159eca2d87e7e1fa281dfc0bf96a</code></td></tr><tr><td><code>flow/repair_amend.py</code></td><td>53315</td><td><code>1a0e6e1044c285fd1b72c6c3ce8a2b05926af8097fda58bd4d6b3efc10a951a5</code></td></tr><tr><td><code>flow/meta_router.py</code></td><td>28373</td><td><code>0d36b47d1b547f82a3c484c169dcc0e0409f84e48c51e3da76a2cb43e02e3fba</code></td></tr></table>
-<h2>Morning excavation</h2><p class='sched'>first thing ET</p><ol><li><strong>M01 · pain_tolerate</strong><br>What is the dull, persistent dissatisfaction you have learned to tolerate?</li><li><strong>M02 · pain_complaints</strong><br>What are the three complaints you have repeated most over the past year, and what has not changed about them?<br><span class='sched'>slots: complaints (complaints repeated most over the past year, min 3, max 3); unchanged (what has not changed about them, min 1, max 1)</span></li><li><strong>M03 · pain_behavior</strong><br>For each of those complaints, what would someone watching your behavior conclude you actually want?<br><span class='sched'>slots: behavior_conclusion (what someone watching your behavior would conclude you actually want, one per complaint, min 3, max 3)</span></li><li><strong>M04 · pain_truth</strong><br>What is the truth that would be unbearable to admit to someone you deeply respect?</li><li><strong>M05 · anti_5y</strong><br>If nothing changes for five years, what does an average Tuesday look like in detail: where you wake up, your body, your first thought, the people around you, your day from nine to six, and how you feel at ten at night?<br><span class='sched'>slots: wake_up (where you wake up, min 1, max 1); body (your body, min 1, max 1); first_thought (your first thought, min 1, max 1); people (the people around you, min 1, max 1); day_nine_to_six (your day from nine to six, min 1, max 1); feeling_ten_at_night (how you feel at ten at night, min 1, max 1)</span></li><li><strong>M06 · anti_10y</strong><br>If nothing changes for ten years, what have you missed, what doors have closed, who has given up on you, and what is said about you when you are not in the room?<br><span class='sched'>slots: missed (what you have missed, min 1, max 1); doors_closed (what doors have closed, min 1, max 1); given_up (who has given up on you, min 1, max 1); said_when_absent (what is said about you when you are not in the room, min 1, max 1)</span></li><li><strong>M07 · anti_end</strong><br>At the end of your life, if you played the safe version and never broke the pattern, what did it cost you, and what did you never get to feel, try, or become?<br><span class='sched'>slots: cost (what it cost you, min 1, max 1); never_feel_try_become (what you never got to feel, try, or become, min 1, max 1)</span></li><li><strong>M08 · anti_person</strong><br>Who is already living the future you want, five, ten, or twenty years ahead of you, and how do you feel about becoming them?<br><span class='sched'>slots: person (who is already living the future you want, min 1, max 1); feeling_about_becoming (how you feel about becoming them, min 1, max 1)</span></li><li><strong>M09 · anti_identity</strong><br>What identity would you have to give up to change, and what is the social cost of no longer being that person?<br><span class='sched'>slots: identity_to_give_up (identity you would have to give up to change, min 1, max 1); social_cost (social cost of no longer being that person, min 1, max 1)</span></li><li><strong>M10 · anti_embarrassing</strong><br>What is the most embarrassing reason you have not changed?</li><li><strong>M11 · anti_protecting</strong><br>If your behavior is self-protection, what is being protected, and what does that protection cost you?<br><span class='sched'>slots: protected (what is being protected, min 1, max 1); protection_cost (what that protection costs you, min 1, max 1)</span></li><li><strong>M12 · vision_tuesday</strong><br>Practicality aside, three years from now, what does an average Tuesday look like in detail?</li><li><strong>M13 · vision_week</strong><br>What belief about yourself would make that life feel natural, in the form &#x27;I am the type of person who...&#x27;, and what is one thing you would do this week if you were already that person?<br><span class='sched'>slots: belief (belief, in the form &#x27;I am the type of person who...&#x27;, min 1, max 1); one_action_this_week (one thing you would do this week if you were already that person, min 1, max 1)</span></li></ol><h2>Daytime interrupts</h2><p class='sched'>timed ET, one at a time</p><ol><li><strong>D1100 · day_1100</strong> · 11:00 ET<br>What am I avoiding right now by doing what I&#x27;m doing?</li><li><strong>D1330 · day_1330</strong> · 13:30 ET<br>If someone filmed the last two hours, what would they conclude I want from my life?</li><li><strong>D1515 · day_1515</strong> · 15:15 ET<br>Am I moving toward the life I hate or the life I want?</li><li><strong>D1700 · day_1700</strong> · 17:00 ET<br>What&#x27;s the most important thing I&#x27;m pretending isn&#x27;t important?</li><li><strong>D1930 · day_1930</strong> · 19:30 ET<br>What did I do today out of identity protection rather than genuine desire?</li><li><strong>D2100 · day_2100</strong> · 21:00 ET<br>When did I feel most alive today? When did I feel most dead?<br><span class='sched'>slots: most_alive (when you felt most alive today, min 1, max 1); most_dead (when you felt most dead today, min 1, max 1)</span></li></ol><h2>Night-before plan</h2><p class='sched'>20:45 ET, plan_date = tomorrow ET</p><ol><li><strong>NB1 · nb_fixed</strong><br>Look at tomorrow&#x27;s calendar: what is already fixed?</li><li><strong>NB2 · nb_nonnegotiables</strong><br>What are tomorrow&#x27;s non-negotiables? (max 3)<br><span class='sched'>slots: nonnegotiable (tomorrow&#x27;s non-negotiables (max 3), min 1, max 3)</span></li><li><strong>NB3 · nb_blocks</strong><br>Where does each non-negotiable go in tomorrow&#x27;s blocks?</li><li><strong>NB4 · nb_rest_first</strong><br>What rest/play/walk blocks are locked first?</li></ol><h2>Evening synthesis</h2><p class='sched'>after 21:00 ET</p><ol><li><strong>EVE1 · eve_stuck</strong><br>What feels most true about why you are stuck?</li><li><strong>EVE2 · eve_enemy</strong><br>What is the enemy: the internal pattern or belief, not the circumstances or the people?</li><li><strong>EVE3 · eve_anti_sentence</strong><br>What is your anti-vision in one sentence?</li><li><strong>EVE4 · eve_vision_sentence</strong><br>What is your vision in one sentence?</li><li><strong>EVE5 · eve_lens_year</strong><br>What would have to be true in one year for you to know the pattern is broken?</li><li><strong>EVE6 · eve_lens_month</strong><br>What would have to be true in thirty days for that year to stay possible?</li><li><strong>EVE7 · eve_lens_daily</strong><br>What are the two or three actions tomorrow that the emerging version of you would do?<br><span class='sched'>slots: action (actions tomorrow that the emerging version of you would do (two or three), min 2, max 3)</span></li></ol>
-<h2>SKILL.md</h2><p class='sched'>verbatim copy · sha256 <code>673eec627bd372e3ddc95e3e491ac388bed82d1f9b0ca75c952bd25126045214</code> · save as <code>SKILL.md</code></p><pre data-file="SKILL.md" data-sha256="673eec627bd372e3ddc95e3e491ac388bed82d1f9b0ca75c952bd25126045214">---
+<p class='sched'>bundle version 3.2.0 · questions version 2.0.0 · verify an extracted copy with <code>sha256sum</code> against this table, or run <code>scripts/mirror_setup.py --check-only</code>.</p>
+<table><tr><td><strong>file</strong></td><td><strong>bytes</strong></td><td><strong>sha256</strong></td></tr><tr><td><code>SKILL.md</code></td><td>6572</td><td><code>66cec3b4d44c294dbfbec4bb23c7405c3a894f3a5f510eba2e528229e4a2189c</code></td></tr><tr><td><code>ssot/registry.json</code></td><td>19489</td><td><code>cd616940b13f8c668f5da518b19170199602b84c386891d78a6e63b98791dbae</code></td></tr><tr><td><code>ssot/config.example.json</code></td><td>61501</td><td><code>68a9aa0de057aa2c1553a3d34dd3c634240f524eca4b0dcc2c337cc5e8c3c029</code></td></tr><tr><td><code>ssot/__init__.py</code></td><td>359</td><td><code>3255c3da506c1330e141a40ad45f08dec36e9ea10932bfca343c4f50f37c4702</code></td></tr><tr><td><code>ssot/models.py</code></td><td>30678</td><td><code>5a6f5d9fc597f18ceed60f7e24fe12d3919f2719bdfa3f3d986545f66ec3e1ad</code></td></tr><tr><td><code>ssot/loader.py</code></td><td>7629</td><td><code>f1876e62cac5e6ddf881642bca4d976efaa2c5e38c4957780ea3e2ac53b4f4d9</code></td></tr><tr><td><code>ssot/export_schema.py</code></td><td>1277</td><td><code>be00e8bbd062e0ac4feb21a92a2efbb31617340138b35a72d9e900121c21acc8</code></td></tr><tr><td><code>requirements.txt</code></td><td>260</td><td><code>56d1afc757d98cbc0ba8dd31bb9fd07b49b39537a81c1b76b7b5e45c38956180</code></td></tr><tr><td><code>flow/registry.py</code></td><td>10035</td><td><code>adf691888877b96a1de6c56eda563d2ee22a7f94c1335126778ad948cbca54be</code></td></tr><tr><td><code>flow_runner.py</code></td><td>40868</td><td><code>ac64440d4bd80be71f868c04a821c1c3e360cdf936cc677315a3689f23db6508</code></td></tr><tr><td><code>flow/dialogue_state.py</code></td><td>23528</td><td><code>2c96f0be3d92a3f4cf7bca89ae092a81e082d0fea9bf70a6ce17cf78afb66914</code></td></tr><tr><td><code>flow/reply_obligations.py</code></td><td>61671</td><td><code>ec418665092817ebd36da2b600e321c4c547d00e53a4cbfcef461cc63b3cbd76</code></td></tr><tr><td><code>flow/store.py</code></td><td>18076</td><td><code>c72f3a39078fa75a9ebdc84e17c90176459b5e0b0faf809f94ede36175389cae</code></td></tr><tr><td><code>flow/voice_adapter.py</code></td><td>60660</td><td><code>6dded090e665ccddc976c53c762d03eeedcadf5bbf23bf8cd1016a0f7943b831</code></td></tr><tr><td><code>flow/playback_confirmation.py</code></td><td>31380</td><td><code>7be3ab954e77166581124b08f8f56546ec372ee465feb05c977038312d542fd0</code></td></tr><tr><td><code>flow/watchdog.py</code></td><td>31431</td><td><code>16d8f4b72a50175b9b156e4b2d65f7d80f5d159eca2d87e7e1fa281dfc0bf96a</code></td></tr><tr><td><code>flow/repair_amend.py</code></td><td>53315</td><td><code>1a0e6e1044c285fd1b72c6c3ce8a2b05926af8097fda58bd4d6b3efc10a951a5</code></td></tr><tr><td><code>flow/meta_router.py</code></td><td>27708</td><td><code>72ff3d44453d6fe045150cd0befdf1207fdbfcaaaf9d572e177a2f28dc3cc972</code></td></tr></table>
+<h2>Morning excavation</h2><p class='sched'>first thing ET</p><ol><li><strong>M01 · pain_tolerate</strong><br>What is the dull, persistent dissatisfaction you have learned to tolerate?</li><li><strong>M02 · pain_complaints</strong><br>What are the three complaints you have repeated most over the past year, and what has not changed about them?<br><span class='sched'>slots: complaints (complaints repeated most over the past year, min 3, max 3); unchanged (what has not changed about them, min 1, max 1)</span></li><li><strong>M03 · pain_behavior</strong><br>For each of those complaints, what would someone watching your behavior conclude you actually want?<br><span class='sched'>slots: behavior_conclusion (what someone watching your behavior would conclude you actually want, one per complaint, min 3, max 3)</span></li><li><strong>M04 · pain_truth</strong><br>What is the truth that would be unbearable to admit to someone you deeply respect?</li><li><strong>M05 · anti_5y</strong><br>If nothing changes for five years, what does an average Tuesday look like in detail: where you wake up, your body, your first thought, the people around you, your day from nine to six, and how you feel at ten at night?<br><span class='sched'>slots: wake_up (where you wake up, min 1, max 1); body (your body, min 1, max 1); first_thought (your first thought, min 1, max 1); people (the people around you, min 1, max 1); day_nine_to_six (your day from nine to six, min 1, max 1); feeling_ten_at_night (how you feel at ten at night, min 1, max 1)</span></li><li><strong>M06 · anti_10y</strong><br>If nothing changes for ten years, what have you missed, what doors have closed, who has given up on you, and what is said about you when you are not in the room?<br><span class='sched'>slots: missed (what you have missed, min 1, max 1); doors_closed (what doors have closed, min 1, max 1); given_up (who has given up on you, min 1, max 1); said_when_absent (what is said about you when you are not in the room, min 1, max 1)</span></li><li><strong>M07 · anti_end</strong><br>At the end of your life, if you played the safe version and never broke the pattern, what did it cost you, and what did you never get to feel, try, or become?<br><span class='sched'>slots: cost (what it cost you, min 1, max 1); never_feel_try_become (what you never got to feel, try, or become, min 1, max 1)</span></li><li><strong>M08 · anti_person</strong><br>Who is already living the future you want, five, ten, or twenty years ahead of you, and how do you feel about becoming them?<br><span class='sched'>slots: person (who is already living the future you want, min 1, max 1); feeling_about_becoming (how you feel about becoming them, min 1, max 1)</span></li><li><strong>M09 · anti_identity</strong><br>What identity would you have to give up to change, and what is the social cost of no longer being that person?<br><span class='sched'>slots: identity_to_give_up (identity you would have to give up to change, min 1, max 1); social_cost (social cost of no longer being that person, min 1, max 1)</span></li><li><strong>M10 · anti_embarrassing</strong><br>What is the most embarrassing reason you have not changed?</li><li><strong>M11 · anti_protecting</strong><br>If your behavior is self-protection, what is being protected, and what does that protection cost you?<br><span class='sched'>slots: protected (what is being protected, min 1, max 1); protection_cost (what that protection costs you, min 1, max 1)</span></li><li><strong>M12 · vision_tuesday</strong><br>Practicality aside, three years from now, what does an average Tuesday look like in detail?</li><li><strong>M13 · vision_week</strong><br>What belief about yourself would make that life feel natural, in the form &#x27;I am the type of person who...&#x27;, and what is one thing you would do this week if you were already that person?<br><span class='sched'>slots: belief (belief, in the form &#x27;I am the type of person who...&#x27;, min 1, max 1); one_action_this_week (one thing you would do this week if you were already that person, min 1, max 1)</span></li></ol><h2>Daytime interrupts</h2><p class='sched'>timed ET, one at a time</p><ol><li><strong>D1100 · day_1100</strong> · 11:00 ET<br>What am I avoiding right now by doing what I&#x27;m doing?</li><li><strong>D1330 · day_1330</strong> · 13:30 ET<br>If someone filmed the last two hours, what would they conclude I want from my life?</li><li><strong>D1515 · day_1515</strong> · 15:15 ET<br>Am I moving toward the life I hate or the life I want?</li><li><strong>D1700 · day_1700</strong> · 17:00 ET<br>What&#x27;s the most important thing I&#x27;m pretending isn&#x27;t important?</li><li><strong>D1930 · day_1930</strong> · 19:30 ET<br>What did I do today out of identity protection rather than genuine desire?</li><li><strong>D2100 · day_2100</strong> · 21:00 ET<br>When did I feel most alive today? When did I feel most dead?<br><span class='sched'>slots: most_alive (when you felt most alive today, min 1, max 1); most_dead (when you felt most dead today, min 1, max 1)</span></li></ol><h2>Night-before plan</h2><p class='sched'>20:45 ET, plan_date = tomorrow ET</p><ol><li><strong>NB1 · nb_fixed</strong><br>Look at tomorrow&#x27;s calendar: what is already fixed?</li><li><strong>NB2 · nb_nonnegotiables</strong><br>What are tomorrow&#x27;s non-negotiables? Pick up to three.<br><span class='sched'>slots: nonnegotiable (tomorrow&#x27;s non-negotiables, up to three, min 1, max 3)</span></li><li><strong>NB3 · nb_blocks</strong><br>Where does each non-negotiable go in tomorrow&#x27;s blocks?</li><li><strong>NB4 · nb_rest_first</strong><br>What rest/play/walk blocks are locked first?</li></ol><h2>Evening synthesis</h2><p class='sched'>after 21:00 ET</p><ol><li><strong>EVE1 · eve_stuck</strong><br>What feels most true about why you are stuck?</li><li><strong>EVE2 · eve_enemy</strong><br>What is the enemy: the internal pattern or belief, not the circumstances or the people?</li><li><strong>EVE3 · eve_anti_sentence</strong><br>What is your anti-vision in one sentence?</li><li><strong>EVE4 · eve_vision_sentence</strong><br>What is your vision in one sentence?</li><li><strong>EVE5 · eve_lens_year</strong><br>What would have to be true in one year for you to know the pattern is broken?</li><li><strong>EVE6 · eve_lens_month</strong><br>What would have to be true in thirty days for that year to stay possible?</li><li><strong>EVE7 · eve_lens_daily</strong><br>What are the two or three actions tomorrow that the emerging version of you would do?<br><span class='sched'>slots: action (actions tomorrow that the emerging version of you would do, two or three, min 2, max 3)</span></li></ol>
+<h2>SKILL.md</h2><p class='sched'>verbatim copy · sha256 <code>66cec3b4d44c294dbfbec4bb23c7405c3a894f3a5f510eba2e528229e4a2189c</code> · save as <code>SKILL.md</code></p><pre data-file="SKILL.md" data-sha256="66cec3b4d44c294dbfbec4bb23c7405c3a894f3a5f510eba2e528229e4a2189c">---
 name: get-what-you-want-flow
 description: &quot;Runs the Get What You Want daily check-ins by voice or text: morning excavation, six daytime questions, night-before plan, evening synthesis. Use when a check-in is due, when the person answers or asks about a check-in question, wants to know where the day stands, changes an earlier answer, says they are stuck, tired or overwhelmed during the flow, or asks about their commitments. Not for general planning, therapy, or tasks outside this flow.&quot;
 ---
@@ -86,7 +86,7 @@ If the person talks about ending their life or hurting themselves, stop the flow
 &gt; It sounds like you are carrying a deeply overwhelming load right now. While I am here to help with daily structure, I am an AI assistant, not a crisis counselor or medical professional.
 &gt;
 &gt; Please connect with dedicated, confidential support right away:
-&gt; - 988 Suicide &amp; Crisis Lifeline: Call or text 988 (Free, confidential, 24/7)
+&gt; - 988 Suicide &amp; Crisis Lifeline: Call or text 988. Free, confidential, 24/7.
 &gt; - Crisis Text Line: Text HOME to 741741
 &gt; - SAMHSA National Helpline: Call 1-800-662-4357
 &gt;
@@ -99,8 +99,9 @@ If the person talks about ending their life or hurting themselves, stop the flow
 - Talk about how the flow is designed is not an answer and not a request to build.
 - Answers are private. Share only the empty system.
 - The six daytime questions are the only pressure. Everything else is an offer.
-</pre><h2>ssot/registry.json</h2><p class='sched'>verbatim copy · sha256 <code>c05fa3ad89b9fccdcd23ba137a667464421f85ba716fb212f1cd9a340f16e7e2</code> · save as <code>ssot/registry.json</code></p><pre data-file="ssot/registry.json" data-sha256="c05fa3ad89b9fccdcd23ba137a667464421f85ba716fb212f1cd9a340f16e7e2">{
+</pre><h2>ssot/registry.json</h2><p class='sched'>verbatim copy · sha256 <code>cd616940b13f8c668f5da518b19170199602b84c386891d78a6e63b98791dbae</code> · save as <code>ssot/registry.json</code></p><pre data-file="ssot/registry.json" data-sha256="cd616940b13f8c668f5da518b19170199602b84c386891d78a6e63b98791dbae">{
   &quot;_about&quot;: {
+    &quot;anatomy&quot;: &quot;Spoken words are what the assistant says out loud. A builder note is for people who build, and is never read aloud. Put words for the listener in \&quot;spoken\&quot; and everything else in \&quot;builder_note\&quot;. Each part of this repo is explained in docs/4-explanation/anatomy-of-this-repo.md.&quot;,
     &quot;attribution&quot;: &quot;Adapted from Dan Koe, &#x27;How to fix your entire life in 1 day&#x27; (https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1 and https://x.com/thedankoe/status/2010751592346030461), via Ariana Pineda&#x27;s Instagram breakdown (https://www.instagram.com/share/BAgcXOvWs7). Wording here is our adaptation, not Dan Koe verbatim.&quot;,
     &quot;how_to_use&quot;: &quot;Never ask from memory. Run flow_runner.py --date YYYY-MM-DD --next, ask only the exact question it prints, log the verbatim answer with --log.&quot;,
     &quot;next_step&quot;: &quot;Read SKILL.md in this folder, then run the runner for today.&quot;,
@@ -129,22 +130,34 @@ If the person talks about ending their life or hurting themselves, stop the flow
     {
       &quot;id&quot;: &quot;ON1&quot;,
       &quot;key&quot;: &quot;onboard_self_care&quot;,
-      &quot;question&quot;: &quot;Before we talk about work or schedules, what times do you choose for sleep, meals, and daily self-care this season?&quot;
+      &quot;question&quot;: {
+        &quot;spoken&quot;: &quot;Before we talk about work or schedules, what times do you choose for sleep, meals, and daily self-care this season?&quot;,
+        &quot;builder_note&quot;: &quot;&quot;
+      }
     },
     {
       &quot;id&quot;: &quot;ON2&quot;,
       &quot;key&quot;: &quot;onboard_hard_landscape&quot;,
-      &quot;question&quot;: &quot;What fixed commitments, work shifts, or commutes are locked into your schedule for the next 90 days?&quot;
+      &quot;question&quot;: {
+        &quot;spoken&quot;: &quot;What fixed commitments, work shifts, or commutes are locked into your schedule for the next 90 days?&quot;,
+        &quot;builder_note&quot;: &quot;&quot;
+      }
     },
     {
       &quot;id&quot;: &quot;ON3&quot;,
       &quot;key&quot;: &quot;onboard_play&quot;,
-      &quot;question&quot;: &quot;What guilt-free play, exercise, or hobbies will you defend for at least one hour every day?&quot;
+      &quot;question&quot;: {
+        &quot;spoken&quot;: &quot;What guilt-free play, exercise, or hobbies will you defend for at least one hour every day?&quot;,
+        &quot;builder_note&quot;: &quot;&quot;
+      }
     },
     {
       &quot;id&quot;: &quot;ON4&quot;,
       &quot;key&quot;: &quot;onboard_day_off&quot;,
-      &quot;question&quot;: &quot;Which day of the week do you claim as your full day off for complete rest and recovery?&quot;
+      &quot;question&quot;: {
+        &quot;spoken&quot;: &quot;Which day of the week do you claim as your full day off for complete rest and recovery?&quot;,
+        &quot;builder_note&quot;: &quot;&quot;
+      }
     }
   ],
   &quot;phases&quot;: [
@@ -155,22 +168,34 @@ If the person talks about ending their life or hurting themselves, stop the flow
         {
           &quot;id&quot;: &quot;M01&quot;,
           &quot;key&quot;: &quot;pain_tolerate&quot;,
-          &quot;question&quot;: &quot;What is the dull, persistent dissatisfaction you have learned to tolerate?&quot;
+          &quot;question&quot;: {
+            &quot;spoken&quot;: &quot;What is the dull, persistent dissatisfaction you have learned to tolerate?&quot;,
+            &quot;builder_note&quot;: &quot;&quot;
+          }
         },
         {
           &quot;id&quot;: &quot;M02&quot;,
           &quot;key&quot;: &quot;pain_complaints&quot;,
-          &quot;question&quot;: &quot;What are the three complaints you have repeated most over the past year, and what has not changed about them?&quot;,
+          &quot;question&quot;: {
+            &quot;spoken&quot;: &quot;What are the three complaints you have repeated most over the past year, and what has not changed about them?&quot;,
+            &quot;builder_note&quot;: &quot;&quot;
+          },
           &quot;slots&quot;: [
             {
               &quot;name&quot;: &quot;complaints&quot;,
-              &quot;label&quot;: &quot;complaints repeated most over the past year&quot;,
+              &quot;label&quot;: {
+                &quot;spoken&quot;: &quot;complaints repeated most over the past year&quot;,
+                &quot;builder_note&quot;: &quot;&quot;
+              },
               &quot;min&quot;: 3,
               &quot;max&quot;: 3
             },
             {
               &quot;name&quot;: &quot;unchanged&quot;,
-              &quot;label&quot;: &quot;what has not changed about them&quot;,
+              &quot;label&quot;: {
+                &quot;spoken&quot;: &quot;what has not changed about them&quot;,
+                &quot;builder_note&quot;: &quot;&quot;
+              },
               &quot;min&quot;: 1,
               &quot;max&quot;: 1
             }
@@ -179,11 +204,17 @@ If the person talks about ending their life or hurting themselves, stop the flow
         {
           &quot;id&quot;: &quot;M03&quot;,
           &quot;key&quot;: &quot;pain_behavior&quot;,
-          &quot;question&quot;: &quot;For each of those complaints, what would someone watching your behavior conclude you actually want?&quot;,
+          &quot;question&quot;: {
+            &quot;spoken&quot;: &quot;For each of those complaints, what would someone watching your behavior conclude you actually want?&quot;,
+            &quot;builder_note&quot;: &quot;&quot;
+          },
           &quot;slots&quot;: [
             {
               &quot;name&quot;: &quot;behavior_conclusion&quot;,
-              &quot;label&quot;: &quot;what someone watching your behavior would conclude you actually want, one per complaint&quot;,
+              &quot;label&quot;: {
+                &quot;spoken&quot;: &quot;what someone watching your behavior would conclude you actually want, one per complaint&quot;,
+                &quot;builder_note&quot;: &quot;&quot;
+              },
               &quot;min&quot;: 3,
               &quot;max&quot;: 3
             }
@@ -192,46 +223,70 @@ If the person talks about ending their life or hurting themselves, stop the flow
         {
           &quot;id&quot;: &quot;M04&quot;,
           &quot;key&quot;: &quot;pain_truth&quot;,
-          &quot;question&quot;: &quot;What is the truth that would be unbearable to admit to someone you deeply respect?&quot;
+          &quot;question&quot;: {
+            &quot;spoken&quot;: &quot;What is the truth that would be unbearable to admit to someone you deeply respect?&quot;,
+            &quot;builder_note&quot;: &quot;&quot;
+          }
         },
         {
           &quot;id&quot;: &quot;M05&quot;,
           &quot;key&quot;: &quot;anti_5y&quot;,
-          &quot;question&quot;: &quot;If nothing changes for five years, what does an average Tuesday look like in detail: where you wake up, your body, your first thought, the people around you, your day from nine to six, and how you feel at ten at night?&quot;,
+          &quot;question&quot;: {
+            &quot;spoken&quot;: &quot;If nothing changes for five years, what does an average Tuesday look like in detail: where you wake up, your body, your first thought, the people around you, your day from nine to six, and how you feel at ten at night?&quot;,
+            &quot;builder_note&quot;: &quot;&quot;
+          },
           &quot;slots&quot;: [
             {
               &quot;name&quot;: &quot;wake_up&quot;,
-              &quot;label&quot;: &quot;where you wake up&quot;,
+              &quot;label&quot;: {
+                &quot;spoken&quot;: &quot;where you wake up&quot;,
+                &quot;builder_note&quot;: &quot;&quot;
+              },
               &quot;min&quot;: 1,
               &quot;max&quot;: 1
             },
             {
               &quot;name&quot;: &quot;body&quot;,
-              &quot;label&quot;: &quot;your body&quot;,
+              &quot;label&quot;: {
+                &quot;spoken&quot;: &quot;your body&quot;,
+                &quot;builder_note&quot;: &quot;&quot;
+              },
               &quot;min&quot;: 1,
               &quot;max&quot;: 1
             },
             {
               &quot;name&quot;: &quot;first_thought&quot;,
-              &quot;label&quot;: &quot;your first thought&quot;,
+              &quot;label&quot;: {
+                &quot;spoken&quot;: &quot;your first thought&quot;,
+                &quot;builder_note&quot;: &quot;&quot;
+              },
               &quot;min&quot;: 1,
               &quot;max&quot;: 1
             },
             {
               &quot;name&quot;: &quot;people&quot;,
-              &quot;label&quot;: &quot;the people around you&quot;,
+              &quot;label&quot;: {
+                &quot;spoken&quot;: &quot;the people around you&quot;,
+                &quot;builder_note&quot;: &quot;&quot;
+              },
               &quot;min&quot;: 1,
               &quot;max&quot;: 1
             },
             {
               &quot;name&quot;: &quot;day_nine_to_six&quot;,
-              &quot;label&quot;: &quot;your day from nine to six&quot;,
+              &quot;label&quot;: {
+                &quot;spoken&quot;: &quot;your day from nine to six&quot;,
+                &quot;builder_note&quot;: &quot;&quot;
+              },
               &quot;min&quot;: 1,
               &quot;max&quot;: 1
             },
             {
               &quot;name&quot;: &quot;feeling_ten_at_night&quot;,
-              &quot;label&quot;: &quot;how you feel at ten at night&quot;,
+              &quot;label&quot;: {
+                &quot;spoken&quot;: &quot;how you feel at ten at night&quot;,
+                &quot;builder_note&quot;: &quot;&quot;
+              },
               &quot;min&quot;: 1,
               &quot;max&quot;: 1
             }
@@ -240,29 +295,44 @@ If the person talks about ending their life or hurting themselves, stop the flow
         {
           &quot;id&quot;: &quot;M06&quot;,
           &quot;key&quot;: &quot;anti_10y&quot;,
-          &quot;question&quot;: &quot;If nothing changes for ten years, what have you missed, what doors have closed, who has given up on you, and what is said about you when you are not in the room?&quot;,
+          &quot;question&quot;: {
+            &quot;spoken&quot;: &quot;If nothing changes for ten years, what have you missed, what doors have closed, who has given up on you, and what is said about you when you are not in the room?&quot;,
+            &quot;builder_note&quot;: &quot;&quot;
+          },
           &quot;slots&quot;: [
             {
               &quot;name&quot;: &quot;missed&quot;,
-              &quot;label&quot;: &quot;what you have missed&quot;,
+              &quot;label&quot;: {
+                &quot;spoken&quot;: &quot;what you have missed&quot;,
+                &quot;builder_note&quot;: &quot;&quot;
+              },
               &quot;min&quot;: 1,
               &quot;max&quot;: 1
             },
             {
               &quot;name&quot;: &quot;doors_closed&quot;,
-              &quot;label&quot;: &quot;what doors have closed&quot;,
+              &quot;label&quot;: {
+                &quot;spoken&quot;: &quot;what doors have closed&quot;,
+                &quot;builder_note&quot;: &quot;&quot;
+              },
               &quot;min&quot;: 1,
               &quot;max&quot;: 1
             },
             {
               &quot;name&quot;: &quot;given_up&quot;,
-              &quot;label&quot;: &quot;who has given up on you&quot;,
+              &quot;label&quot;: {
+                &quot;spoken&quot;: &quot;who has given up on you&quot;,
+                &quot;builder_note&quot;: &quot;&quot;
+              },
               &quot;min&quot;: 1,
               &quot;max&quot;: 1
             },
             {
               &quot;name&quot;: &quot;said_when_absent&quot;,
-              &quot;label&quot;: &quot;what is said about you when you are not in the room&quot;,
+              &quot;label&quot;: {
+                &quot;spoken&quot;: &quot;what is said about you when you are not in the room&quot;,
+                &quot;builder_note&quot;: &quot;&quot;
+              },
               &quot;min&quot;: 1,
               &quot;max&quot;: 1
             }
@@ -271,17 +341,26 @@ If the person talks about ending their life or hurting themselves, stop the flow
         {
           &quot;id&quot;: &quot;M07&quot;,
           &quot;key&quot;: &quot;anti_end&quot;,
-          &quot;question&quot;: &quot;At the end of your life, if you played the safe version and never broke the pattern, what did it cost you, and what did you never get to feel, try, or become?&quot;,
+          &quot;question&quot;: {
+            &quot;spoken&quot;: &quot;At the end of your life, if you played the safe version and never broke the pattern, what did it cost you, and what did you never get to feel, try, or become?&quot;,
+            &quot;builder_note&quot;: &quot;&quot;
+          },
           &quot;slots&quot;: [
             {
               &quot;name&quot;: &quot;cost&quot;,
-              &quot;label&quot;: &quot;what it cost you&quot;,
+              &quot;label&quot;: {
+                &quot;spoken&quot;: &quot;what it cost you&quot;,
+                &quot;builder_note&quot;: &quot;&quot;
+              },
               &quot;min&quot;: 1,
               &quot;max&quot;: 1
             },
             {
               &quot;name&quot;: &quot;never_feel_try_become&quot;,
-              &quot;label&quot;: &quot;what you never got to feel, try, or become&quot;,
+              &quot;label&quot;: {
+                &quot;spoken&quot;: &quot;what you never got to feel, try, or become&quot;,
+                &quot;builder_note&quot;: &quot;&quot;
+              },
               &quot;min&quot;: 1,
               &quot;max&quot;: 1
             }
@@ -290,17 +369,26 @@ If the person talks about ending their life or hurting themselves, stop the flow
         {
           &quot;id&quot;: &quot;M08&quot;,
           &quot;key&quot;: &quot;anti_person&quot;,
-          &quot;question&quot;: &quot;Who is already living the future you want, five, ten, or twenty years ahead of you, and how do you feel about becoming them?&quot;,
+          &quot;question&quot;: {
+            &quot;spoken&quot;: &quot;Who is already living the future you want, five, ten, or twenty years ahead of you, and how do you feel about becoming them?&quot;,
+            &quot;builder_note&quot;: &quot;&quot;
+          },
           &quot;slots&quot;: [
             {
               &quot;name&quot;: &quot;person&quot;,
-              &quot;label&quot;: &quot;who is already living the future you want&quot;,
+              &quot;label&quot;: {
+                &quot;spoken&quot;: &quot;who is already living the future you want&quot;,
+                &quot;builder_note&quot;: &quot;&quot;
+              },
               &quot;min&quot;: 1,
               &quot;max&quot;: 1
             },
             {
               &quot;name&quot;: &quot;feeling_about_becoming&quot;,
-              &quot;label&quot;: &quot;how you feel about becoming them&quot;,
+              &quot;label&quot;: {
+                &quot;spoken&quot;: &quot;how you feel about becoming them&quot;,
+                &quot;builder_note&quot;: &quot;&quot;
+              },
               &quot;min&quot;: 1,
               &quot;max&quot;: 1
             }
@@ -309,17 +397,26 @@ If the person talks about ending their life or hurting themselves, stop the flow
         {
           &quot;id&quot;: &quot;M09&quot;,
           &quot;key&quot;: &quot;anti_identity&quot;,
-          &quot;question&quot;: &quot;What identity would you have to give up to change, and what is the social cost of no longer being that person?&quot;,
+          &quot;question&quot;: {
+            &quot;spoken&quot;: &quot;What identity would you have to give up to change, and what is the social cost of no longer being that person?&quot;,
+            &quot;builder_note&quot;: &quot;&quot;
+          },
           &quot;slots&quot;: [
             {
               &quot;name&quot;: &quot;identity_to_give_up&quot;,
-              &quot;label&quot;: &quot;identity you would have to give up to change&quot;,
+              &quot;label&quot;: {
+                &quot;spoken&quot;: &quot;identity you would have to give up to change&quot;,
+                &quot;builder_note&quot;: &quot;&quot;
+              },
               &quot;min&quot;: 1,
               &quot;max&quot;: 1
             },
             {
               &quot;name&quot;: &quot;social_cost&quot;,
-              &quot;label&quot;: &quot;social cost of no longer being that person&quot;,
+              &quot;label&quot;: {
+                &quot;spoken&quot;: &quot;social cost of no longer being that person&quot;,
+                &quot;builder_note&quot;: &quot;&quot;
+              },
               &quot;min&quot;: 1,
               &quot;max&quot;: 1
             }
@@ -328,22 +425,34 @@ If the person talks about ending their life or hurting themselves, stop the flow
         {
           &quot;id&quot;: &quot;M10&quot;,
           &quot;key&quot;: &quot;anti_embarrassing&quot;,
-          &quot;question&quot;: &quot;What is the most embarrassing reason you have not changed?&quot;
+          &quot;question&quot;: {
+            &quot;spoken&quot;: &quot;What is the most embarrassing reason you have not changed?&quot;,
+            &quot;builder_note&quot;: &quot;&quot;
+          }
         },
         {
           &quot;id&quot;: &quot;M11&quot;,
           &quot;key&quot;: &quot;anti_protecting&quot;,
-          &quot;question&quot;: &quot;If your behavior is self-protection, what is being protected, and what does that protection cost you?&quot;,
+          &quot;question&quot;: {
+            &quot;spoken&quot;: &quot;If your behavior is self-protection, what is being protected, and what does that protection cost you?&quot;,
+            &quot;builder_note&quot;: &quot;&quot;
+          },
           &quot;slots&quot;: [
             {
               &quot;name&quot;: &quot;protected&quot;,
-              &quot;label&quot;: &quot;what is being protected&quot;,
+              &quot;label&quot;: {
+                &quot;spoken&quot;: &quot;what is being protected&quot;,
+                &quot;builder_note&quot;: &quot;&quot;
+              },
               &quot;min&quot;: 1,
               &quot;max&quot;: 1
             },
             {
               &quot;name&quot;: &quot;protection_cost&quot;,
-              &quot;label&quot;: &quot;what that protection costs you&quot;,
+              &quot;label&quot;: {
+                &quot;spoken&quot;: &quot;what that protection costs you&quot;,
+                &quot;builder_note&quot;: &quot;&quot;
+              },
               &quot;min&quot;: 1,
               &quot;max&quot;: 1
             }
@@ -352,22 +461,34 @@ If the person talks about ending their life or hurting themselves, stop the flow
         {
           &quot;id&quot;: &quot;M12&quot;,
           &quot;key&quot;: &quot;vision_tuesday&quot;,
-          &quot;question&quot;: &quot;Practicality aside, three years from now, what does an average Tuesday look like in detail?&quot;
+          &quot;question&quot;: {
+            &quot;spoken&quot;: &quot;Practicality aside, three years from now, what does an average Tuesday look like in detail?&quot;,
+            &quot;builder_note&quot;: &quot;&quot;
+          }
         },
         {
           &quot;id&quot;: &quot;M13&quot;,
           &quot;key&quot;: &quot;vision_week&quot;,
-          &quot;question&quot;: &quot;What belief about yourself would make that life feel natural, in the form &#x27;I am the type of person who...&#x27;, and what is one thing you would do this week if you were already that person?&quot;,
+          &quot;question&quot;: {
+            &quot;spoken&quot;: &quot;What belief about yourself would make that life feel natural, in the form &#x27;I am the type of person who...&#x27;, and what is one thing you would do this week if you were already that person?&quot;,
+            &quot;builder_note&quot;: &quot;&quot;
+          },
           &quot;slots&quot;: [
             {
               &quot;name&quot;: &quot;belief&quot;,
-              &quot;label&quot;: &quot;belief, in the form &#x27;I am the type of person who...&#x27;&quot;,
+              &quot;label&quot;: {
+                &quot;spoken&quot;: &quot;belief, in the form &#x27;I am the type of person who...&#x27;&quot;,
+                &quot;builder_note&quot;: &quot;&quot;
+              },
               &quot;min&quot;: 1,
               &quot;max&quot;: 1
             },
             {
               &quot;name&quot;: &quot;one_action_this_week&quot;,
-              &quot;label&quot;: &quot;one thing you would do this week if you were already that person&quot;,
+              &quot;label&quot;: {
+                &quot;spoken&quot;: &quot;one thing you would do this week if you were already that person&quot;,
+                &quot;builder_note&quot;: &quot;&quot;
+              },
               &quot;min&quot;: 1,
               &quot;max&quot;: 1
             }
@@ -382,42 +503,66 @@ If the person talks about ending their life or hurting themselves, stop the flow
         {
           &quot;id&quot;: &quot;D1100&quot;,
           &quot;key&quot;: &quot;day_1100&quot;,
-          &quot;question&quot;: &quot;What am I avoiding right now by doing what I&#x27;m doing?&quot;
+          &quot;question&quot;: {
+            &quot;spoken&quot;: &quot;What am I avoiding right now by doing what I&#x27;m doing?&quot;,
+            &quot;builder_note&quot;: &quot;&quot;
+          }
         },
         {
           &quot;id&quot;: &quot;D1330&quot;,
           &quot;key&quot;: &quot;day_1330&quot;,
-          &quot;question&quot;: &quot;If someone filmed the last two hours, what would they conclude I want from my life?&quot;
+          &quot;question&quot;: {
+            &quot;spoken&quot;: &quot;If someone filmed the last two hours, what would they conclude I want from my life?&quot;,
+            &quot;builder_note&quot;: &quot;&quot;
+          }
         },
         {
           &quot;id&quot;: &quot;D1515&quot;,
           &quot;key&quot;: &quot;day_1515&quot;,
-          &quot;question&quot;: &quot;Am I moving toward the life I hate or the life I want?&quot;
+          &quot;question&quot;: {
+            &quot;spoken&quot;: &quot;Am I moving toward the life I hate or the life I want?&quot;,
+            &quot;builder_note&quot;: &quot;&quot;
+          }
         },
         {
           &quot;id&quot;: &quot;D1700&quot;,
           &quot;key&quot;: &quot;day_1700&quot;,
-          &quot;question&quot;: &quot;What&#x27;s the most important thing I&#x27;m pretending isn&#x27;t important?&quot;
+          &quot;question&quot;: {
+            &quot;spoken&quot;: &quot;What&#x27;s the most important thing I&#x27;m pretending isn&#x27;t important?&quot;,
+            &quot;builder_note&quot;: &quot;&quot;
+          }
         },
         {
           &quot;id&quot;: &quot;D1930&quot;,
           &quot;key&quot;: &quot;day_1930&quot;,
-          &quot;question&quot;: &quot;What did I do today out of identity protection rather than genuine desire?&quot;
+          &quot;question&quot;: {
+            &quot;spoken&quot;: &quot;What did I do today out of identity protection rather than genuine desire?&quot;,
+            &quot;builder_note&quot;: &quot;&quot;
+          }
         },
         {
           &quot;id&quot;: &quot;D2100&quot;,
           &quot;key&quot;: &quot;day_2100&quot;,
-          &quot;question&quot;: &quot;When did I feel most alive today? When did I feel most dead?&quot;,
+          &quot;question&quot;: {
+            &quot;spoken&quot;: &quot;When did I feel most alive today? When did I feel most dead?&quot;,
+            &quot;builder_note&quot;: &quot;&quot;
+          },
           &quot;slots&quot;: [
             {
               &quot;name&quot;: &quot;most_alive&quot;,
-              &quot;label&quot;: &quot;when you felt most alive today&quot;,
+              &quot;label&quot;: {
+                &quot;spoken&quot;: &quot;when you felt most alive today&quot;,
+                &quot;builder_note&quot;: &quot;&quot;
+              },
               &quot;min&quot;: 1,
               &quot;max&quot;: 1
             },
             {
               &quot;name&quot;: &quot;most_dead&quot;,
-              &quot;label&quot;: &quot;when you felt most dead today&quot;,
+              &quot;label&quot;: {
+                &quot;spoken&quot;: &quot;when you felt most dead today&quot;,
+                &quot;builder_note&quot;: &quot;&quot;
+              },
               &quot;min&quot;: 1,
               &quot;max&quot;: 1
             }
@@ -432,16 +577,25 @@ If the person talks about ending their life or hurting themselves, stop the flow
         {
           &quot;id&quot;: &quot;NB1&quot;,
           &quot;key&quot;: &quot;nb_fixed&quot;,
-          &quot;question&quot;: &quot;Look at tomorrow&#x27;s calendar: what is already fixed?&quot;
+          &quot;question&quot;: {
+            &quot;spoken&quot;: &quot;Look at tomorrow&#x27;s calendar: what is already fixed?&quot;,
+            &quot;builder_note&quot;: &quot;&quot;
+          }
         },
         {
           &quot;id&quot;: &quot;NB2&quot;,
           &quot;key&quot;: &quot;nb_nonnegotiables&quot;,
-          &quot;question&quot;: &quot;What are tomorrow&#x27;s non-negotiables? (max 3)&quot;,
+          &quot;question&quot;: {
+            &quot;spoken&quot;: &quot;What are tomorrow&#x27;s non-negotiables? Pick up to three.&quot;,
+            &quot;builder_note&quot;: &quot;Three is the most. The slot&#x27;s max field enforces it.&quot;
+          },
           &quot;slots&quot;: [
             {
               &quot;name&quot;: &quot;nonnegotiable&quot;,
-              &quot;label&quot;: &quot;tomorrow&#x27;s non-negotiables (max 3)&quot;,
+              &quot;label&quot;: {
+                &quot;spoken&quot;: &quot;tomorrow&#x27;s non-negotiables, up to three&quot;,
+                &quot;builder_note&quot;: &quot;The max field enforces the count.&quot;
+              },
               &quot;min&quot;: 1,
               &quot;max&quot;: 3
             }
@@ -450,12 +604,18 @@ If the person talks about ending their life or hurting themselves, stop the flow
         {
           &quot;id&quot;: &quot;NB3&quot;,
           &quot;key&quot;: &quot;nb_blocks&quot;,
-          &quot;question&quot;: &quot;Where does each non-negotiable go in tomorrow&#x27;s blocks?&quot;
+          &quot;question&quot;: {
+            &quot;spoken&quot;: &quot;Where does each non-negotiable go in tomorrow&#x27;s blocks?&quot;,
+            &quot;builder_note&quot;: &quot;The assistant proposes where each one goes and the person confirms by voice.&quot;
+          }
         },
         {
           &quot;id&quot;: &quot;NB4&quot;,
           &quot;key&quot;: &quot;nb_rest_first&quot;,
-          &quot;question&quot;: &quot;What rest/play/walk blocks are locked first?&quot;
+          &quot;question&quot;: {
+            &quot;spoken&quot;: &quot;What rest/play/walk blocks are locked first?&quot;,
+            &quot;builder_note&quot;: &quot;From Neil Fiore&#x27;s Unschedule: rest and play go on the calendar first.&quot;
+          }
         }
       ]
     },
@@ -466,41 +626,65 @@ If the person talks about ending their life or hurting themselves, stop the flow
         {
           &quot;id&quot;: &quot;EVE1&quot;,
           &quot;key&quot;: &quot;eve_stuck&quot;,
-          &quot;question&quot;: &quot;What feels most true about why you are stuck?&quot;
+          &quot;question&quot;: {
+            &quot;spoken&quot;: &quot;What feels most true about why you are stuck?&quot;,
+            &quot;builder_note&quot;: &quot;&quot;
+          }
         },
         {
           &quot;id&quot;: &quot;EVE2&quot;,
           &quot;key&quot;: &quot;eve_enemy&quot;,
-          &quot;question&quot;: &quot;What is the enemy: the internal pattern or belief, not the circumstances or the people?&quot;
+          &quot;question&quot;: {
+            &quot;spoken&quot;: &quot;What is the enemy: the internal pattern or belief, not the circumstances or the people?&quot;,
+            &quot;builder_note&quot;: &quot;&quot;
+          }
         },
         {
           &quot;id&quot;: &quot;EVE3&quot;,
           &quot;key&quot;: &quot;eve_anti_sentence&quot;,
-          &quot;question&quot;: &quot;What is your anti-vision in one sentence?&quot;
+          &quot;question&quot;: {
+            &quot;spoken&quot;: &quot;What is your anti-vision in one sentence?&quot;,
+            &quot;builder_note&quot;: &quot;&quot;
+          }
         },
         {
           &quot;id&quot;: &quot;EVE4&quot;,
           &quot;key&quot;: &quot;eve_vision_sentence&quot;,
-          &quot;question&quot;: &quot;What is your vision in one sentence?&quot;
+          &quot;question&quot;: {
+            &quot;spoken&quot;: &quot;What is your vision in one sentence?&quot;,
+            &quot;builder_note&quot;: &quot;&quot;
+          }
         },
         {
           &quot;id&quot;: &quot;EVE5&quot;,
           &quot;key&quot;: &quot;eve_lens_year&quot;,
-          &quot;question&quot;: &quot;What would have to be true in one year for you to know the pattern is broken?&quot;
+          &quot;question&quot;: {
+            &quot;spoken&quot;: &quot;What would have to be true in one year for you to know the pattern is broken?&quot;,
+            &quot;builder_note&quot;: &quot;&quot;
+          }
         },
         {
           &quot;id&quot;: &quot;EVE6&quot;,
           &quot;key&quot;: &quot;eve_lens_month&quot;,
-          &quot;question&quot;: &quot;What would have to be true in thirty days for that year to stay possible?&quot;
+          &quot;question&quot;: {
+            &quot;spoken&quot;: &quot;What would have to be true in thirty days for that year to stay possible?&quot;,
+            &quot;builder_note&quot;: &quot;&quot;
+          }
         },
         {
           &quot;id&quot;: &quot;EVE7&quot;,
           &quot;key&quot;: &quot;eve_lens_daily&quot;,
-          &quot;question&quot;: &quot;What are the two or three actions tomorrow that the emerging version of you would do?&quot;,
+          &quot;question&quot;: {
+            &quot;spoken&quot;: &quot;What are the two or three actions tomorrow that the emerging version of you would do?&quot;,
+            &quot;builder_note&quot;: &quot;&quot;
+          },
           &quot;slots&quot;: [
             {
               &quot;name&quot;: &quot;action&quot;,
-              &quot;label&quot;: &quot;actions tomorrow that the emerging version of you would do (two or three)&quot;,
+              &quot;label&quot;: {
+                &quot;spoken&quot;: &quot;actions tomorrow that the emerging version of you would do, two or three&quot;,
+                &quot;builder_note&quot;: &quot;The min and max fields enforce the count.&quot;
+              },
               &quot;min&quot;: 2,
               &quot;max&quot;: 3
             }
@@ -511,15 +695,16 @@ If the person talks about ending their life or hurting themselves, stop the flow
   ],
   &quot;version&quot;: &quot;2.0.0&quot;
 }
-</pre><h2>ssot/config.example.json</h2><p class='sched'>verbatim copy · sha256 <code>e22f25d2d657d2ee0ebb58cf7a1150753908fc05254468810d4974247709748b</code> · save as <code>ssot/config.example.json</code></p><pre data-file="ssot/config.example.json" data-sha256="e22f25d2d657d2ee0ebb58cf7a1150753908fc05254468810d4974247709748b">{
+</pre><h2>ssot/config.example.json</h2><p class='sched'>verbatim copy · sha256 <code>68a9aa0de057aa2c1553a3d34dd3c634240f524eca4b0dcc2c337cc5e8c3c029</code> · save as <code>ssot/config.example.json</code></p><pre data-file="ssot/config.example.json" data-sha256="68a9aa0de057aa2c1553a3d34dd3c634240f524eca4b0dcc2c337cc5e8c3c029">{
   &quot;_about&quot;: {
+    &quot;anatomy&quot;: &quot;Spoken words are what the assistant says out loud. A builder note is for people who build, and is never read aloud. Put words for the listener in \&quot;spoken\&quot; and everything else in \&quot;builder_note\&quot;. Each part of this repo is explained in docs/4-explanation/anatomy-of-this-repo.md.&quot;,
     &quot;how_to_use&quot;: &quot;cp ssot/config.example.json config.json (at the repo root), edit config.json, then run python3 flow/registry.py to verify counts/config, scripts/install_scheduler.py (dry-run by default), and scripts/mirror_setup.py. The example values below are made up; replace them before use.&quot;,
     &quot;known_limit&quot;: &quot;flow_runner.py, flow/registry.py, baseline/measure.py, and the scripts read this configuration through ssot/loader.py (GET_WHAT_YOU_WANT_CONFIG, then root config.json, then ssot/config.example.json). Question wording, ids, keys, slots, and order live in ssot/registry.json (root questions.json is a compatibility symlink); schedule times, timezone, and timezone_label live here. Changing them retimes the runner and generated schedule. Legacy answer files with fixed-zone headers remain readable through dual-read parsing.&quot;,
     &quot;next_step&quot;: &quot;Edit config.json, then run: python3 flow/registry.py &amp;&amp; python3 scripts/install_scheduler.py&quot;,
     &quot;what_this_is&quot;: &quot;Example configuration for the Get What You Want flow bundle. Copy to config.json at the repo root and edit every value for the person who will use it.&quot;,
     &quot;why_it_exists&quot;: &quot;Name, timezone, schedule, host, paths, and Space slug differ per person and per assistant. They live here, in one file, instead of being guessed from memory or scattered through prompts.&quot;
   },
-  &quot;bundle_version&quot;: &quot;3.1.0&quot;,
+  &quot;bundle_version&quot;: &quot;3.2.0&quot;,
   &quot;logging&quot;: {
     &quot;dropbox_state_patch&quot;: &quot;not part of logging; never required&quot;,
     &quot;model&quot;: &quot;one-leg&quot;,
@@ -571,19 +756,165 @@ If the person talks about ending their life or hurting themselves, stop the flow
     &quot;min_speech_ms&quot;: 120
   },
   &quot;wording&quot;: {
-    &quot;spoken_lead_in&quot;: &quot;Get What You Want question.&quot;,
-    &quot;place_unchanged&quot;: &quot;your place is unchanged&quot;,
+    &quot;spoken_lead_in&quot;: {
+      &quot;spoken&quot;: &quot;Get What You Want question.&quot;,
+      &quot;builder_note&quot;: &quot;&quot;
+    },
+    &quot;place_unchanged&quot;: {
+      &quot;spoken&quot;: &quot;your place is unchanged&quot;,
+      &quot;builder_note&quot;: &quot;&quot;
+    },
     &quot;provenance&quot;: &quot;framework&quot;,
-    &quot;attribution&quot;: &quot;This repository was inspired by Dan Koe&#x27;s \&quot;{article_title}\&quot; via Ariana Pineda&#x27;s Instagram breakdown. The wording is an adaptation, not verbatim. Letter: {letter_url} X post: {x_post_url} Instagram: {breakdown_url}&quot;,
-    &quot;help&quot;: &quot;This is a voice-first daily identity flow adapted from Dan Koe via Ariana Pineda. Use: ask only the runner&#x27;s exact question, log each answer verbatim, and meta talk is retained without filling a slot. Next step: answer the current exact question or run status.&quot;,
-    &quot;design_paused&quot;: &quot;Design talk noted. The flow is paused and nothing is being built or changed. No answer was logged and {place_unchanged}. Say resume when you are ready to continue the flow.&quot;,
-    &quot;paused&quot;: &quot;Flow paused. No answer was logged and {place_unchanged}. Say resume when you are ready.&quot;,
-    &quot;resumed&quot;: &quot;Flow resumed. Your place is unchanged; the current exact question stands.&quot;,
-    &quot;unsure&quot;: &quot;I am not sure whether that is an answer or process talk, so I have not logged it. Please answer the current exact question, or say status, pause, or skip explicitly.&quot;,
-    &quot;watchdog_safe&quot;: &quot;Nothing was logged or skipped, and {place_unchanged}.&quot;,
-    &quot;watchdog_paused_by_user&quot;: &quot;Paused. {safe} Say resume when you are ready.&quot;,
-    &quot;watchdog_paused_no_response&quot;: &quot;No rush. I am holding this question for you. {safe} Say resume when you are ready.&quot;,
-    &quot;watchdog_escalated&quot;: &quot;I could not confirm that my last message reached you. {safe} Check the speaker or the text channel, then say resume.&quot;
+    &quot;attribution&quot;: {
+      &quot;spoken&quot;: &quot;This repository was inspired by Dan Koe&#x27;s \&quot;{article_title}\&quot; via Ariana Pineda&#x27;s Instagram breakdown. The wording is an adaptation, not verbatim. Letter: {letter_url} X post: {x_post_url} Instagram: {breakdown_url}&quot;,
+      &quot;builder_note&quot;: &quot;&quot;
+    },
+    &quot;help&quot;: {
+      &quot;spoken&quot;: &quot;This is a voice-first daily identity flow adapted from Dan Koe via Ariana Pineda. Use: ask only the runner&#x27;s exact question, log each answer verbatim, and meta talk is retained without filling a slot. Next step: answer the current exact question or run status.&quot;,
+      &quot;builder_note&quot;: &quot;&quot;
+    },
+    &quot;design_paused&quot;: {
+      &quot;spoken&quot;: &quot;Design talk noted. The flow is paused and nothing is being built or changed. No answer was logged and {place_unchanged}. Say resume when you are ready to continue the flow.&quot;,
+      &quot;builder_note&quot;: &quot;&quot;
+    },
+    &quot;paused&quot;: {
+      &quot;spoken&quot;: &quot;Flow paused. No answer was logged and {place_unchanged}. Say resume when you are ready.&quot;,
+      &quot;builder_note&quot;: &quot;&quot;
+    },
+    &quot;resumed&quot;: {
+      &quot;spoken&quot;: &quot;Flow resumed. Your place is unchanged; the current exact question stands.&quot;,
+      &quot;builder_note&quot;: &quot;&quot;
+    },
+    &quot;unsure&quot;: {
+      &quot;spoken&quot;: &quot;I am not sure whether that is an answer or process talk, so I have not logged it. Please answer the current exact question, or say status, pause, or skip explicitly.&quot;,
+      &quot;builder_note&quot;: &quot;&quot;
+    },
+    &quot;watchdog_safe&quot;: {
+      &quot;spoken&quot;: &quot;Nothing was logged or skipped, and {place_unchanged}.&quot;,
+      &quot;builder_note&quot;: &quot;&quot;
+    },
+    &quot;watchdog_paused_by_user&quot;: {
+      &quot;spoken&quot;: &quot;Paused. {safe} Say resume when you are ready.&quot;,
+      &quot;builder_note&quot;: &quot;&quot;
+    },
+    &quot;watchdog_paused_no_response&quot;: {
+      &quot;spoken&quot;: &quot;No rush. I am holding this question for you. {safe} Say resume when you are ready.&quot;,
+      &quot;builder_note&quot;: &quot;&quot;
+    },
+    &quot;watchdog_escalated&quot;: {
+      &quot;spoken&quot;: &quot;I could not confirm that my last message reached you. {safe} Check the speaker or the text channel, then say resume.&quot;,
+      &quot;builder_note&quot;: &quot;&quot;
+    }
+  },
+  &quot;replies&quot;: {
+    &quot;status_report&quot;: {
+      &quot;spoken&quot;: &quot;Status for {date}: {done} of {total} questions complete.&quot;,
+      &quot;builder_note&quot;: &quot;&quot;
+    },
+    &quot;partial_recorded&quot;: {
+      &quot;spoken&quot;: &quot;Partial recorded for {id} {key} slot={slot}.&quot;,
+      &quot;builder_note&quot;: &quot;&quot;
+    },
+    &quot;partial_recorded_late&quot;: {
+      &quot;spoken&quot;: &quot;Partial recorded for {id} {key} slot={slot}, added afterward.&quot;,
+      &quot;builder_note&quot;: &quot;&quot;
+    },
+    &quot;answer_logged&quot;: {
+      &quot;spoken&quot;: &quot;Logged {id} {key}.&quot;,
+      &quot;builder_note&quot;: &quot;&quot;
+    },
+    &quot;answer_logged_late&quot;: {
+      &quot;spoken&quot;: &quot;Logged {id} {key}, added afterward.&quot;,
+      &quot;builder_note&quot;: &quot;&quot;
+    },
+    &quot;question_skipped&quot;: {
+      &quot;spoken&quot;: &quot;Skipped {id} {key}.&quot;,
+      &quot;builder_note&quot;: &quot;&quot;
+    },
+    &quot;nudge_sent&quot;: {
+      &quot;spoken&quot;: &quot;Nudge sent for {id} {key}.&quot;,
+      &quot;builder_note&quot;: &quot;&quot;
+    },
+    &quot;nudge_already_sent&quot;: {
+      &quot;spoken&quot;: &quot;Nudge for {id} {key} was already sent today.&quot;,
+      &quot;builder_note&quot;: &quot;&quot;
+    },
+    &quot;question_ready&quot;: {
+      &quot;spoken&quot;: &quot;Next question ready: {id} {key}, {phase}.&quot;,
+      &quot;builder_note&quot;: &quot;&quot;
+    },
+    &quot;day_complete&quot;: {
+      &quot;spoken&quot;: &quot;Day complete for {date} — no questions remaining.&quot;,
+      &quot;builder_note&quot;: &quot;&quot;
+    },
+    &quot;day_complete_short&quot;: {
+      &quot;spoken&quot;: &quot;Day complete.&quot;,
+      &quot;builder_note&quot;: &quot;&quot;
+    },
+    &quot;day_complete_no_nudge&quot;: {
+      &quot;spoken&quot;: &quot;Day complete for {date} — no question to nudge.&quot;,
+      &quot;builder_note&quot;: &quot;&quot;
+    },
+    &quot;day_complete_all_done&quot;: {
+      &quot;spoken&quot;: &quot;Day complete for {date} — all questions are done.&quot;,
+      &quot;builder_note&quot;: &quot;&quot;
+    },
+    &quot;day_complete_counted&quot;: {
+      &quot;spoken&quot;: &quot;Day complete for {date} — all {total} questions logged or skipped.&quot;,
+      &quot;builder_note&quot;: &quot;&quot;
+    },
+    &quot;phase_complete&quot;: {
+      &quot;spoken&quot;: &quot;Phase {phase} is complete for {date}.&quot;,
+      &quot;builder_note&quot;: &quot;&quot;
+    },
+    &quot;scope_complete&quot;: {
+      &quot;spoken&quot;: &quot;{label} is complete for {date}.&quot;,
+      &quot;builder_note&quot;: &quot;&quot;
+    },
+    &quot;status_next&quot;: {
+      &quot;spoken&quot;: &quot;Status for {date}: next is {id} {key}.&quot;,
+      &quot;builder_note&quot;: &quot;&quot;
+    },
+    &quot;skipped_as_commanded&quot;: {
+      &quot;spoken&quot;: &quot;Skipped {key} as commanded.&quot;,
+      &quot;builder_note&quot;: &quot;&quot;
+    },
+    &quot;answer_routed&quot;: {
+      &quot;spoken&quot;: &quot;Answer candidate routed for normal logging.&quot;,
+      &quot;builder_note&quot;: &quot;&quot;
+    },
+    &quot;skip_needs_command&quot;: {
+      &quot;spoken&quot;: &quot;You can skip only when you give an explicit skip command for the current question; this question was not skipped.&quot;,
+      &quot;builder_note&quot;: &quot;&quot;
+    },
+    &quot;meta_retained&quot;: {
+      &quot;spoken&quot;: &quot;Meta question retained, not logged as an answer. I will keep the exact current question and your place.&quot;,
+      &quot;builder_note&quot;: &quot;&quot;
+    },
+    &quot;process_talk_retained&quot;: {
+      &quot;spoken&quot;: &quot;Process talk retained, not logged as an answer. Your place is unchanged.&quot;,
+      &quot;builder_note&quot;: &quot;&quot;
+    },
+    &quot;change_needs_target&quot;: {
+      &quot;spoken&quot;: &quot;No answer was changed and your place is unchanged. Tell me which answer to change and why, or ask to have the question again.&quot;,
+      &quot;builder_note&quot;: &quot;Change it with flow/repair_amend.py amend, giving the exact target and reason, or reopen when a required slot is missing.&quot;
+    },
+    &quot;skip_recognized&quot;: {
+      &quot;spoken&quot;: &quot;Skip recognized. No answer was logged and position is unchanged until the explicit command is executed.&quot;,
+      &quot;builder_note&quot;: &quot;&quot;
+    },
+    &quot;control_recognized&quot;: {
+      &quot;spoken&quot;: &quot;Control recognized. Nothing was logged and position is unchanged.&quot;,
+      &quot;builder_note&quot;: &quot;&quot;
+    },
+    &quot;no_season&quot;: {
+      &quot;spoken&quot;: &quot;No season is open. Nothing changed.&quot;,
+      &quot;builder_note&quot;: &quot;&quot;
+    },
+    &quot;clean_slate&quot;: {
+      &quot;spoken&quot;: &quot;Clean slate.&quot;,
+      &quot;builder_note&quot;: &quot;&quot;
+    }
   },
   &quot;watchdog&quot;: {
     &quot;delivery_wait&quot;: 60,
@@ -634,7 +965,10 @@ If the person talks about ending their life or hurting themselves, stop the flow
       &quot;park&quot;
     ],
     &quot;commitment_stall_days&quot;: 3,
-    &quot;assent_prompt&quot;: &quot;Sounds like you&#x27;re committing to {item}. Log it?&quot;
+    &quot;assent_prompt&quot;: {
+      &quot;spoken&quot;: &quot;Sounds like you&#x27;re committing to {item}. Log it?&quot;,
+      &quot;builder_note&quot;: &quot;&quot;
+    }
   },
   &quot;launch&quot;: {
     &quot;technical_statement&quot;: &quot;Get What You Want is a voice-first, task-oriented dialogue system that runs a daily identity practice adapted from Dan Koe&#x27;s framework, by way of Ariana Pineda. A deterministic state machine owns the dialogue policy, not the language model. It tracks dialogue state against a canonical question registry, picks the next action, and hands the model a turn envelope to say. Each question becomes a durable reply obligation held in an outbox until it&#x27;s answered or repaired, so an open slot survives branching answers, meta-talk and interruptions. The voice layer handles endpointing and barge-in, confirms playback, and falls back to another channel, with watchdogs on delivery and response. Late additions are amendment records against the right slot, never silent edits. Each turn carries provenance marking that separates framework from conversation, and a conformance check verifies the session log against the registry. The runner&#x27;s next step is injected into context by construction, so nothing relies on the model&#x27;s memory. After each check-in, commitment-to-action closure pulls out action items, reconciles them against one outstanding-items ledger, and binds each one to do now, calendar, decide or park, with approval gating, and closes it only with a receipt. Idempotent operations and cold-boot portability let any fresh agent resume from saved state alone.&quot;,
@@ -756,7 +1090,10 @@ If the person talks about ending their life or hurting themselves, stop the flow
           &quot;Time of day: Morning launch window or after a context shift.&quot;
         ],
         &quot;confidence_threshold&quot;: 0.8,
-        &quot;gentle_clarification_question&quot;: &quot;Does the starting line feel too far away, or are you just running low on physical gas?&quot;
+        &quot;gentle_clarification_question&quot;: {
+          &quot;spoken&quot;: &quot;Does the starting line feel too far away, or are you running low on physical gas?&quot;,
+          &quot;builder_note&quot;: &quot;Reworded so no spoken line holds a banned word. Research wording: Does the starting line feel too far away, or are you just running low on physical gas?&quot;
+        }
       },
       {
         &quot;state_id&quot;: &quot;bored_understimulated&quot;,
@@ -774,7 +1111,10 @@ If the person talks about ending their life or hurting themselves, stop the flow
           &quot;Mid-afternoon circadian lull (14:00–15:30).&quot;
         ],
         &quot;confidence_threshold&quot;: 0.75,
-        &quot;gentle_clarification_question&quot;: &quot;Is your brain looking for a spark of excitement to get moving, or are you trying to escape a boring task?&quot;
+        &quot;gentle_clarification_question&quot;: {
+          &quot;spoken&quot;: &quot;Is your brain looking for a spark of excitement to get moving, or are you trying to escape a boring task?&quot;,
+          &quot;builder_note&quot;: &quot;&quot;
+        }
       },
       {
         &quot;state_id&quot;: &quot;overwhelmed&quot;,
@@ -792,7 +1132,10 @@ If the person talks about ending their life or hurting themselves, stop the flow
           &quot;Abrupt, abandoned voice dictations.&quot;
         ],
         &quot;confidence_threshold&quot;: 0.85,
-        &quot;gentle_clarification_question&quot;: &quot;Does it feel like everything is pressing on you at once right now?&quot;
+        &quot;gentle_clarification_question&quot;: {
+          &quot;spoken&quot;: &quot;Does it feel like everything is pressing on you at once right now?&quot;,
+          &quot;builder_note&quot;: &quot;&quot;
+        }
       },
       {
         &quot;state_id&quot;: &quot;shutdown_numb&quot;,
@@ -810,7 +1153,10 @@ If the person talks about ending their life or hurting themselves, stop the flow
           &quot;High dysfluency or long un-voiced gaps.&quot;
         ],
         &quot;confidence_threshold&quot;: 0.85,
-        &quot;gentle_clarification_question&quot;: &quot;Are you in a full energy drop right now where quiet is what you need?&quot;
+        &quot;gentle_clarification_question&quot;: {
+          &quot;spoken&quot;: &quot;Are you in a full energy drop right now where quiet is what you need?&quot;,
+          &quot;builder_note&quot;: &quot;&quot;
+        }
       },
       {
         &quot;state_id&quot;: &quot;ashamed_after_lapse&quot;,
@@ -827,7 +1173,10 @@ If the person talks about ending their life or hurting themselves, stop the flow
           &quot;Returning after a 2+ day gap in check-ins.&quot;
         ],
         &quot;confidence_threshold&quot;: 0.8,
-        &quot;gentle_clarification_question&quot;: &quot;Are you feeling tough on yourself about how the last few days went?&quot;
+        &quot;gentle_clarification_question&quot;: {
+          &quot;spoken&quot;: &quot;Are you feeling tough on yourself about how the last few days went?&quot;,
+          &quot;builder_note&quot;: &quot;&quot;
+        }
       },
       {
         &quot;state_id&quot;: &quot;hyperfocused_wrong_thing&quot;,
@@ -843,7 +1192,10 @@ If the person talks about ending their life or hurting themselves, stop the flow
           &quot;Ignoring transition notifications or schedule boundaries.&quot;
         ],
         &quot;confidence_threshold&quot;: 0.75,
-        &quot;gentle_clarification_question&quot;: &quot;Did your hyperfocus engine get hooked on a fascinating detour?&quot;
+        &quot;gentle_clarification_question&quot;: {
+          &quot;spoken&quot;: &quot;Did your hyperfocus engine get hooked on a fascinating detour?&quot;,
+          &quot;builder_note&quot;: &quot;&quot;
+        }
       },
       {
         &quot;state_id&quot;: &quot;tired_depleted&quot;,
@@ -859,7 +1211,10 @@ If the person talks about ending their life or hurting themselves, stop the flow
           &quot;Occurs late afternoon or immediately following an intense focus block.&quot;
         ],
         &quot;confidence_threshold&quot;: 0.8,
-        &quot;gentle_clarification_question&quot;: &quot;Has your brain officially reached its limit for the day?&quot;
+        &quot;gentle_clarification_question&quot;: {
+          &quot;spoken&quot;: &quot;Has your brain officially reached its limit for the day?&quot;,
+          &quot;builder_note&quot;: &quot;&quot;
+        }
       }
     ],
     &quot;interventions&quot;: [
@@ -879,9 +1234,18 @@ If the person talks about ending their life or hurting themselves, stop the flow
         ],
         &quot;time_duration&quot;: &quot;1–2 minutes&quot;,
         &quot;example_spoken_offers&quot;: [
-          &quot;Let&#x27;s make this ridiculously small. Can you just open the document and type one word?&quot;,
-          &quot;No need to finish anything. How about we do just 2 minutes of this, and if you want to stop, you can?&quot;,
-          &quot;Mission: Stand up and walk to the desk. Touch your pen and report back. Ready?&quot;
+          {
+            &quot;spoken&quot;: &quot;Let&#x27;s make this ridiculously small. Can you open the document and type one word?&quot;,
+            &quot;builder_note&quot;: &quot;Reworded so no spoken line holds a banned word. Research wording: Let&#x27;s make this ridiculously small. Can you just open the document and type one word?&quot;
+          },
+          {
+            &quot;spoken&quot;: &quot;Nothing has to get finished. How about we do 2 minutes of this, and if you want to stop, you can?&quot;,
+            &quot;builder_note&quot;: &quot;Reworded so no spoken line holds a banned word. Research wording: No need to finish anything. How about we do just 2 minutes of this, and if you want to stop, you can?&quot;
+          },
+          {
+            &quot;spoken&quot;: &quot;Mission: Stand up and walk to the desk. Touch your pen and report back. Ready?&quot;,
+            &quot;builder_note&quot;: &quot;&quot;
+          }
         ],
         &quot;contraindications&quot;: &quot;Do NOT use during Dorsal Vagal Shutdown or extreme sensory burnout. Attempting task execution when depleted exacerbates autonomic distress.&quot;,
         &quot;evidence_strength&quot;: &quot;Tier 1 (RCT / CBT Monograph Protocols)&quot;,
@@ -903,9 +1267,18 @@ If the person talks about ending their life or hurting themselves, stop the flow
         ],
         &quot;time_duration&quot;: &quot;1–3 minutes&quot;,
         &quot;example_spoken_offers&quot;: [
-          &quot;Want to give your brain a quick physical spark? Let&#x27;s do 10 jumping jacks right now.&quot;,
-          &quot;How about we shake out your arms and shoulders for 30 seconds to wake up your system?&quot;,
-          &quot;Up for a 1-minute physical reset to break the couch-lock?&quot;
+          {
+            &quot;spoken&quot;: &quot;Want to give your brain a quick physical spark? Let&#x27;s do 10 jumping jacks right now.&quot;,
+            &quot;builder_note&quot;: &quot;&quot;
+          },
+          {
+            &quot;spoken&quot;: &quot;How about we shake out your arms and shoulders for 30 seconds to wake up your system?&quot;,
+            &quot;builder_note&quot;: &quot;&quot;
+          },
+          {
+            &quot;spoken&quot;: &quot;Up for a 1-minute physical reset to break the couch-lock?&quot;,
+            &quot;builder_note&quot;: &quot;&quot;
+          }
         ],
         &quot;contraindications&quot;: &quot;Do NOT use during acute physical illness, severe joint pain, or intense overstimulation.&quot;,
         &quot;evidence_strength&quot;: &quot;Tier 1 (Exercise Neurophysiology &amp; Clinical CBT)&quot;,
@@ -926,9 +1299,18 @@ If the person talks about ending their life or hurting themselves, stop the flow
         ],
         &quot;time_duration&quot;: &quot;3–5 minutes&quot;,
         &quot;example_spoken_offers&quot;: [
-          &quot;Want me to play 5 minutes of low-frequency Brown Noise to quiet the background chatter?&quot;,
-          &quot;How about putting on one high-energy song to get your dopamine moving before you dive in?&quot;,
-          &quot;Would some instrumental lo-fi beats make this admin task a little smoother?&quot;
+          {
+            &quot;spoken&quot;: &quot;Want me to play 5 minutes of low-frequency Brown Noise to quiet the background chatter?&quot;,
+            &quot;builder_note&quot;: &quot;&quot;
+          },
+          {
+            &quot;spoken&quot;: &quot;How about putting on one high-energy song to get your dopamine moving before you dive in?&quot;,
+            &quot;builder_note&quot;: &quot;&quot;
+          },
+          {
+            &quot;spoken&quot;: &quot;Would some instrumental lo-fi beats make this admin task a little smoother?&quot;,
+            &quot;builder_note&quot;: &quot;&quot;
+          }
         ],
         &quot;contraindications&quot;: &quot;Do NOT auto-play audio without confirmation, and avoid loud music during sensory hyperarousal.&quot;,
         &quot;evidence_strength&quot;: &quot;Tier 1 (Auditory Electrophysiology &amp; RCTs)&quot;,
@@ -949,9 +1331,18 @@ If the person talks about ending their life or hurting themselves, stop the flow
         ],
         &quot;time_duration&quot;: &quot;2–5 minutes&quot;,
         &quot;example_spoken_offers&quot;: [
-          &quot;Can&#x27;t decide which boring item to tackle? Want to hit &#x27;Spin for Entry&#x27; and let the system pick one at random?&quot;,
-          &quot;Let&#x27;s gamify this start. Roll a virtual die to see which email gets answered first?&quot;,
-          &quot;Want to loot-box your start? Spin the wheel for a 3-minute challenge.&quot;
+          {
+            &quot;spoken&quot;: &quot;Can&#x27;t decide which boring item to tackle? Want to hit &#x27;Spin for Entry&#x27; and let the system pick one at random?&quot;,
+            &quot;builder_note&quot;: &quot;&quot;
+          },
+          {
+            &quot;spoken&quot;: &quot;Let&#x27;s gamify this start. Roll a virtual die to see which email gets answered first?&quot;,
+            &quot;builder_note&quot;: &quot;&quot;
+          },
+          {
+            &quot;spoken&quot;: &quot;Want to loot-box your start? Spin the wheel for a 3-minute challenge.&quot;,
+            &quot;builder_note&quot;: &quot;&quot;
+          }
         ],
         &quot;contraindications&quot;: &quot;Do NOT use coercive gambling mechanics or loss-based penalty mechanics.&quot;,
         &quot;evidence_strength&quot;: &quot;Tier 1 (Computational Reinforcement Learning / fMRI RPE Studies)&quot;,
@@ -972,9 +1363,18 @@ If the person talks about ending their life or hurting themselves, stop the flow
         ],
         &quot;time_duration&quot;: &quot;5–15 minutes&quot;,
         &quot;example_spoken_offers&quot;: [
-          &quot;Want to turn this into a 10-minute &#x27;race the clock&#x27; sprint before your next break?&quot;,
-          &quot;How about we find the one weirdest or most interesting detail in this document and start there?&quot;,
-          &quot;Can we test how many lines you can clear in a quick 5-minute speed burst?&quot;
+          {
+            &quot;spoken&quot;: &quot;Want to turn this into a 10-minute &#x27;race the clock&#x27; sprint before your next break?&quot;,
+            &quot;builder_note&quot;: &quot;&quot;
+          },
+          {
+            &quot;spoken&quot;: &quot;How about we find the one weirdest or most interesting detail in this document and start there?&quot;,
+            &quot;builder_note&quot;: &quot;&quot;
+          },
+          {
+            &quot;spoken&quot;: &quot;Can we test how many lines you can clear in a quick 5-minute speed burst?&quot;,
+            &quot;builder_note&quot;: &quot;&quot;
+          }
         ],
         &quot;contraindications&quot;: &quot;Avoid toxic, high-anxiety panic deadlines that trigger cortisol spikes and burnout.&quot;,
         &quot;evidence_strength&quot;: &quot;Tier 3 (Clinician Monograph &amp; Behavioral Models)&quot;,
@@ -996,9 +1396,18 @@ If the person talks about ending their life or hurting themselves, stop the flow
         ],
         &quot;time_duration&quot;: &quot;15–30 minutes&quot;,
         &quot;example_spoken_offers&quot;: [
-          &quot;Want me to sit quietly on the line with you for 15 minutes while you work through this draft?&quot;,
-          &quot;Would it help if I stay present as your co-pilot and check back in after 10 minutes?&quot;,
-          &quot;How about we launch a silent focus sprint together?&quot;
+          {
+            &quot;spoken&quot;: &quot;Want me to sit quietly on the line with you for 15 minutes while you work through this draft?&quot;,
+            &quot;builder_note&quot;: &quot;&quot;
+          },
+          {
+            &quot;spoken&quot;: &quot;Would it help if I stay present as your co-pilot and check back in after 10 minutes?&quot;,
+            &quot;builder_note&quot;: &quot;&quot;
+          },
+          {
+            &quot;spoken&quot;: &quot;How about we launch a silent focus sprint together?&quot;,
+            &quot;builder_note&quot;: &quot;&quot;
+          }
         ],
         &quot;contraindications&quot;: &quot;Do NOT use if the user is experiencing high social anxiety, RSD, or demands absolute privacy.&quot;,
         &quot;evidence_strength&quot;: &quot;Tier 1 (Clinical CBT Monograph &amp; Social Facilitation Studies)&quot;,
@@ -1019,9 +1428,18 @@ If the person talks about ending their life or hurting themselves, stop the flow
         ],
         &quot;time_duration&quot;: &quot;10–30 minutes&quot;,
         &quot;example_spoken_offers&quot;: [
-          &quot;Want to pair clearing those emails with your favorite podcast in the background?&quot;,
-          &quot;How about grabbing a sour candy or a glass of ice water to sip while we run this checklist?&quot;,
-          &quot;Would using a weighted lap pad or fidget tool make this filing work easier to sit through?&quot;
+          {
+            &quot;spoken&quot;: &quot;Want to pair clearing those emails with your favorite podcast in the background?&quot;,
+            &quot;builder_note&quot;: &quot;&quot;
+          },
+          {
+            &quot;spoken&quot;: &quot;How about grabbing a sour candy or a glass of ice water to sip while we run this checklist?&quot;,
+            &quot;builder_note&quot;: &quot;&quot;
+          },
+          {
+            &quot;spoken&quot;: &quot;Would using a weighted lap pad or fidget tool make this filing work easier to sit through?&quot;,
+            &quot;builder_note&quot;: &quot;&quot;
+          }
         ],
         &quot;contraindications&quot;: &quot;Do NOT pair high-cognitive side activities (e.g., reading text) with tasks that require deep verbal processing.&quot;,
         &quot;evidence_strength&quot;: &quot;Tier 2 (Observational Neurobiology &amp; Dopamenu Frameworks)&quot;,
@@ -1043,9 +1461,18 @@ If the person talks about ending their life or hurting themselves, stop the flow
         ],
         &quot;time_duration&quot;: &quot;3–5 minutes to transition&quot;,
         &quot;example_spoken_offers&quot;: [
-          &quot;How about moving to the kitchen counter or porch for 15 minutes to give your brain a fresh view?&quot;,
-          &quot;Want to switch chairs or work standing up for a quick scenery reset?&quot;,
-          &quot;Would moving to a different spot break the stuck feeling?&quot;
+          {
+            &quot;spoken&quot;: &quot;How about moving to the kitchen counter or porch for 15 minutes to give your brain a fresh view?&quot;,
+            &quot;builder_note&quot;: &quot;&quot;
+          },
+          {
+            &quot;spoken&quot;: &quot;Want to switch chairs or work standing up for a quick scenery reset?&quot;,
+            &quot;builder_note&quot;: &quot;&quot;
+          },
+          {
+            &quot;spoken&quot;: &quot;Would moving to a different spot break the stuck feeling?&quot;,
+            &quot;builder_note&quot;: &quot;&quot;
+          }
         ],
         &quot;contraindications&quot;: &quot;Avoid changing locations if setup friction is high (e.g., moving heavy desktop setups).&quot;,
         &quot;evidence_strength&quot;: &quot;Tier 2 (Cognitive Neuroscience / Novelty Processing Studies)&quot;,
@@ -1066,9 +1493,18 @@ If the person talks about ending their life or hurting themselves, stop the flow
         ],
         &quot;time_duration&quot;: &quot;1–3 minutes&quot;,
         &quot;example_spoken_offers&quot;: [
-          &quot;Let&#x27;s do a 5-second breath reset together to clear the noise. Double inhale through the nose... long exhale out.&quot;,
-          &quot;How about splashing cold water on your face to give your nervous system a clean reboot?&quot;,
-          &quot;Would stepping into natural light for 2 minutes help settle the overwhelm?&quot;
+          {
+            &quot;spoken&quot;: &quot;Let&#x27;s do a 5-second breath reset together to clear the noise. Double inhale through the nose... long exhale out.&quot;,
+            &quot;builder_note&quot;: &quot;&quot;
+          },
+          {
+            &quot;spoken&quot;: &quot;How about splashing cold water on your face to give your nervous system a clean reboot?&quot;,
+            &quot;builder_note&quot;: &quot;&quot;
+          },
+          {
+            &quot;spoken&quot;: &quot;Would stepping into natural light for 2 minutes help settle the overwhelm?&quot;,
+            &quot;builder_note&quot;: &quot;&quot;
+          }
         ],
         &quot;contraindications&quot;: &quot;Do NOT use cold shock during high panic or cardiovascular vulnerability; stick to breathwork.&quot;,
         &quot;evidence_strength&quot;: &quot;Tier 1 (RCT / Neurophysiology Monograph Data)&quot;,
@@ -1088,9 +1524,18 @@ If the person talks about ending their life or hurting themselves, stop the flow
         ],
         &quot;time_duration&quot;: &quot;1 minute&quot;,
         &quot;example_spoken_offers&quot;: [
-          &quot;Welcome back! The system was on standby while you were away—zero debt accumulated. Ready for today&#x27;s clean start?&quot;,
-          &quot;That time passed, and your slate is completely clean. What&#x27;s one small win we can stamp right now?&quot;,
-          &quot;No catching up needed. Everything past is parked. Let&#x27;s look at just today.&quot;
+          {
+            &quot;spoken&quot;: &quot;Welcome back! The system was on standby while you were away—zero debt accumulated. Ready for today&#x27;s clean start?&quot;,
+            &quot;builder_note&quot;: &quot;&quot;
+          },
+          {
+            &quot;spoken&quot;: &quot;That time passed, and your slate is completely clean. What&#x27;s one small win we can stamp right now?&quot;,
+            &quot;builder_note&quot;: &quot;&quot;
+          },
+          {
+            &quot;spoken&quot;: &quot;No catching up needed. Everything past is parked. Let&#x27;s look at today only.&quot;,
+            &quot;builder_note&quot;: &quot;Reworded so no spoken line holds a banned word. Research wording: No catching up needed. Everything past is parked. Let&#x27;s look at just today.&quot;
+          }
         ],
         &quot;contraindications&quot;: &quot;NEVER add warning badges, missed task lists, or broken streak counters.&quot;,
         &quot;evidence_strength&quot;: &quot;Tier 1 (Clinical Health Psychology &amp; Relapse Models)&quot;,
@@ -1112,9 +1557,18 @@ If the person talks about ending their life or hurting themselves, stop the flow
         ],
         &quot;time_duration&quot;: &quot;30+ minutes&quot;,
         &quot;example_spoken_offers&quot;: [
-          &quot;Your brain has worked hard today. How about we call it complete and switch to full guilt-free rest?&quot;,
-          &quot;Pattern detected: your battery is empty. Your only job for the rest of the day is keeping the machine running.&quot;,
-          &quot;Let&#x27;s clear the board for tonight. All tasks are safely vaulted in the system.&quot;
+          {
+            &quot;spoken&quot;: &quot;Your brain has worked hard today. How about we call it complete and switch to full guilt-free rest?&quot;,
+            &quot;builder_note&quot;: &quot;&quot;
+          },
+          {
+            &quot;spoken&quot;: &quot;Pattern detected: your battery is empty. Your only job for the rest of the day is keeping the machine running.&quot;,
+            &quot;builder_note&quot;: &quot;&quot;
+          },
+          {
+            &quot;spoken&quot;: &quot;Let&#x27;s clear the board for tonight. All tasks are safely vaulted in the system.&quot;,
+            &quot;builder_note&quot;: &quot;&quot;
+          }
         ],
         &quot;contraindications&quot;: &quot;Do NOT frame rest as a conditional reward that must be earned through prior work output.&quot;,
         &quot;evidence_strength&quot;: &quot;Tier 1 (Circadian Neurobiology &amp; Unschedule Models)&quot;,
@@ -1135,9 +1589,18 @@ If the person talks about ending their life or hurting themselves, stop the flow
         ],
         &quot;time_duration&quot;: &quot;12–24 hour buffer&quot;,
         &quot;example_spoken_offers&quot;: [
-          &quot;I hear how frustrating that situation is. I&#x27;ve vaulted your draft safely. We can review it tomorrow morning with cool logic.&quot;,
-          &quot;High heat detected in that draft. Want me to hold it in the Vault for 12 hours before you decide to send?&quot;,
-          &quot;Draft secured in the Vault. Cool-off active until tomorrow.&quot;
+          {
+            &quot;spoken&quot;: &quot;I hear how frustrating that situation is. I&#x27;ve vaulted your draft safely. We can review it tomorrow morning with cool logic.&quot;,
+            &quot;builder_note&quot;: &quot;&quot;
+          },
+          {
+            &quot;spoken&quot;: &quot;High heat detected in that draft. Want me to hold it in the Vault for 12 hours before you decide to send?&quot;,
+            &quot;builder_note&quot;: &quot;&quot;
+          },
+          {
+            &quot;spoken&quot;: &quot;Draft secured in the Vault. Cool-off active until tomorrow.&quot;,
+            &quot;builder_note&quot;: &quot;&quot;
+          }
         ],
         &quot;contraindications&quot;: &quot;Do NOT edit the user&#x27;s text automatically or lecture them on morality.&quot;,
         &quot;evidence_strength&quot;: &quot;Tier 1 (Inhibition Control Monograph &amp; Non-Coercive HCI)&quot;,
@@ -1158,8 +1621,14 @@ If the person talks about ending their life or hurting themselves, stop the flow
         ],
         &quot;time_duration&quot;: &quot;5 minutes&quot;,
         &quot;example_spoken_offers&quot;: [
-          &quot;Want to make the worst possible version of this for 5 minutes? A bad draft counts as a full win.&quot;,
-          &quot;How about an ugly first draft that nobody else ever sees?&quot;
+          {
+            &quot;spoken&quot;: &quot;Want to make the worst possible version of this for 5 minutes? A bad draft counts as a full win.&quot;,
+            &quot;builder_note&quot;: &quot;&quot;
+          },
+          {
+            &quot;spoken&quot;: &quot;How about an ugly first draft that nobody else ever sees?&quot;,
+            &quot;builder_note&quot;: &quot;&quot;
+          }
         ],
         &quot;contraindications&quot;: &quot;Do NOT use during a shutdown or when the person asks for rest.&quot;,
         &quot;evidence_strength&quot;: &quot;Named in the research with a one-line strategy; steps authored for this product&quot;,
@@ -1180,8 +1649,14 @@ If the person talks about ending their life or hurting themselves, stop the flow
         ],
         &quot;time_duration&quot;: &quot;10 minutes&quot;,
         &quot;example_spoken_offers&quot;: [
-          &quot;Want 10 minutes to land before the next thing starts?&quot;,
-          &quot;How about a 10-minute buffer, then one item only?&quot;
+          {
+            &quot;spoken&quot;: &quot;Want 10 minutes to land before the next thing starts?&quot;,
+            &quot;builder_note&quot;: &quot;&quot;
+          },
+          {
+            &quot;spoken&quot;: &quot;How about a 10-minute buffer, then one item only?&quot;,
+            &quot;builder_note&quot;: &quot;&quot;
+          }
         ],
         &quot;contraindications&quot;: &quot;Do NOT cut the buffer short to catch up.&quot;,
         &quot;evidence_strength&quot;: &quot;Named in the research with a one-line strategy; steps authored for this product&quot;,
@@ -1202,8 +1677,14 @@ If the person talks about ending their life or hurting themselves, stop the flow
         ],
         &quot;time_duration&quot;: &quot;1 to 2 minutes&quot;,
         &quot;example_spoken_offers&quot;: [
-          &quot;This one is waiting on someone else. Want to park it on purpose so it stops taking up space?&quot;,
-          &quot;Want me to set this in the vault until the reply comes in?&quot;
+          {
+            &quot;spoken&quot;: &quot;This one is waiting on someone else. Want to park it on purpose so it stops taking up space?&quot;,
+            &quot;builder_note&quot;: &quot;&quot;
+          },
+          {
+            &quot;spoken&quot;: &quot;Want me to set this in the vault until the reply comes in?&quot;,
+            &quot;builder_note&quot;: &quot;&quot;
+          }
         ],
         &quot;contraindications&quot;: &quot;Do NOT park an item without the person&#x27;s yes.&quot;,
         &quot;evidence_strength&quot;: &quot;Named in the research with a one-line strategy; steps authored for this product&quot;,
@@ -1216,7 +1697,10 @@ If the person talks about ending their life or hurting themselves, stop the flow
       &quot;hit &#x27;&quot;
     ],
     &quot;spoken_equivalents&quot;: {
-      &quot;novelty_gamifying&quot;: &quot;Name three small items out loud. I pick one at random, and we do five minutes of it.&quot;
+      &quot;novelty_gamifying&quot;: {
+        &quot;spoken&quot;: &quot;Name three small items out loud. I pick one at random, and we do five minutes of it.&quot;,
+        &quot;builder_note&quot;: &quot;&quot;
+      }
     },
     &quot;offering&quot;: {
       &quot;default_count&quot;: 1,
@@ -1232,8 +1716,14 @@ If the person talks about ending their life or hurting themselves, stop the flow
       &quot;rest_valid_choice&quot;,
       &quot;shrinking_task&quot;
     ],
-    &quot;decline_reply&quot;: &quot;Zero problem at all. System is on standby—no debt accumulated. The board is clear whenever you&#x27;re ready.&quot;,
-    &quot;follow_up_line&quot;: &quot;You got started—that&#x27;s the hard part. 2 minutes stamped on your board.&quot;,
+    &quot;decline_reply&quot;: {
+      &quot;spoken&quot;: &quot;Zero problem at all. System is on standby—no debt accumulated. The board is clear whenever you&#x27;re ready.&quot;,
+      &quot;builder_note&quot;: &quot;&quot;
+    },
+    &quot;follow_up_line&quot;: {
+      &quot;spoken&quot;: &quot;You got started—that&#x27;s the hard part. 2 minutes stamped on your board.&quot;,
+      &quot;builder_note&quot;: &quot;&quot;
+    },
     &quot;banned_language&quot;: [
       {
         &quot;phrases&quot;: [
@@ -1312,7 +1802,10 @@ If the person talks about ending their life or hurting themselves, stop the flow
       &quot;don&#x27;t want to live&quot;,
       &quot;no reason to live&quot;
     ],
-    &quot;crisis_protocol&quot;: &quot;It sounds like you are carrying a deeply overwhelming load right now. While I am here to help with daily structure, I am an AI assistant, not a crisis counselor or medical professional.\n\nPlease connect with dedicated, confidential support right away:\n- 988 Suicide &amp; Crisis Lifeline: Call or text 988 (Free, confidential, 24/7)\n- Crisis Text Line: Text HOME to 741741\n- SAMHSA National Helpline: Call 1-800-662-4357\n\nYou don&#x27;t have to carry this alone. Please reach out to one of these resources.&quot;
+    &quot;crisis_protocol&quot;: {
+      &quot;spoken&quot;: &quot;It sounds like you are carrying a deeply overwhelming load right now. While I am here to help with daily structure, I am an AI assistant, not a crisis counselor or medical professional.\n\nPlease connect with dedicated, confidential support right away:\n- 988 Suicide &amp; Crisis Lifeline: Call or text 988. Free, confidential, 24/7.\n- Crisis Text Line: Text HOME to 741741\n- SAMHSA National Helpline: Call 1-800-662-4357\n\nYou don&#x27;t have to carry this alone. Please reach out to one of these resources.&quot;,
+      &quot;builder_note&quot;: &quot;Safety text. SKILL.md carries the same words, and a test keeps the two the same.&quot;
+    }
   },
   &quot;capacity&quot;: {
     &quot;default_mode&quot;: &quot;FULL&quot;,
@@ -1342,9 +1835,18 @@ If the person talks about ending their life or hurting themselves, stop the flow
       }
     ],
     &quot;offers&quot;: {
-      &quot;tired_depleted.LIGHT&quot;: &quot;Sounds like your system is running low on gas right now. Want to switch to Light Mode for the rest of the day? We&#x27;ll keep check-ins super short and give you extra breathing room.&quot;,
-      &quot;tired_depleted.MINIMUM&quot;: &quot;Your energy feels pretty empty right now. Want to drop into Minimum Mode for the rest of the day? One-word wins and zero heavy prompts until you&#x27;re rested.&quot;,
-      &quot;shutdown_numb.MINIMUM&quot;: &quot;Noticeable brain fog detected. Want me to switch us to Minimum Mode for the rest of the day and keep everything extra short?&quot;
+      &quot;tired_depleted.LIGHT&quot;: {
+        &quot;spoken&quot;: &quot;Sounds like your system is running low on gas right now. Want to switch to Light Mode for the rest of the day? We&#x27;ll keep check-ins super short and give you extra breathing room.&quot;,
+        &quot;builder_note&quot;: &quot;&quot;
+      },
+      &quot;tired_depleted.MINIMUM&quot;: {
+        &quot;spoken&quot;: &quot;Your energy feels pretty empty right now. Want to drop into Minimum Mode for the rest of the day? One-word wins and zero heavy prompts until you&#x27;re rested.&quot;,
+        &quot;builder_note&quot;: &quot;&quot;
+      },
+      &quot;shutdown_numb.MINIMUM&quot;: {
+        &quot;spoken&quot;: &quot;Noticeable brain fog detected. Want me to switch us to Minimum Mode for the rest of the day and keep everything extra short?&quot;,
+        &quot;builder_note&quot;: &quot;&quot;
+      }
     }
   },
   &quot;skill&quot;: {
@@ -1389,15 +1891,33 @@ If the person talks about ending their life or hurting themselves, stop the flow
         }
       ]
     },
-    &quot;break_line&quot;: &quot;{minutes} quality minutes complete, you&#x27;ve earned your break, or you can ride this flow a little longer if you choose.&quot;,
-    &quot;break_offer_line&quot;: &quot;Your break is {break_min} to {break_max} minutes.&quot;,
-    &quot;movement_line&quot;: &quot;Movement, sunshine, or water all count.&quot;,
+    &quot;break_line&quot;: {
+      &quot;spoken&quot;: &quot;{minutes} quality minutes complete, you&#x27;ve earned your break, or you can ride this flow a little longer if you choose.&quot;,
+      &quot;builder_note&quot;: &quot;&quot;
+    },
+    &quot;break_offer_line&quot;: {
+      &quot;spoken&quot;: &quot;Your break is {break_min} to {break_max} minutes.&quot;,
+      &quot;builder_note&quot;: &quot;&quot;
+    },
+    &quot;movement_line&quot;: {
+      &quot;spoken&quot;: &quot;Movement, sunshine, or water all count.&quot;,
+      &quot;builder_note&quot;: &quot;&quot;
+    },
     &quot;day_off&quot;: {
       &quot;standby_line_time&quot;: &quot;08:30&quot;,
-      &quot;standby_line&quot;: &quot;Today is your guaranteed day off. System on standby, zero check-ins, zero backlog, zero debt. Enjoy your rest.&quot;
+      &quot;standby_line&quot;: {
+        &quot;spoken&quot;: &quot;Today is your guaranteed day off. System on standby, zero check-ins, zero backlog, zero debt. Enjoy your rest.&quot;,
+        &quot;builder_note&quot;: &quot;&quot;
+      }
     },
-    &quot;reset_line&quot;: &quot;90-day season complete! You stamped {quality_hours} quality hours and banked {play_hours} hours of guilt-free play. The past season is safely archived, zero debt carried forward. Ready to set your open voids and guilt-free play for the next 90 days?&quot;,
-    &quot;parked_label&quot;: &quot;Intentionally Parked to Conserve Energy&quot;,
+    &quot;reset_line&quot;: {
+      &quot;spoken&quot;: &quot;90-day season complete! You stamped {quality_hours} quality hours and banked {play_hours} hours of guilt-free play. The past season is safely archived, zero debt carried forward. Ready to set your open voids and guilt-free play for the next 90 days?&quot;,
+      &quot;builder_note&quot;: &quot;&quot;
+    },
+    &quot;parked_label&quot;: {
+      &quot;spoken&quot;: &quot;Intentionally Parked to Conserve Energy&quot;,
+      &quot;builder_note&quot;: &quot;&quot;
+    },
     &quot;example_season&quot;: {
       &quot;season_label&quot;: &quot;Winter&quot;,
       &quot;self_care&quot;: [
@@ -1469,7 +1989,10 @@ If the person talks about ending their life or hurting themselves, stop the flow
       ],
       &quot;day_off&quot;: &quot;sun&quot;
     },
-    &quot;early_reset_line&quot;: &quot;Your season is closed and safely saved, {days} of {window} days in. You start the next one with zero debt. Ready to set it up?&quot;
+    &quot;early_reset_line&quot;: {
+      &quot;spoken&quot;: &quot;Your season is closed and safely saved, {days} of {window} days in. You start the next one with zero debt. Ready to set it up?&quot;,
+      &quot;builder_note&quot;: &quot;&quot;
+    }
   },
   &quot;micro_sequence&quot;: {
     &quot;trigger_patterns&quot;: [
@@ -1501,14 +2024,32 @@ If the person talks about ending their life or hurting themselves, stop the flow
     &quot;min_step_minutes&quot;: 2,
     &quot;max_step_minutes&quot;: 5,
     &quot;intervention_id&quot;: &quot;shrinking_task&quot;,
-    &quot;offer_line&quot;: &quot;Want to try a 2-minute start on this: {item}? That counts as a full win.&quot;,
-    &quot;phase_lines&quot;: {
-      &quot;intercept&quot;: &quot;Starting feels heavy right now, and that makes sense.&quot;,
-      &quot;shrink&quot;: &quot;Let&#x27;s shrink the step. What is one small physical move that begins this?&quot;,
-      &quot;confirm&quot;: &quot;Here is the first step: {step}. Want to go with it?&quot;,
-      &quot;action_lock&quot;: &quot;One step only: {step}. Everything else can wait.&quot;
+    &quot;offer_line&quot;: {
+      &quot;spoken&quot;: &quot;Want to try a 2-minute start on this: {item}? That counts as a full win.&quot;,
+      &quot;builder_note&quot;: &quot;&quot;
     },
-    &quot;win_line&quot;: &quot;You got started, and that counts as a full win.&quot;,
+    &quot;phase_lines&quot;: {
+      &quot;intercept&quot;: {
+        &quot;spoken&quot;: &quot;Starting feels heavy right now, and that makes sense.&quot;,
+        &quot;builder_note&quot;: &quot;&quot;
+      },
+      &quot;shrink&quot;: {
+        &quot;spoken&quot;: &quot;Let&#x27;s shrink the step. What is one small physical move that begins this?&quot;,
+        &quot;builder_note&quot;: &quot;&quot;
+      },
+      &quot;confirm&quot;: {
+        &quot;spoken&quot;: &quot;Here is the first step: {step}. Want to go with it?&quot;,
+        &quot;builder_note&quot;: &quot;&quot;
+      },
+      &quot;action_lock&quot;: {
+        &quot;spoken&quot;: &quot;One step only: {step}. Everything else can wait.&quot;,
+        &quot;builder_note&quot;: &quot;&quot;
+      }
+    },
+    &quot;win_line&quot;: {
+      &quot;spoken&quot;: &quot;You got started, and that counts as a full win.&quot;,
+      &quot;builder_note&quot;: &quot;&quot;
+    },
     &quot;playbook_cues&quot;: [
       {
         &quot;state_id&quot;: &quot;ashamed_after_lapse&quot;,
@@ -1525,7 +2066,10 @@ If the person talks about ending their life or hurting themselves, stop the flow
       {
         &quot;id&quot;: &quot;yellow_admin&quot;,
         &quot;label&quot;: &quot;Admin&quot;,
-        &quot;spoken_name&quot;: &quot;admin&quot;,
+        &quot;spoken_name&quot;: {
+          &quot;spoken&quot;: &quot;admin&quot;,
+          &quot;builder_note&quot;: &quot;&quot;
+        },
         &quot;keywords&quot;: [
           &quot;tax&quot;,
           &quot;form&quot;,
@@ -1543,7 +2087,10 @@ If the person talks about ending their life or hurting themselves, stop the flow
       {
         &quot;id&quot;: &quot;monster_ambiguous&quot;,
         &quot;label&quot;: &quot;Big Task&quot;,
-        &quot;spoken_name&quot;: &quot;big, unclear&quot;,
+        &quot;spoken_name&quot;: {
+          &quot;spoken&quot;: &quot;big, unclear&quot;,
+          &quot;builder_note&quot;: &quot;&quot;
+        },
         &quot;keywords&quot;: [
           &quot;plan&quot;,
           &quot;project&quot;,
@@ -1561,7 +2108,10 @@ If the person talks about ending their life or hurting themselves, stop the flow
       {
         &quot;id&quot;: &quot;rsd_social_exposure&quot;,
         &quot;label&quot;: &quot;Social&quot;,
-        &quot;spoken_name&quot;: &quot;social&quot;,
+        &quot;spoken_name&quot;: {
+          &quot;spoken&quot;: &quot;social&quot;,
+          &quot;builder_note&quot;: &quot;&quot;
+        },
         &quot;keywords&quot;: [
           &quot;email&quot;,
           &quot;call&quot;,
@@ -1579,7 +2129,10 @@ If the person talks about ending their life or hurting themselves, stop the flow
       {
         &quot;id&quot;: &quot;perfectionist_threat&quot;,
         &quot;label&quot;: &quot;High Stakes&quot;,
-        &quot;spoken_name&quot;: &quot;high-stakes&quot;,
+        &quot;spoken_name&quot;: {
+          &quot;spoken&quot;: &quot;high-stakes&quot;,
+          &quot;builder_note&quot;: &quot;&quot;
+        },
         &quot;keywords&quot;: [
           &quot;presentation&quot;,
           &quot;launch&quot;,
@@ -1596,7 +2149,10 @@ If the person talks about ending their life or hurting themselves, stop the flow
       {
         &quot;id&quot;: &quot;novelty_decay&quot;,
         &quot;label&quot;: &quot;Routine&quot;,
-        &quot;spoken_name&quot;: &quot;routine&quot;,
+        &quot;spoken_name&quot;: {
+          &quot;spoken&quot;: &quot;routine&quot;,
+          &quot;builder_note&quot;: &quot;&quot;
+        },
         &quot;keywords&quot;: [
           &quot;daily routine&quot;,
           &quot;maintenance&quot;,
@@ -1612,7 +2168,10 @@ If the person talks about ending their life or hurting themselves, stop the flow
       {
         &quot;id&quot;: &quot;friction_transition&quot;,
         &quot;label&quot;: &quot;Switching&quot;,
-        &quot;spoken_name&quot;: &quot;context-switching&quot;,
+        &quot;spoken_name&quot;: {
+          &quot;spoken&quot;: &quot;context-switching&quot;,
+          &quot;builder_note&quot;: &quot;&quot;
+        },
         &quot;keywords&quot;: [
           &quot;switch&quot;,
           &quot;context&quot;,
@@ -1628,7 +2187,10 @@ If the person talks about ending their life or hurting themselves, stop the flow
       {
         &quot;id&quot;: &quot;waiting_dependency&quot;,
         &quot;label&quot;: &quot;Waiting&quot;,
-        &quot;spoken_name&quot;: &quot;waiting&quot;,
+        &quot;spoken_name&quot;: {
+          &quot;spoken&quot;: &quot;waiting&quot;,
+          &quot;builder_note&quot;: &quot;&quot;
+        },
         &quot;keywords&quot;: [
           &quot;waiting on&quot;,
           &quot;approval&quot;,
@@ -1647,10 +2209,22 @@ If the person talks about ending their life or hurting themselves, stop the flow
     &quot;drop_threshold&quot;: 3,
     &quot;drop_window_days&quot;: 14,
     &quot;question_cadence_days&quot;: 7,
-    &quot;suggest_line&quot;: &quot;Sounds like {type_name} work. Want me to tag it that way?&quot;,
-    &quot;choice_prompt&quot;: &quot;How does this task feel: Admin, Big Task, or Social?&quot;,
-    &quot;question_line&quot;: &quot;I noticed {type_name} items have felt heavy this week. What&#x27;s making this kind of move take extra energy right now?&quot;,
-    &quot;skip_line&quot;: &quot;Skip for now is always fine.&quot;,
+    &quot;suggest_line&quot;: {
+      &quot;spoken&quot;: &quot;Sounds like {type_name} work. Want me to tag it that way?&quot;,
+      &quot;builder_note&quot;: &quot;&quot;
+    },
+    &quot;choice_prompt&quot;: {
+      &quot;spoken&quot;: &quot;How does this task feel: Admin, Big Task, or Social?&quot;,
+      &quot;builder_note&quot;: &quot;&quot;
+    },
+    &quot;question_line&quot;: {
+      &quot;spoken&quot;: &quot;I noticed {type_name} items have felt heavy this week. What&#x27;s making this kind of move take extra energy right now?&quot;,
+      &quot;builder_note&quot;: &quot;&quot;
+    },
+    &quot;skip_line&quot;: {
+      &quot;spoken&quot;: &quot;Skip for now is always fine.&quot;,
+      &quot;builder_note&quot;: &quot;&quot;
+    },
     &quot;ask_in&quot;: [
       &quot;morning&quot;,
       &quot;evening&quot;
@@ -1674,7 +2248,7 @@ Benefits: change a value once and everything follows.
 How to use it: read values through ssot/loader.py only.
 One next step: read ssot/README.md.
 &quot;&quot;&quot;
-</pre><h2>ssot/models.py</h2><p class='sched'>verbatim copy · sha256 <code>b7a6c4f7bf7ab70a36cbe21c6e3b061f050cb238de172d72f5bc951c5a9b9d43</code> · save as <code>ssot/models.py</code></p><pre data-file="ssot/models.py" data-sha256="b7a6c4f7bf7ab70a36cbe21c6e3b061f050cb238de172d72f5bc951c5a9b9d43">&quot;&quot;&quot;Pydantic models that define the shape of both SSOT data files.
+</pre><h2>ssot/models.py</h2><p class='sched'>verbatim copy · sha256 <code>5a6f5d9fc597f18ceed60f7e24fe12d3919f2719bdfa3f3d986545f66ec3e1ad</code> · save as <code>ssot/models.py</code></p><pre data-file="ssot/models.py" data-sha256="5a6f5d9fc597f18ceed60f7e24fe12d3919f2719bdfa3f3d986545f66ec3e1ad">&quot;&quot;&quot;Pydantic models that define the shape of both SSOT data files.
 
 What this is: one frozen, extra-forbid, strict model per section of
 ssot/registry.json (RegistryModel) and ssot/config.example.json (ConfigModel).
@@ -1693,6 +2267,7 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 from pydantic import (
     AfterValidator,
     BaseModel,
+    BeforeValidator,
     ConfigDict,
     Field,
     StringConstraints,
@@ -1734,6 +2309,65 @@ class SsotModel(BaseModel):
     model_config = ConfigDict(extra=&quot;forbid&quot;, frozen=True, strict=True)
 
 
+class SpokenLine(SsotModel):
+    &quot;&quot;&quot;One line the assistant reads aloud, kept apart from notes for builders.&quot;&quot;&quot;
+
+    spoken: Text
+    builder_note: str = &quot;&quot;
+
+
+def _spoken_only(value, info):
+    &quot;&quot;&quot;Keep the spoken words and drop the builder note, so code never sees it.&quot;&quot;&quot;
+    if isinstance(value, dict):
+        return SpokenLine.model_validate(value).spoken
+    if isinstance(value, str) and (info.context or {}).get(&quot;notes_required&quot;):
+        raise ValueError(
+            &#x27;write it as {&quot;spoken&quot;: &quot;...&quot;, &quot;builder_note&quot;: &quot;...&quot;}&#x27;)
+    return value
+
+
+# A spoken field. A plain string still loads, so an older config.json works.
+Spoken = Annotated[
+    Text, BeforeValidator(_spoken_only, json_schema_input_type=SpokenLine | str)]
+
+
+def _spoken_with(pattern):
+    &quot;&quot;&quot;A spoken field that must hold a placeholder.&quot;&quot;&quot;
+    return Annotated[
+        str, StringConstraints(pattern=pattern),
+        BeforeValidator(_spoken_only, json_schema_input_type=SpokenLine | str)]
+
+
+class LanguageRule(SsotModel):
+    &quot;&quot;&quot;One rule for spoken words, with the card that says why.&quot;&quot;&quot;
+
+    id: Text
+    title: Text
+    why_card: Text
+    words: tuple[Text, ...] = ()
+    pattern: Text | None = None
+    words_from_banned_language: bool = False
+    allowed_lines: tuple[Text, ...] = ()
+
+
+class RulesAbout(SsotModel):
+    &quot;&quot;&quot;Header text of ssot/language_rules.json.&quot;&quot;&quot;
+
+    anatomy: Text
+    what_this_is: Text
+    why_it_exists: Text
+    how_to_use: Text
+    next_step: Text
+
+
+class LanguageRulesModel(SsotModel):
+    &quot;&quot;&quot;ssot/language_rules.json: what spoken words may not hold.&quot;&quot;&quot;
+
+    about: RulesAbout = Field(alias=&quot;_about&quot;)
+    anatomy_page: Text
+    rules: Annotated[tuple[LanguageRule, ...], Field(min_length=1)]
+
+
 # ---------------------------------------------------------------- registry
 
 
@@ -1742,6 +2376,7 @@ class RegistryAbout(SsotModel):
 
     attribution: Text
     how_to_use: Text
+    anatomy: str = &quot;&quot;
     next_step: Text
     portable: Text
     what_this_is: Text
@@ -1775,7 +2410,7 @@ class Slot(SsotModel):
     &quot;&quot;&quot;One required part of a multi-part question.&quot;&quot;&quot;
 
     name: Text
-    label: Text
+    label: Spoken
     min: PositiveInt
     max: PositiveInt
 
@@ -1791,7 +2426,7 @@ class Question(SsotModel):
 
     id: Text
     key: Text
-    question: Text
+    question: Spoken
     slots: tuple[Slot, ...] = ()
 
 
@@ -1808,7 +2443,7 @@ class OnboardingQuestion(SsotModel):
 
     id: Text
     key: Text
-    question: Text
+    question: Spoken
 
 
 class RegistryModel(SsotModel):
@@ -1842,6 +2477,7 @@ class ConfigAbout(SsotModel):
     &quot;&quot;&quot;Header text of ssot/config.example.json.&quot;&quot;&quot;
 
     how_to_use: Text
+    anatomy: str = &quot;&quot;
     known_limit: Text
     next_step: Text
     what_this_is: Text
@@ -1973,19 +2609,51 @@ class Router(SsotModel):
 class Wording(SsotModel):
     &quot;&quot;&quot;Fixed phrases the framework says around a question.&quot;&quot;&quot;
 
-    spoken_lead_in: Text
-    place_unchanged: Text
+    spoken_lead_in: Spoken
+    place_unchanged: Spoken
     provenance: Text
-    attribution: Text
-    help: Text
-    design_paused: Text
-    paused: Text
-    resumed: Text
-    unsure: Text
-    watchdog_safe: Text
-    watchdog_paused_by_user: Text
-    watchdog_paused_no_response: Text
-    watchdog_escalated: Text
+    attribution: Spoken
+    help: Spoken
+    design_paused: Spoken
+    paused: Spoken
+    resumed: Spoken
+    unsure: Spoken
+    watchdog_safe: Spoken
+    watchdog_paused_by_user: Spoken
+    watchdog_paused_no_response: Spoken
+    watchdog_escalated: Spoken
+
+
+class Replies(SsotModel):
+    &quot;&quot;&quot;Short lines the assistant says back after a command.&quot;&quot;&quot;
+
+    status_report: Spoken
+    partial_recorded: Spoken
+    partial_recorded_late: Spoken
+    answer_logged: Spoken
+    answer_logged_late: Spoken
+    question_skipped: Spoken
+    nudge_sent: Spoken
+    nudge_already_sent: Spoken
+    question_ready: Spoken
+    day_complete: Spoken
+    day_complete_short: Spoken
+    day_complete_no_nudge: Spoken
+    day_complete_all_done: Spoken
+    day_complete_counted: Spoken
+    phase_complete: Spoken
+    scope_complete: Spoken
+    status_next: Spoken
+    skipped_as_commanded: Spoken
+    answer_routed: Spoken
+    skip_needs_command: Spoken
+    meta_retained: Spoken
+    process_talk_retained: Spoken
+    change_needs_target: Spoken
+    skip_recognized: Spoken
+    control_recognized: Spoken
+    no_season: Spoken
+    clean_slate: Spoken
 
 
 class StructuredField(SsotModel):
@@ -2002,7 +2670,7 @@ class Commitments(SsotModel):
     structured_fields: Annotated[tuple[StructuredField, ...], Field(min_length=1)]
     lanes: Annotated[tuple[Text, ...], Field(min_length=1)]
     commitment_stall_days: PositiveInt
-    assent_prompt: Annotated[str, StringConstraints(pattern=r&quot;\{item\}&quot;)]
+    assent_prompt: _spoken_with(r&quot;\{item\}&quot;)
 
 
 class Companion(SsotModel):
@@ -2098,7 +2766,7 @@ class PlaybookState(SsotModel):
     typical_phrases: tuple[Text, ...]
     voice_and_behavioral_cues: tuple[Text, ...]
     confidence_threshold: Annotated[float, Field(ge=0, le=1)]
-    gentle_clarification_question: Text
+    gentle_clarification_question: Spoken
 
 
 class Intervention(SsotModel):
@@ -2110,7 +2778,7 @@ class Intervention(SsotModel):
     mechanism: Text
     exact_steps: tuple[Text, ...]
     time_duration: Text
-    example_spoken_offers: tuple[Text, ...]
+    example_spoken_offers: tuple[Spoken, ...]
     contraindications: Text
     evidence_strength: Text
     source: Literal[&quot;playbook&quot;, &quot;authored&quot;]
@@ -2138,15 +2806,15 @@ class Playbook(SsotModel):
     states: tuple[PlaybookState, ...]
     interventions: tuple[Intervention, ...]
     screen_only_phrases: tuple[Text, ...]
-    spoken_equivalents: dict[str, Text]
+    spoken_equivalents: dict[str, Spoken]
     offering: Offering
     low_capacity_first: tuple[Text, ...]
-    decline_reply: Text
-    follow_up_line: Text
+    decline_reply: Spoken
+    follow_up_line: Spoken
     banned_language: tuple[BannedGroup, ...]
     framework_spoken_paths: tuple[Text, ...]
     crisis_phrases: tuple[Text, ...]
-    crisis_protocol: Text
+    crisis_protocol: Spoken
 
     @model_validator(mode=&quot;after&quot;)
     def _unique_ids_and_references(self) -&gt; &quot;Playbook&quot;:
@@ -2196,7 +2864,7 @@ class Capacity(SsotModel):
     owner_only_mode: CapacityMode
     owner_reason: Text
     step_down: tuple[StepDown, ...]
-    offers: dict[str, Text]
+    offers: dict[str, Spoken]
 
 
 class Skill(SsotModel):
@@ -2339,7 +3007,7 @@ class DayOff(SsotModel):
     &quot;&quot;&quot;The weekly day off status line.&quot;&quot;&quot;
 
     standby_line_time: ClockTime
-    standby_line: Text
+    standby_line: Spoken
 
 
 class Onboarding(SsotModel):
@@ -2354,13 +3022,13 @@ class Unschedule(SsotModel):
     play_min_minutes_per_day: PositiveInt
     days_off_per_week: PositiveInt
     work_void_rules: WorkVoidRules
-    break_line: Text
-    break_offer_line: Text
-    movement_line: Text
+    break_line: Spoken
+    break_offer_line: Spoken
+    movement_line: Spoken
     day_off: DayOff
-    reset_line: Text
-    early_reset_line: Text | None = None
-    parked_label: Text
+    reset_line: Spoken
+    early_reset_line: Spoken | None = None
+    parked_label: Spoken
     example_season: Season
 
     @model_validator(mode=&quot;after&quot;)
@@ -2372,10 +3040,10 @@ class Unschedule(SsotModel):
 class PhaseLines(SsotModel):
     &quot;&quot;&quot;The four spoken lines of the micro-sequencing protocol.&quot;&quot;&quot;
 
-    intercept: Text
-    shrink: Text
-    confirm: Text
-    action_lock: Text
+    intercept: Spoken
+    shrink: Spoken
+    confirm: Spoken
+    action_lock: Spoken
 
 
 class PlaybookCue(SsotModel):
@@ -2400,9 +3068,9 @@ class MicroSequence(SsotModel):
     min_step_minutes: PositiveInt
     max_step_minutes: PositiveInt
     intervention_id: Text
-    offer_line: Annotated[str, StringConstraints(pattern=r&quot;\{item\}&quot;)]
+    offer_line: _spoken_with(r&quot;\{item\}&quot;)
     phase_lines: PhaseLines
-    win_line: Text
+    win_line: Spoken
 
     @model_validator(mode=&quot;after&quot;)
     def _patterns_compile(self) -&gt; &quot;MicroSequence&quot;:
@@ -2429,7 +3097,7 @@ class TaskType(SsotModel):
 
     id: Text
     label: Text
-    spoken_name: Text
+    spoken_name: Spoken
     keywords: Annotated[tuple[Text, ...], Field(min_length=1)]
     intervention_id: Text
 
@@ -2444,10 +3112,10 @@ class TaskTypes(SsotModel):
     drop_threshold: PositiveInt
     drop_window_days: PositiveInt
     question_cadence_days: PositiveInt
-    suggest_line: Annotated[str, StringConstraints(pattern=r&quot;\{type_name\}&quot;)]
-    choice_prompt: Text
-    question_line: Annotated[str, StringConstraints(pattern=r&quot;\{type_name\}&quot;)]
-    skip_line: Text
+    suggest_line: _spoken_with(r&quot;\{type_name\}&quot;)
+    choice_prompt: Spoken
+    question_line: _spoken_with(r&quot;\{type_name\}&quot;)
+    skip_line: Spoken
     ask_in: Annotated[tuple[Text, ...], Field(min_length=1)]
 
     @model_validator(mode=&quot;after&quot;)
@@ -2474,6 +3142,7 @@ class ConfigModel(SsotModel):
     timezone_label: Text | None = None
     endpointing: Endpointing
     wording: Wording
+    replies: Replies
     watchdog: Watchdog
     router: Router
     commitments: Commitments
@@ -2609,7 +3278,7 @@ class InterventionTelemetryEvent(SsotModel):
         &quot;HONEST_START_WIN&quot;, &quot;FULL_COMPLETION&quot;, &quot;PAUSED_CLEAN&quot;, &quot;ABANDONED&quot;
     ]
     capacity_mode_at_event: CapacityMode | None = None
-</pre><h2>ssot/loader.py</h2><p class='sched'>verbatim copy · sha256 <code>ccb0255c2aa63682b61d448393e893b6a7cb66a5333ddff17717c4298a69bee0</code> · save as <code>ssot/loader.py</code></p><pre data-file="ssot/loader.py" data-sha256="ccb0255c2aa63682b61d448393e893b6a7cb66a5333ddff17717c4298a69bee0">&quot;&quot;&quot;The one door to the SSOT data files.
+</pre><h2>ssot/loader.py</h2><p class='sched'>verbatim copy · sha256 <code>f1876e62cac5e6ddf881642bca4d976efaa2c5e38c4957780ea3e2ac53b4f4d9</code> · save as <code>ssot/loader.py</code></p><pre data-file="ssot/loader.py" data-sha256="f1876e62cac5e6ddf881642bca4d976efaa2c5e38c4957780ea3e2ac53b4f4d9">&quot;&quot;&quot;The one door to the SSOT data files.
 
 What this is: the only code that opens ssot/registry.json,
 ssot/config.example.json, or a person&#x27;s own config.json.
@@ -2624,7 +3293,9 @@ Next step: to add a value, edit ssot/models.py and the JSON file, then run
 python3 -m ssot.export_schema.
 &quot;&quot;&quot;
 import hashlib
+import json
 import os
+from functools import partial
 from pathlib import Path
 
 try:
@@ -2639,12 +3310,16 @@ except ModuleNotFoundError as exc:
         &quot;re-run.&quot;
     ) from exc
 
-from ssot.models import ConfigModel, RegistryModel
+from ssot.models import ConfigModel, LanguageRulesModel, RegistryModel
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 REGISTRY_FILE = &quot;ssot/registry.json&quot;
 CONFIG_FILE = &quot;ssot/config.example.json&quot;
 SSOT_FILES = (REGISTRY_FILE, CONFIG_FILE)
+RULES_FILE = &quot;ssot/language_rules.json&quot;
+# A section added after people made their own config.json. When their file has
+# none, the shipped one is used.
+SHIPPED_SECTIONS = (&quot;replies&quot;,)
 LOCAL_CONFIG_NAME = &quot;config.json&quot;
 CONFIG_ENV = &quot;GET_WHAT_YOU_WANT_CONFIG&quot;
 
@@ -2697,10 +3372,10 @@ def read_ssot_bytes(name: str, root: Path | None = None) -&gt; bytes:
     return _read(paths[name], name)
 
 
-def _parse(model, raw, name):
+def _parse(model, raw, name, context=None):
     &quot;&quot;&quot;Validate raw JSON, turning Pydantic errors into one plain message.&quot;&quot;&quot;
     try:
-        return model.model_validate_json(raw)
+        return model.model_validate_json(raw, context=context)
     except ValidationError as exc:
         problems = &quot;; &quot;.join(
             f&quot;{&#x27;.&#x27;.join(str(part) for part in error[&#x27;loc&#x27;]) or &#x27;file&#x27;}: &quot;
@@ -2755,8 +3430,69 @@ def load_registry(root: Path | None = None) -&gt; RegistryModel:
 def load_config(path: Path | None = None, root: Path | None = None) -&gt; ConfigModel:
     &quot;&quot;&quot;Load and validate the configuration chosen by config_path().&quot;&quot;&quot;
     chosen = config_path(path, root)
-    name = CONFIG_FILE if chosen == ssot_paths(root)[CONFIG_FILE] else str(chosen)
-    return _load(parse_config, chosen, _read(chosen, name), name)
+    shipped = ssot_paths(root)[CONFIG_FILE]
+    name = CONFIG_FILE if chosen == shipped else str(chosen)
+    raw = _read(chosen, name)
+    if chosen != shipped:
+        raw = _with_shipped_sections(raw, root)
+    return _load(parse_config, chosen, raw, name)
+
+
+def _with_shipped_sections(raw, root):
+    &quot;&quot;&quot;Fill a section an older own config.json does not have yet.&quot;&quot;&quot;
+    try:
+        own = json.loads(raw)
+    except ValueError:
+        return raw
+    if not isinstance(own, dict) or all(key in own for key in SHIPPED_SECTIONS):
+        return raw
+    shipped = json.loads(read_ssot_bytes(CONFIG_FILE, root))
+    for key in SHIPPED_SECTIONS:
+        own.setdefault(key, shipped[key])
+    return json.dumps(own).encode(&quot;utf-8&quot;)
+
+
+def spoken_view(data):
+    &quot;&quot;&quot;Return raw settings data with each spoken line cut to its spoken words.&quot;&quot;&quot;
+    if isinstance(data, dict):
+        if set(data) &lt;= {&quot;spoken&quot;, &quot;builder_note&quot;} and &quot;spoken&quot; in data:
+            return data[&quot;spoken&quot;]
+        return {key: spoken_view(value) for key, value in data.items()}
+    if isinstance(data, list):
+        return [spoken_view(value) for value in data]
+    return data
+
+
+def spoken_lines(data, path=&quot;&quot;):
+    &quot;&quot;&quot;Yield (dotted path, spoken words) for each two-field line in raw data.&quot;&quot;&quot;
+    if isinstance(data, dict) and &quot;spoken&quot; in data:
+        yield path, data[&quot;spoken&quot;]
+        return
+    items = (data.items() if isinstance(data, dict)
+             else enumerate(data) if isinstance(data, list) else ())
+    for key, value in items:
+        yield from spoken_lines(value, f&quot;{path}.{key}&quot; if path else str(key))
+
+
+def check_shipped(root: Path | None = None) -&gt; dict[str, list]:
+    &quot;&quot;&quot;Refuse a shipped file with a spoken line lacking two fields.
+
+    Returns each shipped file&#x27;s (path, spoken words) pairs.
+    &quot;&quot;&quot;
+    found = {}
+    for name, model in ((REGISTRY_FILE, RegistryModel),
+                        (CONFIG_FILE, ConfigModel)):
+        raw = read_ssot_bytes(name, root)
+        _parse(model, raw, name, context={&quot;notes_required&quot;: True})
+        found[name] = list(spoken_lines(json.loads(raw)))
+    return found
+
+
+def load_language_rules(root: Path | None = None) -&gt; LanguageRulesModel:
+    &quot;&quot;&quot;Load the rules for spoken words.&quot;&quot;&quot;
+    path = _root(root) / RULES_FILE
+    return _load(partial(_parse, LanguageRulesModel), path,
+                 _read(path, RULES_FILE), RULES_FILE)
 </pre><h2>ssot/export_schema.py</h2><p class='sched'>verbatim copy · sha256 <code>be00e8bbd062e0ac4feb21a92a2efbb31617340138b35a72d9e900121c21acc8</code> · save as <code>ssot/export_schema.py</code></p><pre data-file="ssot/export_schema.py" data-sha256="be00e8bbd062e0ac4feb21a92a2efbb31617340138b35a72d9e900121c21acc8">&quot;&quot;&quot;Write the JSON Schema for each SSOT model.
 
 What this is: the generator for ssot/schema/.
@@ -3067,7 +3803,7 @@ def main(argv=None):
 
 if __name__ == &quot;__main__&quot;:
     sys.exit(main())
-</pre><h2>flow_runner.py</h2><p class='sched'>verbatim copy · sha256 <code>39d602a0e96d9cc0c62a77e814f8c38a5537023ef10e5fef4a9fa1e9a68c781a</code> · save as <code>flow_runner.py</code></p><pre data-file="flow_runner.py" data-sha256="39d602a0e96d9cc0c62a77e814f8c38a5537023ef10e5fef4a9fa1e9a68c781a">#!/usr/bin/env python3
+</pre><h2>flow_runner.py</h2><p class='sched'>verbatim copy · sha256 <code>ac64440d4bd80be71f868c04a821c1c3e360cdf936cc677315a3689f23db6508</code> · save as <code>flow_runner.py</code></p><pre data-file="flow_runner.py" data-sha256="ac64440d4bd80be71f868c04a821c1c3e360cdf936cc677315a3689f23db6508">#!/usr/bin/env python3
 &quot;&quot;&quot;Get What You Want flow runner — deterministic session state machine.
 
 What this is: the only way to ask/log Get What You Want questions.
@@ -3139,6 +3875,7 @@ for _folder in (HERE / &quot;flow&quot;, HERE):
 import registry as registry_mod  # noqa: E402
 import dialogue_state as dialogue_state_mod  # noqa: E402
 import reply_obligations as reply_obligations_mod  # noqa: E402
+from ssot import loader  # noqa: E402
 
 try:
     REGISTRY = registry_mod.load_registry(HERE)
@@ -3159,6 +3896,7 @@ def _answers_dir():
     return Path(configured).expanduser()
 
 ANSWERS_DIR = _answers_dir()
+REPLIES = loader.load_config().replies
 ALL = [(p[&quot;phase&quot;], p[&quot;label&quot;], q) for p in PHASES for q in p[&quot;questions&quot;]]
 KEY_INDEX = {q[&quot;key&quot;]: i for i, (_, _, q) in enumerate(ALL)}
 KEY_BY_KEY = {q[&quot;key&quot;]: q for _, _, q in ALL}
@@ -3514,8 +4252,9 @@ def status(date):
     )
     ack = dialogue_state_mod.make_acknowledgement(
         &quot;status_reported&quot;,
-        f&quot;Status for {date}: {state[&#x27;completed_questions&#x27;]} of &quot;
-        f&quot;{state[&#x27;total_questions&#x27;]} questions complete.&quot;,
+        REPLIES.status_report.format(
+            date=date, done=state[&quot;completed_questions&quot;],
+            total=state[&quot;total_questions&quot;]),
         completed_questions=state[&quot;completed_questions&quot;],
         total_questions=state[&quot;total_questions&quot;],
     )
@@ -3647,8 +4386,9 @@ def log_partial(date, key, slot, actual_dt, fragment, late=False):
     state = build_turn_state(date, next_question(date), warnings=receipt[&quot;warnings&quot;])
     ack = dialogue_state_mod.make_acknowledgement(
         &quot;partial_logged&quot;,
-        f&quot;Partial recorded for {q[&#x27;id&#x27;]} {key} slot={slot}&quot;
-        + (&quot; (late).&quot; if late else &quot;.&quot;),
+        (REPLIES.partial_recorded_late if late
+         else REPLIES.partial_recorded).format(
+             id=q[&quot;id&quot;], key=key, slot=slot),
         question_id=q[&quot;id&quot;], question_key=key, slot=slot, late=bool(late),
         slots_complete=bool(prog[&quot;complete&quot;]),
     )
@@ -3794,7 +4534,8 @@ def log_answer(date, key, actual_dt, answer, late=False):
     state = build_turn_state(date, next_question(date), warnings=receipt[&quot;warnings&quot;])
     ack = dialogue_state_mod.make_acknowledgement(
         &quot;answer_logged&quot;,
-        f&quot;Logged {q[&#x27;id&#x27;]} {key}&quot; + (&quot; (late).&quot; if late else &quot;.&quot;),
+        (REPLIES.answer_logged_late if late
+         else REPLIES.answer_logged).format(id=q[&quot;id&quot;], key=key),
         question_id=q[&quot;id&quot;], question_key=key, late=bool(late),
     )
     attach_turn(
@@ -3832,7 +4573,7 @@ def skip_answer(date, key):
     state = build_turn_state(date, next_question(date), warnings=receipt[&quot;warnings&quot;])
     ack = dialogue_state_mod.make_acknowledgement(
         &quot;question_skipped&quot;,
-        f&quot;Skipped {q[&#x27;id&#x27;]} {key}.&quot;,
+        REPLIES.question_skipped.format(id=q[&quot;id&quot;], key=key),
         question_id=q[&quot;id&quot;], question_key=key,
     )
     attach_turn(
@@ -3870,11 +4611,12 @@ def nudge(date):
         return
     nxt = next_question(date)
     if nxt[&quot;next_key&quot;] is None:
-        payload = {&quot;nudge&quot;: None, &quot;message&quot;: &quot;day complete&quot;, &quot;date&quot;: date}
+        payload = {&quot;nudge&quot;: None, &quot;message&quot;: REPLIES.day_complete_short,
+                   &quot;date&quot;: date}
         state = build_turn_state(date, nxt)
         ack = dialogue_state_mod.make_acknowledgement(
             &quot;day_complete&quot;,
-            f&quot;Day complete for {date} — no question to nudge.&quot;,
+            REPLIES.day_complete_no_nudge.format(date=date),
         )
         attach_turn(
             payload, date, turn=&quot;nudge&quot;, outcome=&quot;day_complete&quot;,
@@ -3893,7 +4635,7 @@ def nudge(date):
                    &quot;next_id&quot;: nxt[&quot;next_id&quot;], &quot;next_key&quot;: key}
         ack = dialogue_state_mod.make_acknowledgement(
             &quot;nudge_already_sent&quot;,
-            f&quot;Nudge for {nxt[&#x27;next_id&#x27;]} {key} was already sent today.&quot;,
+            REPLIES.nudge_already_sent.format(id=nxt[&quot;next_id&quot;], key=key),
             question_id=nxt[&quot;next_id&quot;], question_key=key,
         )
         attach_turn(
@@ -3919,7 +4661,7 @@ def nudge(date):
                &quot;slot_progress&quot;: nxt.get(&quot;slot_progress&quot;)}
     ack = dialogue_state_mod.make_acknowledgement(
         &quot;nudge_sent&quot;,
-        f&quot;Nudge sent for {nxt[&#x27;next_id&#x27;]} {key}.&quot;,
+        REPLIES.nudge_sent.format(id=nxt[&quot;next_id&quot;], key=key),
         question_id=nxt[&quot;next_id&quot;], question_key=key,
     )
     attach_turn(
@@ -3986,21 +4728,21 @@ if __name__ == &quot;__main__&quot;:
             outcome = &quot;question_ready&quot;
             ack = dialogue_state_mod.make_acknowledgement(
                 &quot;question_presented&quot;,
-                f&quot;Next question ready: {action[&#x27;id&#x27;]} {action[&#x27;key&#x27;]} &quot;
-                f&quot;({action[&#x27;phase&#x27;]}).&quot;,
+                REPLIES.question_ready.format(
+                    id=action[&quot;id&quot;], key=action[&quot;key&quot;], phase=action[&quot;phase&quot;]),
                 question_id=action[&quot;id&quot;], question_key=action[&quot;key&quot;],
             )
         elif action[&quot;type&quot;] == &quot;complete&quot;:
             outcome = &quot;day_complete&quot;
             ack = dialogue_state_mod.make_acknowledgement(
                 &quot;day_complete&quot;,
-                f&quot;Day complete for {a.date} — no questions remaining.&quot;,
+                REPLIES.day_complete.format(date=a.date),
             )
         else:
             outcome = &quot;phase_complete&quot;
             ack = dialogue_state_mod.make_acknowledgement(
                 &quot;phase_complete&quot;,
-                f&quot;Phase {action[&#x27;phase&#x27;]} is complete for {a.date}.&quot;,
+                REPLIES.phase_complete.format(phase=action[&quot;phase&quot;], date=a.date),
                 phase=action[&quot;phase&quot;],
             )
         attach_turn(
@@ -4029,7 +4771,7 @@ if __name__ == &quot;__main__&quot;:
     else:
         ap.print_help()
         sys.exit(2)
-</pre><h2>flow/dialogue_state.py</h2><p class='sched'>verbatim copy · sha256 <code>bcce3c5295bf38499b3b50409fda202d1a59208621dd6346447f0bd0d429585d</code> · save as <code>flow/dialogue_state.py</code></p><pre data-file="flow/dialogue_state.py" data-sha256="bcce3c5295bf38499b3b50409fda202d1a59208621dd6346447f0bd0d429585d">#!/usr/bin/env python3
+</pre><h2>flow/dialogue_state.py</h2><p class='sched'>verbatim copy · sha256 <code>2c96f0be3d92a3f4cf7bca89ae092a81e082d0fea9bf70a6ce17cf78afb66914</code> · save as <code>flow/dialogue_state.py</code></p><pre data-file="flow/dialogue_state.py" data-sha256="2c96f0be3d92a3f4cf7bca89ae092a81e082d0fea9bf70a6ce17cf78afb66914">#!/usr/bin/env python3
 &quot;&quot;&quot;Dialogue state and turn envelope composer for Get What You Want.
 
 What this is: the machine-readable dialogue state snapshot and the turn
@@ -4349,10 +5091,8 @@ def next_action_from_state(state, *, registry=None, force_type=None):
         if state.get(&quot;day_complete&quot;):
             return {
                 &quot;type&quot;: &quot;complete&quot;,
-                &quot;message&quot;: (
-                    f&quot;Day complete for {state[&#x27;date&#x27;]} — all &quot;
-                    f&quot;{state[&#x27;total_questions&#x27;]} questions logged or skipped.&quot;
-                ),
+                &quot;message&quot;: loader.load_config().replies.day_complete_counted.format(
+                    date=state[&quot;date&quot;], total=state[&quot;total_questions&quot;]),
             }
         phase_scope = state.get(&quot;phase_scope&quot;)
         if phase_scope:
@@ -4365,7 +5105,8 @@ def next_action_from_state(state, *, registry=None, force_type=None):
                 &quot;type&quot;: &quot;phase_complete&quot;,
                 &quot;phase&quot;: phase_scope,
                 &quot;phase_label&quot;: label,
-                &quot;message&quot;: f&quot;{label} is complete for {state[&#x27;date&#x27;]}.&quot;,
+                &quot;message&quot;: loader.load_config().replies.scope_complete.format(
+                    label=label, date=state[&quot;date&quot;]),
             }
         raise DialogueStateError(
             f&quot;dialogue state for {state.get(&#x27;date&#x27;)} has no current question but &quot;
@@ -4628,7 +5369,7 @@ def main(argv=None):
 
 if __name__ == &quot;__main__&quot;:
     sys.exit(main())
-</pre><h2>flow/reply_obligations.py</h2><p class='sched'>verbatim copy · sha256 <code>17b1f5d3b8caf3036f18233e2e104765d4b867af1cd1d674506a5b06786b774a</code> · save as <code>flow/reply_obligations.py</code></p><pre data-file="flow/reply_obligations.py" data-sha256="17b1f5d3b8caf3036f18233e2e104765d4b867af1cd1d674506a5b06786b774a">#!/usr/bin/env python3
+</pre><h2>flow/reply_obligations.py</h2><p class='sched'>verbatim copy · sha256 <code>ec418665092817ebd36da2b600e321c4c547d00e53a4cbfcef461cc63b3cbd76</code> · save as <code>flow/reply_obligations.py</code></p><pre data-file="flow/reply_obligations.py" data-sha256="ec418665092817ebd36da2b600e321c4c547d00e53a4cbfcef461cc63b3cbd76">#!/usr/bin/env python3
 &quot;&quot;&quot;Durable reply obligations, outbox, reconciler, and delivery gate.
 
 What this is: the durable guarantee that every accepted Get What You Want
@@ -5187,7 +5928,8 @@ class RecoveryBuilder:
         if kind == &quot;log&quot;:
             ack = dialogue_state_mod.make_acknowledgement(
                 &quot;answer_logged&quot;,
-                f&quot;Logged {qid} {key}&quot; + (&quot; (late).&quot; if late else &quot;.&quot;),
+                (loader.load_config().replies.answer_logged_late if late
+                 else loader.load_config().replies.answer_logged).format(id=qid, key=key),
                 question_id=qid,
                 question_key=key,
                 late=late,
@@ -5202,7 +5944,7 @@ class RecoveryBuilder:
         if kind == &quot;skip&quot;:
             ack = dialogue_state_mod.make_acknowledgement(
                 &quot;question_skipped&quot;,
-                f&quot;Skipped {qid} {key}.&quot;,
+                loader.load_config().replies.question_skipped.format(id=qid, key=key),
                 question_id=qid,
                 question_key=key,
             )
@@ -5220,8 +5962,9 @@ class RecoveryBuilder:
             slot = target[&quot;slot&quot;]
             ack = dialogue_state_mod.make_acknowledgement(
                 &quot;partial_logged&quot;,
-                f&quot;Partial recorded for {qid} {key} slot={slot}&quot;
-                + (&quot; (late).&quot; if late else &quot;.&quot;),
+                (loader.load_config().replies.partial_recorded_late if late
+                 else loader.load_config().replies.partial_recorded).format(
+                     id=qid, key=key, slot=slot),
                 question_id=qid,
                 question_key=key,
                 slot=slot,
@@ -5249,7 +5992,7 @@ class RecoveryBuilder:
         if kind == &quot;nudge&quot;:
             ack = dialogue_state_mod.make_acknowledgement(
                 &quot;nudge_sent&quot;,
-                f&quot;Nudge sent for {qid} {key}.&quot;,
+                loader.load_config().replies.nudge_sent.format(id=qid, key=key),
                 question_id=qid,
                 question_key=key,
             )
@@ -6638,7 +7381,7 @@ def main(argv=None) -&gt; int:
 
 if __name__ == &quot;__main__&quot;:
     sys.exit(main())
-</pre><h2>flow/voice_adapter.py</h2><p class='sched'>verbatim copy · sha256 <code>c5ad3ddc40d9ebb1e8be737dd4b7db116586862131cde958a7ced976afa4d66c</code> · save as <code>flow/voice_adapter.py</code></p><pre data-file="flow/voice_adapter.py" data-sha256="c5ad3ddc40d9ebb1e8be737dd4b7db116586862131cde958a7ced976afa4d66c">#!/usr/bin/env python3
+</pre><h2>flow/voice_adapter.py</h2><p class='sched'>verbatim copy · sha256 <code>6dded090e665ccddc976c53c762d03eeedcadf5bbf23bf8cd1016a0f7943b831</code> · save as <code>flow/voice_adapter.py</code></p><pre data-file="flow/voice_adapter.py" data-sha256="6dded090e665ccddc976c53c762d03eeedcadf5bbf23bf8cd1016a0f7943b831">#!/usr/bin/env python3
 &quot;&quot;&quot;Voice endpointing, playback lifecycle, and barge-in handling for Get What You Want.
 
 What this is: a deterministic voice I/O adapter state machine that
@@ -7643,7 +8386,8 @@ def _synthetic_envelope(registry, key, *, turn=&quot;next&quot;, outcome=&quot;q
     )
     ack = dialogue_state_mod.make_acknowledgement(
         &quot;question_presented&quot;,
-        f&quot;Next question ready: {target[&#x27;id&#x27;]} {target[&#x27;key&#x27;]}.&quot;,
+        loader.load_config().replies.question_ready.format(
+            id=target[&quot;id&quot;], key=target[&quot;key&quot;], phase=phase_info[&quot;phase&quot;]),
         question_id=target[&quot;id&quot;],
         question_key=target[&quot;key&quot;],
     )
@@ -10888,7 +11632,7 @@ def main(argv=None):
 
 if __name__ == &quot;__main__&quot;:
     sys.exit(main())
-</pre><h2>flow/meta_router.py</h2><p class='sched'>verbatim copy · sha256 <code>0d36b47d1b547f82a3c484c169dcc0e0409f84e48c51e3da76a2cb43e02e3fba</code> · save as <code>flow/meta_router.py</code></p><pre data-file="flow/meta_router.py" data-sha256="0d36b47d1b547f82a3c484c169dcc0e0409f84e48c51e3da76a2cb43e02e3fba">#!/usr/bin/env python3
+</pre><h2>flow/meta_router.py</h2><p class='sched'>verbatim copy · sha256 <code>72ff3d44453d6fe045150cd0befdf1207fdbfcaaaf9d572e177a2f28dc3cc972</code> · save as <code>flow/meta_router.py</code></p><pre data-file="flow/meta_router.py" data-sha256="72ff3d44453d6fe045150cd0befdf1207fdbfcaaaf9d572e177a2f28dc3cc972">#!/usr/bin/env python3
 &quot;&quot;&quot;Meta-talk and control router with design pause.
 
 What this is: a deterministic allowlisted router in `flow/meta_router.py` that
@@ -10944,6 +11688,7 @@ ALLOWED_INTENTS = (&quot;answer&quot;, &quot;meta&quot;, &quot;control&quot;, &q
 ALLOWED_CONTROLS = (&quot;status&quot;, &quot;repeat&quot;, &quot;skip&quot;, &quot;pause&quot;, &quot;resume&quot;, &quot;change&quot;)
 _CONFIG = loader.load_config()
 _WORDING = _CONFIG.wording
+_REPLIES = _CONFIG.replies
 _LAUNCH = _CONFIG.launch
 LOW_CONFIDENCE = _CONFIG.router.low_confidence
 # Which route each list of whole-sentence patterns in the SSOT leads to.
@@ -11008,7 +11753,7 @@ def _current_action(answers_dir, date, registry):
     if key is None:
         return pos, {
             &quot;type&quot;: &quot;complete&quot;,
-            &quot;message&quot;: f&quot;Day complete for {date} — all questions are done.&quot;,
+            &quot;message&quot;: _REPLIES.day_complete_all_done.format(date=date),
         }
     phase, question = _registry_question(key)
     action = {
@@ -11306,7 +12051,7 @@ class MetaRouter:
         commands = []
         build_authorized = False
         if intent == &quot;answer&quot;:
-            response = &quot;Answer candidate routed for normal logging.&quot;
+            response = _REPLIES.answer_routed
         elif clarify is not None:
             response = clarify
         elif intent == &quot;design_talk&quot;:
@@ -11322,29 +12067,22 @@ class MetaRouter:
             elif control == &quot;attribution&quot;:
                 response = ATTRIBUTION_TEXT
             elif control == &quot;skip_meta&quot;:
-                response = (
-                    &quot;You can skip only when you give an explicit skip command &quot;
-                    &quot;for the current question; this question was not skipped.&quot;
-                )
+                response = _REPLIES.skip_needs_command
             elif control == &quot;explain&quot;:
-                response = (
-                    &quot;Meta question retained, not logged as an answer. I will &quot;
-                    &quot;keep the exact current question and your place.&quot;
-                )
+                response = _REPLIES.meta_retained
             else:
-                response = (
-                    &quot;Process talk retained, not logged as an answer. &quot;
-                    &quot;Your place is unchanged.&quot;
-                )
+                response = _REPLIES.process_talk_retained
         elif intent == &quot;control&quot;:
             if control == &quot;status&quot;:
                 pos, action = _current_action(
                     self.answers_dir, self.date, self.registry
                 )
                 response = (
-                    f&quot;Status for {self.date}: next is {action.get(&#x27;id&#x27;)} &quot;
-                    f&quot;{action.get(&#x27;key&#x27;)}.&quot; if action.get(&quot;type&quot;) == &quot;ask&quot;
-                    else action.get(&quot;message&quot;, &quot;Day complete.&quot;)
+                    _REPLIES.status_next.format(
+                        date=self.date, id=action.get(&quot;id&quot;),
+                        key=action.get(&quot;key&quot;))
+                    if action.get(&quot;type&quot;) == &quot;ask&quot;
+                    else action.get(&quot;message&quot;, _REPLIES.day_complete_short)
                 )
             elif control == &quot;repeat&quot;:
                 pos, action = _current_action(
@@ -11353,7 +12091,8 @@ class MetaRouter:
                 if action.get(&quot;type&quot;) == &quot;ask&quot;:
                     response = action[&quot;question&quot;]
                 else:
-                    response = action.get(&quot;message&quot;, &quot;Day complete.&quot;)
+                    response = action.get(
+                        &quot;message&quot;, _REPLIES.day_complete_short)
             elif control == &quot;pause&quot;:
                 if execute:
                     with self.store._locked():
@@ -11371,11 +12110,8 @@ class MetaRouter:
                     executed = True
                 response = RESUME_TEXT
             elif control == &quot;change&quot;:
-                response = (
-                    &quot;No answer was changed and your place is unchanged. &quot;
-                    &quot;Fix: use flow/repair_amend.py amend with the exact target and &quot;
-                    &quot;reason, or reopen the question when a required slot is missing.&quot;
-                )
+                response = _REPLIES.change_needs_target
+                commands = [&quot;python3 flow/repair_amend.py amend&quot;]
             elif control == &quot;skip&quot;:
                 target_key = key
                 if target_key is None:
@@ -11414,16 +12150,12 @@ class MetaRouter:
                         )
                     runner_receipt = json.loads(proc.stdout)
                     executed = True
-                    response = f&quot;Skipped {runner_receipt.get(&#x27;skipped&#x27;)} as commanded.&quot;
+                    response = _REPLIES.skipped_as_commanded.format(
+                        key=runner_receipt.get(&quot;skipped&quot;))
                 else:
-                    response = (
-                        &quot;Skip recognized. No answer was logged and position is &quot;
-                        &quot;unchanged until the explicit command is executed.&quot;
-                    )
+                    response = _REPLIES.skip_recognized
             else:
-                response = (
-                    &quot;Control recognized. Nothing was logged and position is unchanged.&quot;
-                )
+                response = _REPLIES.control_recognized
         pos_after = _position(self.answers_dir, self.date)
         paused_after = (
             status_after[&quot;paused&quot;] if isinstance(status_after, dict)
@@ -11568,34 +12300,34 @@ if __name__ == &quot;__main__&quot;:
 </pre>
 <script type="application/json" id="bundle-manifest">{
   "bundle": "get-what-you-want-flow",
-  "bundle_version": "3.1.0",
+  "bundle_version": "3.2.0",
   "questions_version": "2.0.0",
   "logging_model": "one-leg: answers file sole source of truth; Space mirror optional/may lag; no Dropbox patch",
   "attribution": "Adapted from Dan Koe, 'How to fix your entire life in 1 day', via Ariana Pineda's Instagram breakdown. Wording is an adaptation, not Dan Koe verbatim.",
   "files": {
     "SKILL.md": {
-      "sha256": "673eec627bd372e3ddc95e3e491ac388bed82d1f9b0ca75c952bd25126045214",
+      "sha256": "66cec3b4d44c294dbfbec4bb23c7405c3a894f3a5f510eba2e528229e4a2189c",
       "bytes": 6572
     },
     "ssot/registry.json": {
-      "sha256": "c05fa3ad89b9fccdcd23ba137a667464421f85ba716fb212f1cd9a340f16e7e2",
-      "bytes": 14481
+      "sha256": "cd616940b13f8c668f5da518b19170199602b84c386891d78a6e63b98791dbae",
+      "bytes": 19489
     },
     "ssot/config.example.json": {
-      "sha256": "e22f25d2d657d2ee0ebb58cf7a1150753908fc05254468810d4974247709748b",
-      "bytes": 51276
+      "sha256": "68a9aa0de057aa2c1553a3d34dd3c634240f524eca4b0dcc2c337cc5e8c3c029",
+      "bytes": 61501
     },
     "ssot/__init__.py": {
       "sha256": "3255c3da506c1330e141a40ad45f08dec36e9ea10932bfca343c4f50f37c4702",
       "bytes": 359
     },
     "ssot/models.py": {
-      "sha256": "b7a6c4f7bf7ab70a36cbe21c6e3b061f050cb238de172d72f5bc951c5a9b9d43",
-      "bytes": 28066
+      "sha256": "5a6f5d9fc597f18ceed60f7e24fe12d3919f2719bdfa3f3d986545f66ec3e1ad",
+      "bytes": 30678
     },
     "ssot/loader.py": {
-      "sha256": "ccb0255c2aa63682b61d448393e893b6a7cb66a5333ddff17717c4298a69bee0",
-      "bytes": 5129
+      "sha256": "f1876e62cac5e6ddf881642bca4d976efaa2c5e38c4957780ea3e2ac53b4f4d9",
+      "bytes": 7629
     },
     "ssot/export_schema.py": {
       "sha256": "be00e8bbd062e0ac4feb21a92a2efbb31617340138b35a72d9e900121c21acc8",
@@ -11610,24 +12342,24 @@ if __name__ == &quot;__main__&quot;:
       "bytes": 10035
     },
     "flow_runner.py": {
-      "sha256": "39d602a0e96d9cc0c62a77e814f8c38a5537023ef10e5fef4a9fa1e9a68c781a",
-      "bytes": 40615
+      "sha256": "ac64440d4bd80be71f868c04a821c1c3e360cdf936cc677315a3689f23db6508",
+      "bytes": 40868
     },
     "flow/dialogue_state.py": {
-      "sha256": "bcce3c5295bf38499b3b50409fda202d1a59208621dd6346447f0bd0d429585d",
-      "bytes": 23501
+      "sha256": "2c96f0be3d92a3f4cf7bca89ae092a81e082d0fea9bf70a6ce17cf78afb66914",
+      "bytes": 23528
     },
     "flow/reply_obligations.py": {
-      "sha256": "17b1f5d3b8caf3036f18233e2e104765d4b867af1cd1d674506a5b06786b774a",
-      "bytes": 61409
+      "sha256": "ec418665092817ebd36da2b600e321c4c547d00e53a4cbfcef461cc63b3cbd76",
+      "bytes": 61671
     },
     "flow/store.py": {
       "sha256": "c72f3a39078fa75a9ebdc84e17c90176459b5e0b0faf809f94ede36175389cae",
       "bytes": 18076
     },
     "flow/voice_adapter.py": {
-      "sha256": "c5ad3ddc40d9ebb1e8be737dd4b7db116586862131cde958a7ced976afa4d66c",
-      "bytes": 60589
+      "sha256": "6dded090e665ccddc976c53c762d03eeedcadf5bbf23bf8cd1016a0f7943b831",
+      "bytes": 60660
     },
     "flow/playback_confirmation.py": {
       "sha256": "7be3ab954e77166581124b08f8f56546ec372ee465feb05c977038312d542fd0",
@@ -11642,8 +12374,8 @@ if __name__ == &quot;__main__&quot;:
       "bytes": 53315
     },
     "flow/meta_router.py": {
-      "sha256": "0d36b47d1b547f82a3c484c169dcc0e0409f84e48c51e3da76a2cb43e02e3fba",
-      "bytes": 28373
+      "sha256": "72ff3d44453d6fe045150cd0befdf1207fdbfcaaaf9d572e177a2f28dc3cc972",
+      "bytes": 27708
     }
   }
 }</script>

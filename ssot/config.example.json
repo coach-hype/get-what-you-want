@@ -1,12 +1,13 @@
 {
   "_about": {
+    "anatomy": "Spoken words are what the assistant says out loud. A builder note is for people who build, and is never read aloud. Put words for the listener in \"spoken\" and everything else in \"builder_note\". Each part of this repo is explained in docs/4-explanation/anatomy-of-this-repo.md.",
     "how_to_use": "cp ssot/config.example.json config.json (at the repo root), edit config.json, then run python3 flow/registry.py to verify counts/config, scripts/install_scheduler.py (dry-run by default), and scripts/mirror_setup.py. The example values below are made up; replace them before use.",
     "known_limit": "flow_runner.py, flow/registry.py, baseline/measure.py, and the scripts read this configuration through ssot/loader.py (GET_WHAT_YOU_WANT_CONFIG, then root config.json, then ssot/config.example.json). Question wording, ids, keys, slots, and order live in ssot/registry.json (root questions.json is a compatibility symlink); schedule times, timezone, and timezone_label live here. Changing them retimes the runner and generated schedule. Legacy answer files with fixed-zone headers remain readable through dual-read parsing.",
     "next_step": "Edit config.json, then run: python3 flow/registry.py && python3 scripts/install_scheduler.py",
     "what_this_is": "Example configuration for the Get What You Want flow bundle. Copy to config.json at the repo root and edit every value for the person who will use it.",
     "why_it_exists": "Name, timezone, schedule, host, paths, and Space slug differ per person and per assistant. They live here, in one file, instead of being guessed from memory or scattered through prompts."
   },
-  "bundle_version": "3.1.0",
+  "bundle_version": "3.2.0",
   "logging": {
     "dropbox_state_patch": "not part of logging; never required",
     "model": "one-leg",
@@ -58,19 +59,165 @@
     "min_speech_ms": 120
   },
   "wording": {
-    "spoken_lead_in": "Get What You Want question.",
-    "place_unchanged": "your place is unchanged",
+    "spoken_lead_in": {
+      "spoken": "Get What You Want question.",
+      "builder_note": ""
+    },
+    "place_unchanged": {
+      "spoken": "your place is unchanged",
+      "builder_note": ""
+    },
     "provenance": "framework",
-    "attribution": "This repository was inspired by Dan Koe's \"{article_title}\" via Ariana Pineda's Instagram breakdown. The wording is an adaptation, not verbatim. Letter: {letter_url} X post: {x_post_url} Instagram: {breakdown_url}",
-    "help": "This is a voice-first daily identity flow adapted from Dan Koe via Ariana Pineda. Use: ask only the runner's exact question, log each answer verbatim, and meta talk is retained without filling a slot. Next step: answer the current exact question or run status.",
-    "design_paused": "Design talk noted. The flow is paused and nothing is being built or changed. No answer was logged and {place_unchanged}. Say resume when you are ready to continue the flow.",
-    "paused": "Flow paused. No answer was logged and {place_unchanged}. Say resume when you are ready.",
-    "resumed": "Flow resumed. Your place is unchanged; the current exact question stands.",
-    "unsure": "I am not sure whether that is an answer or process talk, so I have not logged it. Please answer the current exact question, or say status, pause, or skip explicitly.",
-    "watchdog_safe": "Nothing was logged or skipped, and {place_unchanged}.",
-    "watchdog_paused_by_user": "Paused. {safe} Say resume when you are ready.",
-    "watchdog_paused_no_response": "No rush. I am holding this question for you. {safe} Say resume when you are ready.",
-    "watchdog_escalated": "I could not confirm that my last message reached you. {safe} Check the speaker or the text channel, then say resume."
+    "attribution": {
+      "spoken": "This repository was inspired by Dan Koe's \"{article_title}\" via Ariana Pineda's Instagram breakdown. The wording is an adaptation, not verbatim. Letter: {letter_url} X post: {x_post_url} Instagram: {breakdown_url}",
+      "builder_note": ""
+    },
+    "help": {
+      "spoken": "This is a voice-first daily identity flow adapted from Dan Koe via Ariana Pineda. Use: ask only the runner's exact question, log each answer verbatim, and meta talk is retained without filling a slot. Next step: answer the current exact question or run status.",
+      "builder_note": ""
+    },
+    "design_paused": {
+      "spoken": "Design talk noted. The flow is paused and nothing is being built or changed. No answer was logged and {place_unchanged}. Say resume when you are ready to continue the flow.",
+      "builder_note": ""
+    },
+    "paused": {
+      "spoken": "Flow paused. No answer was logged and {place_unchanged}. Say resume when you are ready.",
+      "builder_note": ""
+    },
+    "resumed": {
+      "spoken": "Flow resumed. Your place is unchanged; the current exact question stands.",
+      "builder_note": ""
+    },
+    "unsure": {
+      "spoken": "I am not sure whether that is an answer or process talk, so I have not logged it. Please answer the current exact question, or say status, pause, or skip explicitly.",
+      "builder_note": ""
+    },
+    "watchdog_safe": {
+      "spoken": "Nothing was logged or skipped, and {place_unchanged}.",
+      "builder_note": ""
+    },
+    "watchdog_paused_by_user": {
+      "spoken": "Paused. {safe} Say resume when you are ready.",
+      "builder_note": ""
+    },
+    "watchdog_paused_no_response": {
+      "spoken": "No rush. I am holding this question for you. {safe} Say resume when you are ready.",
+      "builder_note": ""
+    },
+    "watchdog_escalated": {
+      "spoken": "I could not confirm that my last message reached you. {safe} Check the speaker or the text channel, then say resume.",
+      "builder_note": ""
+    }
+  },
+  "replies": {
+    "status_report": {
+      "spoken": "Status for {date}: {done} of {total} questions complete.",
+      "builder_note": ""
+    },
+    "partial_recorded": {
+      "spoken": "Partial recorded for {id} {key} slot={slot}.",
+      "builder_note": ""
+    },
+    "partial_recorded_late": {
+      "spoken": "Partial recorded for {id} {key} slot={slot}, added afterward.",
+      "builder_note": ""
+    },
+    "answer_logged": {
+      "spoken": "Logged {id} {key}.",
+      "builder_note": ""
+    },
+    "answer_logged_late": {
+      "spoken": "Logged {id} {key}, added afterward.",
+      "builder_note": ""
+    },
+    "question_skipped": {
+      "spoken": "Skipped {id} {key}.",
+      "builder_note": ""
+    },
+    "nudge_sent": {
+      "spoken": "Nudge sent for {id} {key}.",
+      "builder_note": ""
+    },
+    "nudge_already_sent": {
+      "spoken": "Nudge for {id} {key} was already sent today.",
+      "builder_note": ""
+    },
+    "question_ready": {
+      "spoken": "Next question ready: {id} {key}, {phase}.",
+      "builder_note": ""
+    },
+    "day_complete": {
+      "spoken": "Day complete for {date} — no questions remaining.",
+      "builder_note": ""
+    },
+    "day_complete_short": {
+      "spoken": "Day complete.",
+      "builder_note": ""
+    },
+    "day_complete_no_nudge": {
+      "spoken": "Day complete for {date} — no question to nudge.",
+      "builder_note": ""
+    },
+    "day_complete_all_done": {
+      "spoken": "Day complete for {date} — all questions are done.",
+      "builder_note": ""
+    },
+    "day_complete_counted": {
+      "spoken": "Day complete for {date} — all {total} questions logged or skipped.",
+      "builder_note": ""
+    },
+    "phase_complete": {
+      "spoken": "Phase {phase} is complete for {date}.",
+      "builder_note": ""
+    },
+    "scope_complete": {
+      "spoken": "{label} is complete for {date}.",
+      "builder_note": ""
+    },
+    "status_next": {
+      "spoken": "Status for {date}: next is {id} {key}.",
+      "builder_note": ""
+    },
+    "skipped_as_commanded": {
+      "spoken": "Skipped {key} as commanded.",
+      "builder_note": ""
+    },
+    "answer_routed": {
+      "spoken": "Answer candidate routed for normal logging.",
+      "builder_note": ""
+    },
+    "skip_needs_command": {
+      "spoken": "You can skip only when you give an explicit skip command for the current question; this question was not skipped.",
+      "builder_note": ""
+    },
+    "meta_retained": {
+      "spoken": "Meta question retained, not logged as an answer. I will keep the exact current question and your place.",
+      "builder_note": ""
+    },
+    "process_talk_retained": {
+      "spoken": "Process talk retained, not logged as an answer. Your place is unchanged.",
+      "builder_note": ""
+    },
+    "change_needs_target": {
+      "spoken": "No answer was changed and your place is unchanged. Tell me which answer to change and why, or ask to have the question again.",
+      "builder_note": "Change it with flow/repair_amend.py amend, giving the exact target and reason, or reopen when a required slot is missing."
+    },
+    "skip_recognized": {
+      "spoken": "Skip recognized. No answer was logged and position is unchanged until the explicit command is executed.",
+      "builder_note": ""
+    },
+    "control_recognized": {
+      "spoken": "Control recognized. Nothing was logged and position is unchanged.",
+      "builder_note": ""
+    },
+    "no_season": {
+      "spoken": "No season is open. Nothing changed.",
+      "builder_note": ""
+    },
+    "clean_slate": {
+      "spoken": "Clean slate.",
+      "builder_note": ""
+    }
   },
   "watchdog": {
     "delivery_wait": 60,
@@ -121,7 +268,10 @@
       "park"
     ],
     "commitment_stall_days": 3,
-    "assent_prompt": "Sounds like you're committing to {item}. Log it?"
+    "assent_prompt": {
+      "spoken": "Sounds like you're committing to {item}. Log it?",
+      "builder_note": ""
+    }
   },
   "launch": {
     "technical_statement": "Get What You Want is a voice-first, task-oriented dialogue system that runs a daily identity practice adapted from Dan Koe's framework, by way of Ariana Pineda. A deterministic state machine owns the dialogue policy, not the language model. It tracks dialogue state against a canonical question registry, picks the next action, and hands the model a turn envelope to say. Each question becomes a durable reply obligation held in an outbox until it's answered or repaired, so an open slot survives branching answers, meta-talk and interruptions. The voice layer handles endpointing and barge-in, confirms playback, and falls back to another channel, with watchdogs on delivery and response. Late additions are amendment records against the right slot, never silent edits. Each turn carries provenance marking that separates framework from conversation, and a conformance check verifies the session log against the registry. The runner's next step is injected into context by construction, so nothing relies on the model's memory. After each check-in, commitment-to-action closure pulls out action items, reconciles them against one outstanding-items ledger, and binds each one to do now, calendar, decide or park, with approval gating, and closes it only with a receipt. Idempotent operations and cold-boot portability let any fresh agent resume from saved state alone.",
@@ -243,7 +393,10 @@
           "Time of day: Morning launch window or after a context shift."
         ],
         "confidence_threshold": 0.8,
-        "gentle_clarification_question": "Does the starting line feel too far away, or are you just running low on physical gas?"
+        "gentle_clarification_question": {
+          "spoken": "Does the starting line feel too far away, or are you running low on physical gas?",
+          "builder_note": "Reworded so no spoken line holds a banned word. Research wording: Does the starting line feel too far away, or are you just running low on physical gas?"
+        }
       },
       {
         "state_id": "bored_understimulated",
@@ -261,7 +414,10 @@
           "Mid-afternoon circadian lull (14:00–15:30)."
         ],
         "confidence_threshold": 0.75,
-        "gentle_clarification_question": "Is your brain looking for a spark of excitement to get moving, or are you trying to escape a boring task?"
+        "gentle_clarification_question": {
+          "spoken": "Is your brain looking for a spark of excitement to get moving, or are you trying to escape a boring task?",
+          "builder_note": ""
+        }
       },
       {
         "state_id": "overwhelmed",
@@ -279,7 +435,10 @@
           "Abrupt, abandoned voice dictations."
         ],
         "confidence_threshold": 0.85,
-        "gentle_clarification_question": "Does it feel like everything is pressing on you at once right now?"
+        "gentle_clarification_question": {
+          "spoken": "Does it feel like everything is pressing on you at once right now?",
+          "builder_note": ""
+        }
       },
       {
         "state_id": "shutdown_numb",
@@ -297,7 +456,10 @@
           "High dysfluency or long un-voiced gaps."
         ],
         "confidence_threshold": 0.85,
-        "gentle_clarification_question": "Are you in a full energy drop right now where quiet is what you need?"
+        "gentle_clarification_question": {
+          "spoken": "Are you in a full energy drop right now where quiet is what you need?",
+          "builder_note": ""
+        }
       },
       {
         "state_id": "ashamed_after_lapse",
@@ -314,7 +476,10 @@
           "Returning after a 2+ day gap in check-ins."
         ],
         "confidence_threshold": 0.8,
-        "gentle_clarification_question": "Are you feeling tough on yourself about how the last few days went?"
+        "gentle_clarification_question": {
+          "spoken": "Are you feeling tough on yourself about how the last few days went?",
+          "builder_note": ""
+        }
       },
       {
         "state_id": "hyperfocused_wrong_thing",
@@ -330,7 +495,10 @@
           "Ignoring transition notifications or schedule boundaries."
         ],
         "confidence_threshold": 0.75,
-        "gentle_clarification_question": "Did your hyperfocus engine get hooked on a fascinating detour?"
+        "gentle_clarification_question": {
+          "spoken": "Did your hyperfocus engine get hooked on a fascinating detour?",
+          "builder_note": ""
+        }
       },
       {
         "state_id": "tired_depleted",
@@ -346,7 +514,10 @@
           "Occurs late afternoon or immediately following an intense focus block."
         ],
         "confidence_threshold": 0.8,
-        "gentle_clarification_question": "Has your brain officially reached its limit for the day?"
+        "gentle_clarification_question": {
+          "spoken": "Has your brain officially reached its limit for the day?",
+          "builder_note": ""
+        }
       }
     ],
     "interventions": [
@@ -366,9 +537,18 @@
         ],
         "time_duration": "1–2 minutes",
         "example_spoken_offers": [
-          "Let's make this ridiculously small. Can you just open the document and type one word?",
-          "No need to finish anything. How about we do just 2 minutes of this, and if you want to stop, you can?",
-          "Mission: Stand up and walk to the desk. Touch your pen and report back. Ready?"
+          {
+            "spoken": "Let's make this ridiculously small. Can you open the document and type one word?",
+            "builder_note": "Reworded so no spoken line holds a banned word. Research wording: Let's make this ridiculously small. Can you just open the document and type one word?"
+          },
+          {
+            "spoken": "Nothing has to get finished. How about we do 2 minutes of this, and if you want to stop, you can?",
+            "builder_note": "Reworded so no spoken line holds a banned word. Research wording: No need to finish anything. How about we do just 2 minutes of this, and if you want to stop, you can?"
+          },
+          {
+            "spoken": "Mission: Stand up and walk to the desk. Touch your pen and report back. Ready?",
+            "builder_note": ""
+          }
         ],
         "contraindications": "Do NOT use during Dorsal Vagal Shutdown or extreme sensory burnout. Attempting task execution when depleted exacerbates autonomic distress.",
         "evidence_strength": "Tier 1 (RCT / CBT Monograph Protocols)",
@@ -390,9 +570,18 @@
         ],
         "time_duration": "1–3 minutes",
         "example_spoken_offers": [
-          "Want to give your brain a quick physical spark? Let's do 10 jumping jacks right now.",
-          "How about we shake out your arms and shoulders for 30 seconds to wake up your system?",
-          "Up for a 1-minute physical reset to break the couch-lock?"
+          {
+            "spoken": "Want to give your brain a quick physical spark? Let's do 10 jumping jacks right now.",
+            "builder_note": ""
+          },
+          {
+            "spoken": "How about we shake out your arms and shoulders for 30 seconds to wake up your system?",
+            "builder_note": ""
+          },
+          {
+            "spoken": "Up for a 1-minute physical reset to break the couch-lock?",
+            "builder_note": ""
+          }
         ],
         "contraindications": "Do NOT use during acute physical illness, severe joint pain, or intense overstimulation.",
         "evidence_strength": "Tier 1 (Exercise Neurophysiology & Clinical CBT)",
@@ -413,9 +602,18 @@
         ],
         "time_duration": "3–5 minutes",
         "example_spoken_offers": [
-          "Want me to play 5 minutes of low-frequency Brown Noise to quiet the background chatter?",
-          "How about putting on one high-energy song to get your dopamine moving before you dive in?",
-          "Would some instrumental lo-fi beats make this admin task a little smoother?"
+          {
+            "spoken": "Want me to play 5 minutes of low-frequency Brown Noise to quiet the background chatter?",
+            "builder_note": ""
+          },
+          {
+            "spoken": "How about putting on one high-energy song to get your dopamine moving before you dive in?",
+            "builder_note": ""
+          },
+          {
+            "spoken": "Would some instrumental lo-fi beats make this admin task a little smoother?",
+            "builder_note": ""
+          }
         ],
         "contraindications": "Do NOT auto-play audio without confirmation, and avoid loud music during sensory hyperarousal.",
         "evidence_strength": "Tier 1 (Auditory Electrophysiology & RCTs)",
@@ -436,9 +634,18 @@
         ],
         "time_duration": "2–5 minutes",
         "example_spoken_offers": [
-          "Can't decide which boring item to tackle? Want to hit 'Spin for Entry' and let the system pick one at random?",
-          "Let's gamify this start. Roll a virtual die to see which email gets answered first?",
-          "Want to loot-box your start? Spin the wheel for a 3-minute challenge."
+          {
+            "spoken": "Can't decide which boring item to tackle? Want to hit 'Spin for Entry' and let the system pick one at random?",
+            "builder_note": ""
+          },
+          {
+            "spoken": "Let's gamify this start. Roll a virtual die to see which email gets answered first?",
+            "builder_note": ""
+          },
+          {
+            "spoken": "Want to loot-box your start? Spin the wheel for a 3-minute challenge.",
+            "builder_note": ""
+          }
         ],
         "contraindications": "Do NOT use coercive gambling mechanics or loss-based penalty mechanics.",
         "evidence_strength": "Tier 1 (Computational Reinforcement Learning / fMRI RPE Studies)",
@@ -459,9 +666,18 @@
         ],
         "time_duration": "5–15 minutes",
         "example_spoken_offers": [
-          "Want to turn this into a 10-minute 'race the clock' sprint before your next break?",
-          "How about we find the one weirdest or most interesting detail in this document and start there?",
-          "Can we test how many lines you can clear in a quick 5-minute speed burst?"
+          {
+            "spoken": "Want to turn this into a 10-minute 'race the clock' sprint before your next break?",
+            "builder_note": ""
+          },
+          {
+            "spoken": "How about we find the one weirdest or most interesting detail in this document and start there?",
+            "builder_note": ""
+          },
+          {
+            "spoken": "Can we test how many lines you can clear in a quick 5-minute speed burst?",
+            "builder_note": ""
+          }
         ],
         "contraindications": "Avoid toxic, high-anxiety panic deadlines that trigger cortisol spikes and burnout.",
         "evidence_strength": "Tier 3 (Clinician Monograph & Behavioral Models)",
@@ -483,9 +699,18 @@
         ],
         "time_duration": "15–30 minutes",
         "example_spoken_offers": [
-          "Want me to sit quietly on the line with you for 15 minutes while you work through this draft?",
-          "Would it help if I stay present as your co-pilot and check back in after 10 minutes?",
-          "How about we launch a silent focus sprint together?"
+          {
+            "spoken": "Want me to sit quietly on the line with you for 15 minutes while you work through this draft?",
+            "builder_note": ""
+          },
+          {
+            "spoken": "Would it help if I stay present as your co-pilot and check back in after 10 minutes?",
+            "builder_note": ""
+          },
+          {
+            "spoken": "How about we launch a silent focus sprint together?",
+            "builder_note": ""
+          }
         ],
         "contraindications": "Do NOT use if the user is experiencing high social anxiety, RSD, or demands absolute privacy.",
         "evidence_strength": "Tier 1 (Clinical CBT Monograph & Social Facilitation Studies)",
@@ -506,9 +731,18 @@
         ],
         "time_duration": "10–30 minutes",
         "example_spoken_offers": [
-          "Want to pair clearing those emails with your favorite podcast in the background?",
-          "How about grabbing a sour candy or a glass of ice water to sip while we run this checklist?",
-          "Would using a weighted lap pad or fidget tool make this filing work easier to sit through?"
+          {
+            "spoken": "Want to pair clearing those emails with your favorite podcast in the background?",
+            "builder_note": ""
+          },
+          {
+            "spoken": "How about grabbing a sour candy or a glass of ice water to sip while we run this checklist?",
+            "builder_note": ""
+          },
+          {
+            "spoken": "Would using a weighted lap pad or fidget tool make this filing work easier to sit through?",
+            "builder_note": ""
+          }
         ],
         "contraindications": "Do NOT pair high-cognitive side activities (e.g., reading text) with tasks that require deep verbal processing.",
         "evidence_strength": "Tier 2 (Observational Neurobiology & Dopamenu Frameworks)",
@@ -530,9 +764,18 @@
         ],
         "time_duration": "3–5 minutes to transition",
         "example_spoken_offers": [
-          "How about moving to the kitchen counter or porch for 15 minutes to give your brain a fresh view?",
-          "Want to switch chairs or work standing up for a quick scenery reset?",
-          "Would moving to a different spot break the stuck feeling?"
+          {
+            "spoken": "How about moving to the kitchen counter or porch for 15 minutes to give your brain a fresh view?",
+            "builder_note": ""
+          },
+          {
+            "spoken": "Want to switch chairs or work standing up for a quick scenery reset?",
+            "builder_note": ""
+          },
+          {
+            "spoken": "Would moving to a different spot break the stuck feeling?",
+            "builder_note": ""
+          }
         ],
         "contraindications": "Avoid changing locations if setup friction is high (e.g., moving heavy desktop setups).",
         "evidence_strength": "Tier 2 (Cognitive Neuroscience / Novelty Processing Studies)",
@@ -553,9 +796,18 @@
         ],
         "time_duration": "1–3 minutes",
         "example_spoken_offers": [
-          "Let's do a 5-second breath reset together to clear the noise. Double inhale through the nose... long exhale out.",
-          "How about splashing cold water on your face to give your nervous system a clean reboot?",
-          "Would stepping into natural light for 2 minutes help settle the overwhelm?"
+          {
+            "spoken": "Let's do a 5-second breath reset together to clear the noise. Double inhale through the nose... long exhale out.",
+            "builder_note": ""
+          },
+          {
+            "spoken": "How about splashing cold water on your face to give your nervous system a clean reboot?",
+            "builder_note": ""
+          },
+          {
+            "spoken": "Would stepping into natural light for 2 minutes help settle the overwhelm?",
+            "builder_note": ""
+          }
         ],
         "contraindications": "Do NOT use cold shock during high panic or cardiovascular vulnerability; stick to breathwork.",
         "evidence_strength": "Tier 1 (RCT / Neurophysiology Monograph Data)",
@@ -575,9 +827,18 @@
         ],
         "time_duration": "1 minute",
         "example_spoken_offers": [
-          "Welcome back! The system was on standby while you were away—zero debt accumulated. Ready for today's clean start?",
-          "That time passed, and your slate is completely clean. What's one small win we can stamp right now?",
-          "No catching up needed. Everything past is parked. Let's look at just today."
+          {
+            "spoken": "Welcome back! The system was on standby while you were away—zero debt accumulated. Ready for today's clean start?",
+            "builder_note": ""
+          },
+          {
+            "spoken": "That time passed, and your slate is completely clean. What's one small win we can stamp right now?",
+            "builder_note": ""
+          },
+          {
+            "spoken": "No catching up needed. Everything past is parked. Let's look at today only.",
+            "builder_note": "Reworded so no spoken line holds a banned word. Research wording: No catching up needed. Everything past is parked. Let's look at just today."
+          }
         ],
         "contraindications": "NEVER add warning badges, missed task lists, or broken streak counters.",
         "evidence_strength": "Tier 1 (Clinical Health Psychology & Relapse Models)",
@@ -599,9 +860,18 @@
         ],
         "time_duration": "30+ minutes",
         "example_spoken_offers": [
-          "Your brain has worked hard today. How about we call it complete and switch to full guilt-free rest?",
-          "Pattern detected: your battery is empty. Your only job for the rest of the day is keeping the machine running.",
-          "Let's clear the board for tonight. All tasks are safely vaulted in the system."
+          {
+            "spoken": "Your brain has worked hard today. How about we call it complete and switch to full guilt-free rest?",
+            "builder_note": ""
+          },
+          {
+            "spoken": "Pattern detected: your battery is empty. Your only job for the rest of the day is keeping the machine running.",
+            "builder_note": ""
+          },
+          {
+            "spoken": "Let's clear the board for tonight. All tasks are safely vaulted in the system.",
+            "builder_note": ""
+          }
         ],
         "contraindications": "Do NOT frame rest as a conditional reward that must be earned through prior work output.",
         "evidence_strength": "Tier 1 (Circadian Neurobiology & Unschedule Models)",
@@ -622,9 +892,18 @@
         ],
         "time_duration": "12–24 hour buffer",
         "example_spoken_offers": [
-          "I hear how frustrating that situation is. I've vaulted your draft safely. We can review it tomorrow morning with cool logic.",
-          "High heat detected in that draft. Want me to hold it in the Vault for 12 hours before you decide to send?",
-          "Draft secured in the Vault. Cool-off active until tomorrow."
+          {
+            "spoken": "I hear how frustrating that situation is. I've vaulted your draft safely. We can review it tomorrow morning with cool logic.",
+            "builder_note": ""
+          },
+          {
+            "spoken": "High heat detected in that draft. Want me to hold it in the Vault for 12 hours before you decide to send?",
+            "builder_note": ""
+          },
+          {
+            "spoken": "Draft secured in the Vault. Cool-off active until tomorrow.",
+            "builder_note": ""
+          }
         ],
         "contraindications": "Do NOT edit the user's text automatically or lecture them on morality.",
         "evidence_strength": "Tier 1 (Inhibition Control Monograph & Non-Coercive HCI)",
@@ -645,8 +924,14 @@
         ],
         "time_duration": "5 minutes",
         "example_spoken_offers": [
-          "Want to make the worst possible version of this for 5 minutes? A bad draft counts as a full win.",
-          "How about an ugly first draft that nobody else ever sees?"
+          {
+            "spoken": "Want to make the worst possible version of this for 5 minutes? A bad draft counts as a full win.",
+            "builder_note": ""
+          },
+          {
+            "spoken": "How about an ugly first draft that nobody else ever sees?",
+            "builder_note": ""
+          }
         ],
         "contraindications": "Do NOT use during a shutdown or when the person asks for rest.",
         "evidence_strength": "Named in the research with a one-line strategy; steps authored for this product",
@@ -667,8 +952,14 @@
         ],
         "time_duration": "10 minutes",
         "example_spoken_offers": [
-          "Want 10 minutes to land before the next thing starts?",
-          "How about a 10-minute buffer, then one item only?"
+          {
+            "spoken": "Want 10 minutes to land before the next thing starts?",
+            "builder_note": ""
+          },
+          {
+            "spoken": "How about a 10-minute buffer, then one item only?",
+            "builder_note": ""
+          }
         ],
         "contraindications": "Do NOT cut the buffer short to catch up.",
         "evidence_strength": "Named in the research with a one-line strategy; steps authored for this product",
@@ -689,8 +980,14 @@
         ],
         "time_duration": "1 to 2 minutes",
         "example_spoken_offers": [
-          "This one is waiting on someone else. Want to park it on purpose so it stops taking up space?",
-          "Want me to set this in the vault until the reply comes in?"
+          {
+            "spoken": "This one is waiting on someone else. Want to park it on purpose so it stops taking up space?",
+            "builder_note": ""
+          },
+          {
+            "spoken": "Want me to set this in the vault until the reply comes in?",
+            "builder_note": ""
+          }
         ],
         "contraindications": "Do NOT park an item without the person's yes.",
         "evidence_strength": "Named in the research with a one-line strategy; steps authored for this product",
@@ -703,7 +1000,10 @@
       "hit '"
     ],
     "spoken_equivalents": {
-      "novelty_gamifying": "Name three small items out loud. I pick one at random, and we do five minutes of it."
+      "novelty_gamifying": {
+        "spoken": "Name three small items out loud. I pick one at random, and we do five minutes of it.",
+        "builder_note": ""
+      }
     },
     "offering": {
       "default_count": 1,
@@ -719,8 +1019,14 @@
       "rest_valid_choice",
       "shrinking_task"
     ],
-    "decline_reply": "Zero problem at all. System is on standby—no debt accumulated. The board is clear whenever you're ready.",
-    "follow_up_line": "You got started—that's the hard part. 2 minutes stamped on your board.",
+    "decline_reply": {
+      "spoken": "Zero problem at all. System is on standby—no debt accumulated. The board is clear whenever you're ready.",
+      "builder_note": ""
+    },
+    "follow_up_line": {
+      "spoken": "You got started—that's the hard part. 2 minutes stamped on your board.",
+      "builder_note": ""
+    },
     "banned_language": [
       {
         "phrases": [
@@ -799,7 +1105,10 @@
       "don't want to live",
       "no reason to live"
     ],
-    "crisis_protocol": "It sounds like you are carrying a deeply overwhelming load right now. While I am here to help with daily structure, I am an AI assistant, not a crisis counselor or medical professional.\n\nPlease connect with dedicated, confidential support right away:\n- 988 Suicide & Crisis Lifeline: Call or text 988 (Free, confidential, 24/7)\n- Crisis Text Line: Text HOME to 741741\n- SAMHSA National Helpline: Call 1-800-662-4357\n\nYou don't have to carry this alone. Please reach out to one of these resources."
+    "crisis_protocol": {
+      "spoken": "It sounds like you are carrying a deeply overwhelming load right now. While I am here to help with daily structure, I am an AI assistant, not a crisis counselor or medical professional.\n\nPlease connect with dedicated, confidential support right away:\n- 988 Suicide & Crisis Lifeline: Call or text 988. Free, confidential, 24/7.\n- Crisis Text Line: Text HOME to 741741\n- SAMHSA National Helpline: Call 1-800-662-4357\n\nYou don't have to carry this alone. Please reach out to one of these resources.",
+      "builder_note": "Safety text. SKILL.md carries the same words, and a test keeps the two the same."
+    }
   },
   "capacity": {
     "default_mode": "FULL",
@@ -829,9 +1138,18 @@
       }
     ],
     "offers": {
-      "tired_depleted.LIGHT": "Sounds like your system is running low on gas right now. Want to switch to Light Mode for the rest of the day? We'll keep check-ins super short and give you extra breathing room.",
-      "tired_depleted.MINIMUM": "Your energy feels pretty empty right now. Want to drop into Minimum Mode for the rest of the day? One-word wins and zero heavy prompts until you're rested.",
-      "shutdown_numb.MINIMUM": "Noticeable brain fog detected. Want me to switch us to Minimum Mode for the rest of the day and keep everything extra short?"
+      "tired_depleted.LIGHT": {
+        "spoken": "Sounds like your system is running low on gas right now. Want to switch to Light Mode for the rest of the day? We'll keep check-ins super short and give you extra breathing room.",
+        "builder_note": ""
+      },
+      "tired_depleted.MINIMUM": {
+        "spoken": "Your energy feels pretty empty right now. Want to drop into Minimum Mode for the rest of the day? One-word wins and zero heavy prompts until you're rested.",
+        "builder_note": ""
+      },
+      "shutdown_numb.MINIMUM": {
+        "spoken": "Noticeable brain fog detected. Want me to switch us to Minimum Mode for the rest of the day and keep everything extra short?",
+        "builder_note": ""
+      }
     }
   },
   "skill": {
@@ -876,15 +1194,33 @@
         }
       ]
     },
-    "break_line": "{minutes} quality minutes complete, you've earned your break, or you can ride this flow a little longer if you choose.",
-    "break_offer_line": "Your break is {break_min} to {break_max} minutes.",
-    "movement_line": "Movement, sunshine, or water all count.",
+    "break_line": {
+      "spoken": "{minutes} quality minutes complete, you've earned your break, or you can ride this flow a little longer if you choose.",
+      "builder_note": ""
+    },
+    "break_offer_line": {
+      "spoken": "Your break is {break_min} to {break_max} minutes.",
+      "builder_note": ""
+    },
+    "movement_line": {
+      "spoken": "Movement, sunshine, or water all count.",
+      "builder_note": ""
+    },
     "day_off": {
       "standby_line_time": "08:30",
-      "standby_line": "Today is your guaranteed day off. System on standby, zero check-ins, zero backlog, zero debt. Enjoy your rest."
+      "standby_line": {
+        "spoken": "Today is your guaranteed day off. System on standby, zero check-ins, zero backlog, zero debt. Enjoy your rest.",
+        "builder_note": ""
+      }
     },
-    "reset_line": "90-day season complete! You stamped {quality_hours} quality hours and banked {play_hours} hours of guilt-free play. The past season is safely archived, zero debt carried forward. Ready to set your open voids and guilt-free play for the next 90 days?",
-    "parked_label": "Intentionally Parked to Conserve Energy",
+    "reset_line": {
+      "spoken": "90-day season complete! You stamped {quality_hours} quality hours and banked {play_hours} hours of guilt-free play. The past season is safely archived, zero debt carried forward. Ready to set your open voids and guilt-free play for the next 90 days?",
+      "builder_note": ""
+    },
+    "parked_label": {
+      "spoken": "Intentionally Parked to Conserve Energy",
+      "builder_note": ""
+    },
     "example_season": {
       "season_label": "Winter",
       "self_care": [
@@ -956,7 +1292,10 @@
       ],
       "day_off": "sun"
     },
-    "early_reset_line": "Your season is closed and safely saved, {days} of {window} days in. You start the next one with zero debt. Ready to set it up?"
+    "early_reset_line": {
+      "spoken": "Your season is closed and safely saved, {days} of {window} days in. You start the next one with zero debt. Ready to set it up?",
+      "builder_note": ""
+    }
   },
   "micro_sequence": {
     "trigger_patterns": [
@@ -988,14 +1327,32 @@
     "min_step_minutes": 2,
     "max_step_minutes": 5,
     "intervention_id": "shrinking_task",
-    "offer_line": "Want to try a 2-minute start on this: {item}? That counts as a full win.",
-    "phase_lines": {
-      "intercept": "Starting feels heavy right now, and that makes sense.",
-      "shrink": "Let's shrink the step. What is one small physical move that begins this?",
-      "confirm": "Here is the first step: {step}. Want to go with it?",
-      "action_lock": "One step only: {step}. Everything else can wait."
+    "offer_line": {
+      "spoken": "Want to try a 2-minute start on this: {item}? That counts as a full win.",
+      "builder_note": ""
     },
-    "win_line": "You got started, and that counts as a full win.",
+    "phase_lines": {
+      "intercept": {
+        "spoken": "Starting feels heavy right now, and that makes sense.",
+        "builder_note": ""
+      },
+      "shrink": {
+        "spoken": "Let's shrink the step. What is one small physical move that begins this?",
+        "builder_note": ""
+      },
+      "confirm": {
+        "spoken": "Here is the first step: {step}. Want to go with it?",
+        "builder_note": ""
+      },
+      "action_lock": {
+        "spoken": "One step only: {step}. Everything else can wait.",
+        "builder_note": ""
+      }
+    },
+    "win_line": {
+      "spoken": "You got started, and that counts as a full win.",
+      "builder_note": ""
+    },
     "playbook_cues": [
       {
         "state_id": "ashamed_after_lapse",
@@ -1012,7 +1369,10 @@
       {
         "id": "yellow_admin",
         "label": "Admin",
-        "spoken_name": "admin",
+        "spoken_name": {
+          "spoken": "admin",
+          "builder_note": ""
+        },
         "keywords": [
           "tax",
           "form",
@@ -1030,7 +1390,10 @@
       {
         "id": "monster_ambiguous",
         "label": "Big Task",
-        "spoken_name": "big, unclear",
+        "spoken_name": {
+          "spoken": "big, unclear",
+          "builder_note": ""
+        },
         "keywords": [
           "plan",
           "project",
@@ -1048,7 +1411,10 @@
       {
         "id": "rsd_social_exposure",
         "label": "Social",
-        "spoken_name": "social",
+        "spoken_name": {
+          "spoken": "social",
+          "builder_note": ""
+        },
         "keywords": [
           "email",
           "call",
@@ -1066,7 +1432,10 @@
       {
         "id": "perfectionist_threat",
         "label": "High Stakes",
-        "spoken_name": "high-stakes",
+        "spoken_name": {
+          "spoken": "high-stakes",
+          "builder_note": ""
+        },
         "keywords": [
           "presentation",
           "launch",
@@ -1083,7 +1452,10 @@
       {
         "id": "novelty_decay",
         "label": "Routine",
-        "spoken_name": "routine",
+        "spoken_name": {
+          "spoken": "routine",
+          "builder_note": ""
+        },
         "keywords": [
           "daily routine",
           "maintenance",
@@ -1099,7 +1471,10 @@
       {
         "id": "friction_transition",
         "label": "Switching",
-        "spoken_name": "context-switching",
+        "spoken_name": {
+          "spoken": "context-switching",
+          "builder_note": ""
+        },
         "keywords": [
           "switch",
           "context",
@@ -1115,7 +1490,10 @@
       {
         "id": "waiting_dependency",
         "label": "Waiting",
-        "spoken_name": "waiting",
+        "spoken_name": {
+          "spoken": "waiting",
+          "builder_note": ""
+        },
         "keywords": [
           "waiting on",
           "approval",
@@ -1134,10 +1512,22 @@
     "drop_threshold": 3,
     "drop_window_days": 14,
     "question_cadence_days": 7,
-    "suggest_line": "Sounds like {type_name} work. Want me to tag it that way?",
-    "choice_prompt": "How does this task feel: Admin, Big Task, or Social?",
-    "question_line": "I noticed {type_name} items have felt heavy this week. What's making this kind of move take extra energy right now?",
-    "skip_line": "Skip for now is always fine.",
+    "suggest_line": {
+      "spoken": "Sounds like {type_name} work. Want me to tag it that way?",
+      "builder_note": ""
+    },
+    "choice_prompt": {
+      "spoken": "How does this task feel: Admin, Big Task, or Social?",
+      "builder_note": ""
+    },
+    "question_line": {
+      "spoken": "I noticed {type_name} items have felt heavy this week. What's making this kind of move take extra energy right now?",
+      "builder_note": ""
+    },
+    "skip_line": {
+      "spoken": "Skip for now is always fine.",
+      "builder_note": ""
+    },
     "ask_in": [
       "morning",
       "evening"

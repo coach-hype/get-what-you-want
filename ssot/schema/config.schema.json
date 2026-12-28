@@ -157,8 +157,14 @@
         },
         "offers": {
           "additionalProperties": {
-            "minLength": 1,
-            "type": "string"
+            "anyOf": [
+              {
+                "$ref": "#/$defs/SpokenLine"
+              },
+              {
+                "type": "string"
+              }
+            ]
           },
           "title": "Offers",
           "type": "object"
@@ -236,9 +242,15 @@
           "type": "integer"
         },
         "assent_prompt": {
-          "pattern": "\\{item\\}",
-          "title": "Assent Prompt",
-          "type": "string"
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SpokenLine"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Assent Prompt"
         }
       },
       "required": [
@@ -285,6 +297,11 @@
           "title": "How To Use",
           "type": "string"
         },
+        "anatomy": {
+          "default": "",
+          "title": "Anatomy",
+          "type": "string"
+        },
         "known_limit": {
           "minLength": 1,
           "title": "Known Limit",
@@ -326,9 +343,15 @@
           "type": "string"
         },
         "standby_line": {
-          "minLength": 1,
-          "title": "Standby Line",
-          "type": "string"
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SpokenLine"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Standby Line"
         }
       },
       "required": [
@@ -479,8 +502,14 @@
         },
         "example_spoken_offers": {
           "items": {
-            "minLength": 1,
-            "type": "string"
+            "anyOf": [
+              {
+                "$ref": "#/$defs/SpokenLine"
+              },
+              {
+                "type": "string"
+              }
+            ]
           },
           "title": "Example Spoken Offers",
           "type": "array"
@@ -785,17 +814,29 @@
           "type": "string"
         },
         "offer_line": {
-          "pattern": "\\{item\\}",
-          "title": "Offer Line",
-          "type": "string"
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SpokenLine"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Offer Line"
         },
         "phase_lines": {
           "$ref": "#/$defs/PhaseLines"
         },
         "win_line": {
-          "minLength": 1,
-          "title": "Win Line",
-          "type": "string"
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SpokenLine"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Win Line"
         }
       },
       "required": [
@@ -925,24 +966,48 @@
       "description": "The four spoken lines of the micro-sequencing protocol.",
       "properties": {
         "intercept": {
-          "minLength": 1,
-          "title": "Intercept",
-          "type": "string"
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SpokenLine"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Intercept"
         },
         "shrink": {
-          "minLength": 1,
-          "title": "Shrink",
-          "type": "string"
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SpokenLine"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Shrink"
         },
         "confirm": {
-          "minLength": 1,
-          "title": "Confirm",
-          "type": "string"
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SpokenLine"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Confirm"
         },
         "action_lock": {
-          "minLength": 1,
-          "title": "Action Lock",
-          "type": "string"
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SpokenLine"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Action Lock"
         }
       },
       "required": [
@@ -1052,8 +1117,14 @@
         },
         "spoken_equivalents": {
           "additionalProperties": {
-            "minLength": 1,
-            "type": "string"
+            "anyOf": [
+              {
+                "$ref": "#/$defs/SpokenLine"
+              },
+              {
+                "type": "string"
+              }
+            ]
           },
           "title": "Spoken Equivalents",
           "type": "object"
@@ -1070,14 +1141,26 @@
           "type": "array"
         },
         "decline_reply": {
-          "minLength": 1,
-          "title": "Decline Reply",
-          "type": "string"
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SpokenLine"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Decline Reply"
         },
         "follow_up_line": {
-          "minLength": 1,
-          "title": "Follow Up Line",
-          "type": "string"
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SpokenLine"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Follow Up Line"
         },
         "banned_language": {
           "items": {
@@ -1103,9 +1186,15 @@
           "type": "array"
         },
         "crisis_protocol": {
-          "minLength": 1,
-          "title": "Crisis Protocol",
-          "type": "string"
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SpokenLine"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Crisis Protocol"
         }
       },
       "required": [
@@ -1193,9 +1282,15 @@
           "type": "number"
         },
         "gentle_clarification_question": {
-          "minLength": 1,
-          "title": "Gentle Clarification Question",
-          "type": "string"
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SpokenLine"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Gentle Clarification Question"
         }
       },
       "required": [
@@ -1230,6 +1325,340 @@
         "url"
       ],
       "title": "Product",
+      "type": "object"
+    },
+    "Replies": {
+      "additionalProperties": false,
+      "description": "Short lines the assistant says back after a command.",
+      "properties": {
+        "status_report": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SpokenLine"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Status Report"
+        },
+        "partial_recorded": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SpokenLine"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Partial Recorded"
+        },
+        "partial_recorded_late": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SpokenLine"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Partial Recorded Late"
+        },
+        "answer_logged": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SpokenLine"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Answer Logged"
+        },
+        "answer_logged_late": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SpokenLine"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Answer Logged Late"
+        },
+        "question_skipped": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SpokenLine"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Question Skipped"
+        },
+        "nudge_sent": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SpokenLine"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Nudge Sent"
+        },
+        "nudge_already_sent": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SpokenLine"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Nudge Already Sent"
+        },
+        "question_ready": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SpokenLine"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Question Ready"
+        },
+        "day_complete": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SpokenLine"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Day Complete"
+        },
+        "day_complete_short": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SpokenLine"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Day Complete Short"
+        },
+        "day_complete_no_nudge": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SpokenLine"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Day Complete No Nudge"
+        },
+        "day_complete_all_done": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SpokenLine"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Day Complete All Done"
+        },
+        "day_complete_counted": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SpokenLine"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Day Complete Counted"
+        },
+        "phase_complete": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SpokenLine"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Phase Complete"
+        },
+        "scope_complete": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SpokenLine"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Scope Complete"
+        },
+        "status_next": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SpokenLine"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Status Next"
+        },
+        "skipped_as_commanded": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SpokenLine"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Skipped As Commanded"
+        },
+        "answer_routed": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SpokenLine"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Answer Routed"
+        },
+        "skip_needs_command": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SpokenLine"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Skip Needs Command"
+        },
+        "meta_retained": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SpokenLine"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Meta Retained"
+        },
+        "process_talk_retained": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SpokenLine"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Process Talk Retained"
+        },
+        "change_needs_target": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SpokenLine"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Change Needs Target"
+        },
+        "skip_recognized": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SpokenLine"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Skip Recognized"
+        },
+        "control_recognized": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SpokenLine"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Control Recognized"
+        },
+        "no_season": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SpokenLine"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "No Season"
+        },
+        "clean_slate": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SpokenLine"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Clean Slate"
+        }
+      },
+      "required": [
+        "status_report",
+        "partial_recorded",
+        "partial_recorded_late",
+        "answer_logged",
+        "answer_logged_late",
+        "question_skipped",
+        "nudge_sent",
+        "nudge_already_sent",
+        "question_ready",
+        "day_complete",
+        "day_complete_short",
+        "day_complete_no_nudge",
+        "day_complete_all_done",
+        "day_complete_counted",
+        "phase_complete",
+        "scope_complete",
+        "status_next",
+        "skipped_as_commanded",
+        "answer_routed",
+        "skip_needs_command",
+        "meta_retained",
+        "process_talk_retained",
+        "change_needs_target",
+        "skip_recognized",
+        "control_recognized",
+        "no_season",
+        "clean_slate"
+      ],
+      "title": "Replies",
       "type": "object"
     },
     "Router": {
@@ -1496,6 +1925,27 @@
       "title": "Space",
       "type": "object"
     },
+    "SpokenLine": {
+      "additionalProperties": false,
+      "description": "One line the assistant reads aloud, kept apart from notes for builders.",
+      "properties": {
+        "spoken": {
+          "minLength": 1,
+          "title": "Spoken",
+          "type": "string"
+        },
+        "builder_note": {
+          "default": "",
+          "title": "Builder Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "spoken"
+      ],
+      "title": "SpokenLine",
+      "type": "object"
+    },
     "StepDown": {
       "additionalProperties": false,
       "description": "One allowed capacity mode step-down for a state.",
@@ -1625,9 +2075,15 @@
           "type": "string"
         },
         "spoken_name": {
-          "minLength": 1,
-          "title": "Spoken Name",
-          "type": "string"
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SpokenLine"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Spoken Name"
         },
         "keywords": {
           "items": {
@@ -1700,24 +2156,48 @@
           "type": "integer"
         },
         "suggest_line": {
-          "pattern": "\\{type_name\\}",
-          "title": "Suggest Line",
-          "type": "string"
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SpokenLine"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Suggest Line"
         },
         "choice_prompt": {
-          "minLength": 1,
-          "title": "Choice Prompt",
-          "type": "string"
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SpokenLine"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Choice Prompt"
         },
         "question_line": {
-          "pattern": "\\{type_name\\}",
-          "title": "Question Line",
-          "type": "string"
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SpokenLine"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Question Line"
         },
         "skip_line": {
-          "minLength": 1,
-          "title": "Skip Line",
-          "type": "string"
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SpokenLine"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Skip Line"
         },
         "ask_in": {
           "items": {
@@ -1818,32 +2298,58 @@
           "$ref": "#/$defs/WorkVoidRules"
         },
         "break_line": {
-          "minLength": 1,
-          "title": "Break Line",
-          "type": "string"
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SpokenLine"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Break Line"
         },
         "break_offer_line": {
-          "minLength": 1,
-          "title": "Break Offer Line",
-          "type": "string"
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SpokenLine"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Break Offer Line"
         },
         "movement_line": {
-          "minLength": 1,
-          "title": "Movement Line",
-          "type": "string"
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SpokenLine"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Movement Line"
         },
         "day_off": {
           "$ref": "#/$defs/DayOff"
         },
         "reset_line": {
-          "minLength": 1,
-          "title": "Reset Line",
-          "type": "string"
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SpokenLine"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Reset Line"
         },
         "early_reset_line": {
           "anyOf": [
             {
-              "minLength": 1,
+              "$ref": "#/$defs/SpokenLine"
+            },
+            {
               "type": "string"
             },
             {
@@ -1854,9 +2360,15 @@
           "title": "Early Reset Line"
         },
         "parked_label": {
-          "minLength": 1,
-          "title": "Parked Label",
-          "type": "string"
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SpokenLine"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Parked Label"
         },
         "example_season": {
           "$ref": "#/$defs/Season"
@@ -1954,14 +2466,26 @@
       "description": "Fixed phrases the framework says around a question.",
       "properties": {
         "spoken_lead_in": {
-          "minLength": 1,
-          "title": "Spoken Lead In",
-          "type": "string"
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SpokenLine"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Spoken Lead In"
         },
         "place_unchanged": {
-          "minLength": 1,
-          "title": "Place Unchanged",
-          "type": "string"
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SpokenLine"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Place Unchanged"
         },
         "provenance": {
           "minLength": 1,
@@ -1969,54 +2493,114 @@
           "type": "string"
         },
         "attribution": {
-          "minLength": 1,
-          "title": "Attribution",
-          "type": "string"
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SpokenLine"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Attribution"
         },
         "help": {
-          "minLength": 1,
-          "title": "Help",
-          "type": "string"
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SpokenLine"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Help"
         },
         "design_paused": {
-          "minLength": 1,
-          "title": "Design Paused",
-          "type": "string"
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SpokenLine"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Design Paused"
         },
         "paused": {
-          "minLength": 1,
-          "title": "Paused",
-          "type": "string"
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SpokenLine"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Paused"
         },
         "resumed": {
-          "minLength": 1,
-          "title": "Resumed",
-          "type": "string"
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SpokenLine"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Resumed"
         },
         "unsure": {
-          "minLength": 1,
-          "title": "Unsure",
-          "type": "string"
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SpokenLine"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Unsure"
         },
         "watchdog_safe": {
-          "minLength": 1,
-          "title": "Watchdog Safe",
-          "type": "string"
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SpokenLine"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Watchdog Safe"
         },
         "watchdog_paused_by_user": {
-          "minLength": 1,
-          "title": "Watchdog Paused By User",
-          "type": "string"
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SpokenLine"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Watchdog Paused By User"
         },
         "watchdog_paused_no_response": {
-          "minLength": 1,
-          "title": "Watchdog Paused No Response",
-          "type": "string"
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SpokenLine"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Watchdog Paused No Response"
         },
         "watchdog_escalated": {
-          "minLength": 1,
-          "title": "Watchdog Escalated",
-          "type": "string"
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SpokenLine"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Watchdog Escalated"
         }
       },
       "required": [
@@ -2131,6 +2715,9 @@
     "wording": {
       "$ref": "#/$defs/Wording"
     },
+    "replies": {
+      "$ref": "#/$defs/Replies"
+    },
     "watchdog": {
       "$ref": "#/$defs/Watchdog"
     },
@@ -2185,6 +2772,7 @@
     "timezone",
     "endpointing",
     "wording",
+    "replies",
     "watchdog",
     "router",
     "commitments",
