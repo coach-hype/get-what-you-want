@@ -115,6 +115,14 @@ def refuses_damaged_state(method):
     return wrapper
 
 
+def capacity_mode_for(store):
+    """Return the saved capacity mode, or FULL when capacity.py is absent."""
+    if not (HERE / "capacity.py").exists():
+        return "FULL"
+    import capacity
+    return capacity.current(store.answers_dir)
+
+
 class ConfirmationLedger:
     """Durable delivery attempts and confirmations for reply obligations."""
 
@@ -334,7 +342,10 @@ class TurnDelivery:
         self.store = store
         self.date = require_date(date)
         self.ledger = ConfirmationLedger(store)
-        self.adapter = adapter or va.VoiceAdapter(registry=store.registry())
+        self.adapter = adapter or va.VoiceAdapter(
+            registry=store.registry(),
+            capacity_mode=lambda: capacity_mode_for(store),
+        )
         # Unique per session, even for an adapter the host passed in, so a late
         # callback from an earlier session cannot match a new prompt.
         self.adapter.generation_prefix = (

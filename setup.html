@@ -10,133 +10,81 @@
 <p><button onclick="const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([document.documentElement.outerHTML],{type:'text/html'}));a.download='get-what-you-want-setup.html';a.click()">Download this setup page</button></p>
 <h2>Hash manifest</h2>
 <p class='sched'>bundle version 2.4.0 · questions version 2.0.0 · verify an extracted copy with <code>sha256sum</code> against this table, or run <code>scripts/mirror_setup.py --check-only</code>.</p>
-<table><tr><td><strong>file</strong></td><td><strong>bytes</strong></td><td><strong>sha256</strong></td></tr><tr><td><code>SKILL.md</code></td><td>24148</td><td><code>e00e1f1523af984325764f6198ac2879b5af8b18e74dfa427a5905629245e91f</code></td></tr><tr><td><code>ssot/registry.json</code></td><td>13781</td><td><code>d27a130710812a63c50c42c09c681e7e32ac2e37e6c7325c6794d4914e305261</code></td></tr><tr><td><code>ssot/config.example.json</code></td><td>6055</td><td><code>17cb5e786e7875654a0866857876751e077d67fa7a0753179782ea7f8ebbc5d2</code></td></tr><tr><td><code>ssot/__init__.py</code></td><td>86</td><td><code>91543b2bb64728fbf6608f441a4a414735e604e80320b763f9262f7d1d4dc229</code></td></tr><tr><td><code>ssot/models.py</code></td><td>10369</td><td><code>668a78bf393f769c0c2564b02ce7dc1d37515ae8c90a9936f18994a8a56eb32c</code></td></tr><tr><td><code>ssot/loader.py</code></td><td>5129</td><td><code>ccb0255c2aa63682b61d448393e893b6a7cb66a5333ddff17717c4298a69bee0</code></td></tr><tr><td><code>ssot/export_schema.py</code></td><td>1277</td><td><code>be00e8bbd062e0ac4feb21a92a2efbb31617340138b35a72d9e900121c21acc8</code></td></tr><tr><td><code>requirements.txt</code></td><td>17</td><td><code>86e70062633484ef2bc46ed2735e8da8ed6c1a4ac78374c9e103ccd539c99c63</code></td></tr><tr><td><code>registry.py</code></td><td>9943</td><td><code>9a26423a5c8948fbccf2df14c1eb7f93a1bc6e0060ba8b7d91dce5773162148e</code></td></tr><tr><td><code>flow_runner.py</code></td><td>37419</td><td><code>831c552080741fffb01fed196d3b329d950b767867ded4866af3d53c005176ec</code></td></tr><tr><td><code>dialogue_state.py</code></td><td>23353</td><td><code>38ada5979e96237977ba1ee0bf91976c29ea4ce8fc28520b2117d2af74de1712</code></td></tr><tr><td><code>reply_obligations.py</code></td><td>61223</td><td><code>0ede820a8c0b18588880233294259af29445480baaedc529eae3f7aea9a7f276</code></td></tr><tr><td><code>store.py</code></td><td>14167</td><td><code>040aa76575858cdd31d5d750e2bc301bcb7a3a942cd6169bbe0b802d65302934</code></td></tr><tr><td><code>voice_adapter.py</code></td><td>59737</td><td><code>dbbd2c548f15426fbb16bb48bb5a550bf5f262c9e56310a71c7528ce1d58f696</code></td></tr><tr><td><code>playback_confirmation.py</code></td><td>30937</td><td><code>66f58394aaf38105af9dbb1c8b68e21a90fc4e307c71d49aaa7ee2598d141853</code></td></tr><tr><td><code>watchdog.py</code></td><td>31312</td><td><code>e1576aa7fd6fc08765f152276585dfd0e3037c7037e6f7199436a9ede49f132c</code></td></tr><tr><td><code>repair_amend.py</code></td><td>52613</td><td><code>bdb29a86b45cb1a3c367a0d8bf62cf9a6c629fed40bf3b204966eba488b1197c</code></td></tr><tr><td><code>meta_router.py</code></td><td>28572</td><td><code>091b0fa9431f3ea2d24da718947e9ca3c0ffcf7a05a46935de66ce2a973e4cfb</code></td></tr></table>
+<table><tr><td><strong>file</strong></td><td><strong>bytes</strong></td><td><strong>sha256</strong></td></tr><tr><td><code>SKILL.md</code></td><td>5436</td><td><code>81031646e3a372c562dc5662de331c32e457d5143516c0de52dddefbea920859</code></td></tr><tr><td><code>ssot/registry.json</code></td><td>13781</td><td><code>d27a130710812a63c50c42c09c681e7e32ac2e37e6c7325c6794d4914e305261</code></td></tr><tr><td><code>ssot/config.example.json</code></td><td>32665</td><td><code>aabc7c0a39f5b5b5e250dfcefefb5ed3a39f3f9c4b8c1d93f730f215b5212d04</code></td></tr><tr><td><code>ssot/__init__.py</code></td><td>86</td><td><code>91543b2bb64728fbf6608f441a4a414735e604e80320b763f9262f7d1d4dc229</code></td></tr><tr><td><code>ssot/models.py</code></td><td>15781</td><td><code>d9bb88f688e5e9b839facc51a29f1699755d359d514f3674dae11649bbc4797e</code></td></tr><tr><td><code>ssot/loader.py</code></td><td>5129</td><td><code>ccb0255c2aa63682b61d448393e893b6a7cb66a5333ddff17717c4298a69bee0</code></td></tr><tr><td><code>ssot/export_schema.py</code></td><td>1277</td><td><code>be00e8bbd062e0ac4feb21a92a2efbb31617340138b35a72d9e900121c21acc8</code></td></tr><tr><td><code>requirements.txt</code></td><td>17</td><td><code>86e70062633484ef2bc46ed2735e8da8ed6c1a4ac78374c9e103ccd539c99c63</code></td></tr><tr><td><code>registry.py</code></td><td>9943</td><td><code>9a26423a5c8948fbccf2df14c1eb7f93a1bc6e0060ba8b7d91dce5773162148e</code></td></tr><tr><td><code>flow_runner.py</code></td><td>38121</td><td><code>f4fe9ba02247326329f3fcc781f31197b9a78b9194ecd3667afdb9d9a64fbcd4</code></td></tr><tr><td><code>dialogue_state.py</code></td><td>23353</td><td><code>38ada5979e96237977ba1ee0bf91976c29ea4ce8fc28520b2117d2af74de1712</code></td></tr><tr><td><code>reply_obligations.py</code></td><td>61223</td><td><code>0ede820a8c0b18588880233294259af29445480baaedc529eae3f7aea9a7f276</code></td></tr><tr><td><code>store.py</code></td><td>15204</td><td><code>7779c5f34d6f1f8f7e86e4ff2bb19c40f43fb3394d1ee2c871c903072110360c</code></td></tr><tr><td><code>voice_adapter.py</code></td><td>60391</td><td><code>3422bf2d0530c26e45a6bbe535b776fab91e817046bf02b978a4461ea772349a</code></td></tr><tr><td><code>playback_confirmation.py</code></td><td>31263</td><td><code>0ac3d79468055cf77166870664ec74d2ab64eb3fda05687502afa5ae79656113</code></td></tr><tr><td><code>watchdog.py</code></td><td>31312</td><td><code>e1576aa7fd6fc08765f152276585dfd0e3037c7037e6f7199436a9ede49f132c</code></td></tr><tr><td><code>repair_amend.py</code></td><td>52613</td><td><code>bdb29a86b45cb1a3c367a0d8bf62cf9a6c629fed40bf3b204966eba488b1197c</code></td></tr><tr><td><code>meta_router.py</code></td><td>28572</td><td><code>091b0fa9431f3ea2d24da718947e9ca3c0ffcf7a05a46935de66ce2a973e4cfb</code></td></tr></table>
 <h2>Morning excavation</h2><p class='sched'>first thing ET</p><ol><li><strong>M01 · pain_tolerate</strong><br>What is the dull, persistent dissatisfaction you have learned to tolerate?</li><li><strong>M02 · pain_complaints</strong><br>What are the three complaints you have repeated most over the past year, and what has not changed about them?<br><span class='sched'>slots: complaints (complaints repeated most over the past year, min 3, max 3); unchanged (what has not changed about them, min 1, max 1)</span></li><li><strong>M03 · pain_behavior</strong><br>For each of those complaints, what would someone watching your behavior conclude you actually want?<br><span class='sched'>slots: behavior_conclusion (what someone watching your behavior would conclude you actually want, one per complaint, min 3, max 3)</span></li><li><strong>M04 · pain_truth</strong><br>What is the truth that would be unbearable to admit to someone you deeply respect?</li><li><strong>M05 · anti_5y</strong><br>If nothing changes for five years, what does an average Tuesday look like in detail: where you wake up, your body, your first thought, the people around you, your day from nine to six, and how you feel at ten at night?<br><span class='sched'>slots: wake_up (where you wake up, min 1, max 1); body (your body, min 1, max 1); first_thought (your first thought, min 1, max 1); people (the people around you, min 1, max 1); day_nine_to_six (your day from nine to six, min 1, max 1); feeling_ten_at_night (how you feel at ten at night, min 1, max 1)</span></li><li><strong>M06 · anti_10y</strong><br>If nothing changes for ten years, what have you missed, what doors have closed, who has given up on you, and what is said about you when you are not in the room?<br><span class='sched'>slots: missed (what you have missed, min 1, max 1); doors_closed (what doors have closed, min 1, max 1); given_up (who has given up on you, min 1, max 1); said_when_absent (what is said about you when you are not in the room, min 1, max 1)</span></li><li><strong>M07 · anti_end</strong><br>At the end of your life, if you played the safe version and never broke the pattern, what did it cost you, and what did you never get to feel, try, or become?<br><span class='sched'>slots: cost (what it cost you, min 1, max 1); never_feel_try_become (what you never got to feel, try, or become, min 1, max 1)</span></li><li><strong>M08 · anti_person</strong><br>Who is already living the future you want, five, ten, or twenty years ahead of you, and how do you feel about becoming them?<br><span class='sched'>slots: person (who is already living the future you want, min 1, max 1); feeling_about_becoming (how you feel about becoming them, min 1, max 1)</span></li><li><strong>M09 · anti_identity</strong><br>What identity would you have to give up to change, and what is the social cost of no longer being that person?<br><span class='sched'>slots: identity_to_give_up (identity you would have to give up to change, min 1, max 1); social_cost (social cost of no longer being that person, min 1, max 1)</span></li><li><strong>M10 · anti_embarrassing</strong><br>What is the most embarrassing reason you have not changed?</li><li><strong>M11 · anti_protecting</strong><br>If your behavior is self-protection, what is being protected, and what does that protection cost you?<br><span class='sched'>slots: protected (what is being protected, min 1, max 1); protection_cost (what that protection costs you, min 1, max 1)</span></li><li><strong>M12 · vision_tuesday</strong><br>Practicality aside, three years from now, what does an average Tuesday look like in detail?</li><li><strong>M13 · vision_week</strong><br>What belief about yourself would make that life feel natural, in the form &#x27;I am the type of person who...&#x27;, and what is one thing you would do this week if you were already that person?<br><span class='sched'>slots: belief (belief, in the form &#x27;I am the type of person who...&#x27;, min 1, max 1); one_action_this_week (one thing you would do this week if you were already that person, min 1, max 1)</span></li></ol><h2>Daytime interrupts</h2><p class='sched'>timed ET, one at a time</p><ol><li><strong>D1100 · day_1100</strong> · 11:00 ET<br>What am I avoiding right now by doing what I&#x27;m doing?</li><li><strong>D1330 · day_1330</strong> · 13:30 ET<br>If someone filmed the last two hours, what would they conclude I want from my life?</li><li><strong>D1515 · day_1515</strong> · 15:15 ET<br>Am I moving toward the life I hate or the life I want?</li><li><strong>D1700 · day_1700</strong> · 17:00 ET<br>What&#x27;s the most important thing I&#x27;m pretending isn&#x27;t important?</li><li><strong>D1930 · day_1930</strong> · 19:30 ET<br>What did I do today out of identity protection rather than genuine desire?</li><li><strong>D2100 · day_2100</strong> · 21:00 ET<br>When did I feel most alive today? When did I feel most dead?<br><span class='sched'>slots: most_alive (when you felt most alive today, min 1, max 1); most_dead (when you felt most dead today, min 1, max 1)</span></li></ol><h2>Night-before plan</h2><p class='sched'>20:45 ET, plan_date = tomorrow ET</p><ol><li><strong>NB1 · nb_fixed</strong><br>Look at tomorrow&#x27;s calendar: what is already fixed?</li><li><strong>NB2 · nb_nonnegotiables</strong><br>What are tomorrow&#x27;s non-negotiables? (max 3)<br><span class='sched'>slots: nonnegotiable (tomorrow&#x27;s non-negotiables (max 3), min 1, max 3)</span></li><li><strong>NB3 · nb_blocks</strong><br>Where does each non-negotiable go in tomorrow&#x27;s blocks? (Muse proposes; Oliver confirms by voice)</li><li><strong>NB4 · nb_rest_first</strong><br>What rest/play/walk blocks are locked first? (Fiore Unschedule)</li></ol><h2>Evening synthesis</h2><p class='sched'>after 21:00 ET</p><ol><li><strong>EVE1 · eve_stuck</strong><br>What feels most true about why you are stuck?</li><li><strong>EVE2 · eve_enemy</strong><br>What is the enemy: the internal pattern or belief, not the circumstances or the people?</li><li><strong>EVE3 · eve_anti_sentence</strong><br>What is your anti-vision in one sentence?</li><li><strong>EVE4 · eve_vision_sentence</strong><br>What is your vision in one sentence?</li><li><strong>EVE5 · eve_lens_year</strong><br>What would have to be true in one year for you to know the pattern is broken?</li><li><strong>EVE6 · eve_lens_month</strong><br>What would have to be true in thirty days for that year to stay possible?</li><li><strong>EVE7 · eve_lens_daily</strong><br>What are the two or three actions tomorrow that the emerging version of you would do?<br><span class='sched'>slots: action (actions tomorrow that the emerging version of you would do (two or three), min 2, max 3)</span></li></ol>
-<h2>SKILL.md</h2><p class='sched'>verbatim copy · sha256 <code>e00e1f1523af984325764f6198ac2879b5af8b18e74dfa427a5905629245e91f</code> · save as <code>SKILL.md</code></p><pre data-file="SKILL.md" data-sha256="e00e1f1523af984325764f6198ac2879b5af8b18e74dfa427a5905629245e91f">---
+<h2>SKILL.md</h2><p class='sched'>verbatim copy · sha256 <code>81031646e3a372c562dc5662de331c32e457d5143516c0de52dddefbea920859</code> · save as <code>SKILL.md</code></p><pre data-file="SKILL.md" data-sha256="81031646e3a372c562dc5662de331c32e457d5143516c0de52dddefbea920859">---
 name: get-what-you-want-flow
-description: &quot;Canonical Get What You Want daily identity flow for Oliver: morning excavation, daytime interrupts, night-before plan, evening synthesis. Use when logging or asking any Get What You Want question, checking position, slot-filling partial answers, nudging, skipping, or re-mirroring setup.html/Space. Holds exact wording, keys, order, and attribution; fail-closed stdlib runner; never invents questions or times.&quot;
+description: &quot;Runs the Get What You Want daily check-ins by voice or text: morning excavation, six daytime questions, night-before plan, evening synthesis. Use when a check-in is due, when the person answers or asks about a check-in question, wants to know where the day stands, changes an earlier answer, says they are stuck, tired or overwhelmed during the flow, or asks about their commitments. Not for general planning, therapy, or tasks outside this flow.&quot;
 ---
 
 # Get What You Want flow
 
-&gt; **What this is:** the canonical skill for Oliver&#x27;s daily identity system — morning excavation (13), daytime interrupts (6), night-before plan (4), evening synthesis (7). One folder, one canonical question registry (ssot/registry.json), one configuration (config.json / ssot/config.example.json), one runner.
-&gt; **Why it exists:** LLM turns are stateless, conversation has no session state machine, and context dilutes. Shorthand topic lists made the agent improvise a question on Dec 24, 2026, and verbatim logging lagged behind a mode switch. State now lives outside the model, in files.
-&gt; **Benefits:** exact question wording and order come from one registry, answers stay verbatim and append-only, and any fresh agent resumes the flow from saved state alone.
-&gt; **How to use it:** run `flow_runner.py --date &lt;today in configured timezone&gt; --next`, ask only the exact question it prints, log the verbatim answer with `--log` (multi-part questions: `--partial` per slot first, see Slot filling); Space sync and setup re-mirror are optional follow-ups, never required to log; confirm logged with the next question named.
-&gt; **One next step:** `python3 ~/workspace/custom-skills/get-what-you-want-flow/flow_runner.py --date &quot;$(TZ=&lt;configured timezone&gt; date +%F)&quot; --status`
+&gt; **What this is:** the run loop for a daily practice of short questions, asked one at a time.
+&gt; **Why it exists:** a model forgets and rewords. Here a program holds the questions, the order and the record, and you only speak and listen.
+&gt; **Benefits:** exact wording, answers kept word for word, and a day that any fresh agent can pick up.
+&gt; **How to use it:** follow &quot;Every turn&quot; below.
+&gt; **One next step:** run `python3 flow_runner.py --date DATE --next` and say what it prints.
 
-## Attribution — read this first, keep it everywhere
-This repository was inspired by **Dan Koe&#x27;s** framework via **Ariana Pineda&#x27;s** breakdown. Adapted from **Dan Koe**, &quot;How to fix your entire life in 1 day&quot; — letter version https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1 , X version https://x.com/thedankoe/status/2010751592346030461 — via **Ariana Pineda&#x27;s** Instagram breakdown, https://www.instagram.com/share/BAgcXOvWs7 (Oliver sent it Dec 14, 2026. the morning work is in Dan Koe&#x27;s article, not her video). Question wording in `ssot/registry.json` (`questions.json` compatibility symlink) is our adaptation, not Dan Koe verbatim. The Space, any download, and any shared/portable copy must carry this attribution. Background synthesis lives in `ssot/registry.json` `_about` and this skill.
+## Attribution
 
-## The mechanism (why this prevents drift)
-- **Single source of truth:** `ssot/registry.json` in this folder — every question, exact full-sentence wording, canonical order, ids, keys, and slots (30 questions, 27 slots across 12 questions, derived by `registry.py`). `questions.json` is a compatibility symlink to it. Schedule times and timezone live in configuration (`config.json`, else `ssot/config.example.json`, or `GET_WHAT_YOU_WANT_CONFIG`) and are not embedded in question content. Change question wording/slots HERE only, then re-mirror (Space + downloads); change times/timezone in config only. Nowhere else restates the questions.
-- **External state, not memory:** position is derived from the append-only answers file `~/workspace/daily-questions/answers-YYYY-MM-DD.md` (created on first log; override dir with `GET_WHAT_YOU_WANT_ANSWERS_DIR`). A fresh/amnesiac agent runs `--status` and knows exactly where the day stands in one read.
-- **Fail-closed runner:** `flow_runner.py` refuses out-of-order, duplicate, unknown-key, and empty logging, and its error says what failed, why, and the one fix. It prints a receipt (file + answer SHA-256, next question) after every log.
-- **Turn envelope + dialogue state (COA-1408):** every JSON output from `flow_runner.py` keeps its existing fields and adds `dialogue_state` plus a `turn_envelope` carrying `acknowledgement`, `progress`, and exactly one `next_action` (`ask`, `log`, `phase_complete`, or `complete`). The composer builds question actions from `ssot/registry.json` and rejects any wording that is not byte-for-byte the canonical question. Verify with `bash scripts/check-dialogue-envelope.sh`; details in `docs/dialogue-turn-envelope.md`.
-- **Durable reply obligations + reconciliation (COA-1409):** every accepted runner input/commit and refusal records a durable receipt, obligation, and outbox entry under `.reply-obligations/` beside the answers file. The delivery gate accepts only four reply endings — `prompt` (exact question), `confirmation`, `refusal` with exactly one `Fix:`, or `explicit_close` — and creates one idempotent delivery effect. If a process dies after committing an answer, or a commit hook fires twice, `python3 reply_obligations.py --answers-dir &lt;dir&gt; reconcile` rebuilds the owed turn from receipts/answers-file commit blocks and delivers it exactly once in effect without rewriting answers; a failing primary sink falls back to a durable fallback copy. Verify with `bash scripts/check-reply-obligations.sh`; details in `docs/reply-obligations.md`.
-- **Voice endpointing + barge-in (COA-1410):** `voice_adapter.py` speaks only validated `turn_envelope` prompts via its exact question/message text, computes each turn&#x27;s silence wait from the SSOT `endpointing` rules by turn type, capacity mode, and dysfluency (a host may only lengthen it), cancels playback and in-flight generation on speech onset with unique generation/epoch tokens, requeues the interrupted prompt only for sub-threshold noise, ignores stale `playback_finished` and late generation callbacks, and keeps liveness explicitly `alive: true` / `status: degraded` with a named warning when the adapter route is disabled. It never mutates or writes core dialogue state or answers files. Verify with `python3 voice_adapter.py --check` and `bash scripts/check-voice-adapter.sh`; details in `docs/voice-adapter.md`.
-- **Playback confirmation + fallback (COA-1411):** `playback_confirmation.py` counts a reply as satisfied only with proof the person received it. Outbox `delivered` is a handoff, not proof. Voice hosts drive turns through `TurnDelivery` and call `resume()` when an interruption brings no new turn. Text hosts run `owed`, send that exact text, then run `confirm` with the channel&#x27;s message id. Never confirm a send that returned no id. Details in `docs/playback-confirmation.md`.
-- **Repair, overflow, amendments (COA-1413):** `repair_amend.py` holds stacked overflow verbatim without writing answers or moving position, applies a capture only to the current exact question after `--confirm`, and appends amendment records for corrections. A change to a logged answer goes through `repair_amend.py amend` or `repair_amend.py reopen`; never edit the answers file. Amendments never rewrite history or change position; `effective` replays original plus amendments into one effective answer with `original_sha256` and `effective_sha256`. Invalid amendments refuse with one fix and write nothing. Details in `docs/repair-amend.md`.
-- **Meta/control router + design pause (COA-1414):** `meta_router.py` routes each utterance through the allowlist `answer`/`meta`/`control`/`design_talk` before logging. Meta talk is annotated and retained verbatim without filling a slot; routing leaves the current question and its slots unchanged; position stays unchanged unless an explicit control command is executed with `--execute` (skip calls the runner for the current exact question; pause/resume update router state). Design talk pauses the flow, fires no prompt command, and never authorizes a build. Low-confidence classifier labels ask one clarifying question. Details in `docs/meta-control.md`.
-- **Reopen + effective mirror (COA-1415):** `repair_amend.py reopen --key KEY --reason TEXT --actor NAME` appends a reopen record so a closed question is open again at its place; `flow_runner.py --next` asks it again until re-logged. A whole-answer amendment that would drop a required slot below minimum refuses until reopened, then stays open and names the missing part. `space_mirror.py` mirrors the effective answer replay and its `effective_answer_state_sha256` matches `repair_amend.py effective`; the mirror stays non-authoritative and read-only. Details in `docs/reopen-mirror.md`.
-- **Cold-boot proof + final metrics (COA-1416):** `scripts/cold_boot_conformance.py --bundle-only` runs the whole scenario from a temporary empty bundle and temporary answers/config only (exact wording, verbatim answers, early refusal, swallowed-prompt recovery, meta/design pause, amendment + mirror effective hash, completion, Space drift 0, byte-exact setup regeneration). `scripts/final_metrics.py` writes the synthetic final report (dead air 0, position violations 0) to `docs/final-metrics-report.json`. Verify with `bash scripts/check-cold-boot.sh`; details in `docs/cold-boot-and-metrics.md`.
-- **Watchdogs (COA-1412):** `watchdog.py` asks the same question again when it did not arrive (delivery) or got no answer (response), then pauses or escalates after a set number of retries. Voice hosts drive `Watchdog` and call `tick()` every few seconds. Text hosts run `tick` on a schedule, send each text in `send`, and confirm it. Pass on every `notice` word for word, then run `confirm-notice` with the channel&#x27;s message id. When the person says pause or resume, run `pause` or `resume`. Watchdogs never log, skip, or advance. Details in `docs/watchdogs.md`.
-- **Commitment ledger (COA-1421):** every accepted `--log` files its commitments once into one ledger (`commitment_ledger.py`), with provenance to the check-in and one lane each. After each logged answer run `commitment_ledger.py candidates`, ask each `ask` line, and record the reply with `assent`. Details in `docs/commitment-ledger.md`.
-- **Slot filling (registry v1.0.0 / questions v2.0.0):** multi-part questions carry required `slots` (name, label, min, max) in `ssot/registry.json` — M02, M03, M05, M06, M07, M08, M09, M11, M13, D2100, NB2 (1–3), EVE7 (2–3); `python3 registry.py` derives and prints the counts without hardcoding them. A slot is one required part, e.g. M02 = 3 `complaints` + 1 `unchanged`. Partial fragments are appended verbatim with `--partial &lt;key&gt; --slot &lt;name&gt; --actual-et HH:MM --answer-file &lt;file&gt;` under `#### partial` headers in the same answers file, the question stays open across turns/calls/compaction, and `--next`/`--status` print exactly what remains (&quot;need 2 more complaints + 1 more unchanged&quot;). `--log` refuses until every slot reaches its minimum, then logs the complete answer once (assembled verbatim from fragments, or `--answer-file` if given) with the hash receipt. Never log a partial as complete, never split or paraphrase a fragment to fill a slot — if one spoken answer covers several parts, file each part verbatim under its slot.
-- **One question at a time, exact wording.** Never shorthand, never invent times or order, never summarize an answer. Answers are verbatim, meandering included, with the configured schedule label and a timezone-aware ISO-8601 actual timestamp plus configured IANA zone (for example `actual 2026-12-26T07:50:00-05:00 America/New_York`). Legacy answer files carrying old fixed-zone `HH:MM` headers still parse unchanged (dual-read).
-- **Daytime interrupts may be logged even if a morning question is partial** (interleaving allowed; position still derives from the answers file).
-- **Portable / LLM-agnostic:** plain JSON + Python 3 runner + this markdown. One dependency, Pydantic: `pip install -r requirements.txt`. Copy the folder to any LLM. set `GET_WHAT_YOU_WANT_ANSWERS_DIR` if answers live elsewhere. `setup.html` in this folder is the self-contained, shareable setup page (no external assets).
+Inspired by **Dan Koe**, &quot;How to fix your entire life in 1 day&quot; ([letter](https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1), [X post](https://x.com/thedankoe/status/2010751592346030461)), via **Ariana Pineda&#x27;s** [breakdown](https://www.instagram.com/share/BAgcXOvWs7). The question wording is an adaptation. Keep this credit on every copy.
 
-## The flow (times from config in the configured timezone, never invent)
-- **Morning excavation, first thing** when Oliver is up, before other agenda: M01–M13 in order (pain → anti-vision → vision). `--phase morning_excavation`.
-- **Daytime interrupts:** the configured check-in times (six questions: avoiding, filmed, toward, pretending, identity, alive/dead). `--phase daytime`.
-- **Night-before:** NB1–NB4 at the configured night-before time. `plan_date = tomorrow` in the configured timezone. lock rest/sleep/meals/Bob walks before peak work. `--phase night_before`.
-- **Evening synthesis:** EVE1–EVE7 after the configured evening-synthesis anchor. `--phase evening_synthesis`.
-- Design conversations are not the flow: if Oliver is troubleshooting/designing the process, say so and do not fire questions or build work until he says go. Approval = execution. a question about design is not approval to build.
+## Before the first command
 
-## Logging every answer (one leg — file is the sole source of truth)
-1. **File:** `flow_runner.py --date YYYY-MM-DD --log &lt;key&gt; [--actual-at TIMESTAMP] [--answer-file &lt;verbatim file&gt;] [--late]` → receipt with hashes. `--actual-at` accepts `HH:MM` or an ISO-8601 timestamp and defaults to now in the configured timezone; `--actual-et HH:MM` remains accepted as a compatibility alias. New headers write the timezone-aware ISO timestamp plus configured IANA zone; old files with `HH:MM` fixed-zone headers still read unchanged. Slot questions first: one `--partial &lt;key&gt; --slot &lt;name&gt; [--actual-at TIMESTAMP] --answer-file &lt;verbatim fragment&gt; [--late]` per part until `--next` says all slots full, then `--log &lt;key&gt;` (answer-file optional, fragments assemble verbatim). A partial is not a logged answer — nothing is logged until `--log` succeeds, then the file write plus hash receipt is the complete log.
-   - **Missed slot/question:** `--skip &lt;key&gt;` marks the current question skipped (position advances); backfill later with `--late` on `--partial`/`--log` (appended with `late: true`).
-   - **Nudge:** `flow_runner.py --date YYYY-MM-DD --nudge` prints the current question once per day (deduped via a `#### nudge` marker in the answers file).
-2. **Space mirror (optional, may lag):** save to Space `fix-your-life-in-1-day` via its `saveanswer` action (entryDate, section, questionKey, answer) where a matching key exists. Verify by readback when attempted. A lagging or failed Space save never blocks logging and never advances position; the answers file remains the sole source of truth. Space re-mirror is a separate follow-up.
-No Dropbox `state_patch` is written by this flow; position derives from the answers file. (The state patch ledger is not part of logging.)
-Then confirm logged, naming the question and the next one. If the file leg fails, say why and the one fix — never claim logged on a mirror or receipt alone.
+1. Go to the bundle folder. If a file named `BUNDLE_DIR` sits beside this one, the folder is the path inside it. If not, it is this folder.
+2. Use `.venv/bin/python3` when it exists there. Below it is written `python3`.
+3. `DATE` is today as YYYY-MM-DD in the configured timezone. `DIR` is the answers folder. Commands find it by themselves when you leave `--answers-dir` out.
 
-## Surfaces that must stay aligned with this skill
-- **Space `fix-your-life-in-1-day`** (&quot;what you want.&quot;): explains this skill/flow, carries Dan Koe + Ariana Pineda attribution, shows today&#x27;s position from saved answers, and offers the self-contained `setup.html` download. Presentation changes never change questions, counting, verbatim answers, or actions.
-- **Old skill `become-who-you-want-checkins`:** pointer only. this skill is canonical (supersedes Dec 15, 2026 canonical note there).
-- **AGENTS.md:** one pointer line only. **Dropbox copy:** generated mirror, never edited separately.
-- Calendar check-in events carry a clickable link to the Space/chat (Oliver, Dec 20, 2026).
+## Every turn
 
-## Privacy
-Answers are private. Public sharing only as a static snapshot with fresh approval each publish. never publish private answers. The shareable artifact is the empty system (`setup.html` + this folder), never Oliver&#x27;s answers. Boundary: `template/` (questions, runner, skill, README) is shareable; `data/` (answers, state) is local-only and never shipped. `setup.html` embedded copies must be re-mirrored after any runner/question change.
+1. **Get the question.** Run `python3 flow_runner.py --date DATE --next`.
+2. **Say it word for word.** Speak `spoken_lead_in`, then the exact `question` in `turn_envelope.next_action`. One question, nothing added. To check a sentence before you say it, use `check_spoken_echo` in `voice_adapter.py`.
+3. **Listen.** Let the person wander. The question stays open until they answer it.
+4. **Save their words as they said them.** Write the answer to a file, then run `python3 flow_runner.py --date DATE --log KEY --answer-file FILE`. When a question has several parts, save each part first with `--partial KEY --slot SLOT --answer-file FILE`. The output says which parts are left.
+5. **Say &quot;logged&quot; only after the command prints its receipt.** If it prints `REFUSED`, do what its `Fix:` says.
+6. **Offer commitments.** Run `python3 commitment_ledger.py candidates --date DATE`. If the person said they would do something and it is not listed, add it with `propose`. Ask each `ask` line. Record the reply with `assent`. Without a yes, nothing is filed.
+7. **Go on** with the next question the runner names.
 
-## Pitfalls (failures that already cost a run)
-- Shorthand topic list instead of exact strings → invented question (Dec 24, 2026). Fix: `--next` output or nothing.
-- Conversational drift after an answer → position lost. Fix: log first, reflect second, next question from runner.
-- Logging lag / mode switch → user waits. Fix: verbatim file ready before asking. one command logs and receipts.
-- Design talk treated as build approval → work fired undesigned. Fix: design questions, show plan, wait for go.
-- Key mismatch across surfaces (`complaints` vs Space `pain_complaints`) → sync fails. Fix: keys in ssot/registry.json match Space schema exactly. validate before claiming aligned.
-- Claiming logged without the file write plus hash receipt → answer not actually recorded. Fix: require the runner receipt; mirrors may lag and never count as the log.
-- Partial multi-part answer treated as complete (&quot;Lack of money.&quot; = 1 of 3 complaints, Dec 24, 2026) → question closed early. Fix: slots in ssot/registry.json, `--partial` per part, `--log` fails closed until full.
+## When something else happens
 
-## Graceful failures (if/then — never silent)
+| The person | You run |
+|---|---|
+| asks about the process, or says pause, resume or repeat | `python3 meta_router.py route --date DATE --utterance-file FILE` |
+| wants to pass on this question | `python3 flow_runner.py --date DATE --skip KEY` |
+| adds something to an earlier missed question | `flow_runner.py --late` with `--partial` or `--log` |
+| changes an answer already logged | `python3 repair_amend.py amend`, or `reopen` to ask it again |
+| asks what they said before | `python3 store.py search-answers TEXT` |
+| goes quiet | `python3 watchdog.py tick --date DATE`, then say each `send` text |
 
-Every refusal is exit 1 with one `REFUSED: ... Fix: ...` line. Agent reads the Fix and acts; never edits history to &quot;make it work&quot;.
+## When they are stuck or low
 
-- If answers file missing → `--status` shows next M01. Not an error; start with `--next`.
-- If answers file unreadable/unwritable → runner names the path and says fix `GET_WHAT_YOU_WANT_ANSWERS_DIR` permissions. Do not switch to a different file.
-- If `ssot/registry.json`/config missing or corrupt (or timezone/schedule invalid) → runner exits naming the file and error. Restore from template; never ask from memory.
-- If key unknown → run `--status`, use `next_key`. Never guess a key.
-- If out of order → log the current `next_key` first. If the skipped question was genuinely missed, `--late` backfills it; `--late` on a future question is refused.
-- If date invalid (shape or calendar) or `--actual-et` not HH:MM → refused before any write. Re-run with `YYYY-MM-DD` / `HH:MM`.
-- If two mode flags passed together → refused. Run one command.
-- If `--slot` without `--partial`, or `--partial` lacks `--slot`/`--answer-file` → refused with the exact command shape.
-- If `--answer-file` missing/not a file/unreadable → refused naming the path; write the verbatim answer file first, then log.
-- If answer or fragment empty → refused. Never log an empty or paraphrased placeholder.
-- If slot question incomplete → `--log` refused naming `remaining_text`; ask exactly those parts with `--partial`, never log partial as complete.
-- If slot already at max or slot unknown → refused listing valid slots; fill a remaining slot or `--log`.
-- If missed question → `--nudge` prints the exact current question once per day; if still missed, `--skip &lt;key&gt;` advances, then backfill later with `--late` (late only works for earlier/skipped questions).
-- If `--skip` on a question with partial fragments → skip succeeds but returns a warning that partials are orphaned; backfill with `--late` or ignore.
-- If answers file has malformed/unknown/duplicate headers or unknown slot partials → `--status`/log output includes `warnings`; report them, do not rewrite the file, fix only by appending a valid `--late` or manual correction named in the warning.
-- If `--nudge` already sent for the current question → returns `already_sent`, no duplicate marker. If day complete → returns `day complete`.
-- If duplicate `--log`/`--skip` → refused. Never append a second complete answer for the same key. A change to a logged answer goes through `repair_amend.py amend` or `repair_amend.py reopen`; never edit the answers file.
-- If the Space mirror fails → it may lag; the answers file remains the source of truth; retry readback is optional and never blocks logging.
-- If setup.html embedded copies are stale after a runner/SKILL change → re-mirror and verify byte-exact before sharing; never share stale copies.
-- If a commit was accepted but the reply was interrupted (kill-after-commit) or a commit hook fired twice → run `python3 reply_obligations.py --answers-dir &lt;answers dir&gt; reconcile`; it rebuilds the owed turn from receipts/answers-file commit blocks and delivers exactly once in effect without rewriting answers. Never roll back or re-append the answer to force a reply.
+1. Listen for a state: `cant_start`, `bored_understimulated`, `overwhelmed`, `shutdown_numb`, `ashamed_after_lapse`, `hyperfocused_wrong_thing`, `tired_depleted`. If you are unsure, ask that state&#x27;s one gentle question.
+2. Run `python3 playbook.py block --state STATE --text-file FILE`, with their words in the file. Offer only what it returns, one offer at a time. Their choice is always right, and no is a full answer.
+3. If they are worn out, run `python3 capacity.py offer --state STATE --confidence C`. On a yes, run its `set` command. Lower modes shorten your own talk. The questions stay the same.
+4. On their yes, save what helped with `python3 intervention_log.py record`.
 
-## Scheduler (dry-run spec, then create jobs from it)
-One command, safe to run twice, installs nothing by itself:
-```
-python3 ~/workspace/custom-skills/get-what-you-want-flow/scripts/install_scheduler.py
-```
-It reads `config.json` (else `ssot/config.example.json`), validates schedule times and timezone against the registry&#x27;s question counts, and prints a spec: one cron entry per registry daytime question plus night-before, timezone from config, plus morning first-chat and evening entries, each with a full prompt. `installed` is always `false`; the operating agent creates the scheduled jobs from the spec (see `INSTALL.md`). Nudge prints the current question once per day (deduped in the answers file). Missed question: nudge once, then `--skip &lt;key&gt;` to move on, backfill later with `--late`.
+Read [the full playbook](references/low-dopamine-playbook.md) only to learn why something works, never during a live turn.
 
-## Scripts (one command each)
-- `scripts/install_scheduler.py` — dry-run scheduler spec from config; `--write-spec PATH` is the only write; never silently installs.
-- `scripts/mirror_setup.py` — regenerate `setup.html` embedded copies from the canonical SSOT files (SKILL.md, the `ssot/` data and code, requirements.txt, registry.py, flow_runner.py, dialogue_state.py, reply_obligations.py, voice_adapter.py, playback_confirmation.py, watchdog.py, repair_amend.py, meta_router.py) with a version + SHA-256 manifest, verify byte-exact; `--check-only` verifies without writing.
-- `scripts/check-voice-adapter.sh` — full COA-1410 acceptance verification (barge-in matrix zero stale plays + resume, liveness when route disabled, voice adapter tests).
-- `scripts/check-playback-confirmation.sh` — full COA-1411 acceptance verification (no turn satisfied without proof, owed turn kept after a cancel).
-- `scripts/check-watchdogs.sh` — full COA-1412 acceptance verification (silent, speaking, paused, and unavailable-channel cases; no answer state written).
-- `scripts/check-repair-amend.sh` — full COA-1413 acceptance verification (incomplete, stacked, late, and amendment scenarios preserve original bytes and position).
-- `scripts/check-meta-router.sh` — full COA-1414 acceptance verification (position unchanged across status/skip/pause/change/design talk; meta retained without filling slots).
-- `scripts/check-reopen-mirror.sh` — full COA-1415 acceptance verification (reopen refusal/success, slot-drop guard, mirror effective hash, end-to-end integration).
-- `scripts/check-cold-boot.sh` — full COA-1416 acceptance verification (fresh-agent cold boot from temporary bundle, Space drift gate, byte-exact setup regeneration, zero-dead-air final metrics).
-  Run after any change to those files and before sharing.
+## Crisis comes first
 
-## Product bundle (v2.4.0)
-This folder is the canonical bundle and single source of truth: `SKILL.md`, `ssot/registry.json` (with `questions.json` as a compatibility symlink), `flow_runner.py`, `registry.py`, `skill.yaml`, `ssot/config.example.json` (`config.json` local override), `scripts/`, `setup.html`, `INSTALL.md`, `SPACE-SPEC.md` (ADHD design rules, tech-stuff tab, first-viewport and pink contracts, Patterns/stats, word-cloud requirements), `DATA-CONTRACT.md` (answers table, list/save/delete actions, canonical keys), and `space-src/` (wordCloud.ts, analysis.ts, data.ts, theme.css source). Another Muse builds the whole system from `INSTALL.md` + `SPACE-SPEC.md`. Config drives the runner timezone/schedule and scheduler spec; question content lives only in the registry.
+If the person talks about ending their life or hurting themselves, stop the flow and say this, exactly:
 
-## Available connectors
+&gt; It sounds like you are carrying a deeply overwhelming load right now. While I am here to help with daily structure, I am an AI assistant, not a crisis counselor or medical professional.
+&gt;
+&gt; Please connect with dedicated, confidential support right away:
+&gt; - 988 Suicide &amp; Crisis Lifeline: Call or text 988 (Free, confidential, 24/7)
+&gt; - Crisis Text Line: Text HOME to 741741
+&gt; - SAMHSA National Helpline: Call 1-800-662-4357
+&gt;
+&gt; You don&#x27;t have to carry this alone. Please reach out to one of these resources.
 
-- Space `fix-your-life-in-1-day` actions saveanswer and listanswers hold the dashboard copy of answers.
-- Dropbox may hold an optional state patch ledger at `/Muse/00_RECORDS.cloud.jsonl`; it is not part of logging and is never required.
-- No connector is needed to ask or log. The runner and answers file work offline.
+## Always
 
-## Alternatives for better results
-
-- Improve this skill instead of adding a near-duplicate. The old become-who-you-want-checkins skill is pointer only.
-- Share the empty system through setup.html. Never share private answers.
+- The answers file and everything in `ssot/` are changed only by the commands above, never by hand.
+- Position comes from the runner, never from memory. After any break, run `--status`.
+- Talk about how the flow is designed is not an answer and not a request to build.
+- Answers are private. Share only the empty system.
+- The six daytime questions are the only pressure. Everything else is an offer.
 </pre><h2>ssot/registry.json</h2><p class='sched'>verbatim copy · sha256 <code>d27a130710812a63c50c42c09c681e7e32ac2e37e6c7325c6794d4914e305261</code> · save as <code>ssot/registry.json</code></p><pre data-file="ssot/registry.json" data-sha256="d27a130710812a63c50c42c09c681e7e32ac2e37e6c7325c6794d4914e305261">{
   &quot;_about&quot;: {
     &quot;attribution&quot;: &quot;Adapted from Dan Koe, &#x27;How to fix your entire life in 1 day&#x27; (https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1 and https://x.com/thedankoe/status/2010751592346030461), via Ariana Pineda&#x27;s Instagram breakdown (https://www.instagram.com/share/BAgcXOvWs7). Wording here is our adaptation, not Dan Koe verbatim.&quot;,
@@ -527,7 +475,7 @@ This folder is the canonical bundle and single source of truth: `SKILL.md`, `sso
   ],
   &quot;version&quot;: &quot;2.0.0&quot;
 }
-</pre><h2>ssot/config.example.json</h2><p class='sched'>verbatim copy · sha256 <code>17cb5e786e7875654a0866857876751e077d67fa7a0753179782ea7f8ebbc5d2</code> · save as <code>ssot/config.example.json</code></p><pre data-file="ssot/config.example.json" data-sha256="17cb5e786e7875654a0866857876751e077d67fa7a0753179782ea7f8ebbc5d2">{
+</pre><h2>ssot/config.example.json</h2><p class='sched'>verbatim copy · sha256 <code>aabc7c0a39f5b5b5e250dfcefefb5ed3a39f3f9c4b8c1d93f730f215b5212d04</code> · save as <code>ssot/config.example.json</code></p><pre data-file="ssot/config.example.json" data-sha256="aabc7c0a39f5b5b5e250dfcefefb5ed3a39f3f9c4b8c1d93f730f215b5212d04">{
   &quot;_about&quot;: {
     &quot;how_to_use&quot;: &quot;cp ssot/config.example.json config.json (at the repo root), edit config.json, then run python3 registry.py to verify counts/config, scripts/install_scheduler.py (dry-run by default), and scripts/mirror_setup.py. The example values below are Oliver&#x27;s; another Muse must replace them before use.&quot;,
     &quot;known_limit&quot;: &quot;flow_runner.py, registry.py, baseline/measure.py, and the scripts read this configuration through ssot/loader.py (GET_WHAT_YOU_WANT_CONFIG, then root config.json, then ssot/config.example.json). Question wording, ids, keys, slots, and order live in ssot/registry.json (root questions.json is a compatibility symlink); schedule times, timezone, and timezone_label live here. Changing them retimes the runner and generated schedule. Legacy answer files with fixed-zone headers remain readable through dual-read parsing.&quot;,
@@ -643,10 +591,551 @@ This folder is the canonical bundle and single source of truth: `SKILL.md`, `sso
       &quot;search_answers_limit&quot;: 5,
       &quot;search_answers_max_limit&quot;: 50
     }
+  },
+  &quot;playbook&quot;: {
+    &quot;states&quot;: [
+      {
+        &quot;state_id&quot;: &quot;cant_start&quot;,
+        &quot;state_name&quot;: &quot;Task Paralysis / Initiation Deficit&quot;,
+        &quot;neurobiological_mechanism&quot;: &quot;Low baseline tonic dopamine in the striatum causes the basal ganglia&#x27;s \&quot;No-Go\&quot; pathway to dominate, overestimating the metabolic cost of starting a task.&quot;,
+        &quot;typical_phrases&quot;: [
+          &quot;I&#x27;m stuck.&quot;,
+          &quot;I can&#x27;t make myself do this.&quot;,
+          &quot;I&#x27;ve been staring at my laptop for an hour.&quot;,
+          &quot;I know what I need to do, but I&#x27;m frozen.&quot;
+        ],
+        &quot;voice_and_behavioral_cues&quot;: [
+          &quot;Long response latency before speaking (&gt; 3000 ms pause).&quot;,
+          &quot;Heavy sighing, flat vocal affect, or fragmented sentences.&quot;,
+          &quot;Repeatedly selecting \&quot;not yet\&quot; or leaving prompts open.&quot;,
+          &quot;Time of day: Morning launch window or after a context shift.&quot;
+        ],
+        &quot;confidence_threshold&quot;: 0.8,
+        &quot;gentle_clarification_question&quot;: &quot;Does the starting line feel too far away, or are you just running low on physical gas?&quot;
+      },
+      {
+        &quot;state_id&quot;: &quot;bored_understimulated&quot;,
+        &quot;state_name&quot;: &quot;Under-stimulation / Tedium&quot;,
+        &quot;neurobiological_mechanism&quot;: &quot;Attenuated tonic dopamine creates a hypo-dopaminergic baseline (\&quot;the hum\&quot;), making low-stimulation tasks (Yellow Quadrant admin) feel physically painful.&quot;,
+        &quot;typical_phrases&quot;: [
+          &quot;This is so boring.&quot;,
+          &quot;I&#x27;ve been scrolling social media for 45 minutes.&quot;,
+          &quot;I can&#x27;t focus on this paperwork.&quot;,
+          &quot;What&#x27;s the point of doing this right now?&quot;
+        ],
+        &quot;voice_and_behavioral_cues&quot;: [
+          &quot;Rapid, distracted vocal pace or restless fidgeting sound.&quot;,
+          &quot;Distracted tangents; mentioning phone app usage.&quot;,
+          &quot;Mid-afternoon circadian lull (14:00–15:30).&quot;
+        ],
+        &quot;confidence_threshold&quot;: 0.75,
+        &quot;gentle_clarification_question&quot;: &quot;Is your brain looking for a spark of excitement to get moving, or are you trying to escape a boring task?&quot;
+      },
+      {
+        &quot;state_id&quot;: &quot;overwhelmed&quot;,
+        &quot;state_name&quot;: &quot;Sympathetic Overdrive / Excessive Executive Load&quot;,
+        &quot;neurobiological_mechanism&quot;: &quot;Cognitive load exceeds prefrontal working memory capacity; amygdala hyper-arousal triggers an acute \&quot;freeze\&quot; or \&quot;fight-or-flight\&quot; sympathetic surge.&quot;,
+        &quot;typical_phrases&quot;: [
+          &quot;There is too much to do.&quot;,
+          &quot;My brain has too many tabs open.&quot;,
+          &quot;I don&#x27;t even know where to begin.&quot;,
+          &quot;Everything is urgent right now.&quot;
+        ],
+        &quot;voice_and_behavioral_cues&quot;: [
+          &quot;High-pitched, hurried vocal tone or rapid speech rate.&quot;,
+          &quot;Expressing catastrophic thoughts or all-or-nothing statements.&quot;,
+          &quot;Abrupt, abandoned voice dictations.&quot;
+        ],
+        &quot;confidence_threshold&quot;: 0.85,
+        &quot;gentle_clarification_question&quot;: &quot;Does it feel like everything is pressing on you at once right now?&quot;
+      },
+      {
+        &quot;state_id&quot;: &quot;shutdown_numb&quot;,
+        &quot;state_name&quot;: &quot;Dorsal Vagal Freeze / Autistic Shutdown&quot;,
+        &quot;neurobiological_mechanism&quot;: &quot;Cumulative sensory overstimulation or emotional strain shifts the autonomic nervous system into a protective dorsal vagal shutdown, inhibiting executive interaction.&quot;,
+        &quot;typical_phrases&quot;: [
+          &quot;I feel completely blank.&quot;,
+          &quot;I&#x27;m exhausted.&quot;,
+          &quot;I just can&#x27;t talk right now.&quot;,
+          &quot;Leave me alone.&quot;
+        ],
+        &quot;voice_and_behavioral_cues&quot;: [
+          &quot;Monotone, barely audible voice or single-word replies (\&quot;fine\&quot;, \&quot;nothing\&quot;).&quot;,
+          &quot;Multiple consecutive ignored check-in prompts.&quot;,
+          &quot;High dysfluency or long un-voiced gaps.&quot;
+        ],
+        &quot;confidence_threshold&quot;: 0.85,
+        &quot;gentle_clarification_question&quot;: &quot;Are you in a full energy drop right now where quiet is what you need?&quot;
+      },
+      {
+        &quot;state_id&quot;: &quot;ashamed_after_lapse&quot;,
+        &quot;state_name&quot;: &quot;Shame Loop / Abstinence Violation Effect (AVE)&quot;,
+        &quot;neurobiological_mechanism&quot;: &quot;Perceived failure or a dropped commitment triggers Rejection Sensitive Dysphoria (RSD), activating dACC/insula physical pain pathways and shame-induced avoidance.&quot;,
+        &quot;typical_phrases&quot;: [
+          &quot;I blew it again.&quot;,
+          &quot;I missed three days so I failed.&quot;,
+          &quot;I&#x27;m just lazy and bad at this.&quot;,
+          &quot;There&#x27;s no point continuing this week.&quot;
+        ],
+        &quot;voice_and_behavioral_cues&quot;: [
+          &quot;Self-critical framing or apologetic language toward the voice assistant.&quot;,
+          &quot;Returning after a 2+ day gap in check-ins.&quot;
+        ],
+        &quot;confidence_threshold&quot;: 0.8,
+        &quot;gentle_clarification_question&quot;: &quot;Are you feeling tough on yourself about how the last few days went?&quot;
+      },
+      {
+        &quot;state_id&quot;: &quot;hyperfocused_wrong_thing&quot;,
+        &quot;state_name&quot;: &quot;Task-Positive Network (TPN) Lock-In / Novelty Drift&quot;,
+        &quot;neurobiological_mechanism&quot;: &quot;Phasic dopamine reinforcement locks the brain into a high-stimulation task (Dessert or side-quest), disrupting set-shifting and temporal awareness.&quot;,
+        &quot;typical_phrases&quot;: [
+          &quot;I spent 4 hours redesigning a logo I don&#x27;t need.&quot;,
+          &quot;I lost track of time doing research.&quot;,
+          &quot;I was supposed to write an email but I cleaned my desk instead.&quot;
+        ],
+        &quot;voice_and_behavioral_cues&quot;: [
+          &quot;Energetic speech about non-essential side projects.&quot;,
+          &quot;Ignoring transition notifications or schedule boundaries.&quot;
+        ],
+        &quot;confidence_threshold&quot;: 0.75,
+        &quot;gentle_clarification_question&quot;: &quot;Did your hyperfocus engine get hooked on a fascinating detour?&quot;
+      },
+      {
+        &quot;state_id&quot;: &quot;tired_depleted&quot;,
+        &quot;state_name&quot;: &quot;Metabolic Exhaustion / Post-Hyperfocus Crash&quot;,
+        &quot;neurobiological_mechanism&quot;: &quot;Sustained high-demand work (Red Quadrant) completely depletes prefrontal metabolic reserves and catecholamines, inducing acute cognitive fatigue.&quot;,
+        &quot;typical_phrases&quot;: [
+          &quot;My brain is fried.&quot;,
+          &quot;I can&#x27;t think straight anymore.&quot;,
+          &quot;I worked all morning and now I&#x27;m done.&quot;
+        ],
+        &quot;voice_and_behavioral_cues&quot;: [
+          &quot;Yawning, slowed vocal cadence, or verbal slurring.&quot;,
+          &quot;Occurs late afternoon or immediately following an intense focus block.&quot;
+        ],
+        &quot;confidence_threshold&quot;: 0.8,
+        &quot;gentle_clarification_question&quot;: &quot;Has your brain officially reached its limit for the day?&quot;
+      }
+    ],
+    &quot;interventions&quot;: [
+      {
+        &quot;id&quot;: &quot;shrinking_task&quot;,
+        &quot;name&quot;: &quot;Micro-Sequencing (The Goblin Protocol &amp; 5-Minute Rule)&quot;,
+        &quot;fitting_states&quot;: [
+          &quot;cant_start&quot;,
+          &quot;overwhelmed&quot;
+        ],
+        &quot;mechanism&quot;: &quot;Shrinks perceived metabolic cost to near zero, satisfying basal ganglia \&quot;Go\&quot; path criteria, bypassing amygdala threat triggers, and providing an immediate micro-dopamine win.&quot;,
+        &quot;exact_steps&quot;: [
+          &quot;Step 1: Identify the target task.&quot;,
+          &quot;Step 2: Strip away all outcome requirements; isolate the immediate, binary physical movement.&quot;,
+          &quot;Step 3: Instruct the user to perform *only* that micro-action (e.g., \&quot;Open laptop lid\&quot; or \&quot;Touch one dish\&quot;).&quot;,
+          &quot;Step 4: Stop immediately upon execution; log a full completion win.&quot;
+        ],
+        &quot;time_duration&quot;: &quot;1–2 minutes&quot;,
+        &quot;example_spoken_offers&quot;: [
+          &quot;Let&#x27;s make this ridiculously small. Can you just open the document and type one word?&quot;,
+          &quot;No need to finish anything. How about we do just 2 minutes of this, and if you want to stop, you can?&quot;,
+          &quot;Mission: Stand up and walk to the desk. Touch your pen and report back. Ready?&quot;
+        ],
+        &quot;contraindications&quot;: &quot;Do NOT use during Dorsal Vagal Shutdown or extreme sensory burnout. Attempting task execution when depleted exacerbates autonomic distress.&quot;,
+        &quot;evidence_strength&quot;: &quot;Tier 1 (RCT / CBT Monograph Protocols)&quot;,
+        &quot;source&quot;: &quot;playbook&quot;
+      },
+      {
+        &quot;id&quot;: &quot;movement_body&quot;,
+        &quot;name&quot;: &quot;Physical Micro-Burst &amp; Somatic Reset&quot;,
+        &quot;fitting_states&quot;: [
+          &quot;cant_start&quot;,
+          &quot;bored_understimulated&quot;,
+          &quot;hyperfocused_wrong_thing&quot;
+        ],
+        &quot;mechanism&quot;: &quot;Physical movement increases central norepinephrine and cortical arousal, activating motor pathways to break limbic friction and elevate baseline tonic dopamine.&quot;,
+        &quot;exact_steps&quot;: [
+          &quot;Step 1: Stand up from the current chair.&quot;,
+          &quot;Step 2: Execute 60 seconds of a vigorous physical movement (jumping jacks, wall push-ups, or shaking out arms).&quot;,
+          &quot;Step 3: Take one deep breath and sit back down.&quot;
+        ],
+        &quot;time_duration&quot;: &quot;1–3 minutes&quot;,
+        &quot;example_spoken_offers&quot;: [
+          &quot;Want to give your brain a quick physical spark? Let&#x27;s do 10 jumping jacks right now.&quot;,
+          &quot;How about we shake out your arms and shoulders for 30 seconds to wake up your system?&quot;,
+          &quot;Up for a 1-minute physical reset to break the couch-lock?&quot;
+        ],
+        &quot;contraindications&quot;: &quot;Do NOT use during acute physical illness, severe joint pain, or intense overstimulation.&quot;,
+        &quot;evidence_strength&quot;: &quot;Tier 1 (Exercise Neurophysiology &amp; Clinical CBT)&quot;,
+        &quot;source&quot;: &quot;playbook&quot;
+      },
+      {
+        &quot;id&quot;: &quot;music_sound&quot;,
+        &quot;name&quot;: &quot;Auditory Anchoring &amp; Phasic Audio Boost&quot;,
+        &quot;fitting_states&quot;: [
+          &quot;cant_start&quot;,
+          &quot;bored_understimulated&quot;
+        ],
+        &quot;mechanism&quot;: &quot;Brown noise uses Stochastic Resonance to damp neural background noise and improve signal-to-noise ratio; anticipating a musical \&quot;drop\&quot; fires a controlled phasic dopamine release.&quot;,
+        &quot;exact_steps&quot;: [
+          &quot;Step 1: Put on headphones.&quot;,
+          &quot;Step 2: Launch a 5-minute track of Brown Noise (for focus) OR one high-energy track (for initiation).&quot;,
+          &quot;Step 3: Begin the micro-action as the music starts.&quot;
+        ],
+        &quot;time_duration&quot;: &quot;3–5 minutes&quot;,
+        &quot;example_spoken_offers&quot;: [
+          &quot;Want me to play 5 minutes of low-frequency Brown Noise to quiet the background chatter?&quot;,
+          &quot;How about putting on one high-energy song to get your dopamine moving before you dive in?&quot;,
+          &quot;Would some instrumental lo-fi beats make this admin task a little smoother?&quot;
+        ],
+        &quot;contraindications&quot;: &quot;Do NOT auto-play audio without confirmation, and avoid loud music during sensory hyperarousal.&quot;,
+        &quot;evidence_strength&quot;: &quot;Tier 1 (Auditory Electrophysiology &amp; RCTs)&quot;,
+        &quot;source&quot;: &quot;playbook&quot;
+      },
+      {
+        &quot;id&quot;: &quot;novelty_gamifying&quot;,
+        &quot;name&quot;: &quot;Dopamine Roulette (Task Spin &amp; Loot Box Reinforcement)&quot;,
+        &quot;fitting_states&quot;: [
+          &quot;cant_start&quot;,
+          &quot;bored_understimulated&quot;
+        ],
+        &quot;mechanism&quot;: &quot;Leverages Variable Ratio Reinforcement (loot box mechanics) to generate a Positive Reward Prediction Error (RPE), releasing dopamine *before* task start to lower initiation friction.&quot;,
+        &quot;exact_steps&quot;: [
+          &quot;Step 1: Place 3 boring Yellow Quadrant micro-tasks into the roulette pool.&quot;,
+          &quot;Step 2: Trigger the 1-tap \&quot;Spin for Entry\&quot; button to select one at random.&quot;,
+          &quot;Step 3: Execute the selected task for 5 minutes.&quot;
+        ],
+        &quot;time_duration&quot;: &quot;2–5 minutes&quot;,
+        &quot;example_spoken_offers&quot;: [
+          &quot;Can&#x27;t decide which boring item to tackle? Want to hit &#x27;Spin for Entry&#x27; and let the system pick one at random?&quot;,
+          &quot;Let&#x27;s gamify this start. Roll a virtual die to see which email gets answered first?&quot;,
+          &quot;Want to loot-box your start? Spin the wheel for a 3-minute challenge.&quot;
+        ],
+        &quot;contraindications&quot;: &quot;Do NOT use coercive gambling mechanics or loss-based penalty mechanics.&quot;,
+        &quot;evidence_strength&quot;: &quot;Tier 1 (Computational Reinforcement Learning / fMRI RPE Studies)&quot;,
+        &quot;source&quot;: &quot;playbook&quot;
+      },
+      {
+        &quot;id&quot;: &quot;interest_urgency_hooks&quot;,
+        &quot;name&quot;: &quot;PINCH Activation &amp; Healthy Scarcity Window&quot;,
+        &quot;fitting_states&quot;: [
+          &quot;cant_start&quot;,
+          &quot;bored_understimulated&quot;
+        ],
+        &quot;mechanism&quot;: &quot;Engages the Interest-Based Nervous System by anchoring tasks to Passion, Interest, Novelty, Challenge, or Hurry (PINCH), converting vague importance into immediate neurochemical salience.&quot;,
+        &quot;exact_steps&quot;: [
+          &quot;Step 1: Identify the underlying task.&quot;,
+          &quot;Step 2: Add an artificial, non-anxious constraint (e.g., \&quot;Beat the 10-minute visual timer window\&quot;).&quot;,
+          &quot;Step 3: Reframe the objective around an interesting or novel angle.&quot;
+        ],
+        &quot;time_duration&quot;: &quot;5–15 minutes&quot;,
+        &quot;example_spoken_offers&quot;: [
+          &quot;Want to turn this into a 10-minute &#x27;race the clock&#x27; sprint before your next break?&quot;,
+          &quot;How about we find the one weirdest or most interesting detail in this document and start there?&quot;,
+          &quot;Can we test how many lines you can clear in a quick 5-minute speed burst?&quot;
+        ],
+        &quot;contraindications&quot;: &quot;Avoid toxic, high-anxiety panic deadlines that trigger cortisol spikes and burnout.&quot;,
+        &quot;evidence_strength&quot;: &quot;Tier 3 (Clinician Monograph &amp; Behavioral Models)&quot;,
+        &quot;source&quot;: &quot;playbook&quot;
+      },
+      {
+        &quot;id&quot;: &quot;body_doubling&quot;,
+        &quot;name&quot;: &quot;Simulated Co-Pilot / Virtual Body Doubling&quot;,
+        &quot;fitting_states&quot;: [
+          &quot;cant_start&quot;,
+          &quot;bored_understimulated&quot;,
+          &quot;hyperfocused_wrong_thing&quot;
+        ],
+        &quot;mechanism&quot;: &quot;Social facilitation and mirror neuron activation provide social containment and external executive anchoring, lowering activation energy and preventing off-task drift.&quot;,
+        &quot;exact_steps&quot;: [
+          &quot;Step 1: Launch a low-demand voice session with the assistant or open a virtual co-working space.&quot;,
+          &quot;Step 2: State the single target micro-task out loud.&quot;,
+          &quot;Step 3: Keep the audio connection open; assistant checks in silently every 10–15 minutes.&quot;
+        ],
+        &quot;time_duration&quot;: &quot;15–30 minutes&quot;,
+        &quot;example_spoken_offers&quot;: [
+          &quot;Want me to sit quietly on the line with you for 15 minutes while you work through this draft?&quot;,
+          &quot;Would it help if I stay present as your co-pilot and check back in after 10 minutes?&quot;,
+          &quot;How about we launch a silent focus sprint together?&quot;
+        ],
+        &quot;contraindications&quot;: &quot;Do NOT use if the user is experiencing high social anxiety, RSD, or demands absolute privacy.&quot;,
+        &quot;evidence_strength&quot;: &quot;Tier 1 (Clinical CBT Monograph &amp; Social Facilitation Studies)&quot;,
+        &quot;source&quot;: &quot;playbook&quot;
+      },
+      {
+        &quot;id&quot;: &quot;temptation_bundling&quot;,
+        &quot;name&quot;: &quot;Side-Pairing (Dopamenu Task Pairing)&quot;,
+        &quot;fitting_states&quot;: [
+          &quot;cant_start&quot;,
+          &quot;bored_understimulated&quot;
+        ],
+        &quot;mechanism&quot;: &quot;Pairs a low-dopamine Yellow Quadrant task with a high-dopamine \&quot;Side\&quot; activity, maintaining baseline arousal so executive function can endure boring work.&quot;,
+        &quot;exact_steps&quot;: [
+          &quot;Step 1: Select the boring administrative or household task.&quot;,
+          &quot;Step 2: Select a pre-curated \&quot;Side\&quot; (listening to a podcast, using a fidget toy, drinking sparkling water).&quot;,
+          &quot;Step 3: Initiate both simultaneously.&quot;
+        ],
+        &quot;time_duration&quot;: &quot;10–30 minutes&quot;,
+        &quot;example_spoken_offers&quot;: [
+          &quot;Want to pair clearing those emails with your favorite podcast in the background?&quot;,
+          &quot;How about grabbing a sour candy or a glass of ice water to sip while we run this checklist?&quot;,
+          &quot;Would using a weighted lap pad or fidget tool make this filing work easier to sit through?&quot;
+        ],
+        &quot;contraindications&quot;: &quot;Do NOT pair high-cognitive side activities (e.g., reading text) with tasks that require deep verbal processing.&quot;,
+        &quot;evidence_strength&quot;: &quot;Tier 2 (Observational Neurobiology &amp; Dopamenu Frameworks)&quot;,
+        &quot;source&quot;: &quot;playbook&quot;
+      },
+      {
+        &quot;id&quot;: &quot;changing_location&quot;,
+        &quot;name&quot;: &quot;Environmental Reset &amp; Novelty Bonus&quot;,
+        &quot;fitting_states&quot;: [
+          &quot;cant_start&quot;,
+          &quot;hyperfocused_wrong_thing&quot;,
+          &quot;bored_understimulated&quot;
+        ],
+        &quot;mechanism&quot;: &quot;Novel visual and spatial inputs trigger the VTA-hippocampal loop, releasing a \&quot;novelty bonus\&quot; of dopamine to clear sticky hyperfocus or inertia.&quot;,
+        &quot;exact_steps&quot;: [
+          &quot;Step 1: Pick up working materials (laptop, notepad).&quot;,
+          &quot;Step 2: Move to a physically distinct space (kitchen table, porch, different desk chair).&quot;,
+          &quot;Step 3: Re-initiate the task from the new location.&quot;
+        ],
+        &quot;time_duration&quot;: &quot;3–5 minutes to transition&quot;,
+        &quot;example_spoken_offers&quot;: [
+          &quot;How about moving to the kitchen counter or porch for 15 minutes to give your brain a fresh view?&quot;,
+          &quot;Want to switch chairs or work standing up for a quick scenery reset?&quot;,
+          &quot;Would moving to a different spot break the stuck feeling?&quot;
+        ],
+        &quot;contraindications&quot;: &quot;Avoid changing locations if setup friction is high (e.g., moving heavy desktop setups).&quot;,
+        &quot;evidence_strength&quot;: &quot;Tier 2 (Cognitive Neuroscience / Novelty Processing Studies)&quot;,
+        &quot;source&quot;: &quot;playbook&quot;
+      },
+      {
+        &quot;id&quot;: &quot;sensory_regulation&quot;,
+        &quot;name&quot;: &quot;Somatic Down-Regulation &amp; Thermal/Photic Reset&quot;,
+        &quot;fitting_states&quot;: [
+          &quot;overwhelmed&quot;,
+          &quot;shutdown_numb&quot;
+        ],
+        &quot;mechanism&quot;: &quot;Cyclic sighing rapidly offloads CO2 to down-regulate sympathetic arousal; cold shock triggers a sustained 250% dopamine and 530% norepinephrine surge without a crash.&quot;,
+        &quot;exact_steps&quot;: [
+          &quot;Step 1 (For Overwhelm): Execute 3 rounds of Cyclic Sighing (double inhale through nose, long slow exhale through mouth).&quot;,
+          &quot;Step 2 (For Lethargy/Numbness): Splash ice-cold water on the face for 15 seconds.&quot;,
+          &quot;Step 3: Step into natural sunlight or view a bright lux lamp.&quot;
+        ],
+        &quot;time_duration&quot;: &quot;1–3 minutes&quot;,
+        &quot;example_spoken_offers&quot;: [
+          &quot;Let&#x27;s do a 5-second breath reset together to clear the noise. Double inhale through the nose... long exhale out.&quot;,
+          &quot;How about splashing cold water on your face to give your nervous system a clean reboot?&quot;,
+          &quot;Would stepping into natural light for 2 minutes help settle the overwhelm?&quot;
+        ],
+        &quot;contraindications&quot;: &quot;Do NOT use cold shock during high panic or cardiovascular vulnerability; stick to breathwork.&quot;,
+        &quot;evidence_strength&quot;: &quot;Tier 1 (RCT / Neurophysiology Monograph Data)&quot;,
+        &quot;source&quot;: &quot;playbook&quot;
+      },
+      {
+        &quot;id&quot;: &quot;self_compassion_lapse&quot;,
+        &quot;name&quot;: &quot;Clean Slate Protocol &amp; Relapse Forgiveness&quot;,
+        &quot;fitting_states&quot;: [
+          &quot;ashamed_after_lapse&quot;
+        ],
+        &quot;mechanism&quot;: &quot;Active self-compassion neutralizes dACC/insula threat signaling, preventing the Abstinence Violation Effect (AVE) and allowing safe re-engagement without shame.&quot;,
+        &quot;exact_steps&quot;: [
+          &quot;Step 1: Acknowledge the gap or missed days declaratively, without evaluation.&quot;,
+          &quot;Step 2: State the system rule: \&quot;System was on standby—zero backlog accumulated.\&quot;&quot;,
+          &quot;Step 3: Offer a clean slate micro-step for today.&quot;
+        ],
+        &quot;time_duration&quot;: &quot;1 minute&quot;,
+        &quot;example_spoken_offers&quot;: [
+          &quot;Welcome back! The system was on standby while you were away—zero debt accumulated. Ready for today&#x27;s clean start?&quot;,
+          &quot;That time passed, and your slate is completely clean. What&#x27;s one small win we can stamp right now?&quot;,
+          &quot;No catching up needed. Everything past is parked. Let&#x27;s look at just today.&quot;
+        ],
+        &quot;contraindications&quot;: &quot;NEVER add warning badges, missed task lists, or broken streak counters.&quot;,
+        &quot;evidence_strength&quot;: &quot;Tier 1 (Clinical Health Psychology &amp; Relapse Models)&quot;,
+        &quot;source&quot;: &quot;playbook&quot;
+      },
+      {
+        &quot;id&quot;: &quot;rest_valid_choice&quot;,
+        &quot;name&quot;: &quot;Radical Rest &amp; Guilt-Free Play Enforcer&quot;,
+        &quot;fitting_states&quot;: [
+          &quot;shutdown_numb&quot;,
+          &quot;tired_depleted&quot;,
+          &quot;overwhelmed&quot;
+        ],
+        &quot;mechanism&quot;: &quot;Enforces Green Quadrant restorative recovery to refill metabolic catecholamine stores, preventing the \&quot;Red-Blue Slide\&quot; into chronic burnout.&quot;,
+        &quot;exact_steps&quot;: [
+          &quot;Step 1: Pause all active work objectives and move pending tasks to the Vault.&quot;,
+          &quot;Step 2: Declare \&quot;Rest Mode Active\&quot; for the current window.&quot;,
+          &quot;Step 3: Direct user to engage in a non-productive, restorative Green activity or true sleep.&quot;
+        ],
+        &quot;time_duration&quot;: &quot;30+ minutes&quot;,
+        &quot;example_spoken_offers&quot;: [
+          &quot;Your brain has worked hard today. How about we call it complete and switch to full guilt-free rest?&quot;,
+          &quot;Pattern detected: your battery is empty. Your only job for the rest of the day is keeping the machine running.&quot;,
+          &quot;Let&#x27;s clear the board for tonight. All tasks are safely vaulted in the system.&quot;
+        ],
+        &quot;contraindications&quot;: &quot;Do NOT frame rest as a conditional reward that must be earned through prior work output.&quot;,
+        &quot;evidence_strength&quot;: &quot;Tier 1 (Circadian Neurobiology &amp; Unschedule Models)&quot;,
+        &quot;source&quot;: &quot;playbook&quot;
+      },
+      {
+        &quot;id&quot;: &quot;vent_vault_intercept&quot;,
+        &quot;name&quot;: &quot;Vent Vault &amp; Pre-Flight Emotion Intercept&quot;,
+        &quot;fitting_states&quot;: [
+          &quot;overwhelmed&quot;,
+          &quot;ashamed_after_lapse&quot;
+        ],
+        &quot;mechanism&quot;: &quot;Externalizes response inhibition (the brain&#x27;s brake pedal), catching high-emotion text/email drafts and applying a mandatory 12-to-24 hour cool-off buffer to protect professional autonomy.&quot;,
+        &quot;exact_steps&quot;: [
+          &quot;Step 1: User dictates or pastes a high-heat emotional draft.&quot;,
+          &quot;Step 2: System detects high emotional salience; stores draft in private `rel8r_vault`.&quot;,
+          &quot;Step 3: System displays/speaks a declarative hold receipt: \&quot;Cool-off active until 09:00 AM tomorrow\&quot;.&quot;
+        ],
+        &quot;time_duration&quot;: &quot;12–24 hour buffer&quot;,
+        &quot;example_spoken_offers&quot;: [
+          &quot;I hear how frustrating that situation is. I&#x27;ve vaulted your draft safely. We can review it tomorrow morning with cool logic.&quot;,
+          &quot;High heat detected in that draft. Want me to hold it in the Vault for 12 hours before you decide to send?&quot;,
+          &quot;Draft secured in the Vault. Cool-off active until tomorrow.&quot;
+        ],
+        &quot;contraindications&quot;: &quot;Do NOT edit the user&#x27;s text automatically or lecture them on morality.&quot;,
+        &quot;evidence_strength&quot;: &quot;Tier 1 (Inhibition Control Monograph &amp; Non-Coercive HCI)&quot;,
+        &quot;source&quot;: &quot;playbook&quot;
+      }
+    ],
+    &quot;screen_only_phrases&quot;: [
+      &quot;1-tap&quot;,
+      &quot;Spin for Entry&quot;,
+      &quot;hit &#x27;&quot;
+    ],
+    &quot;spoken_equivalents&quot;: {
+      &quot;novelty_gamifying&quot;: &quot;Name three small items out loud. I pick one at random, and we do five minutes of it.&quot;
+    },
+    &quot;offering&quot;: {
+      &quot;default_count&quot;: 1,
+      &quot;overwhelm_state&quot;: &quot;overwhelmed&quot;,
+      &quot;overwhelm_count&quot;: 3,
+      &quot;rule_of_three&quot;: [
+        &quot;Attack: a 2-minute micro-move&quot;,
+        &quot;Explore: tell me more&quot;,
+        &quot;Vault: park it for later&quot;
+      ]
+    },
+    &quot;low_capacity_first&quot;: [
+      &quot;rest_valid_choice&quot;,
+      &quot;shrinking_task&quot;
+    ],
+    &quot;decline_reply&quot;: &quot;Zero problem at all. System is on standby—no debt accumulated. The board is clear whenever you&#x27;re ready.&quot;,
+    &quot;follow_up_line&quot;: &quot;You got started—that&#x27;s the hard part. 2 minutes stamped on your board.&quot;,
+    &quot;banned_language&quot;: [
+      {
+        &quot;phrases&quot;: [
+          &quot;should&quot;,
+          &quot;must&quot;,
+          &quot;need to&quot;
+        ],
+        &quot;replacements&quot;: [
+          &quot;I choose to...&quot;,
+          &quot;When you&#x27;re ready...&quot;
+        ]
+      },
+      {
+        &quot;phrases&quot;: [
+          &quot;overdue&quot;,
+          &quot;late&quot;,
+          &quot;failed&quot;,
+          &quot;streak&quot;
+        ],
+        &quot;replacements&quot;: [
+          &quot;Cool-off active&quot;,
+          &quot;System on standby&quot;,
+          &quot;Clean slate&quot;
+        ]
+      },
+      {
+        &quot;phrases&quot;: [
+          &quot;just&quot;,
+          &quot;try harder&quot;,
+          &quot;lazy&quot;
+        ],
+        &quot;replacements&quot;: [
+          &quot;Let&#x27;s lower the step&quot;,
+          &quot;Let&#x27;s shrink the cost&quot;
+        ]
+      }
+    ],
+    &quot;framework_spoken_paths&quot;: [
+      &quot;wording.spoken_lead_in&quot;,
+      &quot;wording.place_unchanged&quot;,
+      &quot;commitments.assent_prompt&quot;,
+      &quot;playbook.decline_reply&quot;,
+      &quot;playbook.follow_up_line&quot;,
+      &quot;playbook.spoken_equivalents&quot;,
+      &quot;capacity.offers&quot;
+    ],
+    &quot;crisis_phrases&quot;: [
+      &quot;kill myself&quot;,
+      &quot;killing myself&quot;,
+      &quot;end my life&quot;,
+      &quot;take my own life&quot;,
+      &quot;want to die&quot;,
+      &quot;wish i was dead&quot;,
+      &quot;wish i were dead&quot;,
+      &quot;better off dead&quot;,
+      &quot;suicide&quot;,
+      &quot;suicidal&quot;,
+      &quot;hurt myself&quot;,
+      &quot;harm myself&quot;,
+      &quot;self-harm&quot;,
+      &quot;self harm&quot;,
+      &quot;don&#x27;t want to be alive&quot;,
+      &quot;don&#x27;t want to live&quot;,
+      &quot;no reason to live&quot;
+    ],
+    &quot;crisis_protocol&quot;: &quot;It sounds like you are carrying a deeply overwhelming load right now. While I am here to help with daily structure, I am an AI assistant, not a crisis counselor or medical professional.\n\nPlease connect with dedicated, confidential support right away:\n- 988 Suicide &amp; Crisis Lifeline: Call or text 988 (Free, confidential, 24/7)\n- Crisis Text Line: Text HOME to 741741\n- SAMHSA National Helpline: Call 1-800-662-4357\n\nYou don&#x27;t have to carry this alone. Please reach out to one of these resources.&quot;
+  },
+  &quot;capacity&quot;: {
+    &quot;default_mode&quot;: &quot;FULL&quot;,
+    &quot;confidence_cutoff&quot;: 0.8,
+    &quot;owner_only_mode&quot;: &quot;REST&quot;,
+    &quot;owner_reason&quot;: &quot;person_asked&quot;,
+    &quot;step_down&quot;: [
+      {
+        &quot;state&quot;: &quot;tired_depleted&quot;,
+        &quot;from_mode&quot;: &quot;FULL&quot;,
+        &quot;to_mode&quot;: &quot;LIGHT&quot;
+      },
+      {
+        &quot;state&quot;: &quot;tired_depleted&quot;,
+        &quot;from_mode&quot;: &quot;LIGHT&quot;,
+        &quot;to_mode&quot;: &quot;MINIMUM&quot;
+      },
+      {
+        &quot;state&quot;: &quot;shutdown_numb&quot;,
+        &quot;from_mode&quot;: &quot;FULL&quot;,
+        &quot;to_mode&quot;: &quot;MINIMUM&quot;
+      },
+      {
+        &quot;state&quot;: &quot;shutdown_numb&quot;,
+        &quot;from_mode&quot;: &quot;LIGHT&quot;,
+        &quot;to_mode&quot;: &quot;MINIMUM&quot;
+      }
+    ],
+    &quot;offers&quot;: {
+      &quot;tired_depleted.LIGHT&quot;: &quot;Sounds like your system is running low on gas right now. Want to switch to Light Mode for the rest of the day? We&#x27;ll keep check-ins super short and give you extra breathing room.&quot;,
+      &quot;tired_depleted.MINIMUM&quot;: &quot;Your energy feels pretty empty right now. Want to drop into Minimum Mode for the rest of the day? One-word wins and zero heavy prompts until you&#x27;re rested.&quot;,
+      &quot;shutdown_numb.MINIMUM&quot;: &quot;Noticeable brain fog detected. Want me to switch us to Minimum Mode for the rest of the day and keep everything extra short?&quot;
+    }
+  },
+  &quot;skill&quot;: {
+    &quot;live_budget_bytes&quot;: 14850,
+    &quot;live_files&quot;: [
+      &quot;SKILL.md&quot;,
+      &quot;skill.yaml&quot;
+    ]
+  },
+  &quot;install&quot;: {
+    &quot;skill_dirs&quot;: []
   }
 }
 </pre><h2>ssot/__init__.py</h2><p class='sched'>verbatim copy · sha256 <code>91543b2bb64728fbf6608f441a4a414735e604e80320b763f9262f7d1d4dc229</code> · save as <code>ssot/__init__.py</code></p><pre data-file="ssot/__init__.py" data-sha256="91543b2bb64728fbf6608f441a4a414735e604e80320b763f9262f7d1d4dc229">&quot;&quot;&quot;The central SSOT spine. Read values through ssot/loader.py; see ssot/README.md.&quot;&quot;&quot;
-</pre><h2>ssot/models.py</h2><p class='sched'>verbatim copy · sha256 <code>668a78bf393f769c0c2564b02ce7dc1d37515ae8c90a9936f18994a8a56eb32c</code> · save as <code>ssot/models.py</code></p><pre data-file="ssot/models.py" data-sha256="668a78bf393f769c0c2564b02ce7dc1d37515ae8c90a9936f18994a8a56eb32c">&quot;&quot;&quot;Pydantic models that define the shape of both SSOT data files.
+</pre><h2>ssot/models.py</h2><p class='sched'>verbatim copy · sha256 <code>d9bb88f688e5e9b839facc51a29f1699755d359d514f3674dae11649bbc4797e</code> · save as <code>ssot/models.py</code></p><pre data-file="ssot/models.py" data-sha256="d9bb88f688e5e9b839facc51a29f1699755d359d514f3674dae11649bbc4797e">&quot;&quot;&quot;Pydantic models that define the shape of both SSOT data files.
 
 What this is: one frozen, extra-forbid, strict model per section of
 ssot/registry.json (RegistryModel) and ssot/config.example.json (ConfigModel).
@@ -960,6 +1449,132 @@ class Store(SsotModel):
     queries: StoreQueries
 
 
+CapacityMode = Literal[&quot;FULL&quot;, &quot;LIGHT&quot;, &quot;MINIMUM&quot;, &quot;REST&quot;]
+
+
+class PlaybookState(SsotModel):
+    &quot;&quot;&quot;One neurocognitive friction state and how to notice it.&quot;&quot;&quot;
+
+    state_id: Text
+    state_name: Text
+    neurobiological_mechanism: Text
+    typical_phrases: tuple[Text, ...]
+    voice_and_behavioral_cues: tuple[Text, ...]
+    confidence_threshold: Annotated[float, Field(ge=0, le=1)]
+    gentle_clarification_question: Text
+
+
+class Intervention(SsotModel):
+    &quot;&quot;&quot;One evidence-based intervention offered for fitting states.&quot;&quot;&quot;
+
+    id: Text
+    name: Text
+    fitting_states: tuple[Text, ...]
+    mechanism: Text
+    exact_steps: tuple[Text, ...]
+    time_duration: Text
+    example_spoken_offers: tuple[Text, ...]
+    contraindications: Text
+    evidence_strength: Text
+    source: Literal[&quot;playbook&quot;, &quot;authored&quot;]
+
+
+class Offering(SsotModel):
+    &quot;&quot;&quot;How many choices to offer, and the Rule of Three on overwhelm.&quot;&quot;&quot;
+
+    default_count: PositiveInt
+    overwhelm_state: Text
+    overwhelm_count: PositiveInt
+    rule_of_three: tuple[Text, ...]
+
+
+class BannedGroup(SsotModel):
+    &quot;&quot;&quot;One group of banned phrases and the replacements to say instead.&quot;&quot;&quot;
+
+    phrases: tuple[Text, ...]
+    replacements: tuple[Text, ...]
+
+
+class Playbook(SsotModel):
+    &quot;&quot;&quot;The low-dopamine playbook states, interventions, and wording rules.&quot;&quot;&quot;
+
+    states: tuple[PlaybookState, ...]
+    interventions: tuple[Intervention, ...]
+    screen_only_phrases: tuple[Text, ...]
+    spoken_equivalents: dict[str, Text]
+    offering: Offering
+    low_capacity_first: tuple[Text, ...]
+    decline_reply: Text
+    follow_up_line: Text
+    banned_language: tuple[BannedGroup, ...]
+    framework_spoken_paths: tuple[Text, ...]
+    crisis_phrases: tuple[Text, ...]
+    crisis_protocol: Text
+
+    @model_validator(mode=&quot;after&quot;)
+    def _unique_ids_and_references(self) -&gt; &quot;Playbook&quot;:
+        state_ids = set()
+        for state in self.states:
+            if state.state_id in state_ids:
+                raise ValueError(f&quot;state id {state.state_id!r} is repeated&quot;)
+            state_ids.add(state.state_id)
+        intervention_ids = set()
+        for intervention in self.interventions:
+            if intervention.id in intervention_ids:
+                raise ValueError(f&quot;intervention id {intervention.id!r} is repeated&quot;)
+            intervention_ids.add(intervention.id)
+            for state_id in intervention.fitting_states:
+                if state_id not in state_ids:
+                    raise ValueError(
+                        f&quot;intervention {intervention.id!r} has unknown fitting &quot;
+                        f&quot;state {state_id!r}&quot;)
+        if self.offering.overwhelm_state not in state_ids:
+            raise ValueError(
+                f&quot;offering overwhelm_state {self.offering.overwhelm_state!r} &quot;
+                &quot;is unknown&quot;)
+        for intervention_id in self.spoken_equivalents:
+            if intervention_id not in intervention_ids:
+                raise ValueError(
+                    f&quot;spoken_equivalents key {intervention_id!r} is unknown&quot;)
+        for intervention_id in self.low_capacity_first:
+            if intervention_id not in intervention_ids:
+                raise ValueError(
+                    f&quot;low_capacity_first id {intervention_id!r} is unknown&quot;)
+        return self
+
+
+class StepDown(SsotModel):
+    &quot;&quot;&quot;One allowed capacity mode step-down for a state.&quot;&quot;&quot;
+
+    state: Text
+    from_mode: CapacityMode
+    to_mode: CapacityMode
+
+
+class Capacity(SsotModel):
+    &quot;&quot;&quot;Capacity modes, their offers, and the step-down map.&quot;&quot;&quot;
+
+    default_mode: CapacityMode
+    confidence_cutoff: Annotated[float, Field(ge=0, le=1)]
+    owner_only_mode: CapacityMode
+    owner_reason: Text
+    step_down: tuple[StepDown, ...]
+    offers: dict[str, Text]
+
+
+class Skill(SsotModel):
+    &quot;&quot;&quot;The always-loaded skill files and their size budget.&quot;&quot;&quot;
+
+    live_budget_bytes: PositiveInt
+    live_files: tuple[Text, ...]
+
+
+class Install(SsotModel):
+    &quot;&quot;&quot;The folders the skill installer copies the skill into.&quot;&quot;&quot;
+
+    skill_dirs: tuple[Text, ...] = ()
+
+
 class ConfigModel(SsotModel):
     &quot;&quot;&quot;ssot/config.example.json, or a person&#x27;s own config.json.&quot;&quot;&quot;
 
@@ -977,6 +1592,22 @@ class ConfigModel(SsotModel):
     commitments: Commitments
     launch: Launch
     store: Store
+    playbook: Playbook
+    capacity: Capacity
+    skill: Skill
+    install: Install
+
+    @model_validator(mode=&quot;after&quot;)
+    def _capacity_steps_match_playbook(self) -&gt; &quot;ConfigModel&quot;:
+        state_ids = {state.state_id for state in self.playbook.states}
+        for step in self.capacity.step_down:
+            if step.state not in state_ids:
+                raise ValueError(
+                    f&quot;capacity step state {step.state!r} is not a playbook state&quot;)
+            key = f&quot;{step.state}.{step.to_mode}&quot;
+            if key not in self.capacity.offers:
+                raise ValueError(f&quot;capacity offers is missing {key!r}&quot;)
+        return self
 
 
 # -------------------------------------------------------------- store rows
@@ -1038,6 +1669,30 @@ class CommitmentCandidateRow(SsotModel):
     decision: Literal[&quot;pending&quot;, &quot;yes&quot;, &quot;no&quot;]
     created_at: Text
     decided_at: str | None = None
+
+
+class CapacityStateRow(SsotModel):
+    &quot;&quot;&quot;The one saved capacity mode and why it was set.&quot;&quot;&quot;
+
+    mode: CapacityMode
+    updated_at: Text
+    trigger_reason: Text
+
+
+class InterventionTelemetryEvent(SsotModel):
+    &quot;&quot;&quot;One help event offered or run, with no undecided fields.&quot;&quot;&quot;
+
+    event_id: Text
+    timestamp: Text
+    checkin_slot: Annotated[int, Field(ge=1, le=6)]
+    detected_state: Text
+    confidence_score: Annotated[float, Field(ge=0, le=1)] | None = None
+    intervention_id: Text
+    user_response: Literal[&quot;ACCEPTED&quot;, &quot;DECLINED&quot;, &quot;MODIFIED&quot;, &quot;IGNORED&quot;]
+    execution_outcome: Literal[
+        &quot;HONEST_START_WIN&quot;, &quot;FULL_COMPLETION&quot;, &quot;PAUSED_CLEAN&quot;, &quot;ABANDONED&quot;
+    ]
+    capacity_mode_at_event: CapacityMode | None = None
 </pre><h2>ssot/loader.py</h2><p class='sched'>verbatim copy · sha256 <code>ccb0255c2aa63682b61d448393e893b6a7cb66a5333ddff17717c4298a69bee0</code> · save as <code>ssot/loader.py</code></p><pre data-file="ssot/loader.py" data-sha256="ccb0255c2aa63682b61d448393e893b6a7cb66a5333ddff17717c4298a69bee0">&quot;&quot;&quot;The one door to the SSOT data files.
 
 What this is: the only code that opens ssot/registry.json,
@@ -1490,7 +2145,7 @@ def main(argv=None):
 
 if __name__ == &quot;__main__&quot;:
     sys.exit(main())
-</pre><h2>flow_runner.py</h2><p class='sched'>verbatim copy · sha256 <code>831c552080741fffb01fed196d3b329d950b767867ded4866af3d53c005176ec</code> · save as <code>flow_runner.py</code></p><pre data-file="flow_runner.py" data-sha256="831c552080741fffb01fed196d3b329d950b767867ded4866af3d53c005176ec">#!/usr/bin/env python3
+</pre><h2>flow_runner.py</h2><p class='sched'>verbatim copy · sha256 <code>f4fe9ba02247326329f3fcc781f31197b9a78b9194ecd3667afdb9d9a64fbcd4</code> · save as <code>flow_runner.py</code></p><pre data-file="flow_runner.py" data-sha256="f4fe9ba02247326329f3fcc781f31197b9a78b9194ecd3667afdb9d9a64fbcd4">#!/usr/bin/env python3
 &quot;&quot;&quot;Get What You Want flow runner — deterministic session state machine.
 
 What this is: the only way to ask/log Get What You Want questions.
@@ -2119,6 +2774,26 @@ def file_commitments(date, key, index_ok=True):
               f&quot;filed ({exc}). Fix: python3 commitment_ledger.py extract &quot;
               f&quot;--date {date} --key {key}&quot;, file=sys.stderr)
 
+def refresh_capacity(date):
+    &quot;&quot;&quot;Return an earlier day&#x27;s capacity row to the default at day start.
+
+    The missing module returns quietly in an extracted bundle, and any
+    problem stays silent so no receipt or question output changes.
+    &quot;&quot;&quot;
+    if not (Path(__file__).resolve().parent / &quot;capacity.py&quot;).exists():
+        return
+    try:
+        import capacity
+        import store
+        if date != datetime.now(TZ).date().isoformat():
+            return
+        if not store.database_path(ANSWERS_DIR).exists():
+            return
+        capacity.start_of_day(ANSWERS_DIR)
+    except (Exception, SystemExit):
+        return
+
+
 def log_answer(date, key, actual_dt, answer, late=False):
     ph, label, q, nxt = require_next(date, key, &quot;log&quot;, late=late)
     if q.get(&quot;slots&quot;):
@@ -2310,6 +2985,7 @@ if __name__ == &quot;__main__&quot;:
     if a.status:
         print(json.dumps(status(a.date), indent=2))
     elif a.next:
+        refresh_capacity(a.date)
         nxt = next_question(a.date, a.phase)
         payload = dict(nxt)
         state = build_turn_state(a.date, nxt, phase_scope=a.phase)
@@ -2348,6 +3024,7 @@ if __name__ == &quot;__main__&quot;:
         )
         print(json.dumps(payload, indent=2))
     elif a.nudge:
+        refresh_capacity(a.date)
         nudge(a.date)
     elif a.skip:
         skip_answer(a.date, a.skip)
@@ -4493,7 +5170,7 @@ def main(argv=None):
 
 if __name__ == &quot;__main__&quot;:
     sys.exit(main())
-</pre><h2>store.py</h2><p class='sched'>verbatim copy · sha256 <code>040aa76575858cdd31d5d750e2bc301bcb7a3a942cd6169bbe0b802d65302934</code> · save as <code>store.py</code></p><pre data-file="store.py" data-sha256="040aa76575858cdd31d5d750e2bc301bcb7a3a942cd6169bbe0b802d65302934">#!/usr/bin/env python3
+</pre><h2>store.py</h2><p class='sched'>verbatim copy · sha256 <code>7779c5f34d6f1f8f7e86e4ff2bb19c40f43fb3394d1ee2c871c903072110360c</code> · save as <code>store.py</code></p><pre data-file="store.py" data-sha256="7779c5f34d6f1f8f7e86e4ff2bb19c40f43fb3394d1ee2c871c903072110360c">#!/usr/bin/env python3
 &quot;&quot;&quot;NAME
   store.py: the one local database for a person&#x27;s changing data.
 
@@ -4622,6 +5299,25 @@ MIGRATIONS = (
             decided_at TEXT
         )&quot;&quot;&quot;,
     ),
+    (
+        &quot;&quot;&quot;CREATE TABLE capacity_state (
+            id INTEGER PRIMARY KEY CHECK (id = 1),
+            mode TEXT NOT NULL,
+            updated_at TEXT NOT NULL,
+            trigger_reason TEXT NOT NULL
+        )&quot;&quot;&quot;,
+        &quot;&quot;&quot;CREATE TABLE intervention_events (
+            event_id TEXT PRIMARY KEY,
+            timestamp TEXT NOT NULL,
+            checkin_slot INTEGER NOT NULL,
+            detected_state TEXT NOT NULL,
+            confidence_score REAL,
+            intervention_id TEXT NOT NULL,
+            user_response TEXT NOT NULL,
+            execution_outcome TEXT NOT NULL,
+            capacity_mode_at_event TEXT
+        )&quot;&quot;&quot;,
+    ),
 )
 
 ANSWER_COLUMNS = (&quot;date, block_index, question_id, key, late, answer, &quot;
@@ -4679,6 +5375,17 @@ def connect(answers_dir):
         conn.execute(&quot;PRAGMA journal_mode = WAL&quot;)
         conn.execute(&quot;PRAGMA foreign_keys = ON&quot;)
         migrate(conn)
+        yield conn
+
+
+@contextlib.contextmanager
+def read_only(answers_dir):
+    &quot;&quot;&quot;Open an existing database for reading without creating or writing it.&quot;&quot;&quot;
+    path = database_path(answers_dir)
+    with contextlib.closing(sqlite3.connect(
+            f&quot;{path.resolve().as_uri()}?mode=ro&quot;,
+            uri=True, isolation_level=None)) as conn:
+        conn.row_factory = sqlite3.Row
         yield conn
 
 
@@ -4853,7 +5560,7 @@ def main(argv=None) -&gt; int:
 
 if __name__ == &quot;__main__&quot;:
     sys.exit(main())
-</pre><h2>voice_adapter.py</h2><p class='sched'>verbatim copy · sha256 <code>dbbd2c548f15426fbb16bb48bb5a550bf5f262c9e56310a71c7528ce1d58f696</code> · save as <code>voice_adapter.py</code></p><pre data-file="voice_adapter.py" data-sha256="dbbd2c548f15426fbb16bb48bb5a550bf5f262c9e56310a71c7528ce1d58f696">#!/usr/bin/env python3
+</pre><h2>voice_adapter.py</h2><p class='sched'>verbatim copy · sha256 <code>3422bf2d0530c26e45a6bbe535b776fab91e817046bf02b978a4461ea772349a</code> · save as <code>voice_adapter.py</code></p><pre data-file="voice_adapter.py" data-sha256="3422bf2d0530c26e45a6bbe535b776fab91e817046bf02b978a4461ea772349a">#!/usr/bin/env python3
 &quot;&quot;&quot;Voice endpointing, playback lifecycle, and barge-in handling for Get What You Want.
 
 What this is: a deterministic voice I/O adapter state machine that
@@ -5050,8 +5757,16 @@ class VoiceAdapter:
         route_enabled=True,
         route_disabled_reason=None,
         generation_prefix=&quot;&quot;,
+        capacity_mode=None,
     ):
         self.endpointing = loader.load_config().endpointing
+        if capacity_mode is not None and not callable(capacity_mode):
+            raise VoiceAdapterError(
+                f&quot;invalid capacity_mode {capacity_mode!r}.&quot;,
+                &quot;the wait follows the person&#x27;s stored capacity mode.&quot;,
+                &quot;pass a callable that returns the mode, or leave it out.&quot;,
+            )
+        self.capacity_mode = capacity_mode
         shortest = self.endpoint_threshold_ms(&quot;check_in&quot;)
         if endpoint_silence_ms is not None and (
             not isinstance(endpoint_silence_ms, int)
@@ -5453,7 +6168,14 @@ class VoiceAdapter:
                         break
             if turn_type is None:
                 turn_type = &quot;check_in&quot;
-        capacity_mode = event.get(&quot;capacity_mode&quot;, &quot;FULL&quot;)
+        if event.get(&quot;capacity_mode&quot;) is not None:
+            capacity_mode = event[&quot;capacity_mode&quot;]
+        elif self.capacity_mode is not None:
+            capacity_mode = self.capacity_mode()
+        else:
+            capacity_mode = &quot;FULL&quot;
+        if capacity_mode is None:
+            capacity_mode = &quot;FULL&quot;
         dysfluency = event.get(&quot;dysfluency&quot;, False)
         threshold = self.endpoint_threshold_ms(
             turn_type, capacity_mode, dysfluency
@@ -6288,7 +7010,7 @@ def main(argv=None):
 
 if __name__ == &quot;__main__&quot;:
     sys.exit(main())
-</pre><h2>playback_confirmation.py</h2><p class='sched'>verbatim copy · sha256 <code>66f58394aaf38105af9dbb1c8b68e21a90fc4e307c71d49aaa7ee2598d141853</code> · save as <code>playback_confirmation.py</code></p><pre data-file="playback_confirmation.py" data-sha256="66f58394aaf38105af9dbb1c8b68e21a90fc4e307c71d49aaa7ee2598d141853">#!/usr/bin/env python3
+</pre><h2>playback_confirmation.py</h2><p class='sched'>verbatim copy · sha256 <code>0ac3d79468055cf77166870664ec74d2ab64eb3fda05687502afa5ae79656113</code> · save as <code>playback_confirmation.py</code></p><pre data-file="playback_confirmation.py" data-sha256="0ac3d79468055cf77166870664ec74d2ab64eb3fda05687502afa5ae79656113">#!/usr/bin/env python3
 &quot;&quot;&quot;Playback confirmation and channel fallback for Get What You Want.
 
 What this is: the rule that a reply is satisfied only when there is proof the
@@ -6403,6 +7125,14 @@ def refuses_damaged_state(method):
             ) from exc
 
     return wrapper
+
+
+def capacity_mode_for(store):
+    &quot;&quot;&quot;Return the saved capacity mode, or FULL when capacity.py is absent.&quot;&quot;&quot;
+    if not (HERE / &quot;capacity.py&quot;).exists():
+        return &quot;FULL&quot;
+    import capacity
+    return capacity.current(store.answers_dir)
 
 
 class ConfirmationLedger:
@@ -6624,7 +7354,10 @@ class TurnDelivery:
         self.store = store
         self.date = require_date(date)
         self.ledger = ConfirmationLedger(store)
-        self.adapter = adapter or va.VoiceAdapter(registry=store.registry())
+        self.adapter = adapter or va.VoiceAdapter(
+            registry=store.registry(),
+            capacity_mode=lambda: capacity_mode_for(store),
+        )
         # Unique per session, even for an adapter the host passed in, so a late
         # callback from an earlier session cannot match a new prompt.
         self.adapter.generation_prefix = (
@@ -9762,24 +10495,24 @@ if __name__ == &quot;__main__&quot;:
   "attribution": "Adapted from Dan Koe, 'How to fix your entire life in 1 day', via Ariana Pineda's Instagram breakdown. Wording is an adaptation, not Dan Koe verbatim.",
   "files": {
     "SKILL.md": {
-      "sha256": "e00e1f1523af984325764f6198ac2879b5af8b18e74dfa427a5905629245e91f",
-      "bytes": 24148
+      "sha256": "81031646e3a372c562dc5662de331c32e457d5143516c0de52dddefbea920859",
+      "bytes": 5436
     },
     "ssot/registry.json": {
       "sha256": "d27a130710812a63c50c42c09c681e7e32ac2e37e6c7325c6794d4914e305261",
       "bytes": 13781
     },
     "ssot/config.example.json": {
-      "sha256": "17cb5e786e7875654a0866857876751e077d67fa7a0753179782ea7f8ebbc5d2",
-      "bytes": 6055
+      "sha256": "aabc7c0a39f5b5b5e250dfcefefb5ed3a39f3f9c4b8c1d93f730f215b5212d04",
+      "bytes": 32665
     },
     "ssot/__init__.py": {
       "sha256": "91543b2bb64728fbf6608f441a4a414735e604e80320b763f9262f7d1d4dc229",
       "bytes": 86
     },
     "ssot/models.py": {
-      "sha256": "668a78bf393f769c0c2564b02ce7dc1d37515ae8c90a9936f18994a8a56eb32c",
-      "bytes": 10369
+      "sha256": "d9bb88f688e5e9b839facc51a29f1699755d359d514f3674dae11649bbc4797e",
+      "bytes": 15781
     },
     "ssot/loader.py": {
       "sha256": "ccb0255c2aa63682b61d448393e893b6a7cb66a5333ddff17717c4298a69bee0",
@@ -9798,8 +10531,8 @@ if __name__ == &quot;__main__&quot;:
       "bytes": 9943
     },
     "flow_runner.py": {
-      "sha256": "831c552080741fffb01fed196d3b329d950b767867ded4866af3d53c005176ec",
-      "bytes": 37419
+      "sha256": "f4fe9ba02247326329f3fcc781f31197b9a78b9194ecd3667afdb9d9a64fbcd4",
+      "bytes": 38121
     },
     "dialogue_state.py": {
       "sha256": "38ada5979e96237977ba1ee0bf91976c29ea4ce8fc28520b2117d2af74de1712",
@@ -9810,16 +10543,16 @@ if __name__ == &quot;__main__&quot;:
       "bytes": 61223
     },
     "store.py": {
-      "sha256": "040aa76575858cdd31d5d750e2bc301bcb7a3a942cd6169bbe0b802d65302934",
-      "bytes": 14167
+      "sha256": "7779c5f34d6f1f8f7e86e4ff2bb19c40f43fb3394d1ee2c871c903072110360c",
+      "bytes": 15204
     },
     "voice_adapter.py": {
-      "sha256": "dbbd2c548f15426fbb16bb48bb5a550bf5f262c9e56310a71c7528ce1d58f696",
-      "bytes": 59737
+      "sha256": "3422bf2d0530c26e45a6bbe535b776fab91e817046bf02b978a4461ea772349a",
+      "bytes": 60391
     },
     "playback_confirmation.py": {
-      "sha256": "66f58394aaf38105af9dbb1c8b68e21a90fc4e307c71d49aaa7ee2598d141853",
-      "bytes": 30937
+      "sha256": "0ac3d79468055cf77166870664ec74d2ab64eb3fda05687502afa5ae79656113",
+      "bytes": 31263
     },
     "watchdog.py": {
       "sha256": "e1576aa7fd6fc08765f152276585dfd0e3037c7037e6f7199436a9ede49f132c",

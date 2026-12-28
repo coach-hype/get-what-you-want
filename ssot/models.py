@@ -312,6 +312,132 @@ class Store(SsotModel):
     queries: StoreQueries
 
 
+CapacityMode = Literal["FULL", "LIGHT", "MINIMUM", "REST"]
+
+
+class PlaybookState(SsotModel):
+    """One neurocognitive friction state and how to notice it."""
+
+    state_id: Text
+    state_name: Text
+    neurobiological_mechanism: Text
+    typical_phrases: tuple[Text, ...]
+    voice_and_behavioral_cues: tuple[Text, ...]
+    confidence_threshold: Annotated[float, Field(ge=0, le=1)]
+    gentle_clarification_question: Text
+
+
+class Intervention(SsotModel):
+    """One evidence-based intervention offered for fitting states."""
+
+    id: Text
+    name: Text
+    fitting_states: tuple[Text, ...]
+    mechanism: Text
+    exact_steps: tuple[Text, ...]
+    time_duration: Text
+    example_spoken_offers: tuple[Text, ...]
+    contraindications: Text
+    evidence_strength: Text
+    source: Literal["playbook", "authored"]
+
+
+class Offering(SsotModel):
+    """How many choices to offer, and the Rule of Three on overwhelm."""
+
+    default_count: PositiveInt
+    overwhelm_state: Text
+    overwhelm_count: PositiveInt
+    rule_of_three: tuple[Text, ...]
+
+
+class BannedGroup(SsotModel):
+    """One group of banned phrases and the replacements to say instead."""
+
+    phrases: tuple[Text, ...]
+    replacements: tuple[Text, ...]
+
+
+class Playbook(SsotModel):
+    """The low-dopamine playbook states, interventions, and wording rules."""
+
+    states: tuple[PlaybookState, ...]
+    interventions: tuple[Intervention, ...]
+    screen_only_phrases: tuple[Text, ...]
+    spoken_equivalents: dict[str, Text]
+    offering: Offering
+    low_capacity_first: tuple[Text, ...]
+    decline_reply: Text
+    follow_up_line: Text
+    banned_language: tuple[BannedGroup, ...]
+    framework_spoken_paths: tuple[Text, ...]
+    crisis_phrases: tuple[Text, ...]
+    crisis_protocol: Text
+
+    @model_validator(mode="after")
+    def _unique_ids_and_references(self) -> "Playbook":
+        state_ids = set()
+        for state in self.states:
+            if state.state_id in state_ids:
+                raise ValueError(f"state id {state.state_id!r} is repeated")
+            state_ids.add(state.state_id)
+        intervention_ids = set()
+        for intervention in self.interventions:
+            if intervention.id in intervention_ids:
+                raise ValueError(f"intervention id {intervention.id!r} is repeated")
+            intervention_ids.add(intervention.id)
+            for state_id in intervention.fitting_states:
+                if state_id not in state_ids:
+                    raise ValueError(
+                        f"intervention {intervention.id!r} has unknown fitting "
+                        f"state {state_id!r}")
+        if self.offering.overwhelm_state not in state_ids:
+            raise ValueError(
+                f"offering overwhelm_state {self.offering.overwhelm_state!r} "
+                "is unknown")
+        for intervention_id in self.spoken_equivalents:
+            if intervention_id not in intervention_ids:
+                raise ValueError(
+                    f"spoken_equivalents key {intervention_id!r} is unknown")
+        for intervention_id in self.low_capacity_first:
+            if intervention_id not in intervention_ids:
+                raise ValueError(
+                    f"low_capacity_first id {intervention_id!r} is unknown")
+        return self
+
+
+class StepDown(SsotModel):
+    """One allowed capacity mode step-down for a state."""
+
+    state: Text
+    from_mode: CapacityMode
+    to_mode: CapacityMode
+
+
+class Capacity(SsotModel):
+    """Capacity modes, their offers, and the step-down map."""
+
+    default_mode: CapacityMode
+    confidence_cutoff: Annotated[float, Field(ge=0, le=1)]
+    owner_only_mode: CapacityMode
+    owner_reason: Text
+    step_down: tuple[StepDown, ...]
+    offers: dict[str, Text]
+
+
+class Skill(SsotModel):
+    """The always-loaded skill files and their size budget."""
+
+    live_budget_bytes: PositiveInt
+    live_files: tuple[Text, ...]
+
+
+class Install(SsotModel):
+    """The folders the skill installer copies the skill into."""
+
+    skill_dirs: tuple[Text, ...] = ()
+
+
 class ConfigModel(SsotModel):
     """ssot/config.example.json, or a person's own config.json."""
 
@@ -329,6 +455,22 @@ class ConfigModel(SsotModel):
     commitments: Commitments
     launch: Launch
     store: Store
+    playbook: Playbook
+    capacity: Capacity
+    skill: Skill
+    install: Install
+
+    @model_validator(mode="after")
+    def _capacity_steps_match_playbook(self) -> "ConfigModel":
+        state_ids = {state.state_id for state in self.playbook.states}
+        for step in self.capacity.step_down:
+            if step.state not in state_ids:
+                raise ValueError(
+                    f"capacity step state {step.state!r} is not a playbook state")
+            key = f"{step.state}.{step.to_mode}"
+            if key not in self.capacity.offers:
+                raise ValueError(f"capacity offers is missing {key!r}")
+        return self
 
 
 # -------------------------------------------------------------- store rows
@@ -390,3 +532,27 @@ class CommitmentCandidateRow(SsotModel):
     decision: Literal["pending", "yes", "no"]
     created_at: Text
     decided_at: str | None = None
+
+
+class CapacityStateRow(SsotModel):
+    """The one saved capacity mode and why it was set."""
+
+    mode: CapacityMode
+    updated_at: Text
+    trigger_reason: Text
+
+
+class InterventionTelemetryEvent(SsotModel):
+    """One help event offered or run, with no undecided fields."""
+
+    event_id: Text
+    timestamp: Text
+    checkin_slot: Annotated[int, Field(ge=1, le=6)]
+    detected_state: Text
+    confidence_score: Annotated[float, Field(ge=0, le=1)] | None = None
+    intervention_id: Text
+    user_response: Literal["ACCEPTED", "DECLINED", "MODIFIED", "IGNORED"]
+    execution_outcome: Literal[
+        "HONEST_START_WIN", "FULL_COMPLETION", "PAUSED_CLEAN", "ABANDONED"
+    ]
+    capacity_mode_at_event: CapacityMode | None = None

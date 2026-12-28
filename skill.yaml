@@ -1,5 +1,5 @@
 name: get-what-you-want-flow
 title: Get What You Want flow
-description: "Oliver's daily identity system, entire flow: morning excavation, daytime interrupts, night-before plan, evening synthesis. Deterministic runner holds state in files; exact questions from questions.json SSOT; verbatim logging with hash receipt; adapted from Dan Koe with attribution."
+description: "Daily check-ins by voice or text: one exact question at a time, answers kept word for word, commitments filed on a yes. Adapted from Dan Koe via Ariana Pineda."
 category: Work and knowledge
 include_in_prompt: true

@@ -60,6 +60,10 @@ Answers are private and local. The shareable artifact is the empty system — th
 - `ssot/` — the one home for every question and setting: data, Pydantic models, the only loader, and generated schemas. Start at `ssot/README.md`.
 - `store.py` — the local database beside your answers files, so the assistant can search across days. See `docs/store.md`.
 - `commitment_ledger.py` — one ledger for every commitment from a check-in: files each item once with provenance, binds a lane, and closes only with a receipt. See `docs/commitment-ledger.md`.
+- `playbook.py` — one low-dopamine state block at a time from the SSOT, with the crisis reply first and a banned-word check. See `docs/playbook-and-capacity.md`.
+- `capacity.py` — the person's chosen capacity mode for the rest of the day, its step-down offers, and the return to the default mode on a new day. See `docs/playbook-and-capacity.md`.
+- `intervention_log.py` — the validated help log written through `store.py`, with counts by state, intervention, slot, and outcome. See `docs/playbook-and-capacity.md`.
+- `references/low-dopamine-playbook.md` — the owner's low-dopamine playbook, copied word for word, with an amnesiac header.
 - `ssot/registry.json` — the canonical registry for question wording, order, keys, slots, and approved totals (`questions.json` is a compatibility symlink).
 - `ssot/config.example.json` — canonical configuration for timezone, schedule, paths, and host; copy to local `config.json` to override.
 - `registry.py` — canonical loader that validates registry/config, derives counts, and builds schedule labels.
@@ -86,8 +90,15 @@ Answers are private and local. The shareable artifact is the empty system — th
 - `docs/meta-control.md` — allowlisted intents, design pause, meta retention, explicit control execution, and known limits.
 - `docs/reopen-mirror.md` — reopen rules, slot-drop refusal, effective mirror hash, and known limits.
 - `docs/cold-boot-and-metrics.md` — fresh-agent cold-boot proof, Space drift gate, byte-exact setup regeneration, and the final zero-dead-air metrics report (`docs/final-metrics-report.json`).
+- `docs/playbook-and-capacity.md` — the playbook, capacity mode, help log, and skill installer commands.
+- `docs/legacy-skill-notes.md` — the long detail from the earlier skill, kept for reference after the live skill became short.
+- `scripts/install_skill.py` — copies `SKILL.md`, `skill.yaml`, and `references/` into each folder in `install.skill_dirs`, writes `BUNDLE_DIR`, and checks copies with `--check`.
+- `scripts/check_skill_evals.py` — checks the eval file shape, duplicate prompts, and replays the sample session against real receipts.
+- `evals/README.md` — how the skill evals work and how to run the prompt lists against a host model by hand.
+- `evals/skill-evals.json` — eight trigger prompts, eight near-miss prompts, and a three-turn sample session.
 - `baseline/` — synthetic dialogue fixtures, event fields, and reproducible turn/dead-air baseline metrics (COA-1405).
 - `tests/` — synthetic-only baseline, registry/config, Space mirror, turn envelope, reply obligation, voice adapter, playback confirmation, watchdog, repair/amendment, meta/control, and reopen/mirror integration acceptance tests; scripts/ carries the cold-boot conformance proof and final metrics generator.
+- `tests/test_skill.py` — tests that the live skill files fit the byte budget, the skill text holds the crisis protocol and states, the installer copies and checks folders, and the eval checker catches differences.
 - `BUILD-YOUR-SPACE.md`, `SPACE-SPEC.md`, `DATA-CONTRACT.md`, `space-src/` — specification and source for building the companion Space UI.
 - `skill.yaml` — skill metadata.
 - `bin/run-all-tickets`, `runner/` — builds the open tickets one after another with an AI worker, checks and merges each one, then audits the result. Start at `runner/README.md`.

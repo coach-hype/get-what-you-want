@@ -627,6 +627,26 @@ def file_commitments(date, key, index_ok=True):
               f"filed ({exc}). Fix: python3 commitment_ledger.py extract "
               f"--date {date} --key {key}", file=sys.stderr)
 
+def refresh_capacity(date):
+    """Return an earlier day's capacity row to the default at day start.
+
+    The missing module returns quietly in an extracted bundle, and any
+    problem stays silent so no receipt or question output changes.
+    """
+    if not (Path(__file__).resolve().parent / "capacity.py").exists():
+        return
+    try:
+        import capacity
+        import store
+        if date != datetime.now(TZ).date().isoformat():
+            return
+        if not store.database_path(ANSWERS_DIR).exists():
+            return
+        capacity.start_of_day(ANSWERS_DIR)
+    except (Exception, SystemExit):
+        return
+
+
 def log_answer(date, key, actual_dt, answer, late=False):
     ph, label, q, nxt = require_next(date, key, "log", late=late)
     if q.get("slots"):
@@ -818,6 +838,7 @@ if __name__ == "__main__":
     if a.status:
         print(json.dumps(status(a.date), indent=2))
     elif a.next:
+        refresh_capacity(a.date)
         nxt = next_question(a.date, a.phase)
         payload = dict(nxt)
         state = build_turn_state(a.date, nxt, phase_scope=a.phase)
@@ -856,6 +877,7 @@ if __name__ == "__main__":
         )
         print(json.dumps(payload, indent=2))
     elif a.nudge:
+        refresh_capacity(a.date)
         nudge(a.date)
     elif a.skip:
         skip_answer(a.date, a.skip)
