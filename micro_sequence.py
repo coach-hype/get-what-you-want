@@ -240,17 +240,29 @@ def respond(answers_dir, date, question_key, decision, now=None):
             "pass --decision yes or --decision no.",
         )
     config = loader.load_config()
+    offer = None
     with store.connect(answers_dir) as conn, store.transaction(conn):
         row = conn.execute(
-            "SELECT id FROM micro_offers WHERE date = ? AND question_key = ?",
+            "SELECT id, item_id, offered_at FROM micro_offers "
+            "WHERE date = ? AND question_key = ?",
             (date, question_key),
         ).fetchone()
         if row is not None:
+            offer = row
             conn.execute(
                 "UPDATE micro_offers SET response = ? WHERE id = ?",
                 (decision, row["id"]),
             )
     if decision == "no":
+        if offer is not None:
+            try:
+                import task_types
+                task_types.drop(
+                    answers_dir, offer["item_id"], "declined",
+                    dropped_at=offer["offered_at"],
+                )
+            except Exception:
+                pass
         return {
             "ok": True,
             "command": "respond",

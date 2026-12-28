@@ -200,6 +200,34 @@ MIGRATIONS = (
             PRIMARY KEY (plan_id, position)
         )""",
     ),
+    (
+        """CREATE TABLE task_tags (
+            item_id TEXT PRIMARY KEY REFERENCES commitments (id),
+            type_id TEXT NOT NULL,
+            method TEXT NOT NULL,
+            tagged_at TEXT NOT NULL
+        )""",
+        """CREATE TABLE task_drops (
+            id INTEGER PRIMARY KEY,
+            item_id TEXT NOT NULL REFERENCES commitments (id),
+            type_id TEXT NOT NULL,
+            reason TEXT NOT NULL,
+            dropped_at TEXT NOT NULL,
+            UNIQUE (item_id, reason, dropped_at)
+        )""",
+        """CREATE TABLE type_questions (
+            id INTEGER PRIMARY KEY,
+            type_id TEXT NOT NULL,
+            asked_at TEXT NOT NULL,
+            reply TEXT,
+            outcome TEXT NOT NULL
+        )""",
+        """CREATE TABLE task_type_state (
+            id INTEGER PRIMARY KEY CHECK (id = 1),
+            counts_from TEXT NOT NULL,
+            clean_slate_reset_count INTEGER NOT NULL
+        )""",
+    ),
 )
 
 ANSWER_COLUMNS = ("date, block_index, question_id, key, late, answer, "

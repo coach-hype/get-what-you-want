@@ -695,6 +695,11 @@ def reset_season(answers_dir, confirmed, park=(), now=None):
                 (opened["id"], label, now_dt.isoformat()),
             )
         conn.execute("DELETE FROM season_answers")
+    try:
+        import task_types
+        task_types.clean_slate(answers_dir, now=now_dt)
+    except Exception:
+        pass
     quality_hours = _hours_text(total_minutes)
     play_hours = _hours_text(_planned_play_minutes(season, started_date, days))
     say = config.unschedule.reset_line.format(
