@@ -20,6 +20,11 @@ JSON output from `flow_runner.py` (`--next`, `--status`, `--log`, `--partial`,
     question identifiers and slot progress when relevant.
   - `next_action` — **exactly one** action object: `ask`, `log`,
     `phase_complete`, or `complete`.
+  - `provenance` — the framework mark from `wording.provenance` in the SSOT
+    (`framework`), emitted on every runner envelope. `validate_turn_envelope`
+    requires it and refuses any other value with `unknown provenance ...`.
+    State written before this field existed is marked on read by
+    `reply_obligations.py`; the stored files are not rewritten just to add it.
 
 The envelope also carries the same `dialogue_state` object, so consumers can
 read turn data through dialogue state without reparsing answers files. Existing

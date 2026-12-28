@@ -46,6 +46,7 @@ if str(HERE) not in sys.path:
 import registry as registry_mod  # noqa: E402
 import repair_amend as ra  # noqa: E402
 import reply_obligations as ro  # noqa: E402
+from ssot import loader  # noqa: E402
 
 META_ROUTER_VERSION = "1.0.0"
 ALLOWED_INTENTS = ("answer", "meta", "control", "design_talk")
@@ -69,13 +70,14 @@ HELP_TEXT = (
     "verbatim, and meta talk is retained without filling a slot. Next step: "
     "answer the current exact question or run status."
 )
+_PLACE_UNCHANGED = loader.load_config().wording.place_unchanged
 DESIGN_PAUSE_TEXT = (
     "Design talk noted. The flow is paused and nothing is being built or "
-    "changed. No answer was logged and your place is saved. Say resume when "
+    f"changed. No answer was logged and {_PLACE_UNCHANGED}. Say resume when "
     "you are ready to continue the flow."
 )
 PAUSE_TEXT = (
-    "Flow paused. No answer was logged and your place is saved. "
+    f"Flow paused. No answer was logged and {_PLACE_UNCHANGED}. "
     "Say resume when you are ready."
 )
 RESUME_TEXT = (

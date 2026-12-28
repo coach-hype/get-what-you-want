@@ -5,7 +5,7 @@ What this is: two timers that make sure a turn never just goes quiet.
   - delivery: no proof the turn reached the person, so deliver it again
   - response: the turn arrived but nothing came back, so ask it again
 Each has an attempt limit. After the limit the person gets one plain message
-(pause or escalation) saying their place is saved, and the timers stop.
+(pause or escalation) saying their place is unchanged, and the timers stop.
 
 Why it exists: a missed prompt or a long silence used to end the conversation
 with nothing on either side.
@@ -50,9 +50,13 @@ import playback_confirmation as pc  # noqa: E402
 import registry as registry_mod  # noqa: E402
 import reply_obligations as ro  # noqa: E402
 import voice_adapter as va  # noqa: E402
+from ssot import loader  # noqa: E402
 
 WATCHDOG_VERSION = "1.0.0"
-SAFE = "Nothing was logged or skipped, and your place is saved."
+SAFE = (
+    f"Nothing was logged or skipped, and "
+    f"{loader.load_config().wording.place_unchanged}."
+)
 COPY = {
     "paused_by_user": f"Paused. {SAFE} Say resume when you are ready.",
     "paused_no_response": (

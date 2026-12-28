@@ -64,6 +64,7 @@ Answers are private and local. The shareable artifact is the empty system — th
 - `registry.py` — canonical loader that validates registry/config, derives counts, and builds schedule labels.
 - `flow_runner.py` — the fail-closed Python runner that holds position and logs timezone-aware answers verbatim, with dual-read support for legacy answer files.
 - `dialogue_state.py` — read-only dialogue state snapshot and turn envelope composer (acknowledgement, progress, one exact-wording next action); compares emitted question strings byte-for-byte against `ssot/registry.json`.
+- `conformance.py` — checks one day's answers file and reply receipts against the registry; a deliberate skip passes as `skipped`, and only a question with no logged answer and no skip fails.
 - `reply_obligations.py` — durable reply obligations, outbox, idempotent reconciler, delivery gate, and fallback delivery guaranteeing every accepted input or commit ends in a prompt, confirmation, refusal with one fix, or explicit close.
 - `voice_adapter.py` — deterministic voice endpointing, playback-finished handling, cancel/requeue, and barge-in generation guard; explicit liveness when the adapter route is disabled; never mutates core dialogue state.
 - `playback_confirmation.py` — counts a reply as satisfied only with proof the person received it, by finished playback or a confirmed fallback send; keeps interrupted turns owed and brings them back.
