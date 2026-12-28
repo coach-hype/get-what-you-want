@@ -1,7 +1,7 @@
 // Deterministic analysis over saved answers. Every number shown in the UI
-// comes from counting Oliver's actual words — no model, no invented scores.
+// comes from counting the person's actual words — no model, no invented scores.
 //
-// Prompt-echo control (2026-12-19, Oliver's request): a word the question
+// Prompt-echo control (2026-12-19, a request): a word the question
 // itself fed him ("dead"/"alive" at 9:00 p.m., "avoiding" at 11:00,
 // "identity protection" at 7:30) must not dominate the word cloud just
 // because he repeats it back. So by default every count below sets aside,
@@ -13,7 +13,7 @@
 // never altered; this only changes what gets counted, and the UI shows
 // exactly which echoes were set aside, with a raw view one tap away.
 //
-// Word clouds by category (2026-12-19, Oliver's request): a stratified
+// Word clouds by category (2026-12-19, a request): a stratified
 // (faceted) word cloud — wordStats run over one prompt category's answers
 // at a time (CLOUD_CATEGORIES in data.ts: avoiding, anti-vision future,
 // vision future, …) instead of one pooled cloud, so each cloud is
@@ -124,10 +124,10 @@ const STOPWORDS = new Set(
 
 export function tokenize(text: string): string[] {
   return text
-    // Drop logging metadata so the counts measure Oliver's words, not the
+    // Drop logging metadata so the counts measure the person's words, not the
     // wrapper: bracketed markers ("[scheduled 11:00 ET, logged 15:43 ET]")
     // and the synthesis prefix on evening answers ("Lyric synthesis, not
-    // Oliver verbatim: …"). The stored answer text itself is never altered.
+    // the person verbatim: …"). The stored answer text itself is never altered.
     .replace(/^\s*lyric synthesis, not oliver verbatim:\s*/i, " ")
     .replace(/\[[^\]]*\]/g, " ")
     .toLowerCase()
@@ -419,7 +419,7 @@ export function coOccurrences(answers: Answer[], topWords: Set<string>, opts?: C
 
 /* ---------------- Article-orientation themes ----------------
  * Deterministic stem matching against THEMES in data.ts. Every count is a
- * count of Oliver's actual words; the matched words are returned alongside
+ * count of the person's actual words; the matched words are returned alongside
  * so the categorization is auditable, never a black-box label.
  */
 

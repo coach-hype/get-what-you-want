@@ -251,6 +251,31 @@
       "title": "Commitments",
       "type": "object"
     },
+    "Companion": {
+      "additionalProperties": false,
+      "description": "The voice companion's name and its spoken aliases.",
+      "properties": {
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "aliases": {
+          "default": [],
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Aliases",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "Companion",
+      "type": "object"
+    },
     "ConfigAbout": {
       "additionalProperties": false,
       "description": "Header text of ssot/config.example.json.",
@@ -520,24 +545,49 @@
           "title": "Products",
           "type": "array"
         },
+        "tagline": {
+          "minLength": 1,
+          "title": "Tagline",
+          "type": "string"
+        },
+        "tagline_new_year": {
+          "minLength": 1,
+          "title": "Tagline New Year",
+          "type": "string"
+        },
+        "tagline_new_year_credit": {
+          "minLength": 1,
+          "title": "Tagline New Year Credit",
+          "type": "string"
+        },
+        "second_line": {
+          "minLength": 1,
+          "title": "Second Line",
+          "type": "string"
+        },
+        "article_title": {
+          "minLength": 1,
+          "title": "Article Title",
+          "type": "string"
+        },
+        "hosts": {
+          "minLength": 1,
+          "title": "Hosts",
+          "type": "string"
+        },
+        "companion": {
+          "$ref": "#/$defs/Companion"
+        },
         "on_ramp": {
-          "anyOf": [
-            {
-              "minLength": 1,
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "On Ramp"
+          "minLength": 1,
+          "title": "On Ramp",
+          "type": "string"
         },
         "walkthroughs": {
-          "default": [],
           "items": {
             "$ref": "#/$defs/Walkthrough"
           },
+          "minItems": 1,
           "title": "Walkthroughs",
           "type": "array"
         },
@@ -574,6 +624,15 @@
         "origin_hook",
         "coach_hype_url",
         "products",
+        "tagline",
+        "tagline_new_year",
+        "tagline_new_year_credit",
+        "second_line",
+        "article_title",
+        "hosts",
+        "companion",
+        "on_ramp",
+        "walkthroughs",
         "license_holder",
         "license_year",
         "skillspector_version",

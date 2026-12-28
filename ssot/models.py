@@ -281,6 +281,13 @@ class Commitments(SsotModel):
     assent_prompt: Annotated[str, StringConstraints(pattern=r"\{item\}")]
 
 
+class Companion(SsotModel):
+    """The voice companion's name and its spoken aliases."""
+
+    name: Text
+    aliases: tuple[Text, ...] = ()
+
+
 class Product(SsotModel):
     """One product named in the public on-ramp."""
 
@@ -304,13 +311,30 @@ class Launch(SsotModel):
     origin_hook: Text
     coach_hype_url: Url
     products: Annotated[tuple[Product, ...], Field(min_length=1)]
-    on_ramp: Text | None = None
-    walkthroughs: tuple[Walkthrough, ...] = ()
+    tagline: Text
+    tagline_new_year: Text
+    tagline_new_year_credit: Text
+    second_line: Text
+    article_title: Text
+    hosts: Text
+    companion: Companion
+    on_ramp: Text
+    walkthroughs: Annotated[tuple[Walkthrough, ...], Field(min_length=1)]
     license_holder: Text
     license_year: PositiveInt
     skillspector_version: Text
     skillspector_score: Annotated[int, Field(ge=0, le=100)]
     skillspector_date: IsoDate
+
+    @model_validator(mode="after")
+    def _walkthroughs_match_products(self) -> "Launch":
+        product_names = [product.name for product in self.products]
+        walkthrough_names = [item.product for item in self.walkthroughs]
+        if walkthrough_names != product_names:
+            raise ValueError(
+                "walkthrough products must equal product names in order: "
+                f"{walkthrough_names!r} != {product_names!r}")
+        return self
 
 
 class StoreQueries(SsotModel):

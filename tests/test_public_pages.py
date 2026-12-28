@@ -2,6 +2,7 @@
 import json
 import re
 import shutil
+import subprocess
 import sys
 import unittest
 from pathlib import Path
@@ -12,6 +13,28 @@ if str(ROOT) not in sys.path:
 
 from ssot import loader  # noqa: E402
 from tests.test_store import StoreCase  # noqa: E402
+
+
+WALKTHROUGH_FILES = (
+    "flourishing-engine.md",
+    "the-antidote.md",
+    "rel8r.md",
+    "continuity-bible.md",
+)
+EXAMPLE_FILES = (
+    "flourishing-engine-example.md",
+    "the-antidote-example.md",
+    "rel8r-example.md",
+    "continuity-bible-example.md",
+)
+PRIVATE_PATHS = (
+    (r"(^|/)answers-[^/]*\.md$", ("tests/", "baseline/")),
+    (r"(^|/)\.reply-obligations/", ()),
+    (r"(^|/)config\.json$", ()),
+    (r"(^|/)\.env$", ()),
+    (r"(^|/)state/", ()),
+    (r"(^|/)store\.db$", ()),
+)
 
 
 class PublicPagesTests(StoreCase):
@@ -88,6 +111,105 @@ class PublicPagesTests(StoreCase):
         positions = [text.find(step) for step in steps]
         self.assertTrue(all(position >= 0 for position in positions), positions)
         self.assertEqual(positions, sorted(positions))
+
+    def test_readme_shows_launch_copy_and_credits(self):
+        config = loader.load_config(
+            loader.ssot_paths(ROOT)[loader.CONFIG_FILE], ROOT)
+        launch = config.launch
+        readme = (ROOT / "README.md").read_text("utf-8")
+        self.assertEqual(readme.splitlines()[0], f"# {launch.tagline}")
+        for text in (launch.technical_statement, launch.plain_statement,
+                     launch.origin_hook, launch.article_title):
+            self.assertIn(text, readme)
+        head = "\n".join(readme.splitlines()[:45])
+        self.assertIn("Dan Koe", head)
+        self.assertIn("Ariana Pineda", head)
+        attribution = loader.load_registry(ROOT).about.attribution
+        links = re.findall(r"https://[^\s,)]+", attribution)
+        self.assertTrue(links)
+        for link in links:
+            self.assertIn(link, head)
+
+    def test_on_ramp_lists_products_in_order_with_links_and_pages(self):
+        launch = loader.load_config(
+            loader.ssot_paths(ROOT)[loader.CONFIG_FILE], ROOT).launch
+        readme = (ROOT / "README.md").read_text("utf-8")
+        section = readme.split(f"## {launch.on_ramp}", 1)[1]
+        section = section.split("\n## ", 1)[0]
+        table = "\n".join(line for line in section.splitlines()
+                          if line.startswith("|"))
+        positions = []
+        for product in launch.products:
+            link = f"[{product.name}]({product.url})"
+            self.assertIn(link, table)
+            positions.append(table.index(link))
+        self.assertEqual(positions, sorted(positions))
+        self.assertEqual(len(launch.walkthroughs), len(WALKTHROUGH_FILES))
+        for item, walkthrough_name, example_name in zip(
+                launch.walkthroughs, WALKTHROUGH_FILES, EXAMPLE_FILES):
+            walkthrough_rel = f"docs/walkthroughs/{walkthrough_name}"
+            example_rel = f"examples/{example_name}"
+            walkthrough = ROOT / walkthrough_rel
+            example = ROOT / example_rel
+            self.assertTrue(walkthrough.exists(), walkthrough_rel)
+            self.assertTrue(example.exists(), example_rel)
+            self.assertIn(f"({walkthrough_rel})", table)
+            text = walkthrough.read_text("utf-8")
+            self.assertIn(f"(../../{example_rel})", text)
+
+    def test_walkthroughs_show_problem_and_steps(self):
+        launch = loader.load_config(
+            loader.ssot_paths(ROOT)[loader.CONFIG_FILE], ROOT).launch
+        for item, walkthrough_name in zip(launch.walkthroughs,
+                                          WALKTHROUGH_FILES):
+            text = (ROOT / "docs" / "walkthroughs" /
+                    walkthrough_name).read_text("utf-8")
+            self.assertIn(item.problem, text)
+            for step in item.steps:
+                self.assertIn(step, text)
+
+    def test_changed_ssot_values_change_readme_and_walkthrough(self):
+        root = self.copy_site()
+        config_path = loader.ssot_paths(root)[loader.CONFIG_FILE]
+        data = json.loads(config_path.read_text("utf-8"))
+        old_url = data["launch"]["products"][0]["url"]
+        new_url = "https://changed.example/item"
+        old_plain = data["launch"]["plain_statement"]
+        new_plain = "A changed plain statement for the copy test."
+        old_step = data["launch"]["walkthroughs"][0]["steps"][0]
+        new_step = "A changed first step for the copy test."
+        data["launch"]["products"][0]["url"] = new_url
+        data["launch"]["plain_statement"] = new_plain
+        data["launch"]["walkthroughs"][0]["steps"][0] = new_step
+        config_path.write_text(json.dumps(data), encoding="utf-8")
+
+        rendered = self.run_tool("scripts/render_public.py", "--root", str(root))
+        self.assertEqual(rendered.returncode, 0, rendered.stderr)
+        readme = (root / "README.md").read_text("utf-8")
+        self.assertIn(new_plain, readme)
+        self.assertNotIn(old_plain, readme)
+        self.assertIn(new_url, readme)
+        self.assertNotIn(old_url, readme)
+        walkthrough = (root / "docs" / "walkthroughs" /
+                       WALKTHROUGH_FILES[0]).read_text("utf-8")
+        self.assertIn(new_step, walkthrough)
+        self.assertNotIn(old_step, walkthrough)
+        self.assertIn(new_url, walkthrough)
+        self.assertNotIn(old_url, walkthrough)
+
+    def test_no_answers_state_or_config_are_tracked(self):
+        listed = subprocess.run(["git", "ls-files", "-z"], cwd=ROOT,
+                                capture_output=True, text=True)
+        files = listed.stdout.split("\0") if listed.returncode == 0 else []
+        files = [name for name in files if name]
+        hits = []
+        for name in files:
+            for pattern, skipped in PRIVATE_PATHS:
+                if any(name.startswith(prefix) for prefix in skipped):
+                    continue
+                if re.search(pattern, name):
+                    hits.append(name)
+        self.assertEqual(hits, [])
 
     def test_pull_request_form_has_four_checkboxes(self):
         text = (ROOT / ".github" / "pull_request_template.md").read_text("utf-8")
