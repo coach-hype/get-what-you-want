@@ -174,6 +174,32 @@ MIGRATIONS = (
             parked_at TEXT NOT NULL
         )""",
     ),
+    (
+        """CREATE TABLE micro_offers (
+            id INTEGER PRIMARY KEY,
+            item_id TEXT NOT NULL REFERENCES commitments (id),
+            date TEXT NOT NULL,
+            question_key TEXT NOT NULL,
+            response TEXT NOT NULL,
+            offered_at TEXT NOT NULL,
+            UNIQUE (date, question_key)
+        )""",
+        """CREATE TABLE micro_plans (
+            id INTEGER PRIMARY KEY,
+            item_id TEXT,
+            goal TEXT NOT NULL,
+            state TEXT NOT NULL,
+            created_at TEXT NOT NULL
+        )""",
+        """CREATE TABLE micro_steps (
+            plan_id INTEGER NOT NULL REFERENCES micro_plans (id),
+            position INTEGER NOT NULL,
+            action TEXT NOT NULL,
+            minutes INTEGER NOT NULL,
+            done_at TEXT,
+            PRIMARY KEY (plan_id, position)
+        )""",
+    ),
 )
 
 ANSWER_COLUMNS = ("date, block_index, question_id, key, late, answer, "

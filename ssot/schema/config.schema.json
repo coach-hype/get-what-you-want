@@ -566,6 +566,115 @@
       "title": "Logging",
       "type": "object"
     },
+    "MicroSequence": {
+      "additionalProperties": false,
+      "description": "Triggers, step limits, and spoken lines for one tiny step at a time.",
+      "properties": {
+        "trigger_patterns": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Trigger Patterns",
+          "type": "array"
+        },
+        "latency_trigger_ms": {
+          "exclusiveMinimum": 0,
+          "title": "Latency Trigger Ms",
+          "type": "integer"
+        },
+        "stall_ratio_trigger": {
+          "exclusiveMinimum": 0,
+          "title": "Stall Ratio Trigger",
+          "type": "number"
+        },
+        "low_capacity_modes": {
+          "items": {
+            "enum": [
+              "FULL",
+              "LIGHT",
+              "MINIMUM",
+              "REST"
+            ],
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Low Capacity Modes",
+          "type": "array"
+        },
+        "high_demand_quadrants": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "High Demand Quadrants",
+          "type": "array"
+        },
+        "no_quadrant": {
+          "minLength": 1,
+          "title": "No Quadrant",
+          "type": "string"
+        },
+        "min_steps": {
+          "exclusiveMinimum": 0,
+          "title": "Min Steps",
+          "type": "integer"
+        },
+        "max_steps": {
+          "exclusiveMinimum": 0,
+          "title": "Max Steps",
+          "type": "integer"
+        },
+        "min_step_minutes": {
+          "exclusiveMinimum": 0,
+          "title": "Min Step Minutes",
+          "type": "integer"
+        },
+        "max_step_minutes": {
+          "exclusiveMinimum": 0,
+          "title": "Max Step Minutes",
+          "type": "integer"
+        },
+        "intervention_id": {
+          "minLength": 1,
+          "title": "Intervention Id",
+          "type": "string"
+        },
+        "offer_line": {
+          "pattern": "\\{item\\}",
+          "title": "Offer Line",
+          "type": "string"
+        },
+        "phase_lines": {
+          "$ref": "#/$defs/PhaseLines"
+        },
+        "win_line": {
+          "minLength": 1,
+          "title": "Win Line",
+          "type": "string"
+        }
+      },
+      "required": [
+        "trigger_patterns",
+        "latency_trigger_ms",
+        "stall_ratio_trigger",
+        "low_capacity_modes",
+        "high_demand_quadrants",
+        "no_quadrant",
+        "min_steps",
+        "max_steps",
+        "min_step_minutes",
+        "max_step_minutes",
+        "intervention_id",
+        "offer_line",
+        "phase_lines",
+        "win_line"
+      ],
+      "title": "MicroSequence",
+      "type": "object"
+    },
     "Offering": {
       "additionalProperties": false,
       "description": "How many choices to offer, and the Rule of Three on overwhelm.",
@@ -667,6 +776,40 @@
         "name"
       ],
       "title": "Person",
+      "type": "object"
+    },
+    "PhaseLines": {
+      "additionalProperties": false,
+      "description": "The four spoken lines of the micro-sequencing protocol.",
+      "properties": {
+        "intercept": {
+          "minLength": 1,
+          "title": "Intercept",
+          "type": "string"
+        },
+        "shrink": {
+          "minLength": 1,
+          "title": "Shrink",
+          "type": "string"
+        },
+        "confirm": {
+          "minLength": 1,
+          "title": "Confirm",
+          "type": "string"
+        },
+        "action_lock": {
+          "minLength": 1,
+          "title": "Action Lock",
+          "type": "string"
+        }
+      },
+      "required": [
+        "intercept",
+        "shrink",
+        "confirm",
+        "action_lock"
+      ],
+      "title": "PhaseLines",
       "type": "object"
     },
     "PlayBlock": {
@@ -1495,6 +1638,9 @@
     },
     "unschedule": {
       "$ref": "#/$defs/Unschedule"
+    },
+    "micro_sequence": {
+      "$ref": "#/$defs/MicroSequence"
     }
   },
   "required": [
@@ -1516,7 +1662,8 @@
     "skill",
     "install",
     "onboarding",
-    "unschedule"
+    "unschedule",
+    "micro_sequence"
   ],
   "title": "ConfigModel",
   "type": "object"
