@@ -1,10 +1,10 @@
 # Dialogue baseline (COA-1405)
 
-> **What this is:** the reproducible "before" measurement for the Get What You Want dialogue remediation lane — synthetic fixtures, event fields, and turn/dead-air metrics for the current flow before any dialogue behavior changes.
-> **Why it exists:** remediation needs a fixed, measurable starting point, and the baseline must be reproducible without ever touching live answers.
-> **Benefits:** deterministic turn and dead-air metrics from synthetic fixtures only; one command verifies unit tests, snapshot reproducibility, and worker isolation; the committed snapshot is the canonical reference for later comparison.
-> **How to use it:** run `bash scripts/check-baseline.sh` from the repo root for the full acceptance check, or reproduce metrics directly with `python3 baseline/measure.py --fixtures baseline/fixtures --check baseline/expected/baseline-metrics.json`.
-> **Next step:** run `bash scripts/check-baseline.sh` from the repo root and confirm it exits 0.
+**What this is:** the "before" measurement of the talk flow, made from invented days.
+**Why it exists:** you can only show that something got better if you measured it first.
+**Benefits:** one command gives the same numbers each time, with no real answers.
+**How to use it:** run `bash scripts/check-baseline.sh`, or `baseline/measure.py` for the numbers alone.
+**One next step:** run `bash scripts/check-baseline.sh` and see it pass.
 
 ## Attribution — inspired by Dan Koe, via Ariana Pineda
 

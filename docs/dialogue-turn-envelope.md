@@ -1,5 +1,11 @@
 # Dialogue state and turn envelope (COA-1408)
 
+**What this is:** the shape of the small packet the runner hands to the assistant on each turn.
+**Why it exists:** the assistant forgets, so each turn carries the place in the day and the one next action.
+**Benefits:** the exact question is always there, and nothing has to be remembered.
+**How to use it:** read `turn_envelope.next_action` in any runner output and say only that.
+**One next step:** run `python3 flow_runner.py --date DATE --next` in a test folder and look at the packet.
+
 ## What this is
 
 `dialogue_state.py` is the machine-readable dialogue state snapshot and turn

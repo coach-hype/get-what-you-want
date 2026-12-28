@@ -1,5 +1,11 @@
 # DATA-CONTRACT — Get What You Want Space (`fix-your-life-in-1-day`)
 
+**What this is:** the list of tables, actions and keys that the companion Space uses.
+**Why it exists:** the Space and the runner have to agree on names, or answers land in the wrong place.
+**Benefits:** you can build or check a Space without seeing the first one.
+**How to use it:** look up a table or key here before you change the Space or its mirror.
+**One next step:** run `python3 space_mirror.py --check` and see zero drift.
+
 Extracted 2026-12-24 (ET) from the live Space source at
 `~/workspace/ts-spaces/fix-your-life-in-1-day/` (live version marker: `v20`).
 No Space edits were made. Source files read: `server/src/schema.ts`,

@@ -1,10 +1,10 @@
 # Playback confirmation and channel fallback (COA-1411)
 
-> **What this is:** the rule, and the code in `playback_confirmation.py`, that a reply counts as satisfied only when there is proof the person received it.
-> **Why it exists:** a prompt can be cut off, a speaker can be dead, and a text can fail to send. Without proof, those look finished and the person is left in silence after a save.
-> **Benefits:** an interrupted turn is never lost, a restart brings back the same turn, and a satisfied turn is not repeated.
-> **How to use it:** record turns with `flow_runner.py`, then drive them with `TurnDelivery` (voice) or the `owed` and `confirm` commands (text).
-> **Next step:** run `bash scripts/check-playback-confirmation.sh` from the repo root and confirm it exits 0.
+**What this is:** what counts as proof that you heard a reply.
+**Why it exists:** a message that was sent is not yet a message that arrived.
+**Benefits:** a cut-off line stays owed and comes back.
+**How to use it:** use `playback_confirmation.py owed` to see what still has to reach the person.
+**One next step:** run `bash scripts/check-playback-confirmation.sh` and see it pass.
 
 ## Attribution
 

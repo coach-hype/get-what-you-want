@@ -1,5 +1,11 @@
 # Worker isolation
 
+**What this is:** the rule that keeps real answers away from tests, builders and demos.
+**Why it exists:** answers are private, and a test run could read or change them by accident.
+**Benefits:** you can build and test freely, and no real answer is ever in reach.
+**How to use it:** point `GET_WHAT_YOU_WANT_ANSWERS_DIR` at a new empty folder before any run.
+**One next step:** run `bash scripts/check-worker-isolation.sh` and see it pass.
+
 ## Rule
 
 Every worker run sets `GET_WHAT_YOU_WANT_ANSWERS_DIR` to a fresh synthetic
