@@ -247,6 +247,7 @@ class Endpointing(SsotModel):
     low_capacity_multiplier: PositiveNumber
     assent_multiplier: PositiveNumber
     dysfluency_extension_ms: PositiveInt
+    min_speech_ms: PositiveInt
     turn_type_by_phase: TurnTypeByPhase
 
     @model_validator(mode="after")
@@ -256,12 +257,38 @@ class Endpointing(SsotModel):
         return self
 
 
+class Watchdog(SsotModel):
+    """How long each watchdog waits, in seconds, and how often it retries."""
+
+    delivery_wait: PositiveNumber
+    delivery_retries: Annotated[int, Field(ge=0)]
+    response_wait: PositiveNumber
+    response_retries: Annotated[int, Field(ge=0)]
+    max_outage_wait: PositiveNumber
+
+
+class Router(SsotModel):
+    """Limits for telling an answer from talk about the process."""
+
+    low_confidence: Annotated[float, Field(ge=0, le=1)]
+
+
 class Wording(SsotModel):
     """Fixed phrases the framework says around a question."""
 
     spoken_lead_in: Text
     place_unchanged: Text
     provenance: Text
+    attribution: Text
+    help: Text
+    design_paused: Text
+    paused: Text
+    resumed: Text
+    unsure: Text
+    watchdog_safe: Text
+    watchdog_paused_by_user: Text
+    watchdog_paused_no_response: Text
+    watchdog_escalated: Text
 
 
 class StructuredField(SsotModel):
@@ -316,6 +343,9 @@ class Launch(SsotModel):
     tagline_new_year_credit: Text
     second_line: Text
     article_title: Text
+    letter_url: Text
+    x_post_url: Text
+    breakdown_url: Text
     hosts: Text
     companion: Companion
     on_ramp: Text
@@ -738,6 +768,8 @@ class ConfigModel(SsotModel):
     timezone_label: Text | None = None
     endpointing: Endpointing
     wording: Wording
+    watchdog: Watchdog
+    router: Router
     commitments: Commitments
     launch: Launch
     store: Store

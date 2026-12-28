@@ -53,22 +53,16 @@ import voice_adapter as va  # noqa: E402
 from ssot import loader  # noqa: E402
 
 WATCHDOG_VERSION = "1.0.0"
-SAFE = (
-    f"Nothing was logged or skipped, and "
-    f"{loader.load_config().wording.place_unchanged}."
-)
+_CONFIG = loader.load_config()
+_WORDING = _CONFIG.wording
+SAFE = _WORDING.watchdog_safe.format(place_unchanged=_WORDING.place_unchanged)
 COPY = {
-    "paused_by_user": f"Paused. {SAFE} Say resume when you are ready.",
-    "paused_no_response": (
-        f"I have not heard back, so I am pausing here. {SAFE} "
-        "Say resume when you are ready."
-    ),
-    "escalated": (
-        f"I could not confirm that my last message reached you. {SAFE} "
-        "Check the speaker or the text channel, then say resume."
-    ),
+    "paused_by_user": _WORDING.watchdog_paused_by_user.format(safe=SAFE),
+    "paused_no_response": _WORDING.watchdog_paused_no_response.format(safe=SAFE),
+    "escalated": _WORDING.watchdog_escalated.format(safe=SAFE),
 }
-MAX_OUTAGE_WAIT = 3600  # seconds between tries while the channel is failing
+# seconds between tries while the channel is failing
+MAX_OUTAGE_WAIT = _CONFIG.watchdog.max_outage_wait
 PAUSES = ("paused_by_user", "paused_no_response")
 # Journal events that restart whichever timer is running.
 TIMER_EVENTS = frozenset(
@@ -90,10 +84,10 @@ STATE_ERRORS = (ro.ObligationError, registry_mod.RegistryError, OSError)
 class Policy:
     """Waits in seconds, and how many times each watchdog may try again."""
 
-    delivery_wait: float = 60
-    delivery_retries: int = 3
-    response_wait: float = 300
-    response_retries: int = 3
+    delivery_wait: float = _CONFIG.watchdog.delivery_wait
+    delivery_retries: int = _CONFIG.watchdog.delivery_retries
+    response_wait: float = _CONFIG.watchdog.response_wait
+    response_retries: int = _CONFIG.watchdog.response_retries
 
     def __post_init__(self):
         waits = (self.delivery_wait, self.response_wait)

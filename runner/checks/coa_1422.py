@@ -1,4 +1,11 @@
-"""COA-1422: the three approved texts are public, word for word."""
+"""COA-1422: the three approved texts are public, word for word.
+
+What this is: the acceptance check for COA-1422, the approved public texts.
+Why it exists: they must be public word for word.
+Benefits: the worker that builds a ticket cannot edit its own exam.
+How to use it: the runner runs it; its command is in runner/settings.json.
+One next step: read runner/README.md.
+"""
 import hashlib
 import unittest
 

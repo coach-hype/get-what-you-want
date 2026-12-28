@@ -1,4 +1,10 @@
 #!/usr/bin/env bash
+# What this is: the check that a test worker reads only its own temporary answers.
+# Why it exists: a test must never read a real person's words.
+# Benefits: safe to run on a machine that holds live data.
+# How to use it: run `bash scripts/check-worker-isolation.sh` from the repository root.
+# One next step: run it after you change what it covers.
+#
 # Verify worker isolation: the flow runner must read a fresh synthetic
 # temporary answers directory via GET_WHAT_YOU_WANT_ANSWERS_DIR and never
 # read live answers.

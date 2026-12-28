@@ -155,7 +155,7 @@ class RunnerCase(unittest.TestCase):
         """Save the settings, run the command and check its exit code."""
         (self.tmp / "settings.json").write_text(json.dumps(self.cfg))
         done = subprocess.run([sys.executable, str(START), *words], env=self.env,
-                              capture_output=True, text=True, timeout=120)
+                              capture_output=True, text=True, timeout=120)  # ssot-ok: test timeout
         self.assertEqual(done.returncode, code, done.stdout + done.stderr)
         return done.stdout
 
@@ -209,7 +209,7 @@ class WholeRunTests(RunnerCase):
         """The plain command starts a run that finishes without its caller."""
         out = self.start()
         self.assertIn("You can walk away", out)
-        for _ in range(300):
+        for _ in range(300):  # ssot-ok: poll count
             if "Run: not active" in (status := self.start("--status")):
                 break
             subprocess.run(["sleep", "0.2"], check=True)

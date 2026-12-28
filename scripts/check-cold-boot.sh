@@ -1,4 +1,10 @@
 #!/usr/bin/env bash
+# What this is: the check that a fresh agent can run the flow from a copy of the bundle alone.
+# Why it exists: nothing may depend on what an earlier session remembered.
+# Benefits: one command covers the bundle, the setup page and the Space.
+# How to use it: run `bash scripts/check-cold-boot.sh` from the repository root.
+# One next step: run it after you change what it covers.
+#
 # COA-1416 acceptance verification: fresh-agent conformance from a temporary
 # bundle alone, Space drift gate, byte-exact setup regeneration, and final
 # metrics report with zero dead air. Temporary data only; no live answer path.

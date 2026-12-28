@@ -1,3 +1,9 @@
+// What this is: the question set and cards for the optional web page.
+// Why it exists: the page needs the same keys as the registry.
+// Benefits: drift from the registry is checked by program.
+// How to use it: the Space page imports it; ssot/registry.json stays the source.
+// One next step: run `python3 space_mirror.py --check`.
+//
 // Question set, concept refresher, and evidence cards.
 //
 // Questions follow the protocol the person discussed in the thread: morning

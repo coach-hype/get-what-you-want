@@ -1,4 +1,10 @@
 #!/usr/bin/env bash
+# What this is: the check of late, stacked and partial answers.
+# Why it exists: repairs must keep the original bytes.
+# Benefits: you can answer late without losing your place.
+# How to use it: run `bash scripts/check-repair-amend.sh` from the repository root.
+# One next step: run it after you change what it covers.
+#
 # COA-1413 acceptance verification: incomplete, stacked, late, and amendment
 # scenarios preserve original bytes and position; history is never rewritten
 # by a repair. Synthetic answers only.

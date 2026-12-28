@@ -1,5 +1,12 @@
 #!/usr/bin/env python3
-"""Start here. The code is runner/engine.py; the values are runner/settings.json."""
+"""Start here. The code is runner/engine.py; the values are runner/settings.json.
+
+What this is: the start command of the ticket runner.
+Why it exists: one command should be enough.
+Benefits: safe to stop and safe to start twice.
+How to use it: run `bin/run-all-tickets`; `--status` looks in.
+One next step: run `bin/run-all-tickets --status`.
+"""
 import sys
 from pathlib import Path
 

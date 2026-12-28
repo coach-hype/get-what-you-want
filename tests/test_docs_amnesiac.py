@@ -11,6 +11,14 @@ from ssot import loader
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT_OF_SCOPE = ("tests/", "baseline/fixtures/")
+CODE = ("*.py", "*.sh", "*.ts", "*.css", "*.txt", "skill.yaml", "bin/*")
+# The answers every code file gives near its top, in any of the usual spellings.
+ANSWERS = {
+    "what it is": r"what this is|^NAME$",
+    "why it exists": r"why it exists",
+    "how to use it": r"how to use|^USAGE$",
+    "next step": r"next step",
+}
 
 
 def docs(root):
@@ -32,6 +40,22 @@ def missing_headings(text, headings):
             if leads[number:number + 1] != [heading]]
 
 
+def code_files(root=ROOT):
+    """Return the tracked code files that need a header."""
+    listed = subprocess.run(["git", "ls-files", "--cached", "--others",
+                             "--exclude-standard", *CODE], cwd=root,
+                            capture_output=True, text=True)
+    return sorted(name for name in set(listed.stdout.splitlines())
+                  if not name.startswith(OUT_OF_SCOPE) and (root / name).exists())
+
+
+def unanswered(text):
+    """Return the header answers missing from the top of a code file."""
+    top = "\n".join(text.splitlines()[:80])
+    return [name for name, pattern in ANSWERS.items()
+            if not re.search(pattern, top, re.I | re.M)]
+
+
 def headings(root=ROOT):
     """Return the required headings from the SSOT."""
     return loader.load_config(root / loader.CONFIG_FILE, root).docs.amnesiac_headings
@@ -48,6 +72,17 @@ class DocsTests(unittest.TestCase):
             for name in docs(ROOT)
             if (lost := missing_headings((ROOT / name).read_text("utf-8"), headings()))]
         self.assertEqual(problems, [], "\n" + "\n".join(problems))
+
+    def test_every_code_file_opens_with_the_answers(self):
+        """A script or module says what it is, why, how, and what comes next."""
+        problems = [f"{name}: header lacks {', '.join(lost)}"
+                    for name in code_files()
+                    if (lost := unanswered((ROOT / name).read_text("utf-8")))]
+        self.assertEqual(problems, [], "\n" + "\n".join(problems))
+
+    def test_a_code_file_without_a_header_is_named(self):
+        """A bare file is reported."""
+        self.assertEqual(unanswered("import sys\n"), list(ANSWERS))
 
     def test_a_doc_without_a_heading_is_named(self):
         """Taking one lead out of a good doc is noticed."""

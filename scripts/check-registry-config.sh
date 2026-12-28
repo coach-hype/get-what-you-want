@@ -1,4 +1,10 @@
 #!/usr/bin/env bash
+# What this is: the check of question counts, the schedule and old answer files.
+# Why it exists: values belong in ssot/, never in code.
+# Benefits: a typed-in time zone or a lost question fails at once.
+# How to use it: run `bash scripts/check-registry-config.sh` from the repository root.
+# One next step: run it after you change what it covers.
+#
 # COA-1406 acceptance verification: registry counts derive and match approved
 # totals, schedule lives in config not question content, old answer files parse
 # unchanged, and core code has no hardcoded Eastern Time assumption.

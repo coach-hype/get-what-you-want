@@ -51,43 +51,25 @@ from ssot import loader  # noqa: E402
 META_ROUTER_VERSION = "1.0.0"
 ALLOWED_INTENTS = ("answer", "meta", "control", "design_talk")
 ALLOWED_CONTROLS = ("status", "repeat", "skip", "pause", "resume", "change")
-LOW_CONFIDENCE = 0.6
+_CONFIG = loader.load_config()
+_WORDING = _CONFIG.wording
+_LAUNCH = _CONFIG.launch
+LOW_CONFIDENCE = _CONFIG.router.low_confidence
 ATTRIBUTION_LINKS = {
-    "letter": "https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1",
-    "x_post": "https://x.com/thedankoe/status/2010751592346030461",
-    "instagram": "https://www.instagram.com/share/BAgcXOvWs7",
+    "letter": _LAUNCH.letter_url,
+    "x_post": _LAUNCH.x_post_url,
+    "instagram": _LAUNCH.breakdown_url,
 }
-ATTRIBUTION_TEXT = (
-    "This repository was inspired by Dan Koe's \"How to fix your entire life "
-    "in 1 day\" via Ariana Pineda's Instagram breakdown. The wording is an "
-    "adaptation, not verbatim. Letter: " + ATTRIBUTION_LINKS["letter"]
-    + " X post: " + ATTRIBUTION_LINKS["x_post"]
-    + " Instagram: " + ATTRIBUTION_LINKS["instagram"]
+ATTRIBUTION_TEXT = _WORDING.attribution.format(
+    article_title=_LAUNCH.article_title, letter_url=_LAUNCH.letter_url,
+    x_post_url=_LAUNCH.x_post_url, breakdown_url=_LAUNCH.breakdown_url,
 )
-HELP_TEXT = (
-    "This is a voice-first daily identity flow adapted from Dan Koe via Ariana "
-    "Pineda. Use: ask only the runner's exact question, log each answer "
-    "verbatim, and meta talk is retained without filling a slot. Next step: "
-    "answer the current exact question or run status."
-)
-_PLACE_UNCHANGED = loader.load_config().wording.place_unchanged
-DESIGN_PAUSE_TEXT = (
-    "Design talk noted. The flow is paused and nothing is being built or "
-    f"changed. No answer was logged and {_PLACE_UNCHANGED}. Say resume when "
-    "you are ready to continue the flow."
-)
-PAUSE_TEXT = (
-    f"Flow paused. No answer was logged and {_PLACE_UNCHANGED}. "
-    "Say resume when you are ready."
-)
-RESUME_TEXT = (
-    "Flow resumed. Your place is unchanged; the current exact question stands."
-)
-UNSURE_TEXT = (
-    "I am not sure whether that is an answer or process talk, so I have not "
-    "logged it. Please answer the current exact question, or say status, "
-    "pause, or skip explicitly."
-)
+HELP_TEXT = _WORDING.help
+DESIGN_PAUSE_TEXT = _WORDING.design_paused.format(
+    place_unchanged=_WORDING.place_unchanged)
+PAUSE_TEXT = _WORDING.paused.format(place_unchanged=_WORDING.place_unchanged)
+RESUME_TEXT = _WORDING.resumed
+UNSURE_TEXT = _WORDING.unsure
 
 
 class MetaRouterError(ro.ObligationError):

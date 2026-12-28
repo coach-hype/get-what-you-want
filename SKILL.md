@@ -15,6 +15,8 @@ description: "Runs the Get What You Want daily check-ins by voice or text: morni
 
 Inspired by **Dan Koe**, "How to fix your entire life in 1 day" ([letter](https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1), [X post](https://x.com/thedankoe/status/2010751592346030461)), via **Ariana Pineda's** [breakdown](https://www.instagram.com/share/BAgcXOvWs7). The question wording is an adaptation. Keep this credit on every copy.
 
+Why it works this way, for anyone changing it: [aim and principles](docs/aim-and-principles.md). Not needed during a live turn.
+
 ## Before the first command
 
 1. Go to the bundle folder. If a file named `BUNDLE_DIR` sits beside this one, the folder is the path inside it. If not, it is this folder.

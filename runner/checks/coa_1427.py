@@ -1,4 +1,11 @@
-"""COA-1427: a clear task gets a type, an unclear one gets a choice."""
+"""COA-1427: a clear task gets a type, an unclear one gets a choice.
+
+What this is: the acceptance check for COA-1427, task types.
+Why it exists: an unclear task gets a choice, not a guess.
+Benefits: the worker that builds a ticket cannot edit its own exam.
+How to use it: the runner runs it; its command is in runner/settings.json.
+One next step: read runner/README.md.
+"""
 import unittest
 
 from common import Case

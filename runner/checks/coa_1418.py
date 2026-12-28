@@ -1,4 +1,11 @@
-"""COA-1418: drifted words are never spoken."""
+"""COA-1418: drifted words are never spoken.
+
+What this is: the acceptance check for COA-1418, spoken words match the question.
+Why it exists: drifted words must never be spoken.
+Benefits: the worker that builds a ticket cannot edit its own exam.
+How to use it: the runner runs it; its command is in runner/settings.json.
+One next step: read runner/README.md.
+"""
 import unittest
 
 from common import Case

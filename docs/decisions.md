@@ -6,6 +6,8 @@
 **How to use it:** find the topic below. Text in a quote block is copied word for word from the ticket named above it, except that a private example value or file path is left out. The newest decision wins.
 **One next step:** before you change a behaviour, read its section here and the research it names in `docs/research/`.
 
+Why the project exists, and choices made outside the tickets, are in [aim and principles](aim-and-principles.md).
+
 ## Attribution
 
 This project adapts Dan Koe's "How to fix your entire life in 1 day" ([letter](https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1), [X post](https://x.com/thedankoe/status/2010751592346030461)), via Ariana Pineda's [breakdown](https://www.instagram.com/share/BAgcXOvWs7).

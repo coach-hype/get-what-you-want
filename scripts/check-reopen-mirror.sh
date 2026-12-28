@@ -1,4 +1,10 @@
 #!/usr/bin/env bash
+# What this is: the check of reopening and amending an answer.
+# Why it exists: a fix must never rewrite history.
+# Benefits: your first words are always kept.
+# How to use it: run `bash scripts/check-reopen-mirror.sh` from the repository root.
+# One next step: run it after you change what it covers.
+#
 # COA-1415 acceptance verification: reopen refusal and success, slot-drop
 # amendment guard, mirror effective hash matching effective answer state, and
 # end-to-end repair/meta/runner/mirror position integrity. Synthetic only.

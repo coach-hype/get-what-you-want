@@ -23,7 +23,7 @@ import playback_confirmation as pc  # noqa: E402
 import reply_obligations as ro  # noqa: E402
 import watchdog as wd  # noqa: E402
 
-FAST = wd.Policy(delivery_wait=60, delivery_retries=2, response_wait=300, response_retries=2)
+FAST = wd.Policy(delivery_wait=60, delivery_retries=2, response_wait=300, response_retries=2)  # ssot-ok: test policy
 ROUTE_OFF = {"type": "set_route", "enabled": False}
 ROUTE_ON = {"type": "set_route", "enabled": True}
 
@@ -467,11 +467,11 @@ class AuditRegressionTests(WatchdogTestBase):
 
         dog = self.dog(fallback=channel)
         dog.handle_event(ROUTE_OFF)
-        for _ in range(300):
+        for _ in range(300):  # ssot-ok: loop count
             self.after(dog, 61)
         self.assertEqual(sent, [])
         working[0] = True
-        for _ in range(120):
+        for _ in range(120):  # ssot-ok: loop count
             self.after(dog, 61)
         self.assertEqual([m["text"] for m in sent], [wd.COPY["escalated"]])
         self.assertIsNone(dog.status()["notice"])
@@ -579,7 +579,7 @@ class AuditRegressionTests(WatchdogTestBase):
                 for _ in range(200):
                     self.after(dog, 61)
                 working[0] = True
-                for _ in range(120):
+                for _ in range(120):  # ssot-ok: loop count
                     self.after(dog, 61)
                 self.assertEqual(
                     sorted(m["reply_kind"] for m in sent), ["notice", "refusal"]

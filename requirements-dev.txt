@@ -1,2 +1,7 @@
+# What this is: tools for contributors.
+# Why it exists: a fixed version gives the same score everywhere.
+# Benefits: the safety scan can be repeated.
+# How to use it: see CONTRIBUTING.md.
+# One next step: read CONTRIBUTING.md.
 Tools for contributors. Run through uvx on Python 3.13; see CONTRIBUTING.md.
 skillspector==2.14.0

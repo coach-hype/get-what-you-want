@@ -83,6 +83,7 @@ Get What You Want is a voice-first, task-oriented dialogue system that runs a da
 
 This is an achievement framework, not a model wrapper. It makes no model calls and is tied to no vendor. It works best with full-duplex voice hosts, the kind you can talk over: Claude Duo, ChatGPT DOTS, Grok Bot and Muse Bot. Hosts that take turns work too.
 
+- [Why it is built this way](docs/aim-and-principles.md)
 - [Map of the code](docs/repository-map.md)
 - [The one home for every value](ssot/README.md)
 - [How a turn works](docs/dialogue-turn-envelope.md)

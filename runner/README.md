@@ -27,11 +27,12 @@ After the last ticket, everything is checked once more on main, and one report i
 |---|---|
 | `settings.json` | Every value: order, model, limits, paths, checks |
 | `packets/` | Exact steps for each ticket |
-| `files/` | Finished files that a packet puts in place |
 | `checks/` | Checks written apart from the workers, which they may not change |
 | `prompt.md` | The rules every worker gets |
 | `engine.py` | The runner. It holds no ticket facts |
 | `owner_config.py` | Keeps a private `config.json` in step with new settings |
 | `paths.state_dir` | Outside git: progress, log, receipts, private inputs, the end report |
+
+The tickets in `packets/` that are already merged are a record. The copies of files they once put in place were removed, so each live file is the only copy.
 
 The runner never writes to Linear and never posts anything. What is left for a person is in the receipts and in the end report.
