@@ -122,6 +122,16 @@ class AmendTests(test_repair_amend.RepairTestBase):
         self.assertEqual(self.answer_bytes(), before)
 
 
+class SpokenQuestionTests(unittest.TestCase):
+    """Builder notes stay out of the words read aloud."""
+
+    def test_night_questions_end_at_the_question(self):
+        raw = json.loads(loader.read_ssot_bytes(loader.REGISTRY_FILE))
+        blocks = json.dumps(raw)
+        self.assertNotIn("confirms by voice", blocks)
+        self.assertNotIn("(Fiore", blocks)
+
+
 class OlderSettingsTests(unittest.TestCase):
     """A person's own settings file from before these fixes still loads."""
 

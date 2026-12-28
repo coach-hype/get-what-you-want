@@ -10,7 +10,7 @@ Product tested: main at `b7090e9`, on throwaway copies with throwaway data. File
 
 **Checked again at `93fba1f` (2026-12-28):** `flow_runner.py`, `commitment_ledger.py` and `repair_amend.py` are unchanged; `watchdog.py` only moved its wording into the settings; the router still saves "Can we stop for a minute.", "Why do you need this?" and three like them as answers. Items 7 and 10 cite settings that have since moved.
 
-**Since then:** version 3.0.0 moved every program file named here except `flow_runner.py` into `flow/`, and the docs into new folders. What they do did not change, so these findings still stood then. Version 3.1.0 fixed six of them; [the changelog](../../../../CHANGELOG.md) lists which.
+**Since then:** version 3.0.0 moved every program file named here except `flow_runner.py` into `flow/`, and the docs into new folders. What they do did not change, so these findings still stood then. Version 3.1.0 fixed seven of them; [the changelog](../../../../CHANGELOG.md) lists which.
 
 ## The answer in short
 

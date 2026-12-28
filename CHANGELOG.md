@@ -10,7 +10,7 @@ The first number goes up when something you use has moved or stopped working. Th
 
 ## 3.1.0 (2026-12-28)
 
-Six fixes from the [simulated ADHD dry run](docs/4-explanation/evidence/adhd-dry-run/README.md).
+Seven fixes from the [simulated ADHD dry run](docs/4-explanation/evidence/adhd-dry-run/README.md).
 
 **If you already use it, do this once:** update your installed copy of the skill with `python3 scripts/install_skill.py`. Your own `config.json` still works. To get the plain talk, silence, early reset and shame fixes, copy these from `ssot/config.example.json` into it: the `router` block, `response_retries`, `early_reset_line` and `playbook_cues`.
 
@@ -19,6 +19,7 @@ Six fixes from the [simulated ADHD dry run](docs/4-explanation/evidence/adhd-dry
 - **Silence:** a question is repeated once, then held for you.
 - **Early reset:** starting a season over before it ends no longer says the season is complete.
 - **Shame:** words such as "I completely ruined this week" now lead to the help the playbook has for that.
+- **Two night questions:** the builder notes at the end are gone, so they are no longer read aloud.
 - **Corrections:** changing one part of an answer that was logged whole is refused, with the way to fix it. It used to say "amended" when nothing had changed.
 
 Security fixes: none in this version.
