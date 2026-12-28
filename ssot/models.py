@@ -652,6 +652,42 @@ class MicroSequence(SsotModel):
         return self
 
 
+class TaskType(SsotModel):
+    """One kind of task that can feel heavy, its keywords, and its help."""
+
+    id: Text
+    label: Text
+    spoken_name: Text
+    keywords: Annotated[tuple[Text, ...], Field(min_length=1)]
+    intervention_id: Text
+
+
+class TaskTypes(SsotModel):
+    """Task type suggestion, drop patterns, question cadence, and wording."""
+
+    types: Annotated[tuple[TaskType, ...], Field(min_length=1)]
+    confidence_cutoff: Annotated[float, Field(ge=0, le=1)]
+    one_match_confidence: Annotated[float, Field(ge=0, le=1)]
+    tie_confidence: Annotated[float, Field(ge=0, le=1)]
+    drop_threshold: PositiveInt
+    drop_window_days: PositiveInt
+    question_cadence_days: PositiveInt
+    suggest_line: Annotated[str, StringConstraints(pattern=r"\{type_name\}")]
+    choice_prompt: Text
+    question_line: Annotated[str, StringConstraints(pattern=r"\{type_name\}")]
+    skip_line: Text
+    ask_in: Annotated[tuple[Text, ...], Field(min_length=1)]
+
+    @model_validator(mode="after")
+    def _unique_type_ids(self) -> "TaskTypes":
+        seen = set()
+        for kind in self.types:
+            if kind.id in seen:
+                raise ValueError(f"task type id {kind.id!r} is repeated")
+            seen.add(kind.id)
+        return self
+
+
 class ConfigModel(SsotModel):
     """ssot/config.example.json, or a person's own config.json."""
 
@@ -676,6 +712,7 @@ class ConfigModel(SsotModel):
     onboarding: Onboarding
     unschedule: Unschedule
     micro_sequence: MicroSequence
+    task_types: TaskTypes
 
     @model_validator(mode="after")
     def _micro_sequence_intervention_exists(self) -> "ConfigModel":
@@ -685,6 +722,21 @@ class ConfigModel(SsotModel):
                 "micro_sequence intervention_id "
                 f"{self.micro_sequence.intervention_id!r} is not a playbook "
                 "intervention")
+        return self
+
+    @model_validator(mode="after")
+    def _task_types_reference_playbook_and_phases(self) -> "ConfigModel":
+        ids = {item.id for item in self.playbook.interventions}
+        for kind in self.task_types.types:
+            if kind.intervention_id not in ids:
+                raise ValueError(
+                    f"task type {kind.id!r} intervention_id "
+                    f"{kind.intervention_id!r} is not a playbook intervention")
+        phases = type(self.endpointing.turn_type_by_phase).model_fields
+        for word in self.task_types.ask_in:
+            if not any(name.startswith(word) for name in phases):
+                raise ValueError(
+                    f"task_types ask_in word {word!r} starts no phase name")
         return self
 
     @model_validator(mode="after")

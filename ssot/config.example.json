@@ -520,6 +520,72 @@
         "contraindications": "Do NOT edit the user's text automatically or lecture them on morality.",
         "evidence_strength": "Tier 1 (Inhibition Control Monograph & Non-Coercive HCI)",
         "source": "playbook"
+      },
+      {
+        "id": "ugly_draft",
+        "name": "\"Ugly First Draft\" Method",
+        "fitting_states": [
+          "ashamed_after_lapse"
+        ],
+        "mechanism": "Gives explicit permission to execute a task poorly at first, lowering emotional stakes and neutralizing fear of failure.",
+        "exact_steps": [
+          "Step 1: Name the piece of work.",
+          "Step 2: Agree out loud that this version is meant to be bad.",
+          "Step 3: Make the bad version for 5 minutes.",
+          "Step 4: Stop there and count it as a full win."
+        ],
+        "time_duration": "5 minutes",
+        "example_spoken_offers": [
+          "Want to make the worst possible version of this for 5 minutes? A bad draft counts as a full win.",
+          "How about an ugly first draft that nobody else ever sees?"
+        ],
+        "contraindications": "Do NOT use during a shutdown or when the person asks for rest.",
+        "evidence_strength": "Named in the research with a one-line strategy; steps authored for this product",
+        "source": "authored"
+      },
+      {
+        "id": "transition_buffer",
+        "name": "50% Transition Buffer",
+        "fitting_states": [
+          "hyperfocused_wrong_thing"
+        ],
+        "mechanism": "Inserts a 10-minute visual downshift timer before task switching to eliminate transition shock.",
+        "exact_steps": [
+          "Step 1: Say what you are leaving and where you stopped.",
+          "Step 2: Take 10 minutes with nothing to produce.",
+          "Step 3: Name the one item that comes next.",
+          "Step 4: Begin with its smallest physical move."
+        ],
+        "time_duration": "10 minutes",
+        "example_spoken_offers": [
+          "Want 10 minutes to land before the next thing starts?",
+          "How about a 10-minute buffer, then one item only?"
+        ],
+        "contraindications": "Do NOT cut the buffer short to catch up.",
+        "evidence_strength": "Named in the research with a one-line strategy; steps authored for this product",
+        "source": "authored"
+      },
+      {
+        "id": "vault_parking",
+        "name": "Strategic Vault Parking",
+        "fitting_states": [
+          "overwhelmed"
+        ],
+        "mechanism": "Moves blocked items to an \"Intentionally Parked\" state, removing them from active focus views without generating failure labels.",
+        "exact_steps": [
+          "Step 1: Name who or what this item is waiting on.",
+          "Step 2: Ask the person whether to park it.",
+          "Step 3: On a yes, move it to the park lane with that reason.",
+          "Step 4: Return to one item that can move today."
+        ],
+        "time_duration": "1 to 2 minutes",
+        "example_spoken_offers": [
+          "This one is waiting on someone else. Want to park it on purpose so it stops taking up space?",
+          "Want me to set this in the vault until the reply comes in?"
+        ],
+        "contraindications": "Do NOT park an item without the person's yes.",
+        "evidence_strength": "Named in the research with a one-line strategy; steps authored for this product",
+        "source": "authored"
       }
     ],
     "screen_only_phrases": [
@@ -599,7 +665,11 @@
       "unschedule.parked_label",
       "micro_sequence.offer_line",
       "micro_sequence.phase_lines",
-      "micro_sequence.win_line"
+      "micro_sequence.win_line",
+      "task_types.suggest_line",
+      "task_types.choice_prompt",
+      "task_types.question_line",
+      "task_types.skip_line"
     ],
     "crisis_phrases": [
       "kill myself",
@@ -815,5 +885,141 @@
       "action_lock": "One step only: {step}. Everything else can wait."
     },
     "win_line": "You got started, and that counts as a full win."
+  },
+  "task_types": {
+    "types": [
+      {
+        "id": "yellow_admin",
+        "label": "Admin",
+        "spoken_name": "admin",
+        "keywords": [
+          "tax",
+          "form",
+          "bill",
+          "expense",
+          "filing",
+          "paperwork",
+          "invoice",
+          "spreadsheet",
+          "receipt",
+          "audit"
+        ],
+        "intervention_id": "body_doubling"
+      },
+      {
+        "id": "monster_ambiguous",
+        "label": "Big Task",
+        "spoken_name": "big, unclear",
+        "keywords": [
+          "plan",
+          "project",
+          "clean",
+          "build",
+          "write report",
+          "organize",
+          "redesign",
+          "develop",
+          "figure out",
+          "setup"
+        ],
+        "intervention_id": "shrinking_task"
+      },
+      {
+        "id": "rsd_social_exposure",
+        "label": "Social",
+        "spoken_name": "social",
+        "keywords": [
+          "email",
+          "call",
+          "zoom",
+          "pitch",
+          "feedback",
+          "ask",
+          "follow-up",
+          "negotiate",
+          "text back",
+          "reach out"
+        ],
+        "intervention_id": "vent_vault_intercept"
+      },
+      {
+        "id": "perfectionist_threat",
+        "label": "High Stakes",
+        "spoken_name": "high-stakes",
+        "keywords": [
+          "presentation",
+          "launch",
+          "final draft",
+          "review",
+          "portfolio",
+          "submission",
+          "exam",
+          "article",
+          "speech"
+        ],
+        "intervention_id": "ugly_draft"
+      },
+      {
+        "id": "novelty_decay",
+        "label": "Routine",
+        "spoken_name": "routine",
+        "keywords": [
+          "daily routine",
+          "maintenance",
+          "chores",
+          "recurring",
+          "laundry",
+          "dishes",
+          "weekly review",
+          "cleanup"
+        ],
+        "intervention_id": "novelty_gamifying"
+      },
+      {
+        "id": "friction_transition",
+        "label": "Switching",
+        "spoken_name": "context-switching",
+        "keywords": [
+          "switch",
+          "context",
+          "migrate",
+          "reconfigure",
+          "re-organize",
+          "transfer",
+          "install",
+          "format"
+        ],
+        "intervention_id": "transition_buffer"
+      },
+      {
+        "id": "waiting_dependency",
+        "label": "Waiting",
+        "spoken_name": "waiting",
+        "keywords": [
+          "waiting on",
+          "approval",
+          "blocked by",
+          "pending reply",
+          "expecting",
+          "sign-off",
+          "dependency"
+        ],
+        "intervention_id": "vault_parking"
+      }
+    ],
+    "confidence_cutoff": 0.75,
+    "one_match_confidence": 0.8,
+    "tie_confidence": 0.5,
+    "drop_threshold": 3,
+    "drop_window_days": 14,
+    "question_cadence_days": 7,
+    "suggest_line": "Sounds like {type_name} work. Want me to tag it that way?",
+    "choice_prompt": "How does this task feel: Admin, Big Task, or Social?",
+    "question_line": "I noticed {type_name} items have felt heavy this week. What's making this kind of move take extra energy right now?",
+    "skip_line": "Skip for now is always fine.",
+    "ask_in": [
+      "morning",
+      "evening"
+    ]
   }
 }
