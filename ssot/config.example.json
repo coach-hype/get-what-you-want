@@ -590,7 +590,13 @@
       "playbook.decline_reply",
       "playbook.follow_up_line",
       "playbook.spoken_equivalents",
-      "capacity.offers"
+      "capacity.offers",
+      "unschedule.break_line",
+      "unschedule.break_offer_line",
+      "unschedule.movement_line",
+      "unschedule.day_off.standby_line",
+      "unschedule.reset_line",
+      "unschedule.parked_label"
     ],
     "crisis_phrases": [
       "kill myself",
@@ -655,5 +661,118 @@
   },
   "install": {
     "skill_dirs": []
+  },
+  "onboarding": {
+    "window_days": 90
+  },
+  "unschedule": {
+    "play_min_minutes_per_day": 60,
+    "days_off_per_week": 1,
+    "work_void_rules": {
+      "pre_booking_allowed": false,
+      "min_sprint_minutes": 30,
+      "honest_start_fallback_minutes": 2,
+      "transition_buffer_pct": 0.5,
+      "break_tiers": [
+        {
+          "from_minutes": 2,
+          "break_min": 5,
+          "break_max": 5,
+          "movement": false
+        },
+        {
+          "from_minutes": 25,
+          "break_min": 5,
+          "break_max": 10,
+          "movement": false
+        },
+        {
+          "from_minutes": 45,
+          "break_min": 15,
+          "break_max": 20,
+          "movement": true
+        }
+      ]
+    },
+    "break_line": "{minutes} quality minutes complete, you've earned your break, or you can ride this flow a little longer if you choose.",
+    "break_offer_line": "Your break is {break_min} to {break_max} minutes.",
+    "movement_line": "Movement, sunshine, or water all count.",
+    "day_off": {
+      "standby_line_time": "08:30",
+      "standby_line": "Today is your guaranteed day off. System on standby, zero check-ins, zero backlog, zero debt. Enjoy your rest."
+    },
+    "reset_line": "90-day season complete! You stamped {quality_hours} quality hours and banked {play_hours} hours of guilt-free play. The past season is safely archived, zero debt carried forward. Ready to set your open voids and guilt-free play for the next 90 days?",
+    "parked_label": "Intentionally Parked to Conserve Energy",
+    "example_season": {
+      "season_label": "Winter",
+      "self_care": [
+        {
+          "id": "sleep",
+          "label": "Sleep",
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "start": "23:00",
+          "end": "07:00"
+        },
+        {
+          "id": "meals",
+          "label": "Dinner",
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "start": "18:00",
+          "end": "18:30"
+        }
+      ],
+      "hard_landscape": [
+        {
+          "id": "work_core",
+          "label": "Work shift",
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri"
+          ],
+          "start": "09:00",
+          "end": "17:00"
+        }
+      ],
+      "guilt_free_play": [
+        {
+          "id": "daily_play",
+          "label": "Gym",
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "start": "19:00",
+          "end": "20:00",
+          "min_minutes": 60,
+          "defended": true,
+          "category": "GREEN_RESTORATIVE"
+        }
+      ],
+      "day_off": "sun"
+    }
   }
 }

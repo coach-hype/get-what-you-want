@@ -160,6 +160,17 @@ def _filed_from_answers(folder, date, registry_ids):
     return list(entries.values())
 
 
+def _day_off_status(folder, date):
+    """Return the day-off status on a season day off, or None."""
+    if not (HERE / "unschedule.py").exists():
+        return None
+    try:
+        import unschedule
+        return unschedule.day_off_status(folder, date)
+    except (Exception, SystemExit):
+        return None
+
+
 def check_day(answers_dir, date):
     """Return the conformance report for one date in one answers folder."""
     date = _valid_date(date)
@@ -169,21 +180,30 @@ def check_day(answers_dir, date):
     asked = _asked_from_receipts(receipts, date, registry_ids)
     filed = _filed_from_answers(folder, date, registry_ids)
     filed_keys = {entry["key"] for entry in filed}
-    missing = [key for key in registry_order if key not in filed_keys]
-    ok = not missing
-    if ok:
+    day_off = _day_off_status(folder, date) is not None
+    if day_off:
+        missing = []
+        ok = True
         next_step = (
-            f"Nothing is missing for {date}; every registry question has an "
-            "answer or a skip."
+            f"Today is the day off for {date}; no question is missing."
         )
     else:
-        next_step = (
-            f"Run python3 flow_runner.py --date {date} --next to continue the day."
-        )
+        missing = [key for key in registry_order if key not in filed_keys]
+        ok = not missing
+        if ok:
+            next_step = (
+                f"Nothing is missing for {date}; every registry question has an "
+                "answer or a skip."
+            )
+        else:
+            next_step = (
+                f"Run python3 flow_runner.py --date {date} --next to continue the day."
+            )
     return {
         "ok": ok,
         "command": "conformance",
         "date": date,
+        "day_off": day_off,
         "asked": asked,
         "registry_order": registry_order,
         "filed": filed,

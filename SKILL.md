@@ -40,6 +40,7 @@ Inspired by **Dan Koe**, "How to fix your entire life in 1 day" ([letter](https:
 | adds something to an earlier missed question | `flow_runner.py --late` with `--partial` or `--log` |
 | changes an answer already logged | `python3 repair_amend.py amend`, or `reopen` to ask it again |
 | asks what they said before | `python3 store.py search-answers TEXT` |
+| wants to set up or restart their season | `python3 unschedule.py onboard`, or `reset` |
 | goes quiet | `python3 watchdog.py tick --date DATE`, then say each `send` text |
 
 ## When they are stuck or low

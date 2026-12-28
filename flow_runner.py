@@ -647,6 +647,21 @@ def refresh_capacity(date):
         return
 
 
+def day_off_for(date):
+    """Return the day-off standby status for a date, or None.
+
+    The missing module returns quietly in an extracted bundle, and any
+    problem stays silent so no receipt or question output changes.
+    """
+    if not (Path(__file__).resolve().parent / "unschedule.py").exists():
+        return None
+    try:
+        import unschedule
+        return unschedule.day_off_status(ANSWERS_DIR, date)
+    except (Exception, SystemExit):
+        return None
+
+
 def log_answer(date, key, actual_dt, answer, late=False):
     ph, label, q, nxt = require_next(date, key, "log", late=late)
     if q.get("slots"):
@@ -736,6 +751,28 @@ def skip_answer(date, key):
     print(json.dumps(receipt, indent=2))
 
 def nudge(date):
+    standby = day_off_for(date)
+    if standby:
+        payload = {
+            "nudge": "day_off",
+            "date": date,
+            "message": standby["standby_line"],
+            "next_step": (
+                "Enjoy the rest; nothing is counted as missed, and --next "
+                "still works if you choose to talk."
+            ),
+        }
+        nxt = next_question(date)
+        state = build_turn_state(date, nxt)
+        ack = dialogue_state_mod.make_acknowledgement(
+            "day_off", standby["standby_line"],
+        )
+        attach_turn(
+            payload, date, turn="nudge", outcome="day_off",
+            acknowledgement=ack, state=state,
+        )
+        print(json.dumps(payload, indent=2))
+        return
     nxt = next_question(date)
     if nxt["next_key"] is None:
         payload = {"nudge": None, "message": "day complete", "date": date}

@@ -28,6 +28,91 @@
       "title": "BannedGroup",
       "type": "object"
     },
+    "Block": {
+      "additionalProperties": false,
+      "description": "A fixed calendar block during the season.",
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "label": {
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "days": {
+          "items": {
+            "enum": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri",
+              "sat",
+              "sun"
+            ],
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Days",
+          "type": "array"
+        },
+        "start": {
+          "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+          "title": "Start",
+          "type": "string"
+        },
+        "end": {
+          "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+          "title": "End",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "days",
+        "start",
+        "end"
+      ],
+      "title": "Block",
+      "type": "object"
+    },
+    "BreakTier": {
+      "additionalProperties": false,
+      "description": "One break tier for a completed work sprint.",
+      "properties": {
+        "from_minutes": {
+          "exclusiveMinimum": 0,
+          "title": "From Minutes",
+          "type": "integer"
+        },
+        "break_min": {
+          "exclusiveMinimum": 0,
+          "title": "Break Min",
+          "type": "integer"
+        },
+        "break_max": {
+          "exclusiveMinimum": 0,
+          "title": "Break Max",
+          "type": "integer"
+        },
+        "movement": {
+          "title": "Movement",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "from_minutes",
+        "break_min",
+        "break_max",
+        "movement"
+      ],
+      "title": "BreakTier",
+      "type": "object"
+    },
     "Capacity": {
       "additionalProperties": false,
       "description": "Capacity modes, their offers, and the step-down map.",
@@ -204,6 +289,28 @@
         "why_it_exists"
       ],
       "title": "ConfigAbout",
+      "type": "object"
+    },
+    "DayOff": {
+      "additionalProperties": false,
+      "description": "The weekly day off status line.",
+      "properties": {
+        "standby_line_time": {
+          "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+          "title": "Standby Line Time",
+          "type": "string"
+        },
+        "standby_line": {
+          "minLength": 1,
+          "title": "Standby Line",
+          "type": "string"
+        }
+      },
+      "required": [
+        "standby_line_time",
+        "standby_line"
+      ],
+      "title": "DayOff",
       "type": "object"
     },
     "Endpointing": {
@@ -496,6 +603,22 @@
       "title": "Offering",
       "type": "object"
     },
+    "Onboarding": {
+      "additionalProperties": false,
+      "description": "The resettable season onboarding window.",
+      "properties": {
+        "window_days": {
+          "exclusiveMinimum": 0,
+          "title": "Window Days",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "window_days"
+      ],
+      "title": "Onboarding",
+      "type": "object"
+    },
     "Paths": {
       "additionalProperties": false,
       "description": "Folders and the Python command on the person's machine.",
@@ -544,6 +667,76 @@
         "name"
       ],
       "title": "Person",
+      "type": "object"
+    },
+    "PlayBlock": {
+      "additionalProperties": false,
+      "description": "A defended guilt-free play block, scheduled before any work.",
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "label": {
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "days": {
+          "items": {
+            "enum": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri",
+              "sat",
+              "sun"
+            ],
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Days",
+          "type": "array"
+        },
+        "start": {
+          "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+          "title": "Start",
+          "type": "string"
+        },
+        "end": {
+          "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+          "title": "End",
+          "type": "string"
+        },
+        "min_minutes": {
+          "exclusiveMinimum": 0,
+          "title": "Min Minutes",
+          "type": "integer"
+        },
+        "defended": {
+          "const": true,
+          "title": "Defended",
+          "type": "boolean"
+        },
+        "category": {
+          "minLength": 1,
+          "title": "Category",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "days",
+        "start",
+        "end",
+        "min_minutes",
+        "defended",
+        "category"
+      ],
+      "title": "PlayBlock",
       "type": "object"
     },
     "Playbook": {
@@ -790,6 +983,60 @@
       "title": "Schedule",
       "type": "object"
     },
+    "Season": {
+      "additionalProperties": false,
+      "description": "One validated season: rest and play first, never booked work.",
+      "properties": {
+        "season_label": {
+          "minLength": 1,
+          "title": "Season Label",
+          "type": "string"
+        },
+        "self_care": {
+          "items": {
+            "$ref": "#/$defs/Block"
+          },
+          "title": "Self Care",
+          "type": "array"
+        },
+        "hard_landscape": {
+          "items": {
+            "$ref": "#/$defs/Block"
+          },
+          "title": "Hard Landscape",
+          "type": "array"
+        },
+        "guilt_free_play": {
+          "items": {
+            "$ref": "#/$defs/PlayBlock"
+          },
+          "title": "Guilt Free Play",
+          "type": "array"
+        },
+        "day_off": {
+          "enum": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "title": "Day Off",
+          "type": "string"
+        }
+      },
+      "required": [
+        "season_label",
+        "self_care",
+        "hard_landscape",
+        "guilt_free_play",
+        "day_off"
+      ],
+      "title": "Season",
+      "type": "object"
+    },
     "Skill": {
       "additionalProperties": false,
       "description": "The always-loaded skill files and their size budget.",
@@ -1004,6 +1251,70 @@
       "title": "TurnTypeByPhase",
       "type": "object"
     },
+    "Unschedule": {
+      "additionalProperties": false,
+      "description": "The unschedule minimums, break tiers, lines and example season.",
+      "properties": {
+        "play_min_minutes_per_day": {
+          "exclusiveMinimum": 0,
+          "title": "Play Min Minutes Per Day",
+          "type": "integer"
+        },
+        "days_off_per_week": {
+          "exclusiveMinimum": 0,
+          "title": "Days Off Per Week",
+          "type": "integer"
+        },
+        "work_void_rules": {
+          "$ref": "#/$defs/WorkVoidRules"
+        },
+        "break_line": {
+          "minLength": 1,
+          "title": "Break Line",
+          "type": "string"
+        },
+        "break_offer_line": {
+          "minLength": 1,
+          "title": "Break Offer Line",
+          "type": "string"
+        },
+        "movement_line": {
+          "minLength": 1,
+          "title": "Movement Line",
+          "type": "string"
+        },
+        "day_off": {
+          "$ref": "#/$defs/DayOff"
+        },
+        "reset_line": {
+          "minLength": 1,
+          "title": "Reset Line",
+          "type": "string"
+        },
+        "parked_label": {
+          "minLength": 1,
+          "title": "Parked Label",
+          "type": "string"
+        },
+        "example_season": {
+          "$ref": "#/$defs/Season"
+        }
+      },
+      "required": [
+        "play_min_minutes_per_day",
+        "days_off_per_week",
+        "work_void_rules",
+        "break_line",
+        "break_offer_line",
+        "movement_line",
+        "day_off",
+        "reset_line",
+        "parked_label",
+        "example_season"
+      ],
+      "title": "Unschedule",
+      "type": "object"
+    },
     "Walkthrough": {
       "additionalProperties": false,
       "description": "One small real problem solved by setting up one product.",
@@ -1062,6 +1373,49 @@
         "provenance"
       ],
       "title": "Wording",
+      "type": "object"
+    },
+    "WorkVoidRules": {
+      "additionalProperties": false,
+      "description": "Rules for open work time and breaks after a sprint.",
+      "properties": {
+        "pre_booking_allowed": {
+          "const": false,
+          "title": "Pre Booking Allowed",
+          "type": "boolean"
+        },
+        "min_sprint_minutes": {
+          "exclusiveMinimum": 0,
+          "title": "Min Sprint Minutes",
+          "type": "integer"
+        },
+        "honest_start_fallback_minutes": {
+          "exclusiveMinimum": 0,
+          "title": "Honest Start Fallback Minutes",
+          "type": "integer"
+        },
+        "transition_buffer_pct": {
+          "exclusiveMinimum": 0,
+          "title": "Transition Buffer Pct",
+          "type": "number"
+        },
+        "break_tiers": {
+          "items": {
+            "$ref": "#/$defs/BreakTier"
+          },
+          "minItems": 1,
+          "title": "Break Tiers",
+          "type": "array"
+        }
+      },
+      "required": [
+        "pre_booking_allowed",
+        "min_sprint_minutes",
+        "honest_start_fallback_minutes",
+        "transition_buffer_pct",
+        "break_tiers"
+      ],
+      "title": "WorkVoidRules",
       "type": "object"
     }
   },
@@ -1135,6 +1489,12 @@
     },
     "install": {
       "$ref": "#/$defs/Install"
+    },
+    "onboarding": {
+      "$ref": "#/$defs/Onboarding"
+    },
+    "unschedule": {
+      "$ref": "#/$defs/Unschedule"
     }
   },
   "required": [
@@ -1154,7 +1514,9 @@
     "playbook",
     "capacity",
     "skill",
-    "install"
+    "install",
+    "onboarding",
+    "unschedule"
   ],
   "title": "ConfigModel",
   "type": "object"
