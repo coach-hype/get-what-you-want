@@ -1365,6 +1365,100 @@
       }
     ]
   },
+  "emotion_intercept": {
+    "states": [
+      {
+        "state_id": "dorsal_shutdown",
+        "state_name": "Dorsal Shutdown",
+        "playbook_state_id": "shutdown_numb",
+        "patterns": [
+          "\\btoo much\\b",
+          "\\bstop asking\\b",
+          "\\bnumb\\b",
+          "\\bshut(ting)? down\\b"
+        ],
+        "capacity_modes": [
+          "REST"
+        ],
+        "prompt_style": "suppressed",
+        "suppress_prompts_hours": 24,
+        "zero_debt": true,
+        "optional_cyclic_sigh": true,
+        "vent_vault": false,
+        "clean_slate_hours": 0,
+        "productivity_coaching": false,
+        "intervention_id": "rest_valid_choice",
+        "first_move_minutes": null
+      },
+      {
+        "state_id": "ashamed_after_lapse",
+        "state_name": "Acute RSD / Shame",
+        "playbook_state_id": "ashamed_after_lapse",
+        "patterns": [
+          "\\bi (completely |totally |just )?(ruined|wrecked|blew) (it|this|today|my day|this week|everything)\\b",
+          "\\b(i )?blew it\\b",
+          "\\bruined everything\\b",
+          "\\bi (failed|messed up) again\\b",
+          "\\bi['\\s]?m (such )?a failure\\b",
+          "\\b(an? |a total |a complete |such a )?fraud\\b"
+        ],
+        "capacity_modes": [],
+        "prompt_style": "none",
+        "suppress_prompts_hours": 0,
+        "zero_debt": true,
+        "optional_cyclic_sigh": false,
+        "vent_vault": true,
+        "clean_slate_hours": 24,
+        "productivity_coaching": false,
+        "intervention_id": "vent_vault_intercept",
+        "first_move_minutes": null
+      },
+      {
+        "state_id": "brain_fog",
+        "state_name": "Brain Fog",
+        "playbook_state_id": "tired_depleted",
+        "patterns": [
+          "\\bbrain (just )?(won['\\s]?t|will not|can['\\s]?t) (move|work|start|go)\\b",
+          "\\bblank\\b",
+          "\\bcotton wool\\b",
+          "\\brunning on empty\\b"
+        ],
+        "capacity_modes": [
+          "LIGHT",
+          "MINIMUM"
+        ],
+        "prompt_style": "single_sentence",
+        "suppress_prompts_hours": 0,
+        "zero_debt": true,
+        "optional_cyclic_sigh": false,
+        "vent_vault": false,
+        "clean_slate_hours": 0,
+        "productivity_coaching": false,
+        "intervention_id": null,
+        "first_move_minutes": null
+      },
+      {
+        "state_id": "overwhelm_paralysis",
+        "state_name": "Overwhelm / Paralysis",
+        "playbook_state_id": "cant_start",
+        "patterns": [
+          "\\bstuck\\b",
+          "\\bcan['\\s]?t start\\b",
+          "\\boverwhelmed\\b"
+        ],
+        "capacity_modes": [],
+        "prompt_style": "micro_step",
+        "suppress_prompts_hours": 0,
+        "zero_debt": true,
+        "optional_cyclic_sigh": false,
+        "vent_vault": false,
+        "clean_slate_hours": 0,
+        "productivity_coaching": true,
+        "intervention_id": "shrinking_task",
+        "first_move_minutes": 2
+      }
+    ]
+  },
   "task_types": {
     "types": [
       {

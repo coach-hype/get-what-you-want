@@ -91,6 +91,52 @@ def _phase_say(micro):
     return f"{micro.phase_lines.intercept} {micro.phase_lines.shrink}"
 
 
+def _intercept_result(state, micro):
+    """Return the deterministic policy result for one emotion intercept state."""
+    result = {
+        "ok": True,
+        "command": "evaluate",
+        "state_id": state.state_id,
+        "state_name": state.state_name,
+        "playbook_state_id": state.playbook_state_id,
+        "capacity_modes": list(state.capacity_modes),
+        "prompt_style": state.prompt_style,
+        "suppress_prompts_hours": state.suppress_prompts_hours,
+        "zero_debt": state.zero_debt,
+        "optional_cyclic_sigh": state.optional_cyclic_sigh,
+        "vent_vault": state.vent_vault,
+        "clean_slate_hours": state.clean_slate_hours,
+        "productivity_coaching": state.productivity_coaching,
+        "intervention_id": state.intervention_id,
+        "first_move_minutes": state.first_move_minutes,
+    }
+    if state.prompt_style == "micro_step":
+        minutes = state.first_move_minutes or micro.min_step_minutes
+        result["trigger"] = "verbal_cue"
+        result["say"] = _phase_say(micro)
+        result["intervention_id"] = micro.intervention_id
+        result["next_step"] = (
+            "Say these lines and ask for one "
+            f"{minutes}-minute physical first step.")
+    else:
+        result["trigger"] = "playbook_state"
+        result["next_step"] = (
+            "Run python3 flow/playbook.py block --state "
+            f"{state.playbook_state_id} --text-file FILE and make one offer "
+            "from it.")
+    return result
+
+
+def _emotion_intercept(config, text):
+    """Return the first intercepted state whose cue pattern matches text."""
+    cleaned = _plain(text)
+    for state in config.emotion_intercept.states:
+        if any(re.search(pattern, cleaned, re.IGNORECASE)
+               for pattern in state.patterns):
+            return state
+    return None
+
+
 def _known_item(answers_dir, item_id):
     for item in commitment_ledger.list_items(answers_dir)["items"]:
         if item["id"] == item_id:
@@ -157,6 +203,9 @@ def evaluate(answers_dir, date, question_key, *, text=None, latency_ms=None,
 
     if text:
         cleaned = _plain(text)
+        intercepted = _emotion_intercept(config, text)
+        if intercepted is not None:
+            return _intercept_result(intercepted, micro)
         for cue in micro.playbook_cues:
             if any(re.search(p, cleaned, re.IGNORECASE) for p in cue.patterns):
                 return {

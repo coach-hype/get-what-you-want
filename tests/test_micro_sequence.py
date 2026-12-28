@@ -402,7 +402,7 @@ class DerivationTests(MicroCase):
     def test_changed_trigger_pattern_changes_the_result(self):
         fired = self.micro(
             "evaluate", "--date", self.today, "--question-key", self.key,
-            "--text-file", self.words("I'm stuck"),
+            "--text-file", self.words("a wall of awful moment"),
         )
         self.assertEqual(fired["trigger"], "verbal_cue")
         self.config["micro_sequence"]["trigger_patterns"] = [r"\bzonk\b"]
@@ -410,7 +410,7 @@ class DerivationTests(MicroCase):
         loader.clear_cache()
         quiet = self.micro(
             "evaluate", "--date", self.today, "--question-key", self.key,
-            "--text-file", self.words("I'm stuck"),
+            "--text-file", self.words("a wall of awful moment"),
         )
         self.assertIsNone(quiet["trigger"])
         hit = self.micro(

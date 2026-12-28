@@ -54,7 +54,7 @@ class ShameTests(unittest.TestCase):
     def test_shame_and_stuck(self):
         with tempfile.TemporaryDirectory() as tmp:
             shame = micro_sequence.evaluate(tmp, DAY, "pain_tolerate", text="I completely ruined this week")
-            stuck = micro_sequence.evaluate(tmp, DAY, "pain_tolerate", text="my brain just won't move")
+            stuck = micro_sequence.evaluate(tmp, DAY, "pain_tolerate", text="I'm stuck")
         cue = loader.load_config().micro_sequence.playbook_cues[0]
         self.assertEqual(shame["state_id"], cue.state_id)
         self.assertNotIn("say", shame)

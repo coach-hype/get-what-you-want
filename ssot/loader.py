@@ -39,7 +39,7 @@ SSOT_FILES = (REGISTRY_FILE, CONFIG_FILE)
 RULES_FILE = "ssot/language_rules.json"
 # A section added after people made their own config.json. When their file has
 # none, the shipped one is used.
-SHIPPED_SECTIONS = ("replies",)
+SHIPPED_SECTIONS = ("replies", "emotion_intercept")
 LOCAL_CONFIG_NAME = "config.json"
 CONFIG_ENV = "GET_WHAT_YOU_WANT_CONFIG"
 

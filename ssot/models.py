@@ -804,6 +804,35 @@ class PlaybookCue(SsotModel):
     patterns: Patterns
 
 
+PromptStyle = Literal["single_sentence", "suppressed", "micro_step", "none"]
+Hours = Annotated[int, Field(ge=0)]
+
+
+class EmotionInterceptState(SsotModel):
+    """One intercepted emotional state, its cues, and its response policy."""
+
+    state_id: Text
+    state_name: Text
+    playbook_state_id: Text
+    patterns: Patterns
+    capacity_modes: tuple[CapacityMode, ...] = ()
+    prompt_style: PromptStyle
+    suppress_prompts_hours: Hours
+    zero_debt: bool
+    optional_cyclic_sigh: bool
+    vent_vault: bool
+    clean_slate_hours: Hours
+    productivity_coaching: bool
+    intervention_id: Text | None = None
+    first_move_minutes: PositiveInt | None = None
+
+
+class EmotionIntercept(SsotModel):
+    """The deterministic emotion interceptor states in precedence order."""
+
+    states: Annotated[tuple[EmotionInterceptState, ...], Field(min_length=1)]
+
+
 class MicroSequence(SsotModel):
     """Triggers, step limits, and spoken lines for one tiny step at a time."""
 
@@ -906,8 +935,30 @@ class ConfigModel(SsotModel):
     onboarding: Onboarding
     unschedule: Unschedule
     micro_sequence: MicroSequence
+    emotion_intercept: EmotionIntercept
     task_types: TaskTypes
     docs: Docs
+
+    @model_validator(mode="after")
+    def _emotion_intercept_references(self) -> "ConfigModel":
+        playbook_ids = {state.state_id for state in self.playbook.states}
+        intervention_ids = {item.id for item in self.playbook.interventions}
+        seen = set()
+        for state in self.emotion_intercept.states:
+            if state.state_id in seen:
+                raise ValueError(
+                    f"emotion intercept state {state.state_id!r} is repeated")
+            seen.add(state.state_id)
+            if state.playbook_state_id not in playbook_ids:
+                raise ValueError(
+                    f"emotion intercept state {state.state_id!r} playbook "
+                    f"state {state.playbook_state_id!r} is unknown")
+            if (state.intervention_id is not None
+                    and state.intervention_id not in intervention_ids):
+                raise ValueError(
+                    f"emotion intercept state {state.state_id!r} "
+                    f"intervention {state.intervention_id!r} is unknown")
+        return self
 
     @model_validator(mode="after")
     def _micro_sequence_intervention_exists(self) -> "ConfigModel":
