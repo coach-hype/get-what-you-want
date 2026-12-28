@@ -267,10 +267,31 @@ class Watchdog(SsotModel):
     max_outage_wait: PositiveNumber
 
 
+def _compiles(pattern: str) -> str:
+    """Refuse a pattern that is not a regular expression."""
+    try:
+        re.compile(pattern)
+    except re.error as exc:
+        raise ValueError(f"{pattern!r} is not a regular expression: {exc}") from exc
+    return pattern
+
+
+Pattern = Annotated[Text, AfterValidator(_compiles)]
+Patterns = Annotated[tuple[Pattern, ...], Field(min_length=1)]
+
+
 class Router(SsotModel):
-    """Limits for telling an answer from talk about the process."""
+    """Limits and whole-sentence patterns that tell an answer from process talk.
+
+    The pattern lists may be missing, so a settings file from before 3.1.0 loads.
+    """
 
     low_confidence: Annotated[float, Field(ge=0, le=1)]
+    pause_patterns: Patterns | None = None
+    skip_patterns: Patterns | None = None
+    explain_patterns: Patterns | None = None
+    repeat_patterns: Patterns | None = None
+    change_patterns: Patterns | None = None
 
 
 class Wording(SsotModel):
@@ -662,6 +683,7 @@ class Unschedule(SsotModel):
     movement_line: Text
     day_off: DayOff
     reset_line: Text
+    early_reset_line: Text | None = None
     parked_label: Text
     example_season: Season
 
@@ -680,10 +702,18 @@ class PhaseLines(SsotModel):
     action_lock: Text
 
 
+class PlaybookCue(SsotModel):
+    """Words that point to one playbook state."""
+
+    state_id: Text
+    patterns: Patterns
+
+
 class MicroSequence(SsotModel):
     """Triggers, step limits, and spoken lines for one tiny step at a time."""
 
     trigger_patterns: Annotated[tuple[Text, ...], Field(min_length=1)]
+    playbook_cues: tuple[PlaybookCue, ...] = ()
     latency_trigger_ms: PositiveInt
     stall_ratio_trigger: PositiveNumber
     low_capacity_modes: Annotated[tuple[CapacityMode, ...], Field(min_length=1)]

@@ -576,6 +576,15 @@ def append_amendment(
                         "slot amendments bind to the exact partial fragment block.",
                         "omit --target-block to choose the latest partial for that slot.",
                     )
+            logged_whole = _latest_block(blocks, key, kind="log")
+            if (logged_whole and logged_whole["block_index"] > target["block_index"]
+                    and key not in _open_reopened_keys(text)):
+                raise RepairError(
+                    f"{key} is already logged as one whole answer.",
+                    "changing one part now would leave the old words in that answer.",
+                    f"write the full corrected answer to a file, then run amend --key {key} "
+                    "without --slot.",
+                )
             field = f"slot:{slot}"
             qid = target.get("question_id") or question["id"]
         else:

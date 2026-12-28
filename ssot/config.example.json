@@ -6,7 +6,7 @@
     "what_this_is": "Example configuration for the Get What You Want flow bundle. Copy to config.json at the repo root and edit every value for the person who will use it.",
     "why_it_exists": "Name, timezone, schedule, host, paths, and Space slug differ per person and per assistant. They live here, in one file, instead of being guessed from memory or scattered through prompts."
   },
-  "bundle_version": "3.0.0",
+  "bundle_version": "3.1.0",
   "logging": {
     "dropbox_state_patch": "not part of logging; never required",
     "model": "one-leg",
@@ -69,18 +69,38 @@
     "unsure": "I am not sure whether that is an answer or process talk, so I have not logged it. Please answer the current exact question, or say status, pause, or skip explicitly.",
     "watchdog_safe": "Nothing was logged or skipped, and {place_unchanged}.",
     "watchdog_paused_by_user": "Paused. {safe} Say resume when you are ready.",
-    "watchdog_paused_no_response": "I have not heard back, so I am pausing here. {safe} Say resume when you are ready.",
+    "watchdog_paused_no_response": "No rush. I am holding this question for you. {safe} Say resume when you are ready.",
     "watchdog_escalated": "I could not confirm that my last message reached you. {safe} Check the speaker or the text channel, then say resume."
   },
   "watchdog": {
     "delivery_wait": 60,
     "delivery_retries": 3,
     "response_wait": 300,
-    "response_retries": 3,
+    "response_retries": 1,
     "max_outage_wait": 3600
   },
   "router": {
-    "low_confidence": 0.6
+    "low_confidence": 0.6,
+    "pause_patterns": [
+      "(can|could) (we|you|i) (please )?(stop|pause|take a break)( here| now| for (a|one) (minute|second|moment|bit))?",
+      "(stop|pause|hold on|wait)( for)?( a| one)? ?(minute|second|sec|moment)",
+      "(too many (prompts|questions)[ .,!]*)?(please )?stop asking( me)?( things| questions)?",
+      "not (right )?now"
+    ],
+    "skip_patterns": [
+      "(can we |let's |please )?(skip|pass on) (that|this|it)( one| question)?( please)?",
+      "pass"
+    ],
+    "explain_patterns": [
+      "why do you (need|want)( to know)? (this|that)",
+      "why (does|do) (this|that|it) matter"
+    ],
+    "repeat_patterns": [
+      "(uh+|um+|sorry|wait|huh)?[ .,]*(can|could) you (repeat|say) (that|it|the question)( again)?( please)?"
+    ],
+    "change_patterns": [
+      "(actually[ .,]*)?(wait[ .,]*)?(change|fix) (that|my answer|my last answer)"
+    ]
   },
   "commitments": {
     "action_marker": "ACTION:",
@@ -935,7 +955,8 @@
         }
       ],
       "day_off": "sun"
-    }
+    },
+    "early_reset_line": "Your season is closed and safely saved, {days} of {window} days in. You start the next one with zero debt. Ready to set it up?"
   },
   "micro_sequence": {
     "trigger_patterns": [
@@ -948,7 +969,8 @@
       "\\bparalyzed\\b",
       "\\bfrozen\\b",
       "\\bprocrastinating\\b",
-      "\\bstaring at (my|the) (screen|laptop|desk)\\b"
+      "\\bstaring at (my|the) (screen|laptop|desk)\\b",
+      "\\bbrain (just )?(won['\\s]?t|will not|can['\\s]?t) (move|start|work|go)\\b"
     ],
     "latency_trigger_ms": 3000,
     "stall_ratio_trigger": 3.0,
@@ -973,7 +995,17 @@
       "confirm": "Here is the first step: {step}. Want to go with it?",
       "action_lock": "One step only: {step}. Everything else can wait."
     },
-    "win_line": "You got started, and that counts as a full win."
+    "win_line": "You got started, and that counts as a full win.",
+    "playbook_cues": [
+      {
+        "state_id": "ashamed_after_lapse",
+        "patterns": [
+          "\\bi (completely |totally |just )?(ruined|wrecked|blew) (it|this|today|my day|this week|everything)\\b",
+          "\\bi (failed|messed up) again\\b",
+          "\\bi['\\s]?m (such )?a failure\\b"
+        ]
+      }
+    ]
   },
   "task_types": {
     "types": [

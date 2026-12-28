@@ -349,12 +349,12 @@
         {
           "id": "NB3",
           "key": "nb_blocks",
-          "question": "Where does each non-negotiable go in tomorrow's blocks? (Muse proposes; Oliver confirms by voice)"
+          "question": "Where does each non-negotiable go in tomorrow's blocks?"
         },
         {
           "id": "NB4",
           "key": "nb_rest_first",
-          "question": "What rest/play/walk blocks are locked first? (Fiore Unschedule)"
+          "question": "What rest/play/walk blocks are locked first?"
         }
       ]
     },

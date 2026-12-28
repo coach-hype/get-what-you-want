@@ -157,6 +157,17 @@ def evaluate(answers_dir, date, question_key, *, text=None, latency_ms=None,
 
     if text:
         cleaned = _plain(text)
+        for cue in micro.playbook_cues:
+            if any(re.search(p, cleaned, re.IGNORECASE) for p in cue.patterns):
+                return {
+                    "ok": True,
+                    "command": "evaluate",
+                    "trigger": "playbook_state",
+                    "state_id": cue.state_id,
+                    "next_step": ("Run python3 flow/playbook.py block --state "
+                                  f"{cue.state_id} --text-file FILE and make "
+                                  "one offer from it."),
+                }
         for pattern in micro.trigger_patterns:
             if re.search(pattern, cleaned, re.IGNORECASE):
                 return {
