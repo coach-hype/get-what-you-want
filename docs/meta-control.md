@@ -2,9 +2,9 @@
 
 > **What this is:** an allowlisted deterministic router in `meta_router.py` that separates process talk from answers before logging. It recognizes status, repeat, skip, pause/resume, change, why/attribution, help, and design talk.
 > **Why it exists:** process questions and design discussion can otherwise be logged as answers, fill a slot, or trigger an unapproved build.
-> **Benefits:** meta talk is annotated and retained verbatim in an append-only journal without filling answer slots; position stays unchanged unless an explicit control command is executed through the runner; design talk pauses the flow and records that no build is authorized.
+> **Benefits:** meta talk is annotated and retained verbatim in an append-only journal without filling answer slots; routing leaves the current question and its slots unchanged; position stays unchanged unless an explicit control command is executed through the runner; design talk pauses the flow and records that no build is authorized.
 > **How to use it:** route each utterance with `meta_router.py route --utterance-file FILE`. If the result intent is `answer`, pass the same verbatim words to `flow_runner.py`.
-> **Next step:** run `bash scripts/check-meta-router.sh` from the repo root and confirm it exits 0.
+> **One next step:** run `bash scripts/check-meta-router.sh` from the repo root and confirm it exits 0.
 
 ## Attribution
 
@@ -12,6 +12,7 @@ This repository was inspired by **Dan Koe**, "How to fix your entire life in 1 d
 
 ## Allowlist
 
+- Routing any utterance leaves the current question, its slot progress, and its remaining text unchanged. Metadata and control records are kept outside the answers file.
 - `answer`: no meta/control/design pattern matched; route to the runner as a normal verbatim answer candidate.
 - `meta`: process questions, explain, attribution, help, skip discussion. Annotated and retained; no answer slot filled.
 - `control`: `status`, `repeat`, `skip`, `pause`, `resume`, `change`. Routing alone never moves position. Only `route --execute` for an explicit command calls the runner, and only for the current exact question. `change` never rewrites history; it points to `repair_amend.py amend` or the reopen path.

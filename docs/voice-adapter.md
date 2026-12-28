@@ -1,5 +1,15 @@
 # Voice endpointing and barge-in handling (COA-1410)
 
+> **What this is:** the deterministic voice adapter in `voice_adapter.py` that speaks validated turn envelopes, computes each turn's silence wait from the SSOT, and handles barge-in, cancel, requeue, and liveness.
+> **Why it exists:** a fixed pause cuts people off while they think, and stale playback or generation callbacks can start audio over the person or after a newer turn.
+> **Benefits:** the wait fits the kind of turn, a shorter host wait is refused, stale audio never plays, and liveness stays explicit when the route is disabled.
+> **How to use it:** create `VoiceAdapter()`, submit validated envelopes with `handle_event`, and read its commands; run `python3 voice_adapter.py --check` to verify the matrix.
+> **One next step:** open `voice_adapter.py` at `endpoint_threshold_ms` to see the rule, or run `python3 -m unittest tests.test_open_question_hold -v`.
+
+## Attribution
+
+This repository was inspired by **Dan Koe**, "How to fix your entire life in 1 day" ([letter](https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1), [X post](https://x.com/thedankoe/status/2010751592346030461)), via **Ariana Pineda's** [Instagram breakdown](https://www.instagram.com/share/BAgcXOvWs7). The question wording is an adaptation, not verbatim.
+
 ## What this is
 
 `voice_adapter.py` is a deterministic, voice I/O adapter state
@@ -9,7 +19,8 @@ and owns four voice concerns:
 
 - **Endpointing** — accumulates speech and silence frames; an utterance
   endpoint is emitted only after at least `min_speech_ms` of speech followed by
-  at least `endpoint_silence_ms` of silence.
+  at least the turn's adaptive `endpoint_silence_ms` of silence. The wait comes
+  from `endpointing` in the SSOT, and a host may only lengthen it.
 - **Playback-finished handling** — a prompt reaches `played` only when a
   `playback_finished` event carries the exact `generation_id` of the currently
   playing generation. Stale or wrong-prompt completions are ignored.
@@ -25,6 +36,25 @@ and owns four voice concerns:
   `generation_id` and epoch. `generation_complete` for a cancelled, superseded,
   or wrong-epoch generation is dropped with no `play` command. A prompt that
   was cancelled by real speech can never be played again without a new turn.
+
+## Adaptive wait from the SSOT
+
+The turn-end silence wait is not fixed. It is read from `endpointing` in the
+SSOT (`ssot/config.example.json`). For each turn the adapter starts at
+`base_ms`: a `reflection` turn multiplies by `reflection_multiplier`, an
+`assent` turn multiplies by `assent_multiplier`, capacity `LIGHT` or `MINIMUM`
+multiplies by `low_capacity_multiplier`, and dysfluency adds
+`dysfluency_extension_ms`. Capacity `REST` returns `max_ms`. The result is
+rounded and clamped between `min_ms` and `max_ms`.
+
+When a turn event carries no `turn_type`, the adapter selects one from
+`turn_type_by_phase` for the registry phase that holds `next_action.key`, and an
+action with no question uses `check_in`. The chosen `turn_type` and
+`endpoint_silence_ms` appear in the prompt record and the returned payload.
+
+A host may pass `endpoint_silence_ms` to lengthen the wait. A value shorter than
+the check-in threshold is refused with `VoiceAdapterError` saying a shorter wait
+would cut the person off.
 
 ## Core dialogue state is read-only
 
@@ -54,7 +84,7 @@ Input events:
 
 | Event | Fields | Effect |
 |---|---|---|
-| `turn` | `envelope` (validated turn envelope), optional `spoken_text` | Supersedes older active work; starts generation when route enabled and user not speaking, otherwise queues until endpoint. |
+| `turn` | `envelope` (validated turn envelope), optional `spoken_text`, `turn_type`, `capacity_mode`, `dysfluency` | Supersedes older active work; sets this turn's adaptive silence wait; starts generation when route enabled and user not speaking, otherwise queues until endpoint. |
 | `generation_complete` | `generation_id`, optional `audio_id`, `prompt_id`, `spoken_text` | Plays only the current active generation; stale tokens are dropped. |
 | `playback_finished` | `generation_id`, optional `prompt_id` | Marks the current playing prompt played; stale tokens are ignored. |
 | `audio_frame` | `speech` (bool), `duration_ms` | Endpointing frame; speech onset triggers barge-in, silence threshold triggers endpoint or noise requeue. |

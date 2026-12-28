@@ -481,7 +481,7 @@ def require_next(date, key, verb, late=False):
     if late:
         info = logged(date).get(key)
         if info and not info.get("skipped"):
-            refuse(f"{q['id']} {key} already logged. Fix: edit the answers file manually to revise.")
+            refuse(f"{q['id']} {key} already logged. Fix: python3 repair_amend.py --date {date} amend --key {key} --answer-file FILE --reason TEXT (or reopen --key {key} to answer it again).")
         nxt_all = next_question(date)
         if nxt_all["next_key"] is not None and KEY_INDEX[key] > KEY_INDEX[nxt_all["next_key"]]:
             refuse(f"{q['id']} {key} is not missed yet — current next is "
