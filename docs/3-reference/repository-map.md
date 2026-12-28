@@ -93,6 +93,7 @@ This repository was inspired by **Dan Koe**, "How to fix your entire life in 1 d
 
 ## More examples
 
+- `docs/4-explanation/evidence/adhd-dry-run/` — seven simulated ADHD users play one full day: profiles, sources, turn logs and ranked sticking points.
 - `examples/*-example.md` — made-up filled-in pages that go with the four product walkthroughs in `docs/2-how-to/`.
 
 What was built, and why, is in [the decisions](../arc42/decisions.md).

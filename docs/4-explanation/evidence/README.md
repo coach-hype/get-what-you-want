@@ -19,4 +19,5 @@ This project adapts Dan Koe's "How to fix your entire life in 1 day" ([letter](h
 | [Unschedule and guilt-free play](unschedule-and-guilt-free-play.md) | COA-1425 | 2026-12-27 | `flow/unschedule.py` |
 | [Onboarding, breaks, day off and 90-day reset](onboarding-breaks-day-off-reset.md) | COA-1425 | 2026-12-28 | `flow/unschedule.py` |
 | [Task-type avoidance tracking](task-type-avoidance.md) | COA-1427 | 2026-12-27 | `flow/task_types.py` |
+| [A simulated first day](adhd-dry-run/README.md) | none | 2026-12-28 | `flow_runner.py`, `SKILL.md`, `flow/meta_router.py` |
 | [Tagline test results](tagline-tests.md) | COA-1422, COA-1430 | 2026-12-27 and 2026-12-28 | `ssot/config.example.json` `launch` |

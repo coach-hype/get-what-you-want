@@ -76,6 +76,9 @@ Each page has one right folder. [triADiC Governance](TRIADIC.md) says which.
 - [Tagline test results](4-explanation/evidence/tagline-tests.md)
 - [Task-type avoidance tracking](4-explanation/evidence/task-type-avoidance.md)
 - [Unschedule and guilt-free play](4-explanation/evidence/unschedule-and-guilt-free-play.md)
+- [A simulated first day with seven ADHD users](4-explanation/evidence/adhd-dry-run/README.md)
+- [The seven simulated users](4-explanation/evidence/adhd-dry-run/profiles.md)
+- [Sources behind the profiles](4-explanation/evidence/adhd-dry-run/sources.md)
 
 ## 3. Charts: see it drawn
 
