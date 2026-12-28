@@ -2,13 +2,13 @@
 
 ## What this is
 
-`space_mirror.py` is the machine-checked contract between `registry.json`
+`space_mirror.py` is the machine-checked contract between `ssot/registry.json`
 (the canonical question registry) and the optional Get What You Want Space
 mirror (`space-src/data.ts`, `space-src/analysis.ts`, `DATA-CONTRACT.md`).
 
 The contract is derived from the registry, never hardcoded:
 
-- `canonical_keys` — all 30 keys read from `registry.json` in canonical order.
+- `canonical_keys` — all 30 keys read from `ssot/registry.json` in canonical order.
 - `space_keys` — the 27 Space page fields: the registry's morning (13),
   daytime (6), and evening (7) keys, plus the one documented Space-only field
   `eve_constraints`.

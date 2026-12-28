@@ -1,0 +1,283 @@
+{
+  "$defs": {
+    "ApprovedPhaseTotals": {
+      "additionalProperties": false,
+      "description": "Approved question count for each phase.",
+      "properties": {
+        "morning_excavation": {
+          "exclusiveMinimum": 0,
+          "title": "Morning Excavation",
+          "type": "integer"
+        },
+        "daytime": {
+          "exclusiveMinimum": 0,
+          "title": "Daytime",
+          "type": "integer"
+        },
+        "night_before": {
+          "exclusiveMinimum": 0,
+          "title": "Night Before",
+          "type": "integer"
+        },
+        "evening_synthesis": {
+          "exclusiveMinimum": 0,
+          "title": "Evening Synthesis",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "morning_excavation",
+        "daytime",
+        "night_before",
+        "evening_synthesis"
+      ],
+      "title": "ApprovedPhaseTotals",
+      "type": "object"
+    },
+    "ApprovedTotals": {
+      "additionalProperties": false,
+      "description": "Counts the derived registry totals must match.",
+      "properties": {
+        "questions": {
+          "exclusiveMinimum": 0,
+          "title": "Questions",
+          "type": "integer"
+        },
+        "phases": {
+          "$ref": "#/$defs/ApprovedPhaseTotals"
+        },
+        "slot_questions": {
+          "exclusiveMinimum": 0,
+          "title": "Slot Questions",
+          "type": "integer"
+        },
+        "slots": {
+          "exclusiveMinimum": 0,
+          "title": "Slots",
+          "type": "integer"
+        },
+        "slot_min_total": {
+          "exclusiveMinimum": 0,
+          "title": "Slot Min Total",
+          "type": "integer"
+        },
+        "slot_max_total": {
+          "exclusiveMinimum": 0,
+          "title": "Slot Max Total",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "questions",
+        "phases",
+        "slot_questions",
+        "slots",
+        "slot_min_total",
+        "slot_max_total"
+      ],
+      "title": "ApprovedTotals",
+      "type": "object"
+    },
+    "Phase": {
+      "additionalProperties": false,
+      "description": "One ordered group of questions.",
+      "properties": {
+        "label": {
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "phase": {
+          "minLength": 1,
+          "title": "Phase",
+          "type": "string"
+        },
+        "questions": {
+          "items": {
+            "$ref": "#/$defs/Question"
+          },
+          "title": "Questions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "label",
+        "phase",
+        "questions"
+      ],
+      "title": "Phase",
+      "type": "object"
+    },
+    "Question": {
+      "additionalProperties": false,
+      "description": "One question in its exact wording.",
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "key": {
+          "minLength": 1,
+          "title": "Key",
+          "type": "string"
+        },
+        "question": {
+          "minLength": 1,
+          "title": "Question",
+          "type": "string"
+        },
+        "slots": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Slot"
+          },
+          "title": "Slots",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "key",
+        "question"
+      ],
+      "title": "Question",
+      "type": "object"
+    },
+    "RegistryAbout": {
+      "additionalProperties": false,
+      "description": "Header text of ssot/registry.json.",
+      "properties": {
+        "attribution": {
+          "minLength": 1,
+          "title": "Attribution",
+          "type": "string"
+        },
+        "how_to_use": {
+          "minLength": 1,
+          "title": "How To Use",
+          "type": "string"
+        },
+        "next_step": {
+          "minLength": 1,
+          "title": "Next Step",
+          "type": "string"
+        },
+        "portable": {
+          "minLength": 1,
+          "title": "Portable",
+          "type": "string"
+        },
+        "what_this_is": {
+          "minLength": 1,
+          "title": "What This Is",
+          "type": "string"
+        },
+        "why_it_exists": {
+          "minLength": 1,
+          "title": "Why It Exists",
+          "type": "string"
+        },
+        "version_note": {
+          "minLength": 1,
+          "title": "Version Note",
+          "type": "string"
+        },
+        "slots": {
+          "minLength": 1,
+          "title": "Slots",
+          "type": "string"
+        },
+        "schedule": {
+          "minLength": 1,
+          "title": "Schedule",
+          "type": "string"
+        }
+      },
+      "required": [
+        "attribution",
+        "how_to_use",
+        "next_step",
+        "portable",
+        "what_this_is",
+        "why_it_exists",
+        "version_note",
+        "slots",
+        "schedule"
+      ],
+      "title": "RegistryAbout",
+      "type": "object"
+    },
+    "Slot": {
+      "additionalProperties": false,
+      "description": "One required part of a multi-part question.",
+      "properties": {
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "label": {
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "min": {
+          "exclusiveMinimum": 0,
+          "title": "Min",
+          "type": "integer"
+        },
+        "max": {
+          "exclusiveMinimum": 0,
+          "title": "Max",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "name",
+        "label",
+        "min",
+        "max"
+      ],
+      "title": "Slot",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "ssot/registry.json: question wording, ids, keys, slots, and order.",
+  "properties": {
+    "_about": {
+      "$ref": "#/$defs/RegistryAbout"
+    },
+    "registry_version": {
+      "minLength": 1,
+      "title": "Registry Version",
+      "type": "string"
+    },
+    "approved_totals": {
+      "$ref": "#/$defs/ApprovedTotals"
+    },
+    "phases": {
+      "items": {
+        "$ref": "#/$defs/Phase"
+      },
+      "minItems": 1,
+      "title": "Phases",
+      "type": "array"
+    },
+    "version": {
+      "minLength": 1,
+      "title": "Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "_about",
+    "registry_version",
+    "approved_totals",
+    "phases",
+    "version"
+  ],
+  "title": "RegistryModel",
+  "type": "object"
+}

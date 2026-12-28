@@ -3,7 +3,7 @@
 > **What this is:** a complete description of the Get What You Want Space (web page/app) so your Muse can build your own copy from this bundle alone. Nothing here assumes prior conversation, memory, or Oliver's files.
 > **Why it exists:** the bundle ships the flow (SKILL.md, questions.json, flow_runner.py), the design spec (SPACE-SPEC.md), the data contract (DATA-CONTRACT.md), and verbatim source for wordCloud.ts / analysis.ts / data.ts / theme.css (space-src/). It does not ship App.tsx or brand images. This file describes those missing pieces completely enough to rebuild them.
 > **How to use it:** paste the prompt in §1 to your Muse with this bundle attached or in your workspace. It builds the Space, then verifies against §9.
-> **Next step:** copy config.example.json to config.json, fill in your values, paste §1.
+> **Next step:** copy ssot/config.example.json to config.json, fill in your values, paste §1.
 
 **Attribution — keep on every surface, including the built Space:** adapted from Dan Koe, "How to fix your entire life in 1 day" (https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1 · https://x.com/thedankoe/status/2010751592346030461), via Ariana Pineda's Instagram breakdown (https://www.instagram.com/share/BAgcXOvWs7). Question wording is an adaptation, not Dan Koe verbatim.
 
@@ -57,7 +57,7 @@ space-src/theme.css verbatim: calm cream background, one pink accent, large read
 
 ## 7. Configuration
 
-config.json (from config.example.json): person name, host persona, timezone, schedule times (six daytime interrupts, night-before, evening-after), skill/answers paths, Space slug. flow_runner.py, registry.py, and the scripts read config.json when present (else config.example.json): timezone, timezone_label, schedule times, and paths drive the runner and generated schedule. Question content and slots live in registry.json with schedule content removed; counts derive from the registry. Legacy answer files remain readable through dual-read timestamp parsing.
+config.json (from ssot/config.example.json): person name, host persona, timezone, schedule times (six daytime interrupts, night-before, evening-after), skill/answers paths, Space slug. flow_runner.py, registry.py, and the scripts read config.json when present (else ssot/config.example.json): timezone, timezone_label, schedule times, and paths drive the runner and generated schedule. Question content and slots live in ssot/registry.json with schedule content removed; counts derive from the registry. Legacy answer files remain readable through dual-read timestamp parsing.
 
 ## 8. Embedded files in the tech tab
 

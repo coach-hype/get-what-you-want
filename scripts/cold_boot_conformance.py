@@ -17,9 +17,9 @@ How to use:
   python3 scripts/cold_boot_conformance.py --bundle-only
   python3 scripts/cold_boot_conformance.py [--bundle-dir DIR]
 Next step: run `bash scripts/check-cold-boot.sh` from the repo root.
-Portable: Python 3 stdlib only.
+Needs: Python 3 and requirements.txt.
 Attribution: adapted from Dan Koe, "How to fix your entire life in 1 day";
-see registry.json _about.
+see ssot/registry.json _about.
 """
 from __future__ import annotations
 
@@ -31,6 +31,11 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from ssot import loader  # noqa: E402
 
 DATE = "2026-12-27"
 CONFORMANCE_VERSION = "1.0.0"
@@ -62,7 +67,7 @@ def _check(checks, name, condition, detail=None):
 
 def _bundle_clean(bundle):
     forbidden_names = {".git", ".worktrees", ".reply-obligations", ".env",
-                       "config.json"}
+                       loader.LOCAL_CONFIG_NAME}
     for path in bundle.rglob("*"):
         rel_parts = path.relative_to(bundle).parts
         if any(part in forbidden_names for part in rel_parts):
@@ -85,8 +90,8 @@ def build_report(bundle_dir, bundle_only=False):
     if bundle_only:
         _bundle_clean(bundle)
     required = [
-        "README.md", "INSTALL.md", "SKILL.md", "registry.json",
-        "config.example.json", "flow_runner.py", "dialogue_state.py",
+        "README.md", "INSTALL.md", "SKILL.md", "requirements.txt",
+        *loader.SSOT_FILES, "ssot/loader.py", "ssot/models.py", "flow_runner.py", "dialogue_state.py",
         "reply_obligations.py", "voice_adapter.py", "playback_confirmation.py",
         "watchdog.py", "repair_amend.py", "meta_router.py", "space_mirror.py",
         "setup.html", "scripts/mirror_setup.py", "scripts/final_metrics.py",
@@ -107,7 +112,7 @@ def build_report(bundle_dir, bundle_only=False):
                and "inspired" in text.lower()
                and "adaptation" in text.lower())
 
-    registry = json.loads((bundle / "registry.json").read_text(encoding="utf-8"))
+    registry = json.loads(loader.read_ssot_bytes(loader.REGISTRY_FILE, bundle))
     questions = {}
     order = []
     for phase in registry["phases"]:
@@ -121,13 +126,11 @@ def build_report(bundle_dir, bundle_only=False):
         work = Path(td)
         answers = work / "answers"
         answers.mkdir()
-        config = json.loads(
-            (bundle / "config.example.json").read_text(encoding="utf-8")
-        )
+        config = json.loads(loader.read_ssot_bytes(loader.CONFIG_FILE, bundle))
         config["timezone"] = "Europe/London"
         config["timezone_label"] = "GMT"
         config["paths"]["answers_dir"] = str(answers)
-        config_path = work / "config.json"
+        config_path = work / loader.LOCAL_CONFIG_NAME
         config_path.write_text(json.dumps(config, indent=2), encoding="utf-8")
         env = dict(
             os.environ,

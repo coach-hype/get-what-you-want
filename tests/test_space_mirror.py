@@ -1,7 +1,7 @@
 """Acceptance tests for COA-1407 Space mirror contract alignment.
 
 All temporary answers live in fresh synthetic temp directories. Tests prove:
-  - key drift between registry.json and the Space mirror contract is zero;
+  - key drift between ssot/registry.json and the Space mirror contract is zero;
   - the contract reads keys from the registry (mutating a copy causes drift);
   - legacy aliases stay read-only and canonical rows win;
   - the mirror uses the effective answer hash from flow_runner receipts;
@@ -20,14 +20,15 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 import space_mirror  # noqa: E402
+from ssot import loader  # noqa: E402
 
 
 def write_config(tmp, answers_dir):
-    config = json.loads((ROOT / "config.example.json").read_text(encoding="utf-8"))
+    config = json.loads(loader.read_ssot_bytes(loader.CONFIG_FILE))
     config["timezone"] = "Europe/London"
     config["timezone_label"] = "GMT"
     config["paths"]["answers_dir"] = str(answers_dir)
-    path = Path(tmp) / "config.json"
+    path = Path(tmp) / loader.LOCAL_CONFIG_NAME
     path.write_text(json.dumps(config, indent=2), encoding="utf-8")
     return path
 
@@ -59,7 +60,8 @@ class SpaceContractDriftTests(unittest.TestCase):
         self.assertEqual(report["space_fields"], 27)
         self.assertEqual(
             report["chat_only_keys"],
-            ["nb_fixed", "nb_nonnegotiables", "nb_blocks", "nb_rest_first"],
+            ["nb_fixed", "nb_nonnegotiables",  # ssot-ok: registry keys
+             "nb_blocks", "nb_rest_first"],
         )
         self.assertEqual(report["space_only_keys"], ["eve_constraints"])
         self.assertFalse(report["authoritative"])
@@ -74,11 +76,11 @@ class SpaceContractDriftTests(unittest.TestCase):
     def test_contract_keys_are_read_from_registry_not_hardcoded(self):
         with tempfile.TemporaryDirectory() as td:
             tmp = Path(td)
-            registry = json.loads((ROOT / "registry.json").read_text(encoding="utf-8"))
+            registry = json.loads(loader.read_ssot_bytes(loader.REGISTRY_FILE))
             registry["phases"][0]["questions"][0]["key"] = "pain_tolerate_drifted"
-            (tmp / "registry.json").write_text(
-                json.dumps(registry, indent=2), encoding="utf-8"
-            )
+            copy = loader.ssot_paths(tmp)[loader.REGISTRY_FILE]
+            copy.parent.mkdir()
+            copy.write_text(json.dumps(registry, indent=2), encoding="utf-8")
             report = space_mirror.check_contract(tmp, ROOT / "space-src")
             self.assertFalse(report["ok"])
             self.assertGreater(report["key_drift"], 0)

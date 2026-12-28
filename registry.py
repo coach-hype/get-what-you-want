@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Canonical registry and configuration loader for Get What You Want.
 
-What this is: the one place that loads the question registry
-(registry.json) and runtime configuration (config.json when present, else
-config.example.json), validates the schedule and timezone, and derives
-question/slot counts from the registry instead of hardcoding them.
+What this is: the shared helpers over the question registry
+(ssot/registry.json) and runtime configuration (root config.json when present,
+else ssot/config.example.json). ssot/loader.py opens and validates both files;
+this module turns them into the plain dicts, schedule labels, and derived
+question/slot counts the rest of the bundle uses.
 
 Why it exists: question wording, ids, keys, slots, and order are registry
 content; when questions happen and which timezone dates/timestamps use are
@@ -16,110 +17,34 @@ How to use:
   python3 registry.py            print derived counts and verify them
                                  against the registry's approved totals
   from registry import load_registry, load_config, schedule_config
-Portable: Python 3 stdlib only.
+Next step: to change a value, edit the file in ssot/ and run python3 registry.py.
+Needs: Python 3 and requirements.txt.
 """
 from __future__ import annotations
 
 import copy
 import json
-import os
-import re
 import sys
 from pathlib import Path
-from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 BASE_DIR = Path(__file__).resolve().parent
-REGISTRY_FILENAME = "registry.json"
-LEGACY_QUESTIONS_FILENAME = "questions.json"
-CONFIG_ENV = "GET_WHAT_YOU_WANT_CONFIG"
-TIME_RE = re.compile(r"^([01]\d|2[0-3]):[0-5]\d$")
+if str(BASE_DIR) not in sys.path:
+    sys.path.insert(0, str(BASE_DIR))
+from ssot import loader  # noqa: E402
 
-
-class RegistryError(Exception):
-    """Fail-closed error naming what failed, why, and the one fix."""
-
-    def __init__(self, message, why, fix):
-        super().__init__(f"{message} Why: {why} Fix: {fix}")
-
-
-def _read_json(path, what, fix):
-    try:
-        return json.loads(Path(path).read_text(encoding="utf-8"))
-    except FileNotFoundError:
-        raise RegistryError(
-            f"{what} not found: {path}.",
-            f"{what} is canonical state and will not be guessed.",
-            fix,
-        )
-    except (OSError, json.JSONDecodeError) as e:
-        raise RegistryError(
-            f"cannot read {what} {path} (error: {e}).",
-            f"a malformed {what} would make the flow drift or fail open.",
-            fix,
-        )
+REGISTRY_FILENAME = loader.REGISTRY_FILE
+CONFIG_ENV = loader.CONFIG_ENV
+RegistryError = loader.SsotError
 
 
 def load_registry(base_dir=None):
-    """Load and structurally validate the canonical question registry."""
-    base = Path(base_dir) if base_dir else BASE_DIR
-    path = base / REGISTRY_FILENAME
-    registry = _read_json(
-        path,
-        "canonical registry",
-        f"restore {REGISTRY_FILENAME} next to the runner and re-run.",
-    )
-    if not isinstance(registry, dict) or not isinstance(registry.get("phases"), list):
-        raise RegistryError(
-            f"registry {path} has no phases list.",
-            "the runner asks only from the canonical registry, never from memory.",
-            f"restore a valid {REGISTRY_FILENAME} and re-run.",
-        )
-    seen_keys = set()
-    seen_ids = set()
-    for phase in registry["phases"]:
-        if not isinstance(phase, dict) or not phase.get("phase") or not isinstance(
-            phase.get("questions"), list
-        ):
-            raise RegistryError(
-                f"registry {path} has a malformed phase entry.",
-                "every phase needs a phase id and a questions list.",
-                f"repair {REGISTRY_FILENAME} and re-run.",
-            )
-        for q in phase["questions"]:
-            if not all(isinstance(q.get(f), str) and q.get(f) for f in ("id", "key", "question")):
-                raise RegistryError(
-                    f"registry {path} question in {phase['phase']} is missing id/key/question.",
-                    "question rows need a stable id, canonical key, and exact wording.",
-                    f"repair {REGISTRY_FILENAME} and re-run.",
-                )
-            if q["key"] in seen_keys:
-                raise RegistryError(
-                    f"registry {path} repeats question key {q['key']!r}.",
-                    "duplicate keys make answers ambiguous.",
-                    f"give every question a unique key in {REGISTRY_FILENAME}.",
-                )
-            if q["id"] in seen_ids:
-                raise RegistryError(
-                    f"registry {path} repeats question id {q['id']!r}.",
-                    "duplicate ids make answer headers ambiguous.",
-                    f"give every question a unique id in {REGISTRY_FILENAME}.",
-                )
-            seen_keys.add(q["key"])
-            seen_ids.add(q["id"])
-            for slot in q.get("slots", []) or []:
-                if not isinstance(slot, dict) or not slot.get("name"):
-                    raise RegistryError(
-                        f"registry {path} question {q['key']} has a malformed slot.",
-                        "slots need name, label, min, and max.",
-                        f"repair the slots for {q['key']} in {REGISTRY_FILENAME}.",
-                    )
-                if not isinstance(slot.get("min"), int) or not isinstance(slot.get("max"), int):
-                    raise RegistryError(
-                        f"registry {path} slot {slot.get('name')!r} on {q['key']} needs integer min/max.",
-                        "slot completeness is checked against min/max counts.",
-                        f"repair the slot counts for {q['key']} in {REGISTRY_FILENAME}.",
-                    )
-    return registry
+    """Load the validated question registry as plain JSON data."""
+    return _plain(loader.load_registry(Path(base_dir) if base_dir else None))
+
+
+def _plain(model):
+    """Return a loaded SSOT model in the JSON shape callers already read."""
+    return model.model_dump(mode="json", by_alias=True, exclude_unset=True)
 
 
 def derive_counts(registry):
@@ -169,75 +94,36 @@ def verify_approved_totals(registry):
 
 
 def load_config(base_dir=None, config_path=None):
-    """Load config.json when present, else config.example.json.
+    """Load the active configuration and say which file it came from.
 
-    Precedence: explicit config_path, then GET_WHAT_YOU_WANT_CONFIG, then
-    config.json, then config.example.json, all under base_dir.
+    Precedence lives in ssot/loader.py: explicit config_path, then
+    GET_WHAT_YOU_WANT_CONFIG, then root config.json, then the shipped example.
     Returns (config_dict, path).
     """
-    base = Path(base_dir) if base_dir else BASE_DIR
-    if config_path:
-        path = Path(config_path).expanduser()
-    else:
-        env_path = os.environ.get(CONFIG_ENV)
-        if env_path:
-            path = Path(env_path).expanduser()
-        elif (base / "config.json").exists():
-            path = base / "config.json"
-        else:
-            path = base / "config.example.json"
-    config = _read_json(
-        path,
-        "configuration",
-        "copy config.example.json to config.json, edit it, or restore "
-        "config.example.json, then re-run.",
-    )
-    if not isinstance(config, dict):
-        raise RegistryError(
-            f"configuration {path} is not a JSON object.",
-            "configuration must hold timezone, schedule, and paths as named fields.",
-            "repair the JSON object and re-run.",
-        )
-    return config, path
+    root = Path(base_dir) if base_dir else None
+    path = loader.config_path(config_path, root)
+    return _plain(loader.load_config(path, root)), path
+
+
+def _config_model(config):
+    """Validate a configuration dict a caller already holds."""
+    return loader.parse_config(json.dumps(config))
 
 
 def timezone_name(config):
     """Return a validated IANA timezone name from configuration."""
-    tz_name = config.get("timezone")
-    if not isinstance(tz_name, str) or not tz_name.strip():
-        raise RegistryError(
-            "configuration has no timezone.",
-            "dates, timestamps, and schedule labels must not assume a fixed zone.",
-            'set "timezone" to an IANA name like "Europe/London" in config and re-run.',
-        )
-    tz_name = tz_name.strip()
-    try:
-        ZoneInfo(tz_name)
-    except (ZoneInfoNotFoundError, ValueError) as e:
-        raise RegistryError(
-            f"config timezone {tz_name!r} is not a known IANA timezone ({e}).",
-            "schedule entries and answer timestamps must use the person's real timezone.",
-            'set "timezone" to an IANA name like "Europe/London" and re-run.',
-        )
-    return tz_name
+    return _config_model(config).timezone
 
 
 def timezone_label(config):
     """Short display label for schedule strings; falls back to the IANA name."""
-    label = config.get("timezone_label")
-    if isinstance(label, str) and label.strip():
-        return label.strip()
-    return timezone_name(config)
+    model = _config_model(config)
+    return (model.timezone_label or "").strip() or model.timezone
 
 
-def _check_time(value, field):
-    if not isinstance(value, str) or not TIME_RE.match(value):
-        raise RegistryError(
-            f"config field {field} must be HH:MM 24h, got {value!r}.",
-            "schedule times and cron expressions are built from these values.",
-            f'set {field} to a time like "09:00" and re-run.',
-        )
-    return value
+def endpoint_silence_ms(config):
+    """Return the base silence, in milliseconds, that ends a spoken turn."""
+    return _config_model(config).endpointing.base_ms
 
 
 def schedule_config(config, registry):
@@ -247,15 +133,10 @@ def schedule_config(config, registry):
     schedule times keyed to registry phases/questions plus the human labels
     used in --next/--status and answer headers.
     """
-    tz_name = timezone_name(config)
+    model = _config_model(config)
+    tz_name = model.timezone
     tz_label = timezone_label(config)
-    schedule = config.get("schedule")
-    if not isinstance(schedule, dict):
-        raise RegistryError(
-            "configuration has no schedule object.",
-            "schedule times live in configuration, not in question content.",
-            'add a "schedule" object like config.example.json and re-run.',
-        )
+    schedule = model.schedule
 
     daytime_questions = []
     phase_labels = {}
@@ -267,11 +148,11 @@ def schedule_config(config, registry):
         raise RegistryError(
             "registry has no daytime phase questions to schedule.",
             "config daytime check-ins map to the daytime questions in canonical order.",
-            "restore the daytime phase in registry.json and re-run.",
+            "restore the daytime phase in ssot/registry.json and re-run.",
         )
     expected_keys = [q["key"] for q in daytime_questions]
 
-    raw_daytime = schedule.get("daytime_check_ins")
+    raw_daytime = schedule.daytime_check_ins
     if isinstance(raw_daytime, dict):
         missing = [k for k in expected_keys if k not in raw_daytime]
         extra = [k for k in raw_daytime if k not in expected_keys]
@@ -282,53 +163,34 @@ def schedule_config(config, registry):
                 "every timed daytime question needs exactly one configured time.",
                 "map each registry daytime key to one HH:MM value and re-run.",
             )
-        daytime_pairs = [(k, _check_time(raw_daytime[k], f"schedule.daytime_check_ins[{k}]"))
-                         for k in expected_keys]
-    elif isinstance(raw_daytime, list):
+        daytime_pairs = [(key, raw_daytime[key]) for key in expected_keys]
+    else:
         if len(raw_daytime) != len(expected_keys):
             raise RegistryError(
                 f"config schedule.daytime_check_ins must list exactly {len(expected_keys)} "
-                f"HH:MM times, got {raw_daytime!r}.",
+                f"HH:MM times, got {len(raw_daytime)}.",
                 "there is one configured check-in time per registry daytime question.",
                 f"list {len(expected_keys)} times in order and re-run.",
             )
         daytime_pairs = []
         for idx, (entry, key) in enumerate(zip(raw_daytime, expected_keys)):
-            if isinstance(entry, dict):
-                entry_key = entry.get("key")
-                if entry_key and entry_key != key:
-                    raise RegistryError(
-                        f"config schedule.daytime_check_ins[{idx}] key {entry_key!r} "
-                        f"does not match registry order key {key!r}.",
-                        "daytime schedule keys must align with registry daytime order.",
-                        "fix the key or reorder the entries and re-run.",
-                    )
-                daytime_pairs.append(
-                    (key, _check_time(entry.get("time"), f"schedule.daytime_check_ins[{idx}].time"))
+            entry_key = getattr(entry, "key", None)
+            if entry_key and entry_key != key:
+                raise RegistryError(
+                    f"config schedule.daytime_check_ins[{idx}] key {entry_key!r} "
+                    f"does not match registry order key {key!r}.",
+                    "daytime schedule keys must align with registry daytime order.",
+                    "fix the key or reorder the entries and re-run.",
                 )
-            else:
-                daytime_pairs.append(
-                    (key, _check_time(entry, f"schedule.daytime_check_ins[{idx}]"))
-                )
-    else:
-        raise RegistryError(
-            "config schedule.daytime_check_ins must be a list or key map.",
-            "there is one configured check-in time per registry daytime question.",
-            "add the daytime check-in times to config and re-run.",
-        )
+            daytime_pairs.append((key, getattr(entry, "time", entry)))
 
-    morning_raw = schedule.get("morning_excavation")
-    if morning_raw in (None, "first_thing"):
-        morning = "first_thing"
+    morning = schedule.morning_excavation or "first_thing"
+    if morning == "first_thing":
         morning_label = f"first thing {tz_label}"
     else:
-        morning = _check_time(morning_raw, "schedule.morning_excavation")
         morning_label = f"{morning} {tz_label}"
-
-    night_before = _check_time(schedule.get("night_before"), "schedule.night_before")
-    evening_after = _check_time(
-        schedule.get("evening_synthesis_after"), "schedule.evening_synthesis_after"
-    )
+    night_before = schedule.night_before
+    evening_after = schedule.evening_synthesis_after
 
     phase_scheduled = {}
     for phase in registry["phases"]:
@@ -387,7 +249,7 @@ def main(argv=None):
         return 1
     ok, derived, approved, mismatches = verify_approved_totals(registry)
     output = {
-        "registry": str(BASE_DIR / REGISTRY_FILENAME),
+        "registry": str(loader.ssot_paths()[loader.REGISTRY_FILE]),
         "config": str(config_path),
         "timezone": schedule["timezone"],
         "derived_counts": derived,

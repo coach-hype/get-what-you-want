@@ -25,7 +25,7 @@ Next step: route the next utterance with `route` before logging; if it returns
 intent `answer`, pass the verbatim words to flow_runner.py. Portable: Python 3
 stdlib only.
 Attribution: adapted from Dan Koe, "How to fix your entire life in 1 day";
-see registry.json _about.
+see ssot/registry.json _about.
 """
 from __future__ import annotations
 

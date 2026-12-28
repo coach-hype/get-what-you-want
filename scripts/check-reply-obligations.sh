@@ -21,11 +21,13 @@ root = Path(sys.argv[1])
 work = Path(sys.argv[2])
 answers = work / "answers"
 answers.mkdir()
-config = json.loads((root / "config.example.json").read_text(encoding="utf-8"))
+sys.path.insert(0, str(root))
+from ssot import loader
+config = json.loads(loader.read_ssot_bytes(loader.CONFIG_FILE, root))
 config["timezone"] = "Europe/London"
 config["timezone_label"] = "GMT"
 config["paths"]["answers_dir"] = str(answers)
-config_path = work / "config.json"
+config_path = work / loader.LOCAL_CONFIG_NAME
 config_path.write_text(json.dumps(config), encoding="utf-8")
 env = dict(os.environ)
 env["HOME"] = str(work / "fake-home")

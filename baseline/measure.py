@@ -9,7 +9,7 @@ Why it exists: the dialogue remediation build needs a reproducible "before"
 measurement. These metrics describe the current flow (answers-file format and
 questions.json schedule) and must not change when dialogue behavior changes.
 
-Safety: this tool reads only registry.json (the wording/order SSOT) and the
+Safety: this tool reads only ssot/registry.json (the wording/order SSOT) and the
 frozen baseline schedule snapshot (historical fixture labels, independent of
 personal runtime config) plus the fixture paths explicitly passed on the
 command line. It never reads the live
@@ -20,7 +20,7 @@ How to use:
   python3 baseline/measure.py
   python3 baseline/measure.py --fixtures baseline/fixtures --check baseline/expected/baseline-metrics.json
   python3 baseline/measure.py --fixtures baseline/fixtures --output baseline/expected/baseline-metrics.json
-Portable: Python 3 stdlib only.
+Portable: Python 3 + requirements.txt.
 """
 from __future__ import annotations
 
@@ -38,7 +38,6 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 import registry as registry_mod  # noqa: E402
 
-REGISTRY_PATH = REPO_ROOT / "registry.json"
 BASELINE_SCHEDULE_PATH = HERE / "schedule-baseline.json"
 DEFAULT_FIXTURES = HERE / "fixtures"
 DEFAULT_EXPECTED = HERE / "expected" / "baseline-metrics.json"

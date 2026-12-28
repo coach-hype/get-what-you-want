@@ -2,7 +2,7 @@
 
 ## What this is
 
-`voice_adapter.py` is a deterministic, stdlib-only voice I/O adapter state
+`voice_adapter.py` is a deterministic, voice I/O adapter state
 machine for the Get What You Want dialogue remediation build. It consumes the
 canonical `turn_envelope` emitted by `flow_runner.py` / `dialogue_state.py`
 and owns four voice concerns:

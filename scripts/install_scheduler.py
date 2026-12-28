@@ -12,8 +12,8 @@ or person reading the spec creates the entries with their own scheduler
 How to use:
   install_scheduler.py [--config PATH] [--write-spec PATH] [--apply]
   --config     config.json to read (default: ../config.json if it exists,
-               else ../config.example.json next to this bundle; schedule
-               times and timezone come from config, counts from registry.json)
+               else ../ssot/config.example.json next to this bundle; schedule
+               times and timezone come from config, counts from ssot/registry.json)
   --write-spec also write the spec JSON to PATH (the only write this
                script ever makes, and only when explicitly asked)
   --apply      accepted for compatibility with SKILL.md's one-command
@@ -23,7 +23,7 @@ Next step: read the printed instructions, create the entries, then verify
 one entry exists and fires the exact prompt in the spec.
 Attribution: adapted from Dan Koe, "How to fix your entire life in 1 day",
 via Ariana Pineda; see SKILL.md / questions.json _about.
-Portable: Python 3 stdlib only, LLM-agnostic.
+Portable: Python 3 + requirements.txt, LLM-agnostic.
 """
 import argparse
 import json
@@ -40,18 +40,6 @@ def refuse(msg):
     sys.exit(f"REFUSED: {msg}")
 
 
-def load_json(path, what):
-    try:
-        return json.loads(Path(path).read_text())
-    except FileNotFoundError:
-        refuse(f"{what} not found: {path}. Why: the schedule spec is generated "
-               f"from config, never guessed. Fix: copy config.example.json to "
-               f"config.json in {BUNDLE_DIR}, edit it, and re-run.")
-    except (OSError, json.JSONDecodeError) as e:
-        refuse(f"cannot read {what} {path} (error: {e}). Why: a malformed config "
-               f"would generate a wrong schedule. Fix: correct the JSON and re-run.")
-
-
 def cron_expr(hhmm):
     hour, minute = hhmm.split(":")
     return f"{int(minute)} {int(hour)} * * *"
@@ -60,7 +48,7 @@ def cron_expr(hhmm):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--config", help="path to config.json "
-                    "(default: ../config.json, else ../config.example.json)")
+                    "(default: ../config.json, else ../ssot/config.example.json)")
     ap.add_argument("--write-spec", metavar="PATH",
                     help="also write the generated spec JSON to PATH")
     ap.add_argument("--apply", action="store_true",
@@ -68,17 +56,13 @@ def main():
                          "no silent install)")
     a = ap.parse_args()
 
-    if a.config:
-        config_path = Path(a.config).expanduser()
-    elif (BUNDLE_DIR / "config.json").exists():
-        config_path = BUNDLE_DIR / "config.json"
-    else:
-        config_path = BUNDLE_DIR / "config.example.json"
-    config = load_json(config_path, "config")
+    try:
+        config, config_path = registry_mod.load_config(BUNDLE_DIR, a.config)
+    except registry_mod.RegistryError as e:
+        refuse(str(e))
 
-    person = config.get("person", {})
-    name = person.get("name") or "the user"
-    host = person.get("host") or "the host"
+    name = config["person"]["name"]
+    host = config["person"]["host"]
     try:
         reg = registry_mod.load_registry(BUNDLE_DIR)
         sched = registry_mod.schedule_config(config, reg)
@@ -94,14 +78,12 @@ def main():
     evening_after = sched["evening_synthesis_after"]
     morning = sched["morning_excavation"]
 
-    paths = config.get("paths", {})
-    skill_dir = Path(paths.get("skill_dir",
-                       "~/workspace/custom-skills/get-what-you-want-flow")).expanduser()
-    answers_dir = Path(paths.get("answers_dir",
-                         "~/workspace/daily-questions")).expanduser()
-    python = paths.get("python", "python3")
+    paths = config["paths"]
+    skill_dir = Path(paths["skill_dir"]).expanduser()
+    answers_dir = Path(paths["answers_dir"]).expanduser()
+    python = paths["python"]
     runner = skill_dir / "flow_runner.py"
-    space_slug = config.get("space", {}).get("slug")
+    space_slug = config["space"]["slug"]
 
     # Config is the schedule SSOT now; the runner reads the same values, so
     # there is no config-vs-question drift warning to emit.

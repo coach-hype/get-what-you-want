@@ -28,7 +28,7 @@ Next step: run `status` for the current date to see which timer is running.
 Watchdogs never log, skip, or advance a question, and never write an answers
 file. Timers are rebuilt from the append-only operations journal
 <answers_dir>/.reply-obligations/operations-DATE.jsonl, which holds ids and
-times only, never answers. Portable: Python 3 stdlib only.
+times only, never answers. Portable: Python 3 + requirements.txt.
 """
 from __future__ import annotations
 

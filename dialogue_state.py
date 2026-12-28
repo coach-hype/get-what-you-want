@@ -11,13 +11,13 @@ A turn envelope wraps one runner outcome with exactly three things:
 
 Why it exists: dialogue turns need deterministic, machine-readable structure
 while existing runner JSON stays valid during transition. The composer
-compares every emitted question string byte-for-byte against registry.json and
+compares every emitted question string byte-for-byte against ssot/registry.json and
 fails closed on wording drift; it never addresses questions by shorthand.
 
 How to use:
   from dialogue_state import build_dialogue_state, compose_turn_envelope
   python3 dialogue_state.py --check    verify exact registry wording bindings
-Portable: Python 3 stdlib only.
+Portable: Python 3 + requirements.txt.
 """
 from __future__ import annotations
 
@@ -92,7 +92,7 @@ def verify_exact_question(key, text, registry):
         raise DialogueStateError(
             f"question key {key!r} is not in the canonical registry.",
             "the dialogue composer may only address registry questions.",
-            "use a key from registry.json (run flow_runner.py --status for next_key).",
+            "use a key from ssot/registry.json (run flow_runner.py --status for next_key).",
         )
     expected = canonical[key]["question"]
     if text != expected:
@@ -111,7 +111,7 @@ def question_sha256(registry, key):
         raise DialogueStateError(
             f"question key {key!r} is not in the canonical registry.",
             "wording receipts exist only for canonical questions.",
-            "use a key from registry.json.",
+            "use a key from ssot/registry.json.",
         )
     return hashlib.sha256(canonical[key]["question"].encode("utf-8")).hexdigest()
 
@@ -164,7 +164,7 @@ def build_dialogue_state(
                     raise DialogueStateError(
                         f"runner question key {key!r} is missing from the registry.",
                         "dialogue state must be derived from the canonical registry.",
-                        "restore registry.json or reload the runner from the same bundle.",
+                        "restore ssot/registry.json or reload the runner from the same bundle.",
                     )
                 verify_exact_question(key, question["question"], registry)
 
@@ -216,14 +216,14 @@ def build_dialogue_state(
                 raise DialogueStateError(
                     f"next question key {key!r} is missing from the registry.",
                     "dialogue state only addresses canonical registry questions.",
-                    "restore registry.json or the answers file position.",
+                    "restore ssot/registry.json or the answers file position.",
                 )
             if next_info.get("next_id") != canonical[key]["id"]:
                 raise DialogueStateError(
                     f"next question id {next_info.get('next_id')!r} does not match "
                     f"registry id {canonical[key]['id']!r} for {key!r}.",
                     "ids and keys must stay bound to the same canonical question.",
-                    "repair the runner/registry pair so ids derive from registry.json.",
+                    "repair the runner/registry pair so ids derive from ssot/registry.json.",
                 )
             verify_exact_question(key, next_info.get("next_question"), registry)
         current = {
@@ -286,7 +286,7 @@ def question_action(
         raise DialogueStateError(
             f"question key {key!r} is not in the canonical registry.",
             "the dialogue composer may only emit canonical registry questions.",
-            "use a key from registry.json.",
+            "use a key from ssot/registry.json.",
         )
     info = canonical[key]
     action = {
@@ -454,7 +454,7 @@ def validate_turn_envelope(envelope, *, registry=None):
                 raise DialogueStateError(
                     f"next_action {action['type']} is missing {field}.",
                     "question actions must name the exact registry question.",
-                    "use question_action() so wording and ids come from registry.json.",
+                    "use question_action() so wording and ids come from ssot/registry.json.",
                 )
         if registry is not None:
             verify_exact_question(action["key"], action["question"], registry)

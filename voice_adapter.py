@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Voice endpointing, playback lifecycle, and barge-in handling for Get What You Want.
 
-What this is: a deterministic, stdlib-only voice I/O adapter state machine that
+What this is: a deterministic voice I/O adapter state machine that
 takes the canonical turn envelopes emitted by flow_runner.py / dialogue_state.py
 and decides when a prompt may be generated, played, cancelled, or requeued. It
 also owns endpointing (speech onset -> silence threshold) and a liveness report.
@@ -31,7 +31,7 @@ How to use:
       ...  # start_generation / play / cancel_playback / cancel_generation / requeue
   python3 voice_adapter.py --check    run the barge-in matrix and print JSON
   python3 voice_adapter.py --matrix   print the full barge-in matrix report
-Portable: Python 3 stdlib only.
+Portable: Python 3 + requirements.txt.
 """
 from __future__ import annotations
 
