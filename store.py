@@ -146,6 +146,34 @@ MIGRATIONS = (
             capacity_mode_at_event TEXT
         )""",
     ),
+    (
+        """CREATE TABLE seasons (
+            id INTEGER PRIMARY KEY,
+            label TEXT NOT NULL,
+            started_at TEXT NOT NULL,
+            ended_at TEXT,
+            season TEXT NOT NULL
+        )""",
+        """CREATE TABLE season_answers (
+            question_key TEXT PRIMARY KEY,
+            answer TEXT NOT NULL,
+            answered_at TEXT NOT NULL
+        )""",
+        """CREATE TABLE sprints (
+            id INTEGER PRIMARY KEY,
+            season_id INTEGER NOT NULL REFERENCES seasons (id),
+            date TEXT NOT NULL,
+            minutes INTEGER NOT NULL,
+            label TEXT NOT NULL,
+            logged_at TEXT NOT NULL
+        )""",
+        """CREATE TABLE parked_projects (
+            id INTEGER PRIMARY KEY,
+            season_id INTEGER NOT NULL REFERENCES seasons (id),
+            label TEXT NOT NULL,
+            parked_at TEXT NOT NULL
+        )""",
+    ),
 )
 
 ANSWER_COLUMNS = ("date, block_index, question_id, key, late, answer, "

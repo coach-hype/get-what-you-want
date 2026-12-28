@@ -59,6 +59,7 @@ Answers are private and local. The shareable artifact is the empty system — th
 - `SKILL.md` — the canonical skill an agent reads.
 - `ssot/` — the one home for every question and setting: data, Pydantic models, the only loader, and generated schemas. Start at `ssot/README.md`.
 - `store.py` — the local database beside your answers files, so the assistant can search across days. See `docs/store.md`.
+- `unschedule.py` — resettable seasons of rest and play first, open work voids, retroactive sprints with a break, and the day-off pause. See `docs/unschedule.md`.
 - `commitment_ledger.py` — one ledger for every commitment from a check-in: files each item once with provenance, binds a lane, and closes only with a receipt. See `docs/commitment-ledger.md`.
 - `playbook.py` — one low-dopamine state block at a time from the SSOT, with the crisis reply first and a banned-word check. See `docs/playbook-and-capacity.md`.
 - `capacity.py` — the person's chosen capacity mode for the rest of the day, its step-down offers, and the return to the default mode on a new day. See `docs/playbook-and-capacity.md`.

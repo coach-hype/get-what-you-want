@@ -40,9 +40,9 @@ def refuse(msg):
     sys.exit(f"REFUSED: {msg}")
 
 
-def cron_expr(hhmm):
+def cron_expr(hhmm, day_field="*"):
     hour, minute = hhmm.split(":")
-    return f"{int(minute)} {int(hour)} * * *"
+    return f"{int(minute)} {int(hour)} * * {day_field}"
 
 
 def main():
@@ -85,14 +85,36 @@ def main():
     runner = skill_dir / "flow_runner.py"
     space_slug = config["space"]["slug"]
 
+    cron_days = {"sun": 0, "mon": 1, "tue": 2, "wed": 3,
+                 "thu": 4, "fri": 5, "sat": 6}
+    day_off_info = None
+    try:
+        if (BUNDLE_DIR / "unschedule.py").exists():
+            import unschedule  # noqa: E402
+            opened = unschedule.open_season(answers_dir)
+            if opened is not None:
+                day_off = config["unschedule"]["day_off"]
+                day_off_info = {
+                    "weekday": opened["season"].day_off,
+                    "time": day_off["standby_line_time"],
+                }
+    except Exception:
+        day_off_info = None
+    if day_off_info is not None:
+        off_number = cron_days[day_off_info["weekday"]]
+        day_field = ",".join(str(day) for day in range(7) if day != off_number)
+    else:
+        day_field = "*"
+
     # Config is the schedule SSOT now; the runner reads the same values, so
     # there is no config-vs-question drift warning to emit.
     warnings = []
 
     def prompt_for(kind, hhmm=None, key=None):
+        verb = "--nudge" if kind == "day off" else "--next"
         base = (f"Get What You Want {kind} for {name} (host: {host}). "
                 f"Read SKILL.md in {skill_dir}. Run: {python} {runner} "
-                f"--date <today in {tz_name}, YYYY-MM-DD> --next. "
+                f"--date <today in {tz_name}, YYYY-MM-DD> {verb}. "
                 f"Ask only the exact question it prints, one at a time, full "
                 f"sentence, never shorthand and never invented. Log the "
                 f"verbatim answer with the runner (--partial per slot for "
@@ -114,6 +136,9 @@ def main():
         elif kind == "morning excavation":
             base += (" Ask M01-M13 in order (--phase morning_excavation), "
                      "first thing, before other agenda.")
+        elif kind == "day off":
+            base += (" This is the day off; say the standby line it prints "
+                     "once. No check-in question runs today.")
         return base
 
     entries = []
@@ -133,7 +158,7 @@ def main():
             "kind": "morning_excavation",
             "trigger": "cron",
             "time": morning,
-            "cron": cron_expr(morning),
+            "cron": cron_expr(morning, day_field),
             "timezone": tz_name,
             "prompt": prompt_for("morning excavation"),
         })
@@ -144,7 +169,7 @@ def main():
             "question_key": key,
             "trigger": "cron",
             "time": hhmm,
-            "cron": cron_expr(hhmm),
+            "cron": cron_expr(hhmm, day_field),
             "timezone": tz_name,
             "prompt": prompt_for("daytime interrupt", hhmm, key),
         })
@@ -153,7 +178,7 @@ def main():
         "kind": "night_before",
         "trigger": "cron",
         "time": night_before,
-        "cron": cron_expr(night_before),
+        "cron": cron_expr(night_before, day_field),
         "timezone": tz_name,
         "prompt": prompt_for("night-before plan"),
     })
@@ -166,6 +191,17 @@ def main():
         "timezone": tz_name,
         "prompt": prompt_for("evening synthesis"),
     })
+    if day_off_info is not None:
+        off_number = cron_days[day_off_info["weekday"]]
+        entries.append({
+            "name": "get-what-you-want-day-off",
+            "kind": "day_off",
+            "trigger": "cron",
+            "time": day_off_info["time"],
+            "cron": cron_expr(day_off_info["time"], str(off_number)),
+            "timezone": tz_name,
+            "prompt": prompt_for("day off"),
+        })
 
     crontab_lines = [f"CRON_TZ={tz_name}",
                      "# Get What You Want nudges (generated spec; review before installing)"]
@@ -209,6 +245,12 @@ def main():
         f"{sum(1 for e in entries if e['cron'])} cron entries in {tz_name}, "
         f"and run `{python} {runner} --date <today> --next` once by hand.",
     ]
+    if day_off_info is not None:
+        instructions.append(
+            f"Day off ({day_off_info['weekday']}): the timed entries leave "
+            f"that weekday out, and get-what-you-want-day-off fires at "
+            f"{day_off_info['time']} on that weekday with the standby line."
+        )
     if warnings:
         instructions.append("Resolve every warning in spec.warnings before applying.")
 

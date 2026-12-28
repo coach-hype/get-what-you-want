@@ -78,6 +78,34 @@
       "title": "ApprovedTotals",
       "type": "object"
     },
+    "OnboardingQuestion": {
+      "additionalProperties": false,
+      "description": "One season onboarding question, apart from the daily phases.",
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "key": {
+          "minLength": 1,
+          "title": "Key",
+          "type": "string"
+        },
+        "question": {
+          "minLength": 1,
+          "title": "Question",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "key",
+        "question"
+      ],
+      "title": "OnboardingQuestion",
+      "type": "object"
+    },
     "Phase": {
       "additionalProperties": false,
       "description": "One ordered group of questions.",
@@ -265,6 +293,14 @@
       "title": "Phases",
       "type": "array"
     },
+    "onboarding": {
+      "items": {
+        "$ref": "#/$defs/OnboardingQuestion"
+      },
+      "minItems": 1,
+      "title": "Onboarding",
+      "type": "array"
+    },
     "version": {
       "minLength": 1,
       "title": "Version",
@@ -276,6 +312,7 @@
     "registry_version",
     "approved_totals",
     "phases",
+    "onboarding",
     "version"
   ],
   "title": "RegistryModel",

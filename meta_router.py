@@ -390,7 +390,7 @@ class MetaRouter:
         utt_sha = sha256_text(utterance)
         pos_before = _position(self.answers_dir, self.date)
         intent, control, matched = classify(utterance)
-        confidence = 1.0 if matched != "default_answer" else 0.5
+        confidence = 1.0 if matched != "default_answer" else 0.5  # ssot-ok: a different ratio
         clarify = None
         if classifier is not None:
             try:
