@@ -160,9 +160,10 @@ class MoveTests(StoreCase):
     def test_an_old_installed_skill_is_named_with_its_fix(self):
         folder = self.tmp / "skill"
         self.config["install"]["skill_dirs"] = [str(folder)]
+        self.config["install"]["backup_dir"] = str(self.tmp / "backups")
         self.save_config()
-        self.run_tool("scripts/install_skill.py")
-        self.assertEqual(self.next_turn(), "")
+        folder.mkdir()  # a copy made by the installer before 3.3.0
+        (folder / "BUNDLE_DIR").write_text(f"{ROOT}\n", "utf-8")
         (folder / "SKILL.md").write_text("python3 store.py", "utf-8")
         warned = self.next_turn()
         self.assertIn(str(folder), warned)
