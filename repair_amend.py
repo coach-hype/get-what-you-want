@@ -29,9 +29,9 @@ How to use:
   python3 repair_amend.py --answers-dir DIR --date DATE apply-capture \\
     --capture-id ID --key KEY --confirm
 Next step: run `effective` to verify the replay, then run the runner for the
-current question. Portable: Python 3 stdlib only.
+current question. Portable: Python 3 + requirements.txt.
 Attribution: adapted from Dan Koe, "How to fix your entire life in 1 day";
-see registry.json _about.
+see ssot/registry.json _about.
 """
 from __future__ import annotations
 
@@ -135,7 +135,7 @@ def _require_question(key, *, hint=None):
         raise RepairError(
             f"unknown question key {key!r}{suffix}.",
             "repairs and amendments may only address canonical registry questions.",
-            "use a key from registry.json; run flow_runner.py --status for next_key.",
+            "use a key from ssot/registry.json; run flow_runner.py --status for next_key.",
         )
     return questions[key]
 
@@ -1096,7 +1096,7 @@ def repair_report(answers_dir, date):
                 "kind": "unknown_key",
                 "key": key,
                 "block": block["block_index"],
-                "fix": "restore registry.json or correct this header by append-only amendment.",
+                "fix": "restore ssot/registry.json or correct this header by append-only amendment.",
             })
             continue
         if block["kind"] in ("log", "skip"):

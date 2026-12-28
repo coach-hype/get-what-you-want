@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # COA-1408 acceptance verification: turn envelope and composer emit
 # machine-readable turn data through dialogue state while existing outputs
-# remain valid, and exact question wording matches registry.json.
+# remain valid, and exact question wording matches ssot/registry.json.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -16,10 +16,10 @@ import json, sys
 from pathlib import Path
 d = json.loads(Path(sys.argv[1]).read_text())
 if not d.get("ok") or not d.get("exact_registry_match"):
-    raise SystemExit("FAIL: dialogue composer wording bindings are not exact against registry.json")
+    raise SystemExit("FAIL: dialogue composer wording bindings are not exact against ssot/registry.json")
 if d.get("question_count") != 30 or len(d.get("bindings", {})) != 30:
     raise SystemExit("FAIL: expected 30 exact question wording bindings")
-print("PASS: 30 question wording bindings match registry.json exactly")
+print("PASS: 30 question wording bindings match ssot/registry.json exactly")
 PY
 
 echo "[2/4] Turn envelope and composer acceptance tests (synthetic only)"
@@ -36,11 +36,13 @@ root = Path(sys.argv[1])
 work = Path(sys.argv[2])
 answers = work / "answers"
 answers.mkdir()
-config = json.loads((root / "config.example.json").read_text(encoding="utf-8"))
+sys.path.insert(0, str(root))
+from ssot import loader
+config = json.loads(loader.read_ssot_bytes(loader.CONFIG_FILE, root))
 config["timezone"] = "Europe/London"
 config["timezone_label"] = "GMT"
 config["paths"]["answers_dir"] = str(answers)
-config_path = work / "config.json"
+config_path = work / loader.LOCAL_CONFIG_NAME
 config_path.write_text(json.dumps(config), encoding="utf-8")
 env = dict(os.environ)
 env["HOME"] = str(work / "fake-home")

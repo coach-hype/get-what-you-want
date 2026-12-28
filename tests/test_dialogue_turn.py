@@ -4,7 +4,7 @@ All temporary answers live in fresh synthetic temp directories under a fake
 HOME; tests never read the live answers directory. They prove:
   - every turn outcome (next, status, log, partial, skip, nudge variants)
     carries an acknowledgement, progress, and exactly one next action;
-  - emitted question wording is compared byte-for-byte against registry.json
+  - emitted question wording is compared byte-for-byte against ssot/registry.json
     for all 30 questions and the composer fails closed on wording drift;
   - existing runner output fields remain present and unchanged;
   - the setup mirror embeds dialogue_state.py byte-exact.
@@ -23,14 +23,15 @@ if str(ROOT) not in sys.path:
 
 import dialogue_state  # noqa: E402
 import registry as registry_mod  # noqa: E402
+from ssot import loader  # noqa: E402
 
 
 def write_config(tmp, answers_dir):
-    config = json.loads((ROOT / "config.example.json").read_text(encoding="utf-8"))
+    config = json.loads(loader.read_ssot_bytes(loader.CONFIG_FILE))
     config["timezone"] = "Europe/London"
     config["timezone_label"] = "GMT"
     config["paths"]["answers_dir"] = str(answers_dir)
-    path = Path(tmp) / "config.json"
+    path = Path(tmp) / loader.LOCAL_CONFIG_NAME
     path.write_text(json.dumps(config, indent=2), encoding="utf-8")
     return path
 
@@ -163,10 +164,7 @@ class TurnEnvelopeUnitTests(unittest.TestCase):
             next_info={
                 "next_id": "M01",
                 "next_key": "pain_tolerate",
-                "next_question": (
-                    "What is the dull, persistent dissatisfaction you have "
-                    "learned to tolerate?"
-                ),
+                "next_question": registry["phases"][0]["questions"][0]["question"],
                 "phase": "morning_excavation",
                 "phase_label": "Morning excavation",
                 "scheduled": "first thing GMT",

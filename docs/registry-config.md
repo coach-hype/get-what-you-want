@@ -2,19 +2,19 @@
 
 ## What moved
 
-- **Question registry:** `registry.json` is the canonical question content:
+- **Question registry:** `ssot/registry.json` is the canonical question content:
   phases, ids, keys, exact wording, slots, order, attribution, and
   `approved_totals`. It contains no schedule content (`scheduled` keys were
   removed from every phase and question). `questions.json` is a compatibility
-  symlink to `registry.json` so older readers keep working against one source.
-- **Configuration:** `config.example.json` (and local, gitignored
+  symlink to `ssot/registry.json` so older readers keep working against one source.
+- **Configuration:** `ssot/config.example.json` (and local, gitignored
   `config.json`, or `GET_WHAT_YOU_WANT_CONFIG`) owns `timezone`,
   `timezone_label`, `schedule` times, paths, person, and Space slug.
   `flow_runner.py`, `registry.py`, `baseline/measure.py`, and the scripts read
   it; the runner no longer hardcodes a timezone, scheduled times, or answer
   directory default.
 - **Loader:** `registry.py` fails closed on a missing/invalid registry, config,
-  schedule, or timezone; derives question/phase/slot counts from `registry.json`
+  schedule, or timezone; derives question/phase/slot counts from `ssot/registry.json`
   (`python3 registry.py` prints them and verifies approved totals); and builds
   schedule labels from config instead of question content.
 

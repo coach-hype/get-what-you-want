@@ -26,6 +26,7 @@ import playback_confirmation as pc  # noqa: E402
 import registry as registry_mod  # noqa: E402
 import reply_obligations as ro  # noqa: E402
 import voice_adapter as va  # noqa: E402
+from ssot import loader  # noqa: E402
 
 DATE = "2026-12-27"
 SPEECH = {"type": "speech_start", "duration_ms": 400}
@@ -61,9 +62,9 @@ class DeliveryTestBase(unittest.TestCase):
         }
         self.store = ro.ObligationStore(self.answers)
         self.ledger = pc.ConfirmationLedger(self.store)
-        config = json.loads((ROOT / "config.example.json").read_text())
+        config = json.loads(loader.read_ssot_bytes(loader.CONFIG_FILE))
         config["paths"]["answers_dir"] = str(self.answers)
-        config_path = self.tmp / "config.json"
+        config_path = self.tmp / loader.LOCAL_CONFIG_NAME
         config_path.write_text(json.dumps(config))
         self.env = dict(
             os.environ,

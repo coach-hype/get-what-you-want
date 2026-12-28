@@ -1,3 +1,12 @@
+# Per-task git worktrees
+.worktrees/
+
+# Your own private words for scripts/check-private.mjs
+.private-terms
+
+# Local database beside the answers files
+store.db*
+
 # Private answers and local state — never commit
 answers/
 answers-*.md

@@ -3,7 +3,7 @@
 
 What this is: the mirror step for the shareable Get What You Want setup page.
 Why it exists: setup.html embeds copies of SKILL.md, the canonical registry
-(registry.json), config.example.json, registry.py, and flow_runner.py so one
+(ssot/registry.json), ssot/config.example.json, the ssot/ code, registry.py, and flow_runner.py so one
 saved file carries the whole empty system offline.
 Embedded copies go stale the moment an SSOT file changes, and a stale
 share teaches the wrong flow. This script regenerates the page from the
@@ -16,16 +16,15 @@ How to use:
   --bundle-dir folder holding the SSOT files
                (default: the parent of this script's folder)
   --out        setup.html to write (default: <bundle-dir>/setup.html)
-  --config     config.json/config.example.json for display values
-               (default: config.json if present, else config.example.json)
+  --config     config.json/ssot/config.example.json for display values
+               (default: config.json if present, else ssot/config.example.json)
   --check-only verify the existing --out file against the SSOT files and
                its manifest; write nothing
-Next step: run after any change to SKILL.md, registry.json,
-config.example.json, registry.py, or flow_runner.py, and before sharing
+Next step: run after any change to SKILL.md, ssot/, registry.py, or flow_runner.py, and before sharing
 setup.html anywhere.
 Attribution: adapted from Dan Koe, "How to fix your entire life in 1 day",
 via Ariana Pineda; carried in the generated page and in SKILL.md.
-Portable: Python 3 stdlib only, no external assets in the output.
+Needs: Python 3 and requirements.txt; no external assets in the output.
 """
 import argparse
 import hashlib
@@ -39,15 +38,21 @@ BUNDLE_DIR_DEFAULT = Path(__file__).resolve().parent.parent
 if str(BUNDLE_DIR_DEFAULT) not in sys.path:
     sys.path.insert(0, str(BUNDLE_DIR_DEFAULT))
 import registry as registry_mod  # noqa: E402
+from ssot import loader  # noqa: E402
 
-SSOT_FILES = [
+SETUP_EMBED_FILES = [
     "SKILL.md",
-    "registry.json",
-    "config.example.json",
+    *loader.SSOT_FILES,
+    "ssot/__init__.py",
+    "ssot/models.py",
+    "ssot/loader.py",
+    "ssot/export_schema.py",
+    "requirements.txt",
     "registry.py",
     "flow_runner.py",
     "dialogue_state.py",
     "reply_obligations.py",
+    "store.py",
     "voice_adapter.py",
     "playback_confirmation.py",
     "watchdog.py",
@@ -73,11 +78,12 @@ def sha256_bytes(data):
 
 def load_ssot(bundle_dir):
     files = {}
-    for name in SSOT_FILES:
+    for name in SETUP_EMBED_FILES:
         path = bundle_dir / name
         try:
-            files[name] = path.read_bytes()
-        except OSError as e:
+            files[name] = (loader.read_ssot_bytes(name, bundle_dir)
+                           if name in loader.SSOT_FILES else path.read_bytes())
+        except (OSError, loader.SsotError) as e:
             refuse(f"cannot read SSOT file {path} (error: {e}). Why: setup.html "
                    f"must embed the real SSOT files, never a reconstruction. "
                    f"Fix: restore {name} in {bundle_dir} and re-run.")
@@ -85,17 +91,14 @@ def load_ssot(bundle_dir):
 
 
 def load_config(bundle_dir, config_arg):
-    candidates = ([Path(config_arg).expanduser()] if config_arg else
-                  [bundle_dir / "config.json", bundle_dir / "config.example.json"])
-    for path in candidates:
-        if path.exists():
-            try:
-                return json.loads(path.read_text()), str(path)
-            except (OSError, json.JSONDecodeError) as e:
-                refuse(f"cannot read config {path} (error: {e}). Why: display "
-                       f"values come from config, never guessed. Fix: correct "
-                       f"the JSON or pass --config, then re-run.")
-    return {}, None
+    try:
+        # The page describes this folder, so a session's own config override
+        # must not change it.
+        path = loader.config_path(config_arg, bundle_dir, use_env=False)
+        config, path = registry_mod.load_config(bundle_dir, path)
+    except registry_mod.RegistryError as e:
+        refuse(str(e))
+    return config, str(path)
 
 
 def manifest_for(files, questions):
@@ -115,11 +118,9 @@ def manifest_for(files, questions):
 
 def render(bundle_dir, files, config):
     try:
-        questions = json.loads(files["registry.json"].decode("utf-8"))
-    except (UnicodeDecodeError, json.JSONDecodeError) as e:
-        refuse(f"registry.json is not valid UTF-8 JSON (error: {e}). Why: the "
-               f"question listing and version come from it. Fix: restore a "
-               f"valid registry.json and re-run.")
+        questions = registry_mod.load_registry(bundle_dir)
+    except registry_mod.RegistryError as e:
+        refuse(str(e))
     try:
         tz = registry_mod.timezone_name(config)
         schedule = registry_mod.schedule_config(config, questions)
@@ -158,7 +159,7 @@ def render(bundle_dir, files, config):
         f"<td><code>{info['sha256']}</code></td></tr>"
         for n, info in manifest["files"].items())
     embedded = []
-    for fname in SSOT_FILES:
+    for fname in SETUP_EMBED_FILES:
         text = files[fname].decode("utf-8")
         embedded.append(
             f"<h2>{esc(fname)}</h2>"
@@ -170,7 +171,7 @@ def render(bundle_dir, files, config):
             f"{html.escape(text, quote=True)}</pre>")
 
     host_text = f" Host: {esc(host)}." if host else ""
-    ssot_code_html = ", ".join(f"<code>{esc(n)}</code>" for n in SSOT_FILES)
+    ssot_code_html = ", ".join(f"<code>{esc(n)}</code>" for n in SETUP_EMBED_FILES)
     slug_text = (f" Space mirror <code>{esc(slug)}</code> is optional and may "
                  f"lag; it never blocks logging." if slug else "")
     page = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -181,7 +182,7 @@ def render(bundle_dir, files, config):
 <p><strong>Why it exists:</strong> LLM turns are stateless and context dilutes, so agents improvise questions. This system holds state in files: one questions single-source-of-truth, an append-only answers file, and a fail-closed runner.</p>
 <p><strong>Attribution:</strong> adapted from Dan Koe, “How to fix your entire life in 1 day” (<a href="https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1">letter</a> · <a href="https://x.com/thedankoe/status/2010751592346030461">X</a>), via Ariana Pineda’s <a href="https://www.instagram.com/share/BAgcXOvWs7">Instagram breakdown</a>. Wording below is an adaptation, not Dan Koe verbatim.</p>
 <p><strong>Logging (one leg):</strong> the answers file written by <code>flow_runner.py</code>, confirmed by its hash receipt, is the sole source of truth.{slug_text} No Dropbox state patch is part of logging.</p>
-<p><strong>How to use it:</strong> 1) Save the {len(SSOT_FILES)} blocks at the bottom as {ssot_code_html} in one folder (keep the bundle's <code>scripts/</code> and <code>INSTALL.md</code> too when sharing the full skill; this page embeds the canonical SSOT files). 2) Point your agent at <code>SKILL.md</code>. 3) Each session it runs <code>flow_runner.py --date YYYY-MM-DD --next</code>, asks only that exact question, and logs your verbatim answer (multi-part questions: <code>--partial</code> per required slot until all slots fill, then <code>--log</code>; missed question: <code>--nudge</code> once, <code>--skip</code>, backfill with <code>--late</code>). <strong>Next step:</strong> run <code>python3 flow_runner.py --date $(TZ={esc(tz)} date +%F) --next</code> and answer the exact question it prints.</p>
+<p><strong>How to use it:</strong> 1) Save the {len(SETUP_EMBED_FILES)} blocks at the bottom as {ssot_code_html} in one folder, keeping the <code>ssot/</code> subfolder (keep the bundle's <code>scripts/</code> and <code>INSTALL.md</code> too when sharing the full skill; this page embeds the canonical SSOT files). 2) Install the one dependency, Pydantic, in that folder: <code>python3 -m venv .venv &amp;&amp; . .venv/bin/activate &amp;&amp; pip install -r requirements.txt</code>. 3) Point your agent at <code>SKILL.md</code>. 4) Each session it runs <code>flow_runner.py --date YYYY-MM-DD --next</code>, asks only that exact question, and logs your verbatim answer (multi-part questions: <code>--partial</code> per required slot until all slots fill, then <code>--log</code>; missed question: <code>--nudge</code> once, <code>--skip</code>, backfill with <code>--late</code>). <strong>Next step:</strong> run <code>python3 flow_runner.py --date $(TZ={esc(tz)} date +%F) --next</code> and answer the exact question it prints.</p>
 <p><button onclick="const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([document.documentElement.outerHTML],{{type:'text/html'}}));a.download='get-what-you-want-setup.html';a.click()">Download this setup page</button></p>
 <h2>Hash manifest</h2>
 <p class='sched'>bundle version {BUNDLE_VERSION} · questions version {esc(questions.get('version'))} · verify an extracted copy with <code>sha256sum</code> against this table, or run <code>scripts/mirror_setup.py --check-only</code>.</p>
@@ -201,7 +202,7 @@ def verify(page_text, files):
     for m in PRE_RE.finditer(page_text):
         extracted[m.group("name")] = (m.group("sha"),
                                       html.unescape(m.group("body")).encode("utf-8"))
-    for name in SSOT_FILES:
+    for name in SETUP_EMBED_FILES:
         if name not in extracted:
             problems.append(f"missing embedded copy: {name}")
             continue
@@ -212,7 +213,7 @@ def verify(page_text, files):
             problems.append(f"declared sha256 for {name} does not match the SSOT file")
         if sha256_bytes(data) != declared_sha:
             problems.append(f"extracted {name} does not hash to its declared sha256")
-    extra = sorted(set(extracted) - set(SSOT_FILES))
+    extra = sorted(set(extracted) - set(SETUP_EMBED_FILES))
     if extra:
         problems.append(f"unexpected embedded copies: {', '.join(extra)}")
     mm = MANIFEST_RE.search(page_text)
@@ -228,7 +229,7 @@ def verify(page_text, files):
         if manifest.get("bundle_version") != BUNDLE_VERSION:
             problems.append(f"manifest bundle_version {manifest.get('bundle_version')!r} "
                             f"!= {BUNDLE_VERSION!r}")
-        for name in SSOT_FILES:
+        for name in SETUP_EMBED_FILES:
             entry = manifest.get("files", {}).get(name, {})
             if entry.get("sha256") != sha256_bytes(files[name]):
                 problems.append(f"manifest sha256 for {name} does not match the SSOT file")

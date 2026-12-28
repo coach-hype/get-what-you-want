@@ -6,8 +6,8 @@ Why it exists: LLM turns are stateless, there is no session state machine
 in conversation, and context dilutes — so agents improvise questions and
 logging lags behind a mode switch (Dec 24, 2026 drift). This runner holds
 state outside the model: exact questions and slots from the canonical
-registry (registry.json), schedule times and timezone from configuration
-(config.json when present, else config.example.json), position derived
+registry (ssot/registry.json), schedule times and timezone from configuration
+(config.json when present, else ssot/config.example.json), position derived
 from the append-only answers file, sequential-only logging.
 Slot filling (v2.0.0, Dec 24, 2026): multi-part questions carry required
 slots in the registry. A partial answer ("Lack of money." = 1 of 3
@@ -26,13 +26,13 @@ of truth; logging means file write plus hash receipt, nothing else required.
 Space mirror may lag and never blocks logging; Dropbox state_patch obligation
 removed; position derives from the file.
 Registry/config + timezone timestamps (v2.4.0): question content comes from
-registry.json, schedule and timezone come from configuration, and new answer
+ssot/registry.json, schedule and timezone come from configuration, and new answer
 headers carry timezone-aware ISO-8601 timestamps plus the configured IANA
 zone. Legacy answer files with HH:MM headers remain fully readable.
 Turn envelope + composer (dialogue remediation): every JSON output also carries
 dialogue_state and a turn_envelope with acknowledgement, progress, and one
 next_action (ask/log/phase_complete/complete). Emitted question wording is
-compared byte-for-byte against registry.json. Existing output fields remain
+compared byte-for-byte against ssot/registry.json. Existing output fields remain
 unchanged during transition.
 How to use:
   flow_runner.py --date YYYY-MM-DD --next [--phase morning_excavation]
@@ -49,7 +49,7 @@ How to use:
 Next step: ask only the exact question --next prints; if it shows slots
 remaining, ask for exactly those parts; log verbatim; confirm.
 Attribution: adapted from Dan Koe, "How to fix your entire life in 1 day";
-see registry.json _about. Portable: Python 3 stdlib only, LLM-agnostic.
+see ssot/registry.json _about. Portable: Python 3 + requirements.txt, LLM-agnostic.
 Answers dir comes from GET_WHAT_YOU_WANT_ANSWERS_DIR when set, else
 config.paths.answers_dir.
 """
@@ -594,6 +594,19 @@ def assemble_from_partials(date, q):
         parts.append(f"[{s['name']}]\n" + "\n".join(have.get(s["name"], [])))
     return "\n\n".join(parts)
 
+def index_answer(path):
+    """Copy a committed answer into the search index.
+
+    The answers file is already saved and stays the authority, so a failure
+    here is one stderr line. It never changes the receipt or the exit code.
+    """
+    try:
+        import store
+        store.index_answers_file(path.parent, path)
+    except (Exception, SystemExit) as exc:
+        print(f"WARNING: the answer is saved, but the search index was not "
+              f"updated ({exc}). Fix: python3 store.py reindex", file=sys.stderr)
+
 def log_answer(date, key, actual_dt, answer, late=False):
     ph, label, q, nxt = require_next(date, key, "log", late=late)
     if q.get("slots"):
@@ -643,6 +656,7 @@ def log_answer(date, key, actual_dt, answer, late=False):
         request={"mode": "log", "date": date, "key": key,
                  "late": bool(late)},
     )
+    index_answer(p)
     print(json.dumps(receipt, indent=2))
 
 def skip_answer(date, key):
@@ -758,7 +772,7 @@ if __name__ == "__main__":
     ap.add_argument("--nudge", action="store_true")
     ap.add_argument("--late", action="store_true",
                     help="allow out-of-order fill for a missed/skipped slot/question")
-    ap.add_argument("--slot", help="slot name for --partial (see registry.json)")
+    ap.add_argument("--slot", help="slot name for --partial (see ssot/registry.json)")
     ap.add_argument("--actual-at", type=valid_actual_arg,
                     help="HH:MM or ISO-8601 timestamp (defaults to now in configured timezone)")
     ap.add_argument("--actual-et", type=valid_time,

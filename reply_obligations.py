@@ -24,7 +24,7 @@ How to use:
   from reply_obligations import ObligationStore, record_turn, record_refusal
 State lives in <answers_dir>/.reply-obligations (override with
 GET_WHAT_YOU_WANT_OBLIGATIONS_DIR). The answers file is never modified by
-reconciliation or delivery. Portable: Python 3 stdlib only.
+reconciliation or delivery. Portable: Python 3 + requirements.txt.
 """
 from __future__ import annotations
 
@@ -331,7 +331,7 @@ def classify_turn_envelope(envelope):
         f"turn envelope outcome {envelope.get('outcome')!r} with next_action "
         f"{action_type!r} is not a prompt, confirmation, refusal, or explicit close.",
         "the delivery gate only accepts the four closed reply endings.",
-        "recompose the turn envelope from dialogue_state and registry.json.",
+        "recompose the turn envelope from dialogue_state and ssot/registry.json.",
     )
 
 
@@ -547,7 +547,7 @@ class RecoveryBuilder:
             raise ObligationError(
                 f"commit block references unknown question key {key!r}.",
                 "recovered replies may only address canonical registry questions.",
-                "restore registry.json or repair the answers file before reconcile.",
+                "restore ssot/registry.json or repair the answers file before reconcile.",
             )
         phase_id, phase_label, question = self.by_key[key]
         qid = qid or question["id"]

@@ -1,0 +1,11 @@
+## How this repo is built
+
+We assume nobody knows anything, and we have no ego about it. We also hold a high bar. Both are on purpose.
+
+- **Four plain rules.** Say what you assume. Keep it simple. Change only what you came to change. Set a goal you can check. The rules come from [Forrest Chang's repo](https://github.com/forrestchang/andrej-karpathy-skills), which is based on Andrej Karpathy's posts about where AI coders go wrong. Karpathy did not write them and has no link to this project.
+- **Free to use.** The license is MIT, held by {{launch.license_holder}}, {{launch.license_year}}. See [LICENSE](LICENSE).
+- **Scanned skills.** Each `SKILL.md` here scores {{launch.skillspector_score}} on NVIDIA's [SkillSpector](https://github.com/NVIDIA/skillspector), version {{launch.skillspector_version}}, checked {{launch.skillspector_date}}. Zero means it found nothing risky.
+- **Checks run on your own computer.** No cloud bill, no hidden step. Two commands run them all.
+
+Want to help? Start with [CONTRIBUTING.md](CONTRIBUTING.md). You can send feedback without writing any code.
+

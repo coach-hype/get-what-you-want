@@ -6,32 +6,32 @@
 <p><strong>Why it exists:</strong> LLM turns are stateless and context dilutes, so agents improvise questions. This system holds state in files: one questions single-source-of-truth, an append-only answers file, and a fail-closed runner.</p>
 <p><strong>Attribution:</strong> adapted from Dan Koe, “How to fix your entire life in 1 day” (<a href="https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1">letter</a> · <a href="https://x.com/thedankoe/status/2010751592346030461">X</a>), via Ariana Pineda’s <a href="https://www.instagram.com/share/BAgcXOvWs7">Instagram breakdown</a>. Wording below is an adaptation, not Dan Koe verbatim.</p>
 <p><strong>Logging (one leg):</strong> the answers file written by <code>flow_runner.py</code>, confirmed by its hash receipt, is the sole source of truth. Space mirror <code>fix-your-life-in-1-day</code> is optional and may lag; it never blocks logging. No Dropbox state patch is part of logging.</p>
-<p><strong>How to use it:</strong> 1) Save the 12 blocks at the bottom as <code>SKILL.md</code>, <code>registry.json</code>, <code>config.example.json</code>, <code>registry.py</code>, <code>flow_runner.py</code>, <code>dialogue_state.py</code>, <code>reply_obligations.py</code>, <code>voice_adapter.py</code>, <code>playback_confirmation.py</code>, <code>watchdog.py</code>, <code>repair_amend.py</code>, <code>meta_router.py</code> in one folder (keep the bundle's <code>scripts/</code> and <code>INSTALL.md</code> too when sharing the full skill; this page embeds the canonical SSOT files). 2) Point your agent at <code>SKILL.md</code>. 3) Each session it runs <code>flow_runner.py --date YYYY-MM-DD --next</code>, asks only that exact question, and logs your verbatim answer (multi-part questions: <code>--partial</code> per required slot until all slots fill, then <code>--log</code>; missed question: <code>--nudge</code> once, <code>--skip</code>, backfill with <code>--late</code>). <strong>Next step:</strong> run <code>python3 flow_runner.py --date $(TZ=America/New_York date +%F) --next</code> and answer the exact question it prints.</p>
+<p><strong>How to use it:</strong> 1) Save the 18 blocks at the bottom as <code>SKILL.md</code>, <code>ssot/registry.json</code>, <code>ssot/config.example.json</code>, <code>ssot/__init__.py</code>, <code>ssot/models.py</code>, <code>ssot/loader.py</code>, <code>ssot/export_schema.py</code>, <code>requirements.txt</code>, <code>registry.py</code>, <code>flow_runner.py</code>, <code>dialogue_state.py</code>, <code>reply_obligations.py</code>, <code>store.py</code>, <code>voice_adapter.py</code>, <code>playback_confirmation.py</code>, <code>watchdog.py</code>, <code>repair_amend.py</code>, <code>meta_router.py</code> in one folder, keeping the <code>ssot/</code> subfolder (keep the bundle's <code>scripts/</code> and <code>INSTALL.md</code> too when sharing the full skill; this page embeds the canonical SSOT files). 2) Install the one dependency, Pydantic, in that folder: <code>python3 -m venv .venv &amp;&amp; . .venv/bin/activate &amp;&amp; pip install -r requirements.txt</code>. 3) Point your agent at <code>SKILL.md</code>. 4) Each session it runs <code>flow_runner.py --date YYYY-MM-DD --next</code>, asks only that exact question, and logs your verbatim answer (multi-part questions: <code>--partial</code> per required slot until all slots fill, then <code>--log</code>; missed question: <code>--nudge</code> once, <code>--skip</code>, backfill with <code>--late</code>). <strong>Next step:</strong> run <code>python3 flow_runner.py --date $(TZ=America/New_York date +%F) --next</code> and answer the exact question it prints.</p>
 <p><button onclick="const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([document.documentElement.outerHTML],{type:'text/html'}));a.download='get-what-you-want-setup.html';a.click()">Download this setup page</button></p>
 <h2>Hash manifest</h2>
 <p class='sched'>bundle version 2.4.0 · questions version 2.0.0 · verify an extracted copy with <code>sha256sum</code> against this table, or run <code>scripts/mirror_setup.py --check-only</code>.</p>
-<table><tr><td><strong>file</strong></td><td><strong>bytes</strong></td><td><strong>sha256</strong></td></tr><tr><td><code>SKILL.md</code></td><td>23048</td><td><code>f47d14c492eb05d99168e12a55bf5e7c93d0c4563786c425fe4bd65879ddaaa5</code></td></tr><tr><td><code>registry.json</code></td><td>13726</td><td><code>bca5e987dc12356676535fa626b5ea4c3329903db6091199ea2e2bc24ecba4bc</code></td></tr><tr><td><code>config.example.json</code></td><td>2259</td><td><code>6145dc12f7e0b6f6d9310aa4427ffc0d673664276dfb6041ec15c886d7170395</code></td></tr><tr><td><code>registry.py</code></td><td>16060</td><td><code>a479b2a75873b67fbe0d7534c6cc70aa8b627651775c4ebdb642b889243b3da5</code></td></tr><tr><td><code>flow_runner.py</code></td><td>35890</td><td><code>5fbf2614818186affe33e31e61dd4e531f85afca14c6cdea6c25d52c8d2c9b7e</code></td></tr><tr><td><code>dialogue_state.py</code></td><td>22825</td><td><code>09b3eac8dabe403a9ca4aa69f08fa8d559c957d0d4c6ae47280804df4898743c</code></td></tr><tr><td><code>reply_obligations.py</code></td><td>60711</td><td><code>c141f516c53f1820683bfc829de00f6552864ce43a3f2feecaf9a10477394003</code></td></tr><tr><td><code>voice_adapter.py</code></td><td>53340</td><td><code>01346768a66ffdcf998aad89509086eb75a57e17de152013f8cc2b2e6301e400</code></td></tr><tr><td><code>playback_confirmation.py</code></td><td>30930</td><td><code>f3c458bd7715dfe66ac2803526b46268fa9b1c33815c0b7969299b34acd9dc24</code></td></tr><tr><td><code>watchdog.py</code></td><td>31219</td><td><code>8edbbfd98a4f2bbc72de2c27754515a0f3e6386fdb4154a72d0d6de0addbe941</code></td></tr><tr><td><code>repair_amend.py</code></td><td>52591</td><td><code>8882b7f809cbd1daebb78cc4212e7493dc693240cf68344bae79a6f5188fcb9a</code></td></tr><tr><td><code>meta_router.py</code></td><td>28465</td><td><code>ab6e605b3191b24e3f71bee73b3281297038dbbce28805f57073ad3f48d72d84</code></td></tr></table>
+<table><tr><td><strong>file</strong></td><td><strong>bytes</strong></td><td><strong>sha256</strong></td></tr><tr><td><code>SKILL.md</code></td><td>23181</td><td><code>352330b5502ff655d33947b811a72d05bb93c13b51d1ef4f31f212211686e742</code></td></tr><tr><td><code>ssot/registry.json</code></td><td>13781</td><td><code>d27a130710812a63c50c42c09c681e7e32ac2e37e6c7325c6794d4914e305261</code></td></tr><tr><td><code>ssot/config.example.json</code></td><td>6055</td><td><code>17cb5e786e7875654a0866857876751e077d67fa7a0753179782ea7f8ebbc5d2</code></td></tr><tr><td><code>ssot/__init__.py</code></td><td>86</td><td><code>91543b2bb64728fbf6608f441a4a414735e604e80320b763f9262f7d1d4dc229</code></td></tr><tr><td><code>ssot/models.py</code></td><td>9401</td><td><code>6e5d2ef8e52b49a7f1b877bd68a2bff447004629f19ffffd78fa88d76f42c421</code></td></tr><tr><td><code>ssot/loader.py</code></td><td>5129</td><td><code>ccb0255c2aa63682b61d448393e893b6a7cb66a5333ddff17717c4298a69bee0</code></td></tr><tr><td><code>ssot/export_schema.py</code></td><td>1277</td><td><code>be00e8bbd062e0ac4feb21a92a2efbb31617340138b35a72d9e900121c21acc8</code></td></tr><tr><td><code>requirements.txt</code></td><td>17</td><td><code>86e70062633484ef2bc46ed2735e8da8ed6c1a4ac78374c9e103ccd539c99c63</code></td></tr><tr><td><code>registry.py</code></td><td>9943</td><td><code>9a26423a5c8948fbccf2df14c1eb7f93a1bc6e0060ba8b7d91dce5773162148e</code></td></tr><tr><td><code>flow_runner.py</code></td><td>36471</td><td><code>dec1c602bec0184b169154d532e97b4efb485e33f02ac00dc6ba183295671957</code></td></tr><tr><td><code>dialogue_state.py</code></td><td>22872</td><td><code>e27ed83baef9088e0bd8431fed2f87dcdcdfd9acd90411f76c6ec6c68e2b4009</code></td></tr><tr><td><code>reply_obligations.py</code></td><td>60728</td><td><code>aa81ca9d28bad33e5dcb02a7db45a8f8d5833b1074a450bda733aaebccc8278c</code></td></tr><tr><td><code>store.py</code></td><td>12533</td><td><code>899d5727e377e0856c38a841f52031ee280f2a76cc82601ba58b107b452f4f3e</code></td></tr><tr><td><code>voice_adapter.py</code></td><td>53334</td><td><code>c2e1259b621899a23c25452fb0c140f8b55ac6188a6ca23320bdc2daa48706a9</code></td></tr><tr><td><code>playback_confirmation.py</code></td><td>30937</td><td><code>66f58394aaf38105af9dbb1c8b68e21a90fc4e307c71d49aaa7ee2598d141853</code></td></tr><tr><td><code>watchdog.py</code></td><td>31226</td><td><code>e4e4b14139ff866482fd464996d08912d40d07470a561ee6e58c91179d9a67b3</code></td></tr><tr><td><code>repair_amend.py</code></td><td>52613</td><td><code>bdb29a86b45cb1a3c367a0d8bf62cf9a6c629fed40bf3b204966eba488b1197c</code></td></tr><tr><td><code>meta_router.py</code></td><td>28470</td><td><code>310533bb9cd5e2ff3e645953f9360a32b1894352d4394650592fbb2efefc3bec</code></td></tr></table>
 <h2>Morning excavation</h2><p class='sched'>first thing ET</p><ol><li><strong>M01 · pain_tolerate</strong><br>What is the dull, persistent dissatisfaction you have learned to tolerate?</li><li><strong>M02 · pain_complaints</strong><br>What are the three complaints you have repeated most over the past year, and what has not changed about them?<br><span class='sched'>slots: complaints (complaints repeated most over the past year, min 3, max 3); unchanged (what has not changed about them, min 1, max 1)</span></li><li><strong>M03 · pain_behavior</strong><br>For each of those complaints, what would someone watching your behavior conclude you actually want?<br><span class='sched'>slots: behavior_conclusion (what someone watching your behavior would conclude you actually want, one per complaint, min 3, max 3)</span></li><li><strong>M04 · pain_truth</strong><br>What is the truth that would be unbearable to admit to someone you deeply respect?</li><li><strong>M05 · anti_5y</strong><br>If nothing changes for five years, what does an average Tuesday look like in detail: where you wake up, your body, your first thought, the people around you, your day from nine to six, and how you feel at ten at night?<br><span class='sched'>slots: wake_up (where you wake up, min 1, max 1); body (your body, min 1, max 1); first_thought (your first thought, min 1, max 1); people (the people around you, min 1, max 1); day_nine_to_six (your day from nine to six, min 1, max 1); feeling_ten_at_night (how you feel at ten at night, min 1, max 1)</span></li><li><strong>M06 · anti_10y</strong><br>If nothing changes for ten years, what have you missed, what doors have closed, who has given up on you, and what is said about you when you are not in the room?<br><span class='sched'>slots: missed (what you have missed, min 1, max 1); doors_closed (what doors have closed, min 1, max 1); given_up (who has given up on you, min 1, max 1); said_when_absent (what is said about you when you are not in the room, min 1, max 1)</span></li><li><strong>M07 · anti_end</strong><br>At the end of your life, if you played the safe version and never broke the pattern, what did it cost you, and what did you never get to feel, try, or become?<br><span class='sched'>slots: cost (what it cost you, min 1, max 1); never_feel_try_become (what you never got to feel, try, or become, min 1, max 1)</span></li><li><strong>M08 · anti_person</strong><br>Who is already living the future you want, five, ten, or twenty years ahead of you, and how do you feel about becoming them?<br><span class='sched'>slots: person (who is already living the future you want, min 1, max 1); feeling_about_becoming (how you feel about becoming them, min 1, max 1)</span></li><li><strong>M09 · anti_identity</strong><br>What identity would you have to give up to change, and what is the social cost of no longer being that person?<br><span class='sched'>slots: identity_to_give_up (identity you would have to give up to change, min 1, max 1); social_cost (social cost of no longer being that person, min 1, max 1)</span></li><li><strong>M10 · anti_embarrassing</strong><br>What is the most embarrassing reason you have not changed?</li><li><strong>M11 · anti_protecting</strong><br>If your behavior is self-protection, what is being protected, and what does that protection cost you?<br><span class='sched'>slots: protected (what is being protected, min 1, max 1); protection_cost (what that protection costs you, min 1, max 1)</span></li><li><strong>M12 · vision_tuesday</strong><br>Practicality aside, three years from now, what does an average Tuesday look like in detail?</li><li><strong>M13 · vision_week</strong><br>What belief about yourself would make that life feel natural, in the form &#x27;I am the type of person who...&#x27;, and what is one thing you would do this week if you were already that person?<br><span class='sched'>slots: belief (belief, in the form &#x27;I am the type of person who...&#x27;, min 1, max 1); one_action_this_week (one thing you would do this week if you were already that person, min 1, max 1)</span></li></ol><h2>Daytime interrupts</h2><p class='sched'>timed ET, one at a time</p><ol><li><strong>D1100 · day_1100</strong> · 11:00 ET<br>What am I avoiding right now by doing what I&#x27;m doing?</li><li><strong>D1330 · day_1330</strong> · 13:30 ET<br>If someone filmed the last two hours, what would they conclude I want from my life?</li><li><strong>D1515 · day_1515</strong> · 15:15 ET<br>Am I moving toward the life I hate or the life I want?</li><li><strong>D1700 · day_1700</strong> · 17:00 ET<br>What&#x27;s the most important thing I&#x27;m pretending isn&#x27;t important?</li><li><strong>D1930 · day_1930</strong> · 19:30 ET<br>What did I do today out of identity protection rather than genuine desire?</li><li><strong>D2100 · day_2100</strong> · 21:00 ET<br>When did I feel most alive today? When did I feel most dead?<br><span class='sched'>slots: most_alive (when you felt most alive today, min 1, max 1); most_dead (when you felt most dead today, min 1, max 1)</span></li></ol><h2>Night-before plan</h2><p class='sched'>20:45 ET, plan_date = tomorrow ET</p><ol><li><strong>NB1 · nb_fixed</strong><br>Look at tomorrow&#x27;s calendar: what is already fixed?</li><li><strong>NB2 · nb_nonnegotiables</strong><br>What are tomorrow&#x27;s non-negotiables? (max 3)<br><span class='sched'>slots: nonnegotiable (tomorrow&#x27;s non-negotiables (max 3), min 1, max 3)</span></li><li><strong>NB3 · nb_blocks</strong><br>Where does each non-negotiable go in tomorrow&#x27;s blocks? (Muse proposes; Oliver confirms by voice)</li><li><strong>NB4 · nb_rest_first</strong><br>What rest/play/walk blocks are locked first? (Fiore Unschedule)</li></ol><h2>Evening synthesis</h2><p class='sched'>after 21:00 ET</p><ol><li><strong>EVE1 · eve_stuck</strong><br>What feels most true about why you are stuck?</li><li><strong>EVE2 · eve_enemy</strong><br>What is the enemy: the internal pattern or belief, not the circumstances or the people?</li><li><strong>EVE3 · eve_anti_sentence</strong><br>What is your anti-vision in one sentence?</li><li><strong>EVE4 · eve_vision_sentence</strong><br>What is your vision in one sentence?</li><li><strong>EVE5 · eve_lens_year</strong><br>What would have to be true in one year for you to know the pattern is broken?</li><li><strong>EVE6 · eve_lens_month</strong><br>What would have to be true in thirty days for that year to stay possible?</li><li><strong>EVE7 · eve_lens_daily</strong><br>What are the two or three actions tomorrow that the emerging version of you would do?<br><span class='sched'>slots: action (actions tomorrow that the emerging version of you would do (two or three), min 2, max 3)</span></li></ol>
-<h2>SKILL.md</h2><p class='sched'>verbatim copy · sha256 <code>f47d14c492eb05d99168e12a55bf5e7c93d0c4563786c425fe4bd65879ddaaa5</code> · save as <code>SKILL.md</code></p><pre data-file="SKILL.md" data-sha256="f47d14c492eb05d99168e12a55bf5e7c93d0c4563786c425fe4bd65879ddaaa5">---
+<h2>SKILL.md</h2><p class='sched'>verbatim copy · sha256 <code>352330b5502ff655d33947b811a72d05bb93c13b51d1ef4f31f212211686e742</code> · save as <code>SKILL.md</code></p><pre data-file="SKILL.md" data-sha256="352330b5502ff655d33947b811a72d05bb93c13b51d1ef4f31f212211686e742">---
 name: get-what-you-want-flow
 description: &quot;Canonical Get What You Want daily identity flow for Oliver: morning excavation, daytime interrupts, night-before plan, evening synthesis. Use when logging or asking any Get What You Want question, checking position, slot-filling partial answers, nudging, skipping, or re-mirroring setup.html/Space. Holds exact wording, keys, order, and attribution; fail-closed stdlib runner; never invents questions or times.&quot;
 ---
 
 # Get What You Want flow
 
-&gt; **What this is:** the canonical skill for Oliver&#x27;s daily identity system — morning excavation (13), daytime interrupts (6), night-before plan (4), evening synthesis (7). One folder, one canonical question registry (registry.json), one configuration (config.json / config.example.json), one runner.
+&gt; **What this is:** the canonical skill for Oliver&#x27;s daily identity system — morning excavation (13), daytime interrupts (6), night-before plan (4), evening synthesis (7). One folder, one canonical question registry (ssot/registry.json), one configuration (config.json / ssot/config.example.json), one runner.
 &gt; **Why it exists:** LLM turns are stateless, conversation has no session state machine, and context dilutes. Shorthand topic lists made the agent improvise a question on Dec 24, 2026, and verbatim logging lagged behind a mode switch. State now lives outside the model, in files.
 &gt; **How to use it:** run `flow_runner.py --date &lt;today in configured timezone&gt; --next`, ask only the exact question it prints, log the verbatim answer with `--log` (multi-part questions: `--partial` per slot first, see Slot filling); Space sync and setup re-mirror are optional follow-ups, never required to log; confirm logged with the next question named.
 &gt; **Next step:** `python3 ~/workspace/custom-skills/get-what-you-want-flow/flow_runner.py --date &quot;$(TZ=&lt;configured timezone&gt; date +%F)&quot; --status`
 
 ## Attribution — read this first, keep it everywhere
-This repository was inspired by **Dan Koe&#x27;s** framework via **Ariana Pineda&#x27;s** breakdown. Adapted from **Dan Koe**, &quot;How to fix your entire life in 1 day&quot; — letter version https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1 , X version https://x.com/thedankoe/status/2010751592346030461 — via **Ariana Pineda&#x27;s** Instagram breakdown, https://www.instagram.com/share/BAgcXOvWs7 (Oliver sent it Dec 14, 2026. the morning work is in Dan Koe&#x27;s article, not her video). Question wording in `registry.json` (`questions.json` compatibility symlink) is our adaptation, not Dan Koe verbatim. The Space, any download, and any shared/portable copy must carry this attribution. Background synthesis lives in `registry.json` `_about` and this skill.
+This repository was inspired by **Dan Koe&#x27;s** framework via **Ariana Pineda&#x27;s** breakdown. Adapted from **Dan Koe**, &quot;How to fix your entire life in 1 day&quot; — letter version https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1 , X version https://x.com/thedankoe/status/2010751592346030461 — via **Ariana Pineda&#x27;s** Instagram breakdown, https://www.instagram.com/share/BAgcXOvWs7 (Oliver sent it Dec 14, 2026. the morning work is in Dan Koe&#x27;s article, not her video). Question wording in `ssot/registry.json` (`questions.json` compatibility symlink) is our adaptation, not Dan Koe verbatim. The Space, any download, and any shared/portable copy must carry this attribution. Background synthesis lives in `ssot/registry.json` `_about` and this skill.
 
 ## The mechanism (why this prevents drift)
-- **Single source of truth:** `registry.json` in this folder — every question, exact full-sentence wording, canonical order, ids, keys, and slots (30 questions, 27 slots across 12 questions, derived by `registry.py`). `questions.json` is a compatibility symlink to it. Schedule times and timezone live in configuration (`config.json`, else `config.example.json`, or `GET_WHAT_YOU_WANT_CONFIG`) and are not embedded in question content. Change question wording/slots HERE only, then re-mirror (Space + downloads); change times/timezone in config only. Nowhere else restates the questions.
+- **Single source of truth:** `ssot/registry.json` in this folder — every question, exact full-sentence wording, canonical order, ids, keys, and slots (30 questions, 27 slots across 12 questions, derived by `registry.py`). `questions.json` is a compatibility symlink to it. Schedule times and timezone live in configuration (`config.json`, else `ssot/config.example.json`, or `GET_WHAT_YOU_WANT_CONFIG`) and are not embedded in question content. Change question wording/slots HERE only, then re-mirror (Space + downloads); change times/timezone in config only. Nowhere else restates the questions.
 - **External state, not memory:** position is derived from the append-only answers file `~/workspace/daily-questions/answers-YYYY-MM-DD.md` (created on first log; override dir with `GET_WHAT_YOU_WANT_ANSWERS_DIR`). A fresh/amnesiac agent runs `--status` and knows exactly where the day stands in one read.
 - **Fail-closed runner:** `flow_runner.py` refuses out-of-order, duplicate, unknown-key, and empty logging, and its error says what failed, why, and the one fix. It prints a receipt (file + answer SHA-256, next question) after every log.
-- **Turn envelope + dialogue state (COA-1408):** every JSON output from `flow_runner.py` keeps its existing fields and adds `dialogue_state` plus a `turn_envelope` carrying `acknowledgement`, `progress`, and exactly one `next_action` (`ask`, `log`, `phase_complete`, or `complete`). The composer builds question actions from `registry.json` and rejects any wording that is not byte-for-byte the canonical question. Verify with `bash scripts/check-dialogue-envelope.sh`; details in `docs/dialogue-turn-envelope.md`.
+- **Turn envelope + dialogue state (COA-1408):** every JSON output from `flow_runner.py` keeps its existing fields and adds `dialogue_state` plus a `turn_envelope` carrying `acknowledgement`, `progress`, and exactly one `next_action` (`ask`, `log`, `phase_complete`, or `complete`). The composer builds question actions from `ssot/registry.json` and rejects any wording that is not byte-for-byte the canonical question. Verify with `bash scripts/check-dialogue-envelope.sh`; details in `docs/dialogue-turn-envelope.md`.
 - **Durable reply obligations + reconciliation (COA-1409):** every accepted runner input/commit and refusal records a durable receipt, obligation, and outbox entry under `.reply-obligations/` beside the answers file. The delivery gate accepts only four reply endings — `prompt` (exact question), `confirmation`, `refusal` with exactly one `Fix:`, or `explicit_close` — and creates one idempotent delivery effect. If a process dies after committing an answer, or a commit hook fires twice, `python3 reply_obligations.py --answers-dir &lt;dir&gt; reconcile` rebuilds the owed turn from receipts/answers-file commit blocks and delivers it exactly once in effect without rewriting answers; a failing primary sink falls back to a durable fallback copy. Verify with `bash scripts/check-reply-obligations.sh`; details in `docs/reply-obligations.md`.
 - **Voice endpointing + barge-in (COA-1410):** `voice_adapter.py` speaks only validated `turn_envelope` prompts via its exact question/message text, cancels playback and in-flight generation on speech onset with unique generation/epoch tokens, requeues the interrupted prompt only for sub-threshold noise, ignores stale `playback_finished` and late generation callbacks, and keeps liveness explicitly `alive: true` / `status: degraded` with a named warning when the adapter route is disabled. It never mutates or writes core dialogue state or answers files. Verify with `python3 voice_adapter.py --check` and `bash scripts/check-voice-adapter.sh`; details in `docs/voice-adapter.md`.
 - **Playback confirmation + fallback (COA-1411):** `playback_confirmation.py` counts a reply as satisfied only with proof the person received it. Outbox `delivered` is a handoff, not proof. Voice hosts drive turns through `TurnDelivery` and call `resume()` when an interruption brings no new turn. Text hosts run `owed`, send that exact text, then run `confirm` with the channel&#x27;s message id. Never confirm a send that returned no id. Details in `docs/playback-confirmation.md`.
@@ -40,10 +40,10 @@ This repository was inspired by **Dan Koe&#x27;s** framework via **Ariana Pineda
 - **Reopen + effective mirror (COA-1415):** `repair_amend.py reopen --key KEY --reason TEXT --actor NAME` appends a reopen record so a closed question is open again at its place; `flow_runner.py --next` asks it again until re-logged. A whole-answer amendment that would drop a required slot below minimum refuses until reopened, then stays open and names the missing part. `space_mirror.py` mirrors the effective answer replay and its `effective_answer_state_sha256` matches `repair_amend.py effective`; the mirror stays non-authoritative and read-only. Details in `docs/reopen-mirror.md`.
 - **Cold-boot proof + final metrics (COA-1416):** `scripts/cold_boot_conformance.py --bundle-only` runs the whole scenario from a temporary empty bundle and temporary answers/config only (exact wording, verbatim answers, early refusal, swallowed-prompt recovery, meta/design pause, amendment + mirror effective hash, completion, Space drift 0, byte-exact setup regeneration). `scripts/final_metrics.py` writes the synthetic final report (dead air 0, position violations 0) to `docs/final-metrics-report.json`. Verify with `bash scripts/check-cold-boot.sh`; details in `docs/cold-boot-and-metrics.md`.
 - **Watchdogs (COA-1412):** `watchdog.py` asks the same question again when it did not arrive (delivery) or got no answer (response), then pauses or escalates after a set number of retries. Voice hosts drive `Watchdog` and call `tick()` every few seconds. Text hosts run `tick` on a schedule, send each text in `send`, and confirm it. Pass on every `notice` word for word, then run `confirm-notice` with the channel&#x27;s message id. When the person says pause or resume, run `pause` or `resume`. Watchdogs never log, skip, or advance. Details in `docs/watchdogs.md`.
-- **Slot filling (registry v1.0.0 / questions v2.0.0):** multi-part questions carry required `slots` (name, label, min, max) in `registry.json` — M02, M03, M05, M06, M07, M08, M09, M11, M13, D2100, NB2 (1–3), EVE7 (2–3); `python3 registry.py` derives and prints the counts without hardcoding them. A slot is one required part, e.g. M02 = 3 `complaints` + 1 `unchanged`. Partial fragments are appended verbatim with `--partial &lt;key&gt; --slot &lt;name&gt; --actual-et HH:MM --answer-file &lt;file&gt;` under `#### partial` headers in the same answers file, the question stays open across turns/calls/compaction, and `--next`/`--status` print exactly what remains (&quot;need 2 more complaints + 1 more unchanged&quot;). `--log` refuses until every slot reaches its minimum, then logs the complete answer once (assembled verbatim from fragments, or `--answer-file` if given) with the hash receipt. Never log a partial as complete, never split or paraphrase a fragment to fill a slot — if one spoken answer covers several parts, file each part verbatim under its slot.
+- **Slot filling (registry v1.0.0 / questions v2.0.0):** multi-part questions carry required `slots` (name, label, min, max) in `ssot/registry.json` — M02, M03, M05, M06, M07, M08, M09, M11, M13, D2100, NB2 (1–3), EVE7 (2–3); `python3 registry.py` derives and prints the counts without hardcoding them. A slot is one required part, e.g. M02 = 3 `complaints` + 1 `unchanged`. Partial fragments are appended verbatim with `--partial &lt;key&gt; --slot &lt;name&gt; --actual-et HH:MM --answer-file &lt;file&gt;` under `#### partial` headers in the same answers file, the question stays open across turns/calls/compaction, and `--next`/`--status` print exactly what remains (&quot;need 2 more complaints + 1 more unchanged&quot;). `--log` refuses until every slot reaches its minimum, then logs the complete answer once (assembled verbatim from fragments, or `--answer-file` if given) with the hash receipt. Never log a partial as complete, never split or paraphrase a fragment to fill a slot — if one spoken answer covers several parts, file each part verbatim under its slot.
 - **One question at a time, exact wording.** Never shorthand, never invent times or order, never summarize an answer. Answers are verbatim, meandering included, with the configured schedule label and a timezone-aware ISO-8601 actual timestamp plus configured IANA zone (for example `actual 2026-12-26T07:50:00-05:00 America/New_York`). Legacy answer files carrying old fixed-zone `HH:MM` headers still parse unchanged (dual-read).
 - **Daytime interrupts may be logged even if a morning question is partial** (interleaving allowed; position still derives from the answers file).
-- **Portable / LLM-agnostic:** plain JSON + Python 3 stdlib runner + this markdown. Copy the folder to any LLM. set `GET_WHAT_YOU_WANT_ANSWERS_DIR` if answers live elsewhere. `setup.html` in this folder is the self-contained, shareable setup page (no external assets).
+- **Portable / LLM-agnostic:** plain JSON + Python 3 runner + this markdown. One dependency, Pydantic: `pip install -r requirements.txt`. Copy the folder to any LLM. set `GET_WHAT_YOU_WANT_ANSWERS_DIR` if answers live elsewhere. `setup.html` in this folder is the self-contained, shareable setup page (no external assets).
 
 ## The flow (times from config in the configured timezone, never invent)
 - **Morning excavation, first thing** when Oliver is up, before other agenda: M01–M13 in order (pain → anti-vision → vision). `--phase morning_excavation`.
@@ -74,9 +74,9 @@ Answers are private. Public sharing only as a static snapshot with fresh approva
 - Conversational drift after an answer → position lost. Fix: log first, reflect second, next question from runner.
 - Logging lag / mode switch → user waits. Fix: verbatim file ready before asking. one command logs and receipts.
 - Design talk treated as build approval → work fired undesigned. Fix: design questions, show plan, wait for go.
-- Key mismatch across surfaces (`complaints` vs Space `pain_complaints`) → sync fails. Fix: keys in registry.json match Space schema exactly. validate before claiming aligned.
+- Key mismatch across surfaces (`complaints` vs Space `pain_complaints`) → sync fails. Fix: keys in ssot/registry.json match Space schema exactly. validate before claiming aligned.
 - Claiming logged without the file write plus hash receipt → answer not actually recorded. Fix: require the runner receipt; mirrors may lag and never count as the log.
-- Partial multi-part answer treated as complete (&quot;Lack of money.&quot; = 1 of 3 complaints, Dec 24, 2026) → question closed early. Fix: slots in registry.json, `--partial` per part, `--log` fails closed until full.
+- Partial multi-part answer treated as complete (&quot;Lack of money.&quot; = 1 of 3 complaints, Dec 24, 2026) → question closed early. Fix: slots in ssot/registry.json, `--partial` per part, `--log` fails closed until full.
 
 ## Graceful failures (if/then — never silent)
 
@@ -84,7 +84,7 @@ Every refusal is exit 1 with one `REFUSED: ... Fix: ...` line. Agent reads the F
 
 - If answers file missing → `--status` shows next M01. Not an error; start with `--next`.
 - If answers file unreadable/unwritable → runner names the path and says fix `GET_WHAT_YOU_WANT_ANSWERS_DIR` permissions. Do not switch to a different file.
-- If `registry.json`/config missing or corrupt (or timezone/schedule invalid) → runner exits naming the file and error. Restore from template; never ask from memory.
+- If `ssot/registry.json`/config missing or corrupt (or timezone/schedule invalid) → runner exits naming the file and error. Restore from template; never ask from memory.
 - If key unknown → run `--status`, use `next_key`. Never guess a key.
 - If out of order → log the current `next_key` first. If the skipped question was genuinely missed, `--late` backfills it; `--late` on a future question is refused.
 - If date invalid (shape or calendar) or `--actual-et` not HH:MM → refused before any write. Re-run with `YYYY-MM-DD` / `HH:MM`.
@@ -108,11 +108,11 @@ One command, safe to run twice, installs nothing by itself:
 ```
 python3 ~/workspace/custom-skills/get-what-you-want-flow/scripts/install_scheduler.py
 ```
-It reads `config.json` (else `config.example.json`), validates schedule times and timezone against the registry&#x27;s question counts, and prints a spec: one cron entry per registry daytime question plus night-before, timezone from config, plus morning first-chat and evening entries, each with a full prompt. `installed` is always `false`; the operating agent creates the scheduled jobs from the spec (see `INSTALL.md`). Nudge prints the current question once per day (deduped in the answers file). Missed question: nudge once, then `--skip &lt;key&gt;` to move on, backfill later with `--late`.
+It reads `config.json` (else `ssot/config.example.json`), validates schedule times and timezone against the registry&#x27;s question counts, and prints a spec: one cron entry per registry daytime question plus night-before, timezone from config, plus morning first-chat and evening entries, each with a full prompt. `installed` is always `false`; the operating agent creates the scheduled jobs from the spec (see `INSTALL.md`). Nudge prints the current question once per day (deduped in the answers file). Missed question: nudge once, then `--skip &lt;key&gt;` to move on, backfill later with `--late`.
 
 ## Scripts (one command each)
 - `scripts/install_scheduler.py` — dry-run scheduler spec from config; `--write-spec PATH` is the only write; never silently installs.
-- `scripts/mirror_setup.py` — regenerate `setup.html` embedded copies from the canonical SSOT files (SKILL.md, registry.json, config.example.json, registry.py, flow_runner.py, dialogue_state.py, reply_obligations.py, voice_adapter.py, playback_confirmation.py, watchdog.py, repair_amend.py, meta_router.py) with a version + SHA-256 manifest, verify byte-exact; `--check-only` verifies without writing.
+- `scripts/mirror_setup.py` — regenerate `setup.html` embedded copies from the canonical SSOT files (SKILL.md, the `ssot/` data and code, requirements.txt, registry.py, flow_runner.py, dialogue_state.py, reply_obligations.py, voice_adapter.py, playback_confirmation.py, watchdog.py, repair_amend.py, meta_router.py) with a version + SHA-256 manifest, verify byte-exact; `--check-only` verifies without writing.
 - `scripts/check-voice-adapter.sh` — full COA-1410 acceptance verification (barge-in matrix zero stale plays + resume, liveness when route disabled, voice adapter tests).
 - `scripts/check-playback-confirmation.sh` — full COA-1411 acceptance verification (no turn satisfied without proof, owed turn kept after a cancel).
 - `scripts/check-watchdogs.sh` — full COA-1412 acceptance verification (silent, speaking, paused, and unavailable-channel cases; no answer state written).
@@ -123,7 +123,7 @@ It reads `config.json` (else `config.example.json`), validates schedule times an
   Run after any change to those files and before sharing.
 
 ## Product bundle (v2.4.0)
-This folder is the canonical bundle and single source of truth: `SKILL.md`, `registry.json` (with `questions.json` as a compatibility symlink), `flow_runner.py`, `registry.py`, `skill.yaml`, `config.example.json` (`config.json` local override), `scripts/`, `setup.html`, `INSTALL.md`, `SPACE-SPEC.md` (ADHD design rules, tech-stuff tab, first-viewport and pink contracts, Patterns/stats, word-cloud requirements), `DATA-CONTRACT.md` (answers table, list/save/delete actions, canonical keys), and `space-src/` (wordCloud.ts, analysis.ts, data.ts, theme.css source). Another Muse builds the whole system from `INSTALL.md` + `SPACE-SPEC.md`. Config drives the runner timezone/schedule and scheduler spec; question content lives only in the registry.
+This folder is the canonical bundle and single source of truth: `SKILL.md`, `ssot/registry.json` (with `questions.json` as a compatibility symlink), `flow_runner.py`, `registry.py`, `skill.yaml`, `ssot/config.example.json` (`config.json` local override), `scripts/`, `setup.html`, `INSTALL.md`, `SPACE-SPEC.md` (ADHD design rules, tech-stuff tab, first-viewport and pink contracts, Patterns/stats, word-cloud requirements), `DATA-CONTRACT.md` (answers table, list/save/delete actions, canonical keys), and `space-src/` (wordCloud.ts, analysis.ts, data.ts, theme.css source). Another Muse builds the whole system from `INSTALL.md` + `SPACE-SPEC.md`. Config drives the runner timezone/schedule and scheduler spec; question content lives only in the registry.
 
 ## Available connectors
 
@@ -135,17 +135,17 @@ This folder is the canonical bundle and single source of truth: `SKILL.md`, `reg
 
 - Improve this skill instead of adding a near-duplicate. The old become-who-you-want-checkins skill is pointer only.
 - Share the empty system through setup.html. Never share private answers.
-</pre><h2>registry.json</h2><p class='sched'>verbatim copy · sha256 <code>bca5e987dc12356676535fa626b5ea4c3329903db6091199ea2e2bc24ecba4bc</code> · save as <code>registry.json</code></p><pre data-file="registry.json" data-sha256="bca5e987dc12356676535fa626b5ea4c3329903db6091199ea2e2bc24ecba4bc">{
+</pre><h2>ssot/registry.json</h2><p class='sched'>verbatim copy · sha256 <code>d27a130710812a63c50c42c09c681e7e32ac2e37e6c7325c6794d4914e305261</code> · save as <code>ssot/registry.json</code></p><pre data-file="ssot/registry.json" data-sha256="d27a130710812a63c50c42c09c681e7e32ac2e37e6c7325c6794d4914e305261">{
   &quot;_about&quot;: {
     &quot;attribution&quot;: &quot;Adapted from Dan Koe, &#x27;How to fix your entire life in 1 day&#x27; (https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1 and https://x.com/thedankoe/status/2010751592346030461), via Ariana Pineda&#x27;s Instagram breakdown (https://www.instagram.com/share/BAgcXOvWs7). Wording here is our adaptation, not Dan Koe verbatim.&quot;,
     &quot;how_to_use&quot;: &quot;Never ask from memory. Run flow_runner.py --date YYYY-MM-DD --next, ask only the exact question it prints, log the verbatim answer with --log.&quot;,
     &quot;next_step&quot;: &quot;Read SKILL.md in this folder, then run the runner for today.&quot;,
-    &quot;portable&quot;: &quot;LLM-agnostic: plain JSON + one Python 3 stdlib runner. Copy this folder to any LLM/agent; only the answers directory path may need changing.&quot;,
+    &quot;portable&quot;: &quot;LLM-agnostic: plain JSON + one Python 3 runner with one pinned dependency (requirements.txt). Copy this whole folder to any LLM/agent; only the answers directory path may need changing.&quot;,
     &quot;what_this_is&quot;: &quot;The single source of truth for every Get What You Want question, in exact full-sentence wording and canonical order.&quot;,
     &quot;why_it_exists&quot;: &quot;LLM turns are stateless and context dilutes; shorthand topic lists cause the agent to improvise questions (Dec 24, 2026 drift: invented Q2). Exact strings here remove improvisation.&quot;,
     &quot;version_note&quot;: &quot;2.0.0 (2026-12-24): slot-filling layer added. Multi-part questions carry slots with min/max counts; --log refuses until every slot reaches min. Earlier answers files remain readable: position is still derived from completed ### headers, partials use #### headers and never count as complete. Registry v1.0.0 promotes question content into the canonical registry; schedule content moved to configuration.&quot;,
     &quot;slots&quot;: &quot;A slot is one required part of a multi-part question. Log each verbatim fragment with flow_runner.py --partial KEY --slot NAME --actual-et HH:MM --answer-file FILE. The question stays open across turns/processes until all slots reach min; then --log assembles the fragments verbatim (or takes --answer-file) and logs once.&quot;,
-    &quot;schedule&quot;: &quot;Schedule times and timezone live in config.json (or config.example.json), not in question content. question content here is canonical; questions.json is a compatibility symlink.&quot;
+    &quot;schedule&quot;: &quot;Schedule times and timezone live in config.json (or ssot/config.example.json), not in question content. question content here is canonical; root questions.json is a compatibility symlink.&quot;
   },
   &quot;registry_version&quot;: &quot;1.0.0&quot;,
   &quot;approved_totals&quot;: {
@@ -525,12 +525,12 @@ This folder is the canonical bundle and single source of truth: `SKILL.md`, `reg
   ],
   &quot;version&quot;: &quot;2.0.0&quot;
 }
-</pre><h2>config.example.json</h2><p class='sched'>verbatim copy · sha256 <code>6145dc12f7e0b6f6d9310aa4427ffc0d673664276dfb6041ec15c886d7170395</code> · save as <code>config.example.json</code></p><pre data-file="config.example.json" data-sha256="6145dc12f7e0b6f6d9310aa4427ffc0d673664276dfb6041ec15c886d7170395">{
+</pre><h2>ssot/config.example.json</h2><p class='sched'>verbatim copy · sha256 <code>17cb5e786e7875654a0866857876751e077d67fa7a0753179782ea7f8ebbc5d2</code> · save as <code>ssot/config.example.json</code></p><pre data-file="ssot/config.example.json" data-sha256="17cb5e786e7875654a0866857876751e077d67fa7a0753179782ea7f8ebbc5d2">{
   &quot;_about&quot;: {
-    &quot;how_to_use&quot;: &quot;cp config.example.json config.json, edit config.json, then run python3 registry.py to verify counts/config, scripts/install_scheduler.py (dry-run by default), and scripts/mirror_setup.py. The example values below are Oliver&#x27;s; another Muse must replace them before use.&quot;,
-    &quot;known_limit&quot;: &quot;flow_runner.py, registry.py, baseline/measure.py, and the scripts read this configuration (config.json when present, else config.example.json, or GET_WHAT_YOU_WANT_CONFIG). Question wording, ids, keys, slots, and order live in registry.json (questions.json is a compatibility symlink); schedule times, timezone, and timezone_label live here. Changing them retimes the runner and generated schedule. Legacy answer files with fixed-zone headers remain readable through dual-read parsing.&quot;,
+    &quot;how_to_use&quot;: &quot;cp ssot/config.example.json config.json (at the repo root), edit config.json, then run python3 registry.py to verify counts/config, scripts/install_scheduler.py (dry-run by default), and scripts/mirror_setup.py. The example values below are Oliver&#x27;s; another Muse must replace them before use.&quot;,
+    &quot;known_limit&quot;: &quot;flow_runner.py, registry.py, baseline/measure.py, and the scripts read this configuration through ssot/loader.py (GET_WHAT_YOU_WANT_CONFIG, then root config.json, then ssot/config.example.json). Question wording, ids, keys, slots, and order live in ssot/registry.json (root questions.json is a compatibility symlink); schedule times, timezone, and timezone_label live here. Changing them retimes the runner and generated schedule. Legacy answer files with fixed-zone headers remain readable through dual-read parsing.&quot;,
     &quot;next_step&quot;: &quot;Edit config.json, then run: python3 registry.py &amp;&amp; python3 scripts/install_scheduler.py&quot;,
-    &quot;what_this_is&quot;: &quot;Example configuration for the Get What You Want flow bundle. Copy to config.json in this folder and edit every value for the person who will use it.&quot;,
+    &quot;what_this_is&quot;: &quot;Example configuration for the Get What You Want flow bundle. Copy to config.json at the repo root and edit every value for the person who will use it.&quot;,
     &quot;why_it_exists&quot;: &quot;Name, timezone, schedule, host, paths, and Space slug differ per person and per Muse. They live here, in one file, instead of being guessed from memory or scattered through prompts.&quot;
   },
   &quot;bundle_version&quot;: &quot;2.4.0&quot;,
@@ -567,15 +567,629 @@ This folder is the canonical bundle and single source of truth: `SKILL.md`, `reg
     &quot;slug&quot;: &quot;fix-your-life-in-1-day&quot;
   },
   &quot;timezone&quot;: &quot;America/New_York&quot;,
-  &quot;timezone_label&quot;: &quot;ET&quot;
+  &quot;timezone_label&quot;: &quot;ET&quot;,
+  &quot;endpointing&quot;: {
+    &quot;base_ms&quot;: 2200,
+    &quot;min_ms&quot;: 1200,
+    &quot;max_ms&quot;: 3500,
+    &quot;reflection_multiplier&quot;: 1.35,
+    &quot;low_capacity_multiplier&quot;: 1.25,
+    &quot;assent_multiplier&quot;: 0.8,
+    &quot;dysfluency_extension_ms&quot;: 500,
+    &quot;turn_type_by_phase&quot;: {
+      &quot;morning_excavation&quot;: &quot;reflection&quot;,
+      &quot;daytime&quot;: &quot;check_in&quot;,
+      &quot;night_before&quot;: &quot;reflection&quot;,
+      &quot;evening_synthesis&quot;: &quot;reflection&quot;
+    }
+  },
+  &quot;wording&quot;: {
+    &quot;spoken_lead_in&quot;: &quot;Get What You Want question.&quot;,
+    &quot;place_unchanged&quot;: &quot;your place is unchanged&quot;,
+    &quot;provenance&quot;: &quot;framework&quot;
+  },
+  &quot;commitments&quot;: {
+    &quot;action_marker&quot;: &quot;ACTION:&quot;,
+    &quot;structured_fields&quot;: [
+      {
+        &quot;key&quot;: &quot;eve_lens_daily&quot;,
+        &quot;slot&quot;: &quot;action&quot;
+      },
+      {
+        &quot;key&quot;: &quot;nb_nonnegotiables&quot;,
+        &quot;slot&quot;: &quot;nonnegotiable&quot;
+      }
+    ],
+    &quot;lanes&quot;: [
+      &quot;do-now&quot;,
+      &quot;calendar&quot;,
+      &quot;decide&quot;,
+      &quot;park&quot;
+    ],
+    &quot;commitment_stall_days&quot;: 3,
+    &quot;assent_prompt&quot;: &quot;Sounds like you&#x27;re committing to {item}. Log it?&quot;
+  },
+  &quot;launch&quot;: {
+    &quot;technical_statement&quot;: &quot;Get What You Want is a voice-first, task-oriented dialogue system that runs a daily identity practice adapted from Dan Koe&#x27;s framework, by way of Ariana Pineda. A deterministic state machine owns the dialogue policy, not the language model. It tracks dialogue state against a canonical question registry, picks the next action, and hands the model a turn envelope to say. Each question becomes a durable reply obligation held in an outbox until it&#x27;s answered or repaired, so an open slot survives branching answers, meta-talk and interruptions. The voice layer handles endpointing and barge-in, confirms playback, and falls back to another channel, with watchdogs on delivery and response. Late additions are amendment records against the right slot, never silent edits. Each turn carries provenance marking that separates framework from conversation, and a conformance check verifies the session log against the registry. The runner&#x27;s next step is injected into context by construction, so nothing relies on the model&#x27;s memory. After each check-in, commitment-to-action closure pulls out action items, reconciles them against one outstanding-items ledger, and binds each one to do now, calendar, decide or park, with approval gating, and closes it only with a receipt. Idempotent operations and cold-boot portability let any fresh agent resume from saved state alone.&quot;,
+    &quot;plain_statement&quot;: &quot;You talk, and it listens. It asks the day&#x27;s questions out loud and lets you wander, because the plan lives in a rulebook and a record, not in the AI&#x27;s memory. It always comes back to the question you left open, catches what you add late, and never says something is saved until it is. When you finish, everything you said you&#x27;d do becomes a short list: do it now, put it on the calendar, decide it, or park it. Nothing lives only in the conversation, so neither you nor the AI has to remember it.&quot;,
+    &quot;origin_hook&quot;: &quot;I tried it. And here&#x27;s what happened. And here&#x27;s what I did about the parts that didn&#x27;t work for me.&quot;,
+    &quot;coach_hype_url&quot;: &quot;https://coachhype.com&quot;,
+    &quot;products&quot;: [
+      {
+        &quot;name&quot;: &quot;Flourishing Engine&quot;,
+        &quot;url&quot;: &quot;https://www.coachhype.com/#flourish-engine&quot;
+      },
+      {
+        &quot;name&quot;: &quot;The Antidote&quot;,
+        &quot;url&quot;: &quot;https://sloppyxbaby.com&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Rel8r&quot;,
+        &quot;url&quot;: &quot;https://rel8r.me&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Continuity Bible&quot;,
+        &quot;url&quot;: &quot;https://github.com/enclave402/continuity-bible&quot;
+      }
+    ]
+  },
+  &quot;store&quot;: {
+    &quot;file_name&quot;: &quot;store.db&quot;,
+    &quot;queries&quot;: {
+      &quot;recent_answers_days&quot;: 7,
+      &quot;answers_for_question_days&quot;: 30,
+      &quot;search_answers_limit&quot;: 5,
+      &quot;search_answers_max_limit&quot;: 50
+    }
+  }
 }
-</pre><h2>registry.py</h2><p class='sched'>verbatim copy · sha256 <code>a479b2a75873b67fbe0d7534c6cc70aa8b627651775c4ebdb642b889243b3da5</code> · save as <code>registry.py</code></p><pre data-file="registry.py" data-sha256="a479b2a75873b67fbe0d7534c6cc70aa8b627651775c4ebdb642b889243b3da5">#!/usr/bin/env python3
+</pre><h2>ssot/__init__.py</h2><p class='sched'>verbatim copy · sha256 <code>91543b2bb64728fbf6608f441a4a414735e604e80320b763f9262f7d1d4dc229</code> · save as <code>ssot/__init__.py</code></p><pre data-file="ssot/__init__.py" data-sha256="91543b2bb64728fbf6608f441a4a414735e604e80320b763f9262f7d1d4dc229">&quot;&quot;&quot;The central SSOT spine. Read values through ssot/loader.py; see ssot/README.md.&quot;&quot;&quot;
+</pre><h2>ssot/models.py</h2><p class='sched'>verbatim copy · sha256 <code>6e5d2ef8e52b49a7f1b877bd68a2bff447004629f19ffffd78fa88d76f42c421</code> · save as <code>ssot/models.py</code></p><pre data-file="ssot/models.py" data-sha256="6e5d2ef8e52b49a7f1b877bd68a2bff447004629f19ffffd78fa88d76f42c421">&quot;&quot;&quot;Pydantic models that define the shape of both SSOT data files.
+
+What this is: one frozen, extra-forbid, strict model per section of
+ssot/registry.json (RegistryModel) and ssot/config.example.json (ConfigModel).
+Why it exists: an unknown key, a wrong type, or a bad time must fail when the
+file is loaded, never drift silently into a conversation.
+Benefits: every value has one declared home, and any growth shows up as a
+diff in ssot/schema/.
+How to use: add a field here, add its value to the JSON file, then run
+python3 -m ssot.export_schema. Read values only through ssot/loader.py.
+Next step: run python3 -m unittest tests.test_ssot_spine -v after any change.
+&quot;&quot;&quot;
+from typing import Annotated, Literal
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+
+from pydantic import (
+    AfterValidator,
+    BaseModel,
+    ConfigDict,
+    Field,
+    StringConstraints,
+    model_validator,
+)
+
+CLOCK_PATTERN = r&quot;([01]\d|2[0-3]):[0-5]\d&quot;
+
+Text = Annotated[str, StringConstraints(min_length=1)]
+ClockTime = Annotated[str, StringConstraints(pattern=rf&quot;^{CLOCK_PATTERN}$&quot;)]
+MorningTime = Annotated[
+    str, StringConstraints(pattern=rf&quot;^(first_thing|{CLOCK_PATTERN})$&quot;)
+]
+Url = Annotated[str, StringConstraints(pattern=r&quot;^https://\S+$&quot;)]
+PositiveInt = Annotated[int, Field(gt=0)]
+PositiveNumber = Annotated[float, Field(gt=0)]
+
+
+def _known_timezone(value: str) -&gt; str:
+    &quot;&quot;&quot;Accept only an IANA name the zone database knows.&quot;&quot;&quot;
+    try:
+        ZoneInfo(value)
+    except (ZoneInfoNotFoundError, ValueError) as exc:
+        raise ValueError(f&quot;{value!r} is not a known IANA timezone&quot;) from exc
+    return value
+
+
+TimezoneName = Annotated[
+    str,
+    StringConstraints(strip_whitespace=True, min_length=1),
+    AfterValidator(_known_timezone),
+]
+
+
+class SsotModel(BaseModel):
+    &quot;&quot;&quot;Shared rules: no unknown keys, no edits after load, no type coercion.&quot;&quot;&quot;
+
+    model_config = ConfigDict(extra=&quot;forbid&quot;, frozen=True, strict=True)
+
+
+# ---------------------------------------------------------------- registry
+
+
+class RegistryAbout(SsotModel):
+    &quot;&quot;&quot;Header text of ssot/registry.json.&quot;&quot;&quot;
+
+    attribution: Text
+    how_to_use: Text
+    next_step: Text
+    portable: Text
+    what_this_is: Text
+    why_it_exists: Text
+    version_note: Text
+    slots: Text
+    schedule: Text
+
+
+class ApprovedPhaseTotals(SsotModel):
+    &quot;&quot;&quot;Approved question count for each phase.&quot;&quot;&quot;
+
+    morning_excavation: PositiveInt
+    daytime: PositiveInt
+    night_before: PositiveInt
+    evening_synthesis: PositiveInt
+
+
+class ApprovedTotals(SsotModel):
+    &quot;&quot;&quot;Counts the derived registry totals must match.&quot;&quot;&quot;
+
+    questions: PositiveInt
+    phases: ApprovedPhaseTotals
+    slot_questions: PositiveInt
+    slots: PositiveInt
+    slot_min_total: PositiveInt
+    slot_max_total: PositiveInt
+
+
+class Slot(SsotModel):
+    &quot;&quot;&quot;One required part of a multi-part question.&quot;&quot;&quot;
+
+    name: Text
+    label: Text
+    min: PositiveInt
+    max: PositiveInt
+
+    @model_validator(mode=&quot;after&quot;)
+    def _min_not_above_max(self) -&gt; &quot;Slot&quot;:
+        if self.min &gt; self.max:
+            raise ValueError(f&quot;slot {self.name!r} has min above max&quot;)
+        return self
+
+
+class Question(SsotModel):
+    &quot;&quot;&quot;One question in its exact wording.&quot;&quot;&quot;
+
+    id: Text
+    key: Text
+    question: Text
+    slots: tuple[Slot, ...] = ()
+
+
+class Phase(SsotModel):
+    &quot;&quot;&quot;One ordered group of questions.&quot;&quot;&quot;
+
+    label: Text
+    phase: Text
+    questions: tuple[Question, ...]
+
+
+class RegistryModel(SsotModel):
+    &quot;&quot;&quot;ssot/registry.json: question wording, ids, keys, slots, and order.&quot;&quot;&quot;
+
+    about: RegistryAbout = Field(alias=&quot;_about&quot;)
+    registry_version: Text
+    approved_totals: ApprovedTotals
+    phases: Annotated[tuple[Phase, ...], Field(min_length=1)]
+    version: Text
+
+    @model_validator(mode=&quot;after&quot;)
+    def _unique_ids_and_keys(self) -&gt; &quot;RegistryModel&quot;:
+        questions = [q for phase in self.phases for q in phase.questions]
+        for field in (&quot;id&quot;, &quot;key&quot;):
+            seen = set()
+            for question in questions:
+                value = getattr(question, field)
+                if value in seen:
+                    raise ValueError(f&quot;question {field} {value!r} is repeated&quot;)
+                seen.add(value)
+        return self
+
+
+# ------------------------------------------------------------------ config
+
+
+class ConfigAbout(SsotModel):
+    &quot;&quot;&quot;Header text of ssot/config.example.json.&quot;&quot;&quot;
+
+    how_to_use: Text
+    known_limit: Text
+    next_step: Text
+    what_this_is: Text
+    why_it_exists: Text
+
+
+class Logging(SsotModel):
+    &quot;&quot;&quot;How answers are recorded.&quot;&quot;&quot;
+
+    dropbox_state_patch: Text
+    model: Text
+    sole_source_of_truth: Text
+    space_mirror: Text
+
+
+class Paths(SsotModel):
+    &quot;&quot;&quot;Folders and the Python command on the person&#x27;s machine.&quot;&quot;&quot;
+
+    answers_dir: Text
+    python: Text
+    skill_dir: Text
+
+
+class Person(SsotModel):
+    &quot;&quot;&quot;Who the flow is for, and the assistant that hosts it.&quot;&quot;&quot;
+
+    host: Text
+    name: Text
+
+
+class CheckIn(SsotModel):
+    &quot;&quot;&quot;A daytime time that also names the question it belongs to.&quot;&quot;&quot;
+
+    key: Text | None = None
+    time: ClockTime
+
+
+class Schedule(SsotModel):
+    &quot;&quot;&quot;When each phase happens.&quot;&quot;&quot;
+
+    daytime_check_ins: tuple[ClockTime | CheckIn, ...] | dict[str, ClockTime]
+    evening_synthesis_after: ClockTime
+    morning_excavation: MorningTime | None = &quot;first_thing&quot;
+    night_before: ClockTime
+
+
+class Space(SsotModel):
+    &quot;&quot;&quot;The optional Space mirror.&quot;&quot;&quot;
+
+    mirror_optional_may_lag: bool
+    slug: Text
+
+
+TurnType = Literal[&quot;reflection&quot;, &quot;check_in&quot;, &quot;assent&quot;, &quot;repair&quot;]
+
+
+class TurnTypeByPhase(SsotModel):
+    &quot;&quot;&quot;The kind of turn each registry phase asks for.&quot;&quot;&quot;
+
+    morning_excavation: TurnType
+    daytime: TurnType
+    night_before: TurnType
+    evening_synthesis: TurnType
+
+
+class Endpointing(SsotModel):
+    &quot;&quot;&quot;How long a silence lasts before a spoken turn counts as finished.&quot;&quot;&quot;
+
+    base_ms: PositiveInt
+    min_ms: PositiveInt
+    max_ms: PositiveInt
+    reflection_multiplier: PositiveNumber
+    low_capacity_multiplier: PositiveNumber
+    assent_multiplier: PositiveNumber
+    dysfluency_extension_ms: PositiveInt
+    turn_type_by_phase: TurnTypeByPhase
+
+    @model_validator(mode=&quot;after&quot;)
+    def _base_inside_bounds(self) -&gt; &quot;Endpointing&quot;:
+        if not self.min_ms &lt;= self.base_ms &lt;= self.max_ms:
+            raise ValueError(&quot;needs min_ms &lt;= base_ms &lt;= max_ms&quot;)
+        return self
+
+
+class Wording(SsotModel):
+    &quot;&quot;&quot;Fixed phrases the framework says around a question.&quot;&quot;&quot;
+
+    spoken_lead_in: Text
+    place_unchanged: Text
+    provenance: Text
+
+
+class StructuredField(SsotModel):
+    &quot;&quot;&quot;A question slot whose fragments are always commitments.&quot;&quot;&quot;
+
+    key: Text
+    slot: Text
+
+
+class Commitments(SsotModel):
+    &quot;&quot;&quot;How action items are found, filed, and noticed when they stall.&quot;&quot;&quot;
+
+    action_marker: Text
+    structured_fields: Annotated[tuple[StructuredField, ...], Field(min_length=1)]
+    lanes: Annotated[tuple[Text, ...], Field(min_length=1)]
+    commitment_stall_days: PositiveInt
+    assent_prompt: Annotated[str, StringConstraints(pattern=r&quot;\{item\}&quot;)]
+
+
+class Product(SsotModel):
+    &quot;&quot;&quot;One product named in the public on-ramp.&quot;&quot;&quot;
+
+    name: Text
+    url: Url
+
+
+class Walkthrough(SsotModel):
+    &quot;&quot;&quot;One small real problem solved by setting up one product.&quot;&quot;&quot;
+
+    product: Text
+    problem: Text
+    steps: Annotated[tuple[Text, ...], Field(min_length=1)]
+
+
+class Launch(SsotModel):
+    &quot;&quot;&quot;Approved public copy and links.&quot;&quot;&quot;
+
+    technical_statement: Text
+    plain_statement: Text
+    origin_hook: Text
+    coach_hype_url: Url
+    products: Annotated[tuple[Product, ...], Field(min_length=1)]
+    on_ramp: Text | None = None
+    walkthroughs: tuple[Walkthrough, ...] = ()
+
+
+class StoreQueries(SsotModel):
+    &quot;&quot;&quot;Default windows and limits for the store&#x27;s named queries.&quot;&quot;&quot;
+
+    recent_answers_days: PositiveInt
+    answers_for_question_days: PositiveInt
+    search_answers_limit: PositiveInt
+    search_answers_max_limit: PositiveInt
+
+    @model_validator(mode=&quot;after&quot;)
+    def _default_inside_max(self) -&gt; &quot;StoreQueries&quot;:
+        if self.search_answers_limit &gt; self.search_answers_max_limit:
+            raise ValueError(&quot;search_answers_limit is above search_answers_max_limit&quot;)
+        return self
+
+
+class Store(SsotModel):
+    &quot;&quot;&quot;The local database that sits beside the answers files.&quot;&quot;&quot;
+
+    file_name: Annotated[str, StringConstraints(pattern=r&quot;^[\w-]+\.db$&quot;)]
+    queries: StoreQueries
+
+
+class ConfigModel(SsotModel):
+    &quot;&quot;&quot;ssot/config.example.json, or a person&#x27;s own config.json.&quot;&quot;&quot;
+
+    about: ConfigAbout = Field(alias=&quot;_about&quot;)
+    bundle_version: Text
+    logging: Logging
+    paths: Paths
+    person: Person
+    schedule: Schedule
+    space: Space
+    timezone: TimezoneName
+    timezone_label: Text | None = None
+    endpointing: Endpointing
+    wording: Wording
+    commitments: Commitments
+    launch: Launch
+    store: Store
+
+
+# -------------------------------------------------------------- store rows
+# Shapes of rows in the local database. store.py validates every row it
+# writes and reads with these. They hold no shared values.
+
+IsoDate = Annotated[str, StringConstraints(pattern=r&quot;^\d{4}-\d{2}-\d{2}$&quot;)]
+Sha256 = Annotated[str, StringConstraints(pattern=r&quot;^[0-9a-f]{64}$&quot;)]
+
+
+class CheckinAnswerRow(SsotModel):
+    &quot;&quot;&quot;One logged answer, copied from an answers file for search.&quot;&quot;&quot;
+
+    date: IsoDate
+    block_index: PositiveInt
+    question_id: Text
+    key: Text
+    late: bool
+    answer: str
+    answer_sha256: Sha256
+</pre><h2>ssot/loader.py</h2><p class='sched'>verbatim copy · sha256 <code>ccb0255c2aa63682b61d448393e893b6a7cb66a5333ddff17717c4298a69bee0</code> · save as <code>ssot/loader.py</code></p><pre data-file="ssot/loader.py" data-sha256="ccb0255c2aa63682b61d448393e893b6a7cb66a5333ddff17717c4298a69bee0">&quot;&quot;&quot;The one door to the SSOT data files.
+
+What this is: the only code that opens ssot/registry.json,
+ssot/config.example.json, or a person&#x27;s own config.json.
+Why it exists: a second reader could skip validation or read a stale copy.
+Benefits: every value is checked, frozen, and read from one place, and every
+failure says what broke and the one fix.
+How to use:
+  from ssot import loader
+  loader.load_config().endpointing.base_ms
+  loader.load_registry(root=some_copy)   # a folder that holds ssot/
+Next step: to add a value, edit ssot/models.py and the JSON file, then run
+python3 -m ssot.export_schema.
+&quot;&quot;&quot;
+import hashlib
+import os
+from pathlib import Path
+
+try:
+    from pydantic import ValidationError
+except ModuleNotFoundError as exc:
+    if exc.name != &quot;pydantic&quot;:
+        raise
+    raise SystemExit(
+        &quot;REFUSED: Pydantic is not installed for this Python. Why: it checks &quot;
+        &quot;every question and setting before use. Fix: run python3 -m venv .venv &quot;
+        &quot;&amp;&amp; . .venv/bin/activate &amp;&amp; pip install -r requirements.txt, then &quot;
+        &quot;re-run.&quot;
+    ) from exc
+
+from ssot.models import ConfigModel, RegistryModel
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+REGISTRY_FILE = &quot;ssot/registry.json&quot;
+CONFIG_FILE = &quot;ssot/config.example.json&quot;
+SSOT_FILES = (REGISTRY_FILE, CONFIG_FILE)
+LOCAL_CONFIG_NAME = &quot;config.json&quot;
+CONFIG_ENV = &quot;GET_WHAT_YOU_WANT_CONFIG&quot;
+
+_CACHE = {}
+
+
+class SsotError(Exception):
+    &quot;&quot;&quot;Fail-closed error naming what failed, why, and the one fix.&quot;&quot;&quot;
+
+    def __init__(self, message, why, fix):
+        super().__init__(f&quot;{message} Why: {why} Fix: {fix}&quot;)
+
+
+def _root(root):
+    return Path(root) if root else REPO_ROOT
+
+
+def ssot_paths(root: Path | None = None) -&gt; dict[str, Path]:
+    &quot;&quot;&quot;Map each SSOT file name to its path under root (default: this repo).&quot;&quot;&quot;
+    base = _root(root)
+    return {name: base / name for name in SSOT_FILES}
+
+
+def _read(path, name):
+    try:
+        return Path(path).read_bytes()
+    except FileNotFoundError as exc:
+        raise SsotError(
+            f&quot;{name} not found: {path}.&quot;,
+            &quot;it is canonical state and will not be guessed.&quot;,
+            f&quot;restore {name} and re-run.&quot;,
+        ) from exc
+    except OSError as exc:
+        raise SsotError(
+            f&quot;cannot read {name} {path} (error: {exc}).&quot;,
+            &quot;an unreadable file would make the flow drift or fail open.&quot;,
+            f&quot;make {name} readable and re-run.&quot;,
+        ) from exc
+
+
+def read_ssot_bytes(name: str, root: Path | None = None) -&gt; bytes:
+    &quot;&quot;&quot;Return the exact bytes of one SSOT file.&quot;&quot;&quot;
+    paths = ssot_paths(root)
+    if name not in paths:
+        raise SsotError(
+            f&quot;{name} is not an SSOT file.&quot;,
+            f&quot;the only SSOT files are {&#x27;, &#x27;.join(SSOT_FILES)}.&quot;,
+            &quot;ask for one of those names.&quot;,
+        )
+    return _read(paths[name], name)
+
+
+def _parse(model, raw, name):
+    &quot;&quot;&quot;Validate raw JSON, turning Pydantic errors into one plain message.&quot;&quot;&quot;
+    try:
+        return model.model_validate_json(raw)
+    except ValidationError as exc:
+        problems = &quot;; &quot;.join(
+            f&quot;{&#x27;.&#x27;.join(str(part) for part in error[&#x27;loc&#x27;]) or &#x27;file&#x27;}: &quot;
+            f&quot;{error[&#x27;msg&#x27;]} [{error[&#x27;type&#x27;]}]&quot;
+            for error in exc.errors()
+        )
+        raise SsotError(
+            f&quot;{name} is not valid: {problems}.&quot;,
+            &quot;every question and setting is checked before use.&quot;,
+            f&quot;correct the named fields in {name} and re-run.&quot;,
+        ) from exc
+
+
+def parse_registry(raw: bytes | str, name: str = REGISTRY_FILE) -&gt; RegistryModel:
+    &quot;&quot;&quot;Validate registry JSON that is already in memory.&quot;&quot;&quot;
+    return _parse(RegistryModel, raw, name)
+
+
+def parse_config(raw: bytes | str, name: str = &quot;configuration&quot;) -&gt; ConfigModel:
+    &quot;&quot;&quot;Validate configuration JSON that is already in memory.&quot;&quot;&quot;
+    return _parse(ConfigModel, raw, name)
+
+
+def _load(parse, path, raw, name):
+    key = (str(Path(path).resolve()), hashlib.sha256(raw).hexdigest())
+    if key not in _CACHE:
+        _CACHE[key] = parse(raw, name)
+    return _CACHE[key]
+
+
+def clear_cache() -&gt; None:
+    &quot;&quot;&quot;Forget every loaded file.&quot;&quot;&quot;
+    _CACHE.clear()
+
+
+def config_path(path: Path | None = None, root: Path | None = None,
+                use_env: bool = True) -&gt; Path:
+    &quot;&quot;&quot;Choose the config file: path, environment, local config, example.&quot;&quot;&quot;
+    chosen = path or (os.environ.get(CONFIG_ENV) if use_env else None)
+    if chosen:
+        return Path(chosen).expanduser()
+    local = _root(root) / LOCAL_CONFIG_NAME
+    return local if local.exists() else ssot_paths(root)[CONFIG_FILE]
+
+
+def load_registry(root: Path | None = None) -&gt; RegistryModel:
+    &quot;&quot;&quot;Load and validate the question registry.&quot;&quot;&quot;
+    raw = read_ssot_bytes(REGISTRY_FILE, root)
+    return _load(parse_registry, ssot_paths(root)[REGISTRY_FILE], raw, REGISTRY_FILE)
+
+
+def load_config(path: Path | None = None, root: Path | None = None) -&gt; ConfigModel:
+    &quot;&quot;&quot;Load and validate the configuration chosen by config_path().&quot;&quot;&quot;
+    chosen = config_path(path, root)
+    name = CONFIG_FILE if chosen == ssot_paths(root)[CONFIG_FILE] else str(chosen)
+    return _load(parse_config, chosen, _read(chosen, name), name)
+</pre><h2>ssot/export_schema.py</h2><p class='sched'>verbatim copy · sha256 <code>be00e8bbd062e0ac4feb21a92a2efbb31617340138b35a72d9e900121c21acc8</code> · save as <code>ssot/export_schema.py</code></p><pre data-file="ssot/export_schema.py" data-sha256="be00e8bbd062e0ac4feb21a92a2efbb31617340138b35a72d9e900121c21acc8">&quot;&quot;&quot;Write the JSON Schema for each SSOT model.
+
+What this is: the generator for ssot/schema/.
+Why it exists: a new or changed field must show up as a reviewable diff.
+Benefits: the schemas always match the models, and nobody edits them by hand.
+How to use: python3 -m ssot.export_schema
+Next step: commit ssot/schema/ together with the ssot/models.py change.
+&quot;&quot;&quot;
+import json
+from pathlib import Path
+
+from ssot.models import ConfigModel, RegistryModel
+
+SCHEMA_DIR = Path(__file__).resolve().parent / &quot;schema&quot;
+SCHEMA_MODELS = {
+    &quot;registry.schema.json&quot;: RegistryModel,
+    &quot;config.schema.json&quot;: ConfigModel,
+}
+
+
+def render_schema(model) -&gt; str:
+    &quot;&quot;&quot;Return the exact text of one committed schema file.&quot;&quot;&quot;
+    schema = model.model_json_schema(mode=&quot;validation&quot;, by_alias=True)
+    return json.dumps(schema, indent=2, ensure_ascii=False) + &quot;\n&quot;
+
+
+def main() -&gt; int:
+    &quot;&quot;&quot;Write every schema file and say what was written.&quot;&quot;&quot;
+    SCHEMA_DIR.mkdir(exist_ok=True)
+    for name, model in SCHEMA_MODELS.items():
+        (SCHEMA_DIR / name).write_text(render_schema(model), encoding=&quot;utf-8&quot;)
+        print(f&quot;wrote ssot/schema/{name}&quot;)
+    print(&quot;Next step: commit ssot/schema/ with the ssot/models.py change.&quot;)
+    return 0
+
+
+if __name__ == &quot;__main__&quot;:
+    raise SystemExit(main())
+</pre><h2>requirements.txt</h2><p class='sched'>verbatim copy · sha256 <code>86e70062633484ef2bc46ed2735e8da8ed6c1a4ac78374c9e103ccd539c99c63</code> · save as <code>requirements.txt</code></p><pre data-file="requirements.txt" data-sha256="86e70062633484ef2bc46ed2735e8da8ed6c1a4ac78374c9e103ccd539c99c63">pydantic==2.14.4
+</pre><h2>registry.py</h2><p class='sched'>verbatim copy · sha256 <code>9a26423a5c8948fbccf2df14c1eb7f93a1bc6e0060ba8b7d91dce5773162148e</code> · save as <code>registry.py</code></p><pre data-file="registry.py" data-sha256="9a26423a5c8948fbccf2df14c1eb7f93a1bc6e0060ba8b7d91dce5773162148e">#!/usr/bin/env python3
 &quot;&quot;&quot;Canonical registry and configuration loader for Get What You Want.
 
-What this is: the one place that loads the question registry
-(registry.json) and runtime configuration (config.json when present, else
-config.example.json), validates the schedule and timezone, and derives
-question/slot counts from the registry instead of hardcoding them.
+What this is: the shared helpers over the question registry
+(ssot/registry.json) and runtime configuration (root config.json when present,
+else ssot/config.example.json). ssot/loader.py opens and validates both files;
+this module turns them into the plain dicts, schedule labels, and derived
+question/slot counts the rest of the bundle uses.
 
 Why it exists: question wording, ids, keys, slots, and order are registry
 content; when questions happen and which timezone dates/timestamps use are
@@ -587,110 +1201,34 @@ How to use:
   python3 registry.py            print derived counts and verify them
                                  against the registry&#x27;s approved totals
   from registry import load_registry, load_config, schedule_config
-Portable: Python 3 stdlib only.
+Next step: to change a value, edit the file in ssot/ and run python3 registry.py.
+Needs: Python 3 and requirements.txt.
 &quot;&quot;&quot;
 from __future__ import annotations
 
 import copy
 import json
-import os
-import re
 import sys
 from pathlib import Path
-from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 BASE_DIR = Path(__file__).resolve().parent
-REGISTRY_FILENAME = &quot;registry.json&quot;
-LEGACY_QUESTIONS_FILENAME = &quot;questions.json&quot;
-CONFIG_ENV = &quot;GET_WHAT_YOU_WANT_CONFIG&quot;
-TIME_RE = re.compile(r&quot;^([01]\d|2[0-3]):[0-5]\d$&quot;)
+if str(BASE_DIR) not in sys.path:
+    sys.path.insert(0, str(BASE_DIR))
+from ssot import loader  # noqa: E402
 
-
-class RegistryError(Exception):
-    &quot;&quot;&quot;Fail-closed error naming what failed, why, and the one fix.&quot;&quot;&quot;
-
-    def __init__(self, message, why, fix):
-        super().__init__(f&quot;{message} Why: {why} Fix: {fix}&quot;)
-
-
-def _read_json(path, what, fix):
-    try:
-        return json.loads(Path(path).read_text(encoding=&quot;utf-8&quot;))
-    except FileNotFoundError:
-        raise RegistryError(
-            f&quot;{what} not found: {path}.&quot;,
-            f&quot;{what} is canonical state and will not be guessed.&quot;,
-            fix,
-        )
-    except (OSError, json.JSONDecodeError) as e:
-        raise RegistryError(
-            f&quot;cannot read {what} {path} (error: {e}).&quot;,
-            f&quot;a malformed {what} would make the flow drift or fail open.&quot;,
-            fix,
-        )
+REGISTRY_FILENAME = loader.REGISTRY_FILE
+CONFIG_ENV = loader.CONFIG_ENV
+RegistryError = loader.SsotError
 
 
 def load_registry(base_dir=None):
-    &quot;&quot;&quot;Load and structurally validate the canonical question registry.&quot;&quot;&quot;
-    base = Path(base_dir) if base_dir else BASE_DIR
-    path = base / REGISTRY_FILENAME
-    registry = _read_json(
-        path,
-        &quot;canonical registry&quot;,
-        f&quot;restore {REGISTRY_FILENAME} next to the runner and re-run.&quot;,
-    )
-    if not isinstance(registry, dict) or not isinstance(registry.get(&quot;phases&quot;), list):
-        raise RegistryError(
-            f&quot;registry {path} has no phases list.&quot;,
-            &quot;the runner asks only from the canonical registry, never from memory.&quot;,
-            f&quot;restore a valid {REGISTRY_FILENAME} and re-run.&quot;,
-        )
-    seen_keys = set()
-    seen_ids = set()
-    for phase in registry[&quot;phases&quot;]:
-        if not isinstance(phase, dict) or not phase.get(&quot;phase&quot;) or not isinstance(
-            phase.get(&quot;questions&quot;), list
-        ):
-            raise RegistryError(
-                f&quot;registry {path} has a malformed phase entry.&quot;,
-                &quot;every phase needs a phase id and a questions list.&quot;,
-                f&quot;repair {REGISTRY_FILENAME} and re-run.&quot;,
-            )
-        for q in phase[&quot;questions&quot;]:
-            if not all(isinstance(q.get(f), str) and q.get(f) for f in (&quot;id&quot;, &quot;key&quot;, &quot;question&quot;)):
-                raise RegistryError(
-                    f&quot;registry {path} question in {phase[&#x27;phase&#x27;]} is missing id/key/question.&quot;,
-                    &quot;question rows need a stable id, canonical key, and exact wording.&quot;,
-                    f&quot;repair {REGISTRY_FILENAME} and re-run.&quot;,
-                )
-            if q[&quot;key&quot;] in seen_keys:
-                raise RegistryError(
-                    f&quot;registry {path} repeats question key {q[&#x27;key&#x27;]!r}.&quot;,
-                    &quot;duplicate keys make answers ambiguous.&quot;,
-                    f&quot;give every question a unique key in {REGISTRY_FILENAME}.&quot;,
-                )
-            if q[&quot;id&quot;] in seen_ids:
-                raise RegistryError(
-                    f&quot;registry {path} repeats question id {q[&#x27;id&#x27;]!r}.&quot;,
-                    &quot;duplicate ids make answer headers ambiguous.&quot;,
-                    f&quot;give every question a unique id in {REGISTRY_FILENAME}.&quot;,
-                )
-            seen_keys.add(q[&quot;key&quot;])
-            seen_ids.add(q[&quot;id&quot;])
-            for slot in q.get(&quot;slots&quot;, []) or []:
-                if not isinstance(slot, dict) or not slot.get(&quot;name&quot;):
-                    raise RegistryError(
-                        f&quot;registry {path} question {q[&#x27;key&#x27;]} has a malformed slot.&quot;,
-                        &quot;slots need name, label, min, and max.&quot;,
-                        f&quot;repair the slots for {q[&#x27;key&#x27;]} in {REGISTRY_FILENAME}.&quot;,
-                    )
-                if not isinstance(slot.get(&quot;min&quot;), int) or not isinstance(slot.get(&quot;max&quot;), int):
-                    raise RegistryError(
-                        f&quot;registry {path} slot {slot.get(&#x27;name&#x27;)!r} on {q[&#x27;key&#x27;]} needs integer min/max.&quot;,
-                        &quot;slot completeness is checked against min/max counts.&quot;,
-                        f&quot;repair the slot counts for {q[&#x27;key&#x27;]} in {REGISTRY_FILENAME}.&quot;,
-                    )
-    return registry
+    &quot;&quot;&quot;Load the validated question registry as plain JSON data.&quot;&quot;&quot;
+    return _plain(loader.load_registry(Path(base_dir) if base_dir else None))
+
+
+def _plain(model):
+    &quot;&quot;&quot;Return a loaded SSOT model in the JSON shape callers already read.&quot;&quot;&quot;
+    return model.model_dump(mode=&quot;json&quot;, by_alias=True, exclude_unset=True)
 
 
 def derive_counts(registry):
@@ -740,75 +1278,36 @@ def verify_approved_totals(registry):
 
 
 def load_config(base_dir=None, config_path=None):
-    &quot;&quot;&quot;Load config.json when present, else config.example.json.
+    &quot;&quot;&quot;Load the active configuration and say which file it came from.
 
-    Precedence: explicit config_path, then GET_WHAT_YOU_WANT_CONFIG, then
-    config.json, then config.example.json, all under base_dir.
+    Precedence lives in ssot/loader.py: explicit config_path, then
+    GET_WHAT_YOU_WANT_CONFIG, then root config.json, then the shipped example.
     Returns (config_dict, path).
     &quot;&quot;&quot;
-    base = Path(base_dir) if base_dir else BASE_DIR
-    if config_path:
-        path = Path(config_path).expanduser()
-    else:
-        env_path = os.environ.get(CONFIG_ENV)
-        if env_path:
-            path = Path(env_path).expanduser()
-        elif (base / &quot;config.json&quot;).exists():
-            path = base / &quot;config.json&quot;
-        else:
-            path = base / &quot;config.example.json&quot;
-    config = _read_json(
-        path,
-        &quot;configuration&quot;,
-        &quot;copy config.example.json to config.json, edit it, or restore &quot;
-        &quot;config.example.json, then re-run.&quot;,
-    )
-    if not isinstance(config, dict):
-        raise RegistryError(
-            f&quot;configuration {path} is not a JSON object.&quot;,
-            &quot;configuration must hold timezone, schedule, and paths as named fields.&quot;,
-            &quot;repair the JSON object and re-run.&quot;,
-        )
-    return config, path
+    root = Path(base_dir) if base_dir else None
+    path = loader.config_path(config_path, root)
+    return _plain(loader.load_config(path, root)), path
+
+
+def _config_model(config):
+    &quot;&quot;&quot;Validate a configuration dict a caller already holds.&quot;&quot;&quot;
+    return loader.parse_config(json.dumps(config))
 
 
 def timezone_name(config):
     &quot;&quot;&quot;Return a validated IANA timezone name from configuration.&quot;&quot;&quot;
-    tz_name = config.get(&quot;timezone&quot;)
-    if not isinstance(tz_name, str) or not tz_name.strip():
-        raise RegistryError(
-            &quot;configuration has no timezone.&quot;,
-            &quot;dates, timestamps, and schedule labels must not assume a fixed zone.&quot;,
-            &#x27;set &quot;timezone&quot; to an IANA name like &quot;Europe/London&quot; in config and re-run.&#x27;,
-        )
-    tz_name = tz_name.strip()
-    try:
-        ZoneInfo(tz_name)
-    except (ZoneInfoNotFoundError, ValueError) as e:
-        raise RegistryError(
-            f&quot;config timezone {tz_name!r} is not a known IANA timezone ({e}).&quot;,
-            &quot;schedule entries and answer timestamps must use the person&#x27;s real timezone.&quot;,
-            &#x27;set &quot;timezone&quot; to an IANA name like &quot;Europe/London&quot; and re-run.&#x27;,
-        )
-    return tz_name
+    return _config_model(config).timezone
 
 
 def timezone_label(config):
     &quot;&quot;&quot;Short display label for schedule strings; falls back to the IANA name.&quot;&quot;&quot;
-    label = config.get(&quot;timezone_label&quot;)
-    if isinstance(label, str) and label.strip():
-        return label.strip()
-    return timezone_name(config)
+    model = _config_model(config)
+    return (model.timezone_label or &quot;&quot;).strip() or model.timezone
 
 
-def _check_time(value, field):
-    if not isinstance(value, str) or not TIME_RE.match(value):
-        raise RegistryError(
-            f&quot;config field {field} must be HH:MM 24h, got {value!r}.&quot;,
-            &quot;schedule times and cron expressions are built from these values.&quot;,
-            f&#x27;set {field} to a time like &quot;09:00&quot; and re-run.&#x27;,
-        )
-    return value
+def endpoint_silence_ms(config):
+    &quot;&quot;&quot;Return the base silence, in milliseconds, that ends a spoken turn.&quot;&quot;&quot;
+    return _config_model(config).endpointing.base_ms
 
 
 def schedule_config(config, registry):
@@ -818,15 +1317,10 @@ def schedule_config(config, registry):
     schedule times keyed to registry phases/questions plus the human labels
     used in --next/--status and answer headers.
     &quot;&quot;&quot;
-    tz_name = timezone_name(config)
+    model = _config_model(config)
+    tz_name = model.timezone
     tz_label = timezone_label(config)
-    schedule = config.get(&quot;schedule&quot;)
-    if not isinstance(schedule, dict):
-        raise RegistryError(
-            &quot;configuration has no schedule object.&quot;,
-            &quot;schedule times live in configuration, not in question content.&quot;,
-            &#x27;add a &quot;schedule&quot; object like config.example.json and re-run.&#x27;,
-        )
+    schedule = model.schedule
 
     daytime_questions = []
     phase_labels = {}
@@ -838,11 +1332,11 @@ def schedule_config(config, registry):
         raise RegistryError(
             &quot;registry has no daytime phase questions to schedule.&quot;,
             &quot;config daytime check-ins map to the daytime questions in canonical order.&quot;,
-            &quot;restore the daytime phase in registry.json and re-run.&quot;,
+            &quot;restore the daytime phase in ssot/registry.json and re-run.&quot;,
         )
     expected_keys = [q[&quot;key&quot;] for q in daytime_questions]
 
-    raw_daytime = schedule.get(&quot;daytime_check_ins&quot;)
+    raw_daytime = schedule.daytime_check_ins
     if isinstance(raw_daytime, dict):
         missing = [k for k in expected_keys if k not in raw_daytime]
         extra = [k for k in raw_daytime if k not in expected_keys]
@@ -853,53 +1347,34 @@ def schedule_config(config, registry):
                 &quot;every timed daytime question needs exactly one configured time.&quot;,
                 &quot;map each registry daytime key to one HH:MM value and re-run.&quot;,
             )
-        daytime_pairs = [(k, _check_time(raw_daytime[k], f&quot;schedule.daytime_check_ins[{k}]&quot;))
-                         for k in expected_keys]
-    elif isinstance(raw_daytime, list):
+        daytime_pairs = [(key, raw_daytime[key]) for key in expected_keys]
+    else:
         if len(raw_daytime) != len(expected_keys):
             raise RegistryError(
                 f&quot;config schedule.daytime_check_ins must list exactly {len(expected_keys)} &quot;
-                f&quot;HH:MM times, got {raw_daytime!r}.&quot;,
+                f&quot;HH:MM times, got {len(raw_daytime)}.&quot;,
                 &quot;there is one configured check-in time per registry daytime question.&quot;,
                 f&quot;list {len(expected_keys)} times in order and re-run.&quot;,
             )
         daytime_pairs = []
         for idx, (entry, key) in enumerate(zip(raw_daytime, expected_keys)):
-            if isinstance(entry, dict):
-                entry_key = entry.get(&quot;key&quot;)
-                if entry_key and entry_key != key:
-                    raise RegistryError(
-                        f&quot;config schedule.daytime_check_ins[{idx}] key {entry_key!r} &quot;
-                        f&quot;does not match registry order key {key!r}.&quot;,
-                        &quot;daytime schedule keys must align with registry daytime order.&quot;,
-                        &quot;fix the key or reorder the entries and re-run.&quot;,
-                    )
-                daytime_pairs.append(
-                    (key, _check_time(entry.get(&quot;time&quot;), f&quot;schedule.daytime_check_ins[{idx}].time&quot;))
+            entry_key = getattr(entry, &quot;key&quot;, None)
+            if entry_key and entry_key != key:
+                raise RegistryError(
+                    f&quot;config schedule.daytime_check_ins[{idx}] key {entry_key!r} &quot;
+                    f&quot;does not match registry order key {key!r}.&quot;,
+                    &quot;daytime schedule keys must align with registry daytime order.&quot;,
+                    &quot;fix the key or reorder the entries and re-run.&quot;,
                 )
-            else:
-                daytime_pairs.append(
-                    (key, _check_time(entry, f&quot;schedule.daytime_check_ins[{idx}]&quot;))
-                )
-    else:
-        raise RegistryError(
-            &quot;config schedule.daytime_check_ins must be a list or key map.&quot;,
-            &quot;there is one configured check-in time per registry daytime question.&quot;,
-            &quot;add the daytime check-in times to config and re-run.&quot;,
-        )
+            daytime_pairs.append((key, getattr(entry, &quot;time&quot;, entry)))
 
-    morning_raw = schedule.get(&quot;morning_excavation&quot;)
-    if morning_raw in (None, &quot;first_thing&quot;):
-        morning = &quot;first_thing&quot;
+    morning = schedule.morning_excavation or &quot;first_thing&quot;
+    if morning == &quot;first_thing&quot;:
         morning_label = f&quot;first thing {tz_label}&quot;
     else:
-        morning = _check_time(morning_raw, &quot;schedule.morning_excavation&quot;)
         morning_label = f&quot;{morning} {tz_label}&quot;
-
-    night_before = _check_time(schedule.get(&quot;night_before&quot;), &quot;schedule.night_before&quot;)
-    evening_after = _check_time(
-        schedule.get(&quot;evening_synthesis_after&quot;), &quot;schedule.evening_synthesis_after&quot;
-    )
+    night_before = schedule.night_before
+    evening_after = schedule.evening_synthesis_after
 
     phase_scheduled = {}
     for phase in registry[&quot;phases&quot;]:
@@ -958,7 +1433,7 @@ def main(argv=None):
         return 1
     ok, derived, approved, mismatches = verify_approved_totals(registry)
     output = {
-        &quot;registry&quot;: str(BASE_DIR / REGISTRY_FILENAME),
+        &quot;registry&quot;: str(loader.ssot_paths()[loader.REGISTRY_FILE]),
         &quot;config&quot;: str(config_path),
         &quot;timezone&quot;: schedule[&quot;timezone&quot;],
         &quot;derived_counts&quot;: derived,
@@ -972,7 +1447,7 @@ def main(argv=None):
 
 if __name__ == &quot;__main__&quot;:
     sys.exit(main())
-</pre><h2>flow_runner.py</h2><p class='sched'>verbatim copy · sha256 <code>5fbf2614818186affe33e31e61dd4e531f85afca14c6cdea6c25d52c8d2c9b7e</code> · save as <code>flow_runner.py</code></p><pre data-file="flow_runner.py" data-sha256="5fbf2614818186affe33e31e61dd4e531f85afca14c6cdea6c25d52c8d2c9b7e">#!/usr/bin/env python3
+</pre><h2>flow_runner.py</h2><p class='sched'>verbatim copy · sha256 <code>dec1c602bec0184b169154d532e97b4efb485e33f02ac00dc6ba183295671957</code> · save as <code>flow_runner.py</code></p><pre data-file="flow_runner.py" data-sha256="dec1c602bec0184b169154d532e97b4efb485e33f02ac00dc6ba183295671957">#!/usr/bin/env python3
 &quot;&quot;&quot;Get What You Want flow runner — deterministic session state machine.
 
 What this is: the only way to ask/log Get What You Want questions.
@@ -980,8 +1455,8 @@ Why it exists: LLM turns are stateless, there is no session state machine
 in conversation, and context dilutes — so agents improvise questions and
 logging lags behind a mode switch (Dec 24, 2026 drift). This runner holds
 state outside the model: exact questions and slots from the canonical
-registry (registry.json), schedule times and timezone from configuration
-(config.json when present, else config.example.json), position derived
+registry (ssot/registry.json), schedule times and timezone from configuration
+(config.json when present, else ssot/config.example.json), position derived
 from the append-only answers file, sequential-only logging.
 Slot filling (v2.0.0, Dec 24, 2026): multi-part questions carry required
 slots in the registry. A partial answer (&quot;Lack of money.&quot; = 1 of 3
@@ -1000,13 +1475,13 @@ of truth; logging means file write plus hash receipt, nothing else required.
 Space mirror may lag and never blocks logging; Dropbox state_patch obligation
 removed; position derives from the file.
 Registry/config + timezone timestamps (v2.4.0): question content comes from
-registry.json, schedule and timezone come from configuration, and new answer
+ssot/registry.json, schedule and timezone come from configuration, and new answer
 headers carry timezone-aware ISO-8601 timestamps plus the configured IANA
 zone. Legacy answer files with HH:MM headers remain fully readable.
 Turn envelope + composer (dialogue remediation): every JSON output also carries
 dialogue_state and a turn_envelope with acknowledgement, progress, and one
 next_action (ask/log/phase_complete/complete). Emitted question wording is
-compared byte-for-byte against registry.json. Existing output fields remain
+compared byte-for-byte against ssot/registry.json. Existing output fields remain
 unchanged during transition.
 How to use:
   flow_runner.py --date YYYY-MM-DD --next [--phase morning_excavation]
@@ -1023,7 +1498,7 @@ How to use:
 Next step: ask only the exact question --next prints; if it shows slots
 remaining, ask for exactly those parts; log verbatim; confirm.
 Attribution: adapted from Dan Koe, &quot;How to fix your entire life in 1 day&quot;;
-see registry.json _about. Portable: Python 3 stdlib only, LLM-agnostic.
+see ssot/registry.json _about. Portable: Python 3 + requirements.txt, LLM-agnostic.
 Answers dir comes from GET_WHAT_YOU_WANT_ANSWERS_DIR when set, else
 config.paths.answers_dir.
 &quot;&quot;&quot;
@@ -1568,6 +2043,19 @@ def assemble_from_partials(date, q):
         parts.append(f&quot;[{s[&#x27;name&#x27;]}]\n&quot; + &quot;\n&quot;.join(have.get(s[&quot;name&quot;], [])))
     return &quot;\n\n&quot;.join(parts)
 
+def index_answer(path):
+    &quot;&quot;&quot;Copy a committed answer into the search index.
+
+    The answers file is already saved and stays the authority, so a failure
+    here is one stderr line. It never changes the receipt or the exit code.
+    &quot;&quot;&quot;
+    try:
+        import store
+        store.index_answers_file(path.parent, path)
+    except (Exception, SystemExit) as exc:
+        print(f&quot;WARNING: the answer is saved, but the search index was not &quot;
+              f&quot;updated ({exc}). Fix: python3 store.py reindex&quot;, file=sys.stderr)
+
 def log_answer(date, key, actual_dt, answer, late=False):
     ph, label, q, nxt = require_next(date, key, &quot;log&quot;, late=late)
     if q.get(&quot;slots&quot;):
@@ -1617,6 +2105,7 @@ def log_answer(date, key, actual_dt, answer, late=False):
         request={&quot;mode&quot;: &quot;log&quot;, &quot;date&quot;: date, &quot;key&quot;: key,
                  &quot;late&quot;: bool(late)},
     )
+    index_answer(p)
     print(json.dumps(receipt, indent=2))
 
 def skip_answer(date, key):
@@ -1732,7 +2221,7 @@ if __name__ == &quot;__main__&quot;:
     ap.add_argument(&quot;--nudge&quot;, action=&quot;store_true&quot;)
     ap.add_argument(&quot;--late&quot;, action=&quot;store_true&quot;,
                     help=&quot;allow out-of-order fill for a missed/skipped slot/question&quot;)
-    ap.add_argument(&quot;--slot&quot;, help=&quot;slot name for --partial (see registry.json)&quot;)
+    ap.add_argument(&quot;--slot&quot;, help=&quot;slot name for --partial (see ssot/registry.json)&quot;)
     ap.add_argument(&quot;--actual-at&quot;, type=valid_actual_arg,
                     help=&quot;HH:MM or ISO-8601 timestamp (defaults to now in configured timezone)&quot;)
     ap.add_argument(&quot;--actual-et&quot;, type=valid_time,
@@ -1808,7 +2297,7 @@ if __name__ == &quot;__main__&quot;:
                    read_answer_file(a.answer_file) if a.answer_file else None, a.late)
     else:
         ap.print_help(); sys.exit(2)
-</pre><h2>dialogue_state.py</h2><p class='sched'>verbatim copy · sha256 <code>09b3eac8dabe403a9ca4aa69f08fa8d559c957d0d4c6ae47280804df4898743c</code> · save as <code>dialogue_state.py</code></p><pre data-file="dialogue_state.py" data-sha256="09b3eac8dabe403a9ca4aa69f08fa8d559c957d0d4c6ae47280804df4898743c">#!/usr/bin/env python3
+</pre><h2>dialogue_state.py</h2><p class='sched'>verbatim copy · sha256 <code>e27ed83baef9088e0bd8431fed2f87dcdcdfd9acd90411f76c6ec6c68e2b4009</code> · save as <code>dialogue_state.py</code></p><pre data-file="dialogue_state.py" data-sha256="e27ed83baef9088e0bd8431fed2f87dcdcdfd9acd90411f76c6ec6c68e2b4009">#!/usr/bin/env python3
 &quot;&quot;&quot;Dialogue state and turn envelope composer for Get What You Want.
 
 What this is: the machine-readable dialogue state snapshot and the turn
@@ -1821,13 +2310,13 @@ A turn envelope wraps one runner outcome with exactly three things:
 
 Why it exists: dialogue turns need deterministic, machine-readable structure
 while existing runner JSON stays valid during transition. The composer
-compares every emitted question string byte-for-byte against registry.json and
+compares every emitted question string byte-for-byte against ssot/registry.json and
 fails closed on wording drift; it never addresses questions by shorthand.
 
 How to use:
   from dialogue_state import build_dialogue_state, compose_turn_envelope
   python3 dialogue_state.py --check    verify exact registry wording bindings
-Portable: Python 3 stdlib only.
+Portable: Python 3 + requirements.txt.
 &quot;&quot;&quot;
 from __future__ import annotations
 
@@ -1902,7 +2391,7 @@ def verify_exact_question(key, text, registry):
         raise DialogueStateError(
             f&quot;question key {key!r} is not in the canonical registry.&quot;,
             &quot;the dialogue composer may only address registry questions.&quot;,
-            &quot;use a key from registry.json (run flow_runner.py --status for next_key).&quot;,
+            &quot;use a key from ssot/registry.json (run flow_runner.py --status for next_key).&quot;,
         )
     expected = canonical[key][&quot;question&quot;]
     if text != expected:
@@ -1921,7 +2410,7 @@ def question_sha256(registry, key):
         raise DialogueStateError(
             f&quot;question key {key!r} is not in the canonical registry.&quot;,
             &quot;wording receipts exist only for canonical questions.&quot;,
-            &quot;use a key from registry.json.&quot;,
+            &quot;use a key from ssot/registry.json.&quot;,
         )
     return hashlib.sha256(canonical[key][&quot;question&quot;].encode(&quot;utf-8&quot;)).hexdigest()
 
@@ -1974,7 +2463,7 @@ def build_dialogue_state(
                     raise DialogueStateError(
                         f&quot;runner question key {key!r} is missing from the registry.&quot;,
                         &quot;dialogue state must be derived from the canonical registry.&quot;,
-                        &quot;restore registry.json or reload the runner from the same bundle.&quot;,
+                        &quot;restore ssot/registry.json or reload the runner from the same bundle.&quot;,
                     )
                 verify_exact_question(key, question[&quot;question&quot;], registry)
 
@@ -2026,14 +2515,14 @@ def build_dialogue_state(
                 raise DialogueStateError(
                     f&quot;next question key {key!r} is missing from the registry.&quot;,
                     &quot;dialogue state only addresses canonical registry questions.&quot;,
-                    &quot;restore registry.json or the answers file position.&quot;,
+                    &quot;restore ssot/registry.json or the answers file position.&quot;,
                 )
             if next_info.get(&quot;next_id&quot;) != canonical[key][&quot;id&quot;]:
                 raise DialogueStateError(
                     f&quot;next question id {next_info.get(&#x27;next_id&#x27;)!r} does not match &quot;
                     f&quot;registry id {canonical[key][&#x27;id&#x27;]!r} for {key!r}.&quot;,
                     &quot;ids and keys must stay bound to the same canonical question.&quot;,
-                    &quot;repair the runner/registry pair so ids derive from registry.json.&quot;,
+                    &quot;repair the runner/registry pair so ids derive from ssot/registry.json.&quot;,
                 )
             verify_exact_question(key, next_info.get(&quot;next_question&quot;), registry)
         current = {
@@ -2096,7 +2585,7 @@ def question_action(
         raise DialogueStateError(
             f&quot;question key {key!r} is not in the canonical registry.&quot;,
             &quot;the dialogue composer may only emit canonical registry questions.&quot;,
-            &quot;use a key from registry.json.&quot;,
+            &quot;use a key from ssot/registry.json.&quot;,
         )
     info = canonical[key]
     action = {
@@ -2264,7 +2753,7 @@ def validate_turn_envelope(envelope, *, registry=None):
                 raise DialogueStateError(
                     f&quot;next_action {action[&#x27;type&#x27;]} is missing {field}.&quot;,
                     &quot;question actions must name the exact registry question.&quot;,
-                    &quot;use question_action() so wording and ids come from registry.json.&quot;,
+                    &quot;use question_action() so wording and ids come from ssot/registry.json.&quot;,
                 )
         if registry is not None:
             verify_exact_question(action[&quot;key&quot;], action[&quot;question&quot;], registry)
@@ -2395,7 +2884,7 @@ def main(argv=None):
 
 if __name__ == &quot;__main__&quot;:
     sys.exit(main())
-</pre><h2>reply_obligations.py</h2><p class='sched'>verbatim copy · sha256 <code>c141f516c53f1820683bfc829de00f6552864ce43a3f2feecaf9a10477394003</code> · save as <code>reply_obligations.py</code></p><pre data-file="reply_obligations.py" data-sha256="c141f516c53f1820683bfc829de00f6552864ce43a3f2feecaf9a10477394003">#!/usr/bin/env python3
+</pre><h2>reply_obligations.py</h2><p class='sched'>verbatim copy · sha256 <code>aa81ca9d28bad33e5dcb02a7db45a8f8d5833b1074a450bda733aaebccc8278c</code> · save as <code>reply_obligations.py</code></p><pre data-file="reply_obligations.py" data-sha256="aa81ca9d28bad33e5dcb02a7db45a8f8d5833b1074a450bda733aaebccc8278c">#!/usr/bin/env python3
 &quot;&quot;&quot;Durable reply obligations, outbox, reconciler, and delivery gate.
 
 What this is: the durable guarantee that every accepted Get What You Want
@@ -2421,7 +2910,7 @@ How to use:
   from reply_obligations import ObligationStore, record_turn, record_refusal
 State lives in &lt;answers_dir&gt;/.reply-obligations (override with
 GET_WHAT_YOU_WANT_OBLIGATIONS_DIR). The answers file is never modified by
-reconciliation or delivery. Portable: Python 3 stdlib only.
+reconciliation or delivery. Portable: Python 3 + requirements.txt.
 &quot;&quot;&quot;
 from __future__ import annotations
 
@@ -2728,7 +3217,7 @@ def classify_turn_envelope(envelope):
         f&quot;turn envelope outcome {envelope.get(&#x27;outcome&#x27;)!r} with next_action &quot;
         f&quot;{action_type!r} is not a prompt, confirmation, refusal, or explicit close.&quot;,
         &quot;the delivery gate only accepts the four closed reply endings.&quot;,
-        &quot;recompose the turn envelope from dialogue_state and registry.json.&quot;,
+        &quot;recompose the turn envelope from dialogue_state and ssot/registry.json.&quot;,
     )
 
 
@@ -2944,7 +3433,7 @@ class RecoveryBuilder:
             raise ObligationError(
                 f&quot;commit block references unknown question key {key!r}.&quot;,
                 &quot;recovered replies may only address canonical registry questions.&quot;,
-                &quot;restore registry.json or repair the answers file before reconcile.&quot;,
+                &quot;restore ssot/registry.json or repair the answers file before reconcile.&quot;,
             )
         phase_id, phase_label, question = self.by_key[key]
         qid = qid or question[&quot;id&quot;]
@@ -3920,10 +4409,322 @@ def main(argv=None):
 
 if __name__ == &quot;__main__&quot;:
     sys.exit(main())
-</pre><h2>voice_adapter.py</h2><p class='sched'>verbatim copy · sha256 <code>01346768a66ffdcf998aad89509086eb75a57e17de152013f8cc2b2e6301e400</code> · save as <code>voice_adapter.py</code></p><pre data-file="voice_adapter.py" data-sha256="01346768a66ffdcf998aad89509086eb75a57e17de152013f8cc2b2e6301e400">#!/usr/bin/env python3
+</pre><h2>store.py</h2><p class='sched'>verbatim copy · sha256 <code>899d5727e377e0856c38a841f52031ee280f2a76cc82601ba58b107b452f4f3e</code> · save as <code>store.py</code></p><pre data-file="store.py" data-sha256="899d5727e377e0856c38a841f52031ee280f2a76cc82601ba58b107b452f4f3e">#!/usr/bin/env python3
+&quot;&quot;&quot;NAME
+  store.py: the one local database for a person&#x27;s changing data.
+
+PURPOSE
+  What this is: a small SQLite file that sits beside the answers files.
+  Why it exists: questions such as &quot;what did I say about this last week&quot; need
+  one place to look across days.
+  Benefits: fast search, one file to back up, and nothing leaves the machine.
+  The answers files stay the authority. The answer index here is a copy that
+  can be rebuilt at any time.
+
+USAGE
+  python3 store.py [--answers-dir DIR] init
+  python3 store.py [--answers-dir DIR] reindex
+  python3 store.py [--answers-dir DIR] recent-answers [--days N]
+  python3 store.py [--answers-dir DIR] answers-for-question KEY [--days N]
+  python3 store.py [--answers-dir DIR] search-answers TEXT [--limit N]
+  Every command prints JSON. Default windows and limits come from the SSOT.
+
+RECOMMENDED NEXT STEP
+  Run: python3 store.py reindex
+&quot;&quot;&quot;
+import argparse
+import contextlib
+import hashlib
+import json
+import sqlite3
+import sys
+from datetime import date as Date
+from datetime import datetime, timedelta
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+HERE = Path(__file__).resolve().parent
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
+import reply_obligations as ro  # noqa: E402
+from ssot import loader  # noqa: E402
+from ssot.models import CheckinAnswerRow  # noqa: E402
+
+# Ordered schema steps. Step N moves a file from user_version N-1 to N.
+# Add new steps at the end. Never edit or reorder a step that has shipped.
+MIGRATIONS = (
+    (
+        &quot;&quot;&quot;CREATE TABLE checkin_answers (
+            id INTEGER PRIMARY KEY,
+            date TEXT NOT NULL,
+            block_index INTEGER NOT NULL,
+            question_id TEXT NOT NULL,
+            key TEXT NOT NULL,
+            late INTEGER NOT NULL,
+            answer TEXT NOT NULL,
+            answer_sha256 TEXT NOT NULL,
+            UNIQUE (date, block_index)
+        )&quot;&quot;&quot;,
+        &quot;CREATE INDEX checkin_answers_by_key ON checkin_answers (key, date)&quot;,
+    ),
+    (
+        &quot;&quot;&quot;CREATE VIRTUAL TABLE checkin_answers_fts USING fts5(
+            answer, content=&#x27;checkin_answers&#x27;, content_rowid=&#x27;id&#x27;
+        )&quot;&quot;&quot;,
+        &quot;&quot;&quot;CREATE TRIGGER checkin_answers_added AFTER INSERT ON checkin_answers
+        BEGIN
+            INSERT INTO checkin_answers_fts (rowid, answer)
+            VALUES (new.id, new.answer);
+        END&quot;&quot;&quot;,
+        &quot;&quot;&quot;CREATE TRIGGER checkin_answers_removed AFTER DELETE ON checkin_answers
+        BEGIN
+            INSERT INTO checkin_answers_fts (checkin_answers_fts, rowid, answer)
+            VALUES (&#x27;delete&#x27;, old.id, old.answer);
+        END&quot;&quot;&quot;,
+        &quot;&quot;&quot;CREATE TRIGGER checkin_answers_changed AFTER UPDATE ON checkin_answers
+        BEGIN
+            INSERT INTO checkin_answers_fts (checkin_answers_fts, rowid, answer)
+            VALUES (&#x27;delete&#x27;, old.id, old.answer);
+            INSERT INTO checkin_answers_fts (rowid, answer)
+            VALUES (new.id, new.answer);
+        END&quot;&quot;&quot;,
+        &quot;INSERT INTO checkin_answers_fts (checkin_answers_fts) VALUES (&#x27;rebuild&#x27;)&quot;,
+    ),
+)
+
+ANSWER_COLUMNS = (&quot;date, block_index, question_id, key, late, answer, &quot;
+                  &quot;answer_sha256&quot;)
+
+
+class StoreError(Exception):
+    &quot;&quot;&quot;Fail-closed error naming what failed, why, and the one fix.&quot;&quot;&quot;
+
+    def __init__(self, message, why, fix):
+        super().__init__(f&quot;{message} Why: {why} Fix: {fix}&quot;)
+
+
+def database_path(answers_dir) -&gt; Path:
+    &quot;&quot;&quot;Return the database path beside the answers files.&quot;&quot;&quot;
+    return Path(answers_dir) / loader.load_config().store.file_name
+
+
+@contextlib.contextmanager
+def transaction(conn):
+    &quot;&quot;&quot;Commit everything inside the block, or nothing.&quot;&quot;&quot;
+    conn.execute(&quot;BEGIN IMMEDIATE&quot;)
+    try:
+        yield conn
+    except BaseException:
+        conn.execute(&quot;ROLLBACK&quot;)
+        raise
+    conn.execute(&quot;COMMIT&quot;)
+
+
+def migrate(conn, steps=MIGRATIONS) -&gt; int:
+    &quot;&quot;&quot;Run the missing schema steps in one transaction; return the version.&quot;&quot;&quot;
+    with transaction(conn):
+        version = conn.execute(&quot;PRAGMA user_version&quot;).fetchone()[0]
+        if version &gt; len(steps):
+            raise StoreError(
+                f&quot;the database is at version {version}, newer than this code.&quot;,
+                &quot;an older program could damage newer data.&quot;,
+                &quot;update this folder to the latest version and re-run.&quot;,
+            )
+        for step in steps[version:]:
+            for statement in step:
+                conn.execute(statement)
+        conn.execute(f&quot;PRAGMA user_version = {len(steps)}&quot;)
+    return len(steps)
+
+
+@contextlib.contextmanager
+def connect(answers_dir):
+    &quot;&quot;&quot;Open the migrated database, and always close it.&quot;&quot;&quot;
+    path = database_path(answers_dir)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with contextlib.closing(sqlite3.connect(path, isolation_level=None)) as conn:
+        conn.row_factory = sqlite3.Row
+        conn.execute(&quot;PRAGMA journal_mode = WAL&quot;)
+        conn.execute(&quot;PRAGMA foreign_keys = ON&quot;)
+        migrate(conn)
+        yield conn
+
+
+# ------------------------------------------------------------ answer index
+
+
+def _answer_rows(text, date):
+    &quot;&quot;&quot;Yield one validated row per logged answer in an answers file.&quot;&quot;&quot;
+    for block in ro.parse_answer_blocks(text):
+        if block[&quot;kind&quot;] == &quot;log&quot;:
+            answer = block[&quot;fragment&quot;]
+            yield CheckinAnswerRow(
+                date=date,
+                block_index=block[&quot;block_index&quot;],
+                question_id=block[&quot;question_id&quot;],
+                key=block[&quot;key&quot;],
+                late=block[&quot;late&quot;],
+                answer=answer,
+                answer_sha256=hashlib.sha256(answer.encode()).hexdigest(),
+            )
+
+
+def _replace_date(conn, path):
+    &quot;&quot;&quot;Make one day&#x27;s index match its answers file.&quot;&quot;&quot;
+    date = path.stem.removeprefix(&quot;answers-&quot;)
+    conn.execute(&quot;DELETE FROM checkin_answers WHERE date = ?&quot;, (date,))
+    rows = [row.model_dump() for row in _answer_rows(path.read_text(&quot;utf-8&quot;), date)]
+    conn.executemany(
+        f&quot;INSERT INTO checkin_answers ({ANSWER_COLUMNS}) VALUES (:date, &quot;
+        &quot;:block_index, :question_id, :key, :late, :answer, :answer_sha256)&quot;,
+        rows,
+    )
+    return len(rows)
+
+
+def index_answers_file(answers_dir, path) -&gt; int:
+    &quot;&quot;&quot;Index one day&#x27;s answers file after a commit.&quot;&quot;&quot;
+    with connect(answers_dir) as conn, transaction(conn):
+        return _replace_date(conn, Path(path))
+
+
+def reindex(answers_dir) -&gt; int:
+    &quot;&quot;&quot;Rebuild the whole answer index from the answers files.&quot;&quot;&quot;
+    files = [path for path in sorted(Path(answers_dir).glob(&quot;answers-*.md&quot;))
+             if _is_date(path.stem.removeprefix(&quot;answers-&quot;))]
+    with connect(answers_dir) as conn, transaction(conn):
+        conn.execute(&quot;DELETE FROM checkin_answers&quot;)
+        return sum(_replace_date(conn, path) for path in files)
+
+
+def _is_date(text):
+    try:
+        return Date.fromisoformat(text).isoformat() == text
+    except ValueError:
+        return False
+
+
+# ----------------------------------------------------------- named queries
+
+
+def _first_day(days, today):
+    if days &lt; 1:
+        raise StoreError(f&quot;--days must be 1 or more, got {days}.&quot;,
+                         &quot;a window needs at least one day.&quot;, &quot;pass --days 1 or more.&quot;)
+    today = today or datetime.now(ZoneInfo(loader.load_config().timezone)).date()
+    return (today - timedelta(days=days - 1)).isoformat()
+
+
+def _answers(answers_dir, tail, values):
+    columns = &quot;, &quot;.join(f&quot;a.{name.strip()}&quot; for name in ANSWER_COLUMNS.split(&quot;,&quot;))
+    with connect(answers_dir) as conn:
+        rows = conn.execute(f&quot;SELECT {columns} FROM checkin_answers a {tail}&quot;, values)
+        return [CheckinAnswerRow(**{**dict(row), &quot;late&quot;: bool(row[&quot;late&quot;])})
+                for row in rows]
+
+
+def recent_answers(answers_dir, days=None, today=None):
+    &quot;&quot;&quot;Answers from the last days, newest first.&quot;&quot;&quot;
+    days = loader.load_config().store.queries.recent_answers_days if days is None else days
+    return _answers(answers_dir, &quot;WHERE a.date &gt;= ? &quot;
+                    &quot;ORDER BY a.date DESC, a.block_index DESC&quot;,
+                    (_first_day(days, today),))
+
+
+def answers_for_question(answers_dir, question_key, days=None, today=None):
+    &quot;&quot;&quot;Answers to one question from the last days, newest first.&quot;&quot;&quot;
+    keys = [q.key for phase in loader.load_registry().phases for q in phase.questions]
+    if question_key not in keys:
+        raise StoreError(f&quot;unknown question key {question_key!r}.&quot;,
+                         &quot;keys come from the question registry.&quot;,
+                         &quot;use a key printed by python3 flow_runner.py --status.&quot;)
+    if days is None:
+        days = loader.load_config().store.queries.answers_for_question_days
+    return _answers(answers_dir, &quot;WHERE a.key = ? AND a.date &gt;= ? &quot;
+                    &quot;ORDER BY a.date DESC, a.block_index DESC&quot;,
+                    (question_key, _first_day(days, today)))
+
+
+def search_answers(answers_dir, text, limit=None):
+    &quot;&quot;&quot;Answers that contain every word in text, best match first.&quot;&quot;&quot;
+    queries = loader.load_config().store.queries
+    limit = queries.search_answers_limit if limit is None else limit
+    if not 1 &lt;= limit &lt;= queries.search_answers_max_limit:
+        raise StoreError(
+            f&quot;--limit {limit} is outside 1 to {queries.search_answers_max_limit}.&quot;,
+            &quot;a short list is easier to use than a long one.&quot;,
+            f&quot;pass a --limit from 1 to {queries.search_answers_max_limit}.&quot;,
+        )
+    words = [&#x27;&quot;&#x27; + word.replace(&#x27;&quot;&#x27;, &#x27;&quot;&quot;&#x27;) + &#x27;&quot;&#x27; for word in text.split()]
+    if not words:
+        raise StoreError(&quot;the search text is empty.&quot;, &quot;there is nothing to look for.&quot;,
+                         &quot;pass at least one word.&quot;)
+    return _answers(
+        answers_dir,
+        &quot;JOIN checkin_answers_fts f ON f.rowid = a.id &quot;
+        &quot;WHERE checkin_answers_fts MATCH ? &quot;
+        &quot;ORDER BY f.rank, a.date DESC, a.block_index DESC LIMIT ?&quot;,
+        (&quot; &quot;.join(words), limit),
+    )
+
+
+def main(argv=None) -&gt; int:
+    &quot;&quot;&quot;Run one command and print its JSON.&quot;&quot;&quot;
+    parser = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument(&quot;--answers-dir&quot;, help=&quot;answers folder (default: configured)&quot;)
+    commands = parser.add_subparsers(dest=&quot;command&quot;, required=True)
+    commands.add_parser(&quot;init&quot;, help=&quot;create or update the database&quot;)
+    commands.add_parser(&quot;reindex&quot;, help=&quot;rebuild the answer index&quot;)
+    recent = commands.add_parser(&quot;recent-answers&quot;, help=&quot;answers from the last days&quot;)
+    recent.add_argument(&quot;--days&quot;, type=int)
+    one = commands.add_parser(&quot;answers-for-question&quot;, help=&quot;answers to one question&quot;)
+    one.add_argument(&quot;key&quot;)
+    one.add_argument(&quot;--days&quot;, type=int)
+    search = commands.add_parser(&quot;search-answers&quot;, help=&quot;answers containing the words&quot;)
+    search.add_argument(&quot;text&quot;)
+    search.add_argument(&quot;--limit&quot;, type=int)
+    args = parser.parse_args(argv)
+    try:
+        folder = ro.resolve_answers_dir(args.answers_dir)
+        out = {&quot;ok&quot;: True, &quot;command&quot;: args.command}
+        if args.command == &quot;init&quot;:
+            with connect(folder) as conn:
+                out[&quot;version&quot;] = conn.execute(&quot;PRAGMA user_version&quot;).fetchone()[0]
+            out[&quot;database&quot;] = str(database_path(folder))
+            out[&quot;next_step&quot;] = &quot;python3 store.py reindex&quot;
+        elif args.command == &quot;reindex&quot;:
+            out[&quot;indexed_answers&quot;] = reindex(folder)
+            out[&quot;next_step&quot;] = &quot;python3 store.py recent-answers&quot;
+        else:
+            if args.command == &quot;recent-answers&quot;:
+                rows = recent_answers(folder, args.days)
+            elif args.command == &quot;answers-for-question&quot;:
+                rows = answers_for_question(folder, args.key, args.days)
+            else:
+                rows = search_answers(folder, args.text, args.limit)
+            out[&quot;answers&quot;] = [row.model_dump() for row in rows]
+            out[&quot;next_step&quot;] = (&quot;Read the answers above.&quot; if rows else
+                                &quot;Nothing matched. If that looks wrong, run &quot;
+                                &quot;python3 store.py reindex.&quot;)
+    except (StoreError, loader.SsotError, ro.ObligationError) as exc:
+        print(f&quot;REFUSED: {exc}&quot;, file=sys.stderr)
+        return 1
+    except (sqlite3.Error, OSError) as exc:
+        print(f&quot;REFUSED: the database could not be used ({exc}). Why: search needs &quot;
+              &quot;it; your answers files are untouched. Fix: run python3 store.py &quot;
+              &quot;reindex.&quot;, file=sys.stderr)
+        return 1
+    print(json.dumps(out, indent=2, ensure_ascii=False))
+    return 0
+
+
+if __name__ == &quot;__main__&quot;:
+    sys.exit(main())
+</pre><h2>voice_adapter.py</h2><p class='sched'>verbatim copy · sha256 <code>c2e1259b621899a23c25452fb0c140f8b55ac6188a6ca23320bdc2daa48706a9</code> · save as <code>voice_adapter.py</code></p><pre data-file="voice_adapter.py" data-sha256="c2e1259b621899a23c25452fb0c140f8b55ac6188a6ca23320bdc2daa48706a9">#!/usr/bin/env python3
 &quot;&quot;&quot;Voice endpointing, playback lifecycle, and barge-in handling for Get What You Want.
 
-What this is: a deterministic, stdlib-only voice I/O adapter state machine that
+What this is: a deterministic voice I/O adapter state machine that
 takes the canonical turn envelopes emitted by flow_runner.py / dialogue_state.py
 and decides when a prompt may be generated, played, cancelled, or requeued. It
 also owns endpointing (speech onset -&gt; silence threshold) and a liveness report.
@@ -3953,7 +4754,7 @@ How to use:
       ...  # start_generation / play / cancel_playback / cancel_generation / requeue
   python3 voice_adapter.py --check    run the barge-in matrix and print JSON
   python3 voice_adapter.py --matrix   print the full barge-in matrix report
-Portable: Python 3 stdlib only.
+Portable: Python 3 + requirements.txt.
 &quot;&quot;&quot;
 from __future__ import annotations
 
@@ -5185,7 +5986,7 @@ def main(argv=None):
 
 if __name__ == &quot;__main__&quot;:
     sys.exit(main())
-</pre><h2>playback_confirmation.py</h2><p class='sched'>verbatim copy · sha256 <code>f3c458bd7715dfe66ac2803526b46268fa9b1c33815c0b7969299b34acd9dc24</code> · save as <code>playback_confirmation.py</code></p><pre data-file="playback_confirmation.py" data-sha256="f3c458bd7715dfe66ac2803526b46268fa9b1c33815c0b7969299b34acd9dc24">#!/usr/bin/env python3
+</pre><h2>playback_confirmation.py</h2><p class='sched'>verbatim copy · sha256 <code>66f58394aaf38105af9dbb1c8b68e21a90fc4e307c71d49aaa7ee2598d141853</code> · save as <code>playback_confirmation.py</code></p><pre data-file="playback_confirmation.py" data-sha256="66f58394aaf38105af9dbb1c8b68e21a90fc4e307c71d49aaa7ee2598d141853">#!/usr/bin/env python3
 &quot;&quot;&quot;Playback confirmation and channel fallback for Get What You Want.
 
 What this is: the rule that a reply is satisfied only when there is proof the
@@ -5214,7 +6015,7 @@ How to use:
     --obligation-id ID --channel NAME --message-id ID --text-sha256 SHA
 Next step: run `owed` for the current date to see what still needs proof.
 State lives in &lt;answers_dir&gt;/.reply-obligations/confirmations.json. Answers
-files are only ever read. Portable: Python 3 stdlib only.
+files are only ever read. Portable: Python 3 + requirements.txt.
 &quot;&quot;&quot;
 from __future__ import annotations
 
@@ -5923,7 +6724,7 @@ def main(argv=None):
 
 if __name__ == &quot;__main__&quot;:
     sys.exit(main())
-</pre><h2>watchdog.py</h2><p class='sched'>verbatim copy · sha256 <code>8edbbfd98a4f2bbc72de2c27754515a0f3e6386fdb4154a72d0d6de0addbe941</code> · save as <code>watchdog.py</code></p><pre data-file="watchdog.py" data-sha256="8edbbfd98a4f2bbc72de2c27754515a0f3e6386fdb4154a72d0d6de0addbe941">#!/usr/bin/env python3
+</pre><h2>watchdog.py</h2><p class='sched'>verbatim copy · sha256 <code>e4e4b14139ff866482fd464996d08912d40d07470a561ee6e58c91179d9a67b3</code> · save as <code>watchdog.py</code></p><pre data-file="watchdog.py" data-sha256="e4e4b14139ff866482fd464996d08912d40d07470a561ee6e58c91179d9a67b3">#!/usr/bin/env python3
 &quot;&quot;&quot;Delivery and response watchdogs for Get What You Want.
 
 What this is: two timers that make sure a turn never just goes quiet.
@@ -5953,7 +6754,7 @@ Next step: run `status` for the current date to see which timer is running.
 Watchdogs never log, skip, or advance a question, and never write an answers
 file. Timers are rebuilt from the append-only operations journal
 &lt;answers_dir&gt;/.reply-obligations/operations-DATE.jsonl, which holds ids and
-times only, never answers. Portable: Python 3 stdlib only.
+times only, never answers. Portable: Python 3 + requirements.txt.
 &quot;&quot;&quot;
 from __future__ import annotations
 
@@ -6684,7 +7485,7 @@ def main(argv=None):
 
 if __name__ == &quot;__main__&quot;:
     sys.exit(main())
-</pre><h2>repair_amend.py</h2><p class='sched'>verbatim copy · sha256 <code>8882b7f809cbd1daebb78cc4212e7493dc693240cf68344bae79a6f5188fcb9a</code> · save as <code>repair_amend.py</code></p><pre data-file="repair_amend.py" data-sha256="8882b7f809cbd1daebb78cc4212e7493dc693240cf68344bae79a6f5188fcb9a">#!/usr/bin/env python3
+</pre><h2>repair_amend.py</h2><p class='sched'>verbatim copy · sha256 <code>bdb29a86b45cb1a3c367a0d8bf62cf9a6c629fed40bf3b204966eba488b1197c</code> · save as <code>repair_amend.py</code></p><pre data-file="repair_amend.py" data-sha256="bdb29a86b45cb1a3c367a0d8bf62cf9a6c629fed40bf3b204966eba488b1197c">#!/usr/bin/env python3
 &quot;&quot;&quot;Repair, overflow capture, and append-only amendment records.
 
 What this is: a fail-closed record keeper for incomplete answers, stacked
@@ -6715,9 +7516,9 @@ How to use:
   python3 repair_amend.py --answers-dir DIR --date DATE apply-capture \\
     --capture-id ID --key KEY --confirm
 Next step: run `effective` to verify the replay, then run the runner for the
-current question. Portable: Python 3 stdlib only.
+current question. Portable: Python 3 + requirements.txt.
 Attribution: adapted from Dan Koe, &quot;How to fix your entire life in 1 day&quot;;
-see registry.json _about.
+see ssot/registry.json _about.
 &quot;&quot;&quot;
 from __future__ import annotations
 
@@ -6821,7 +7622,7 @@ def _require_question(key, *, hint=None):
         raise RepairError(
             f&quot;unknown question key {key!r}{suffix}.&quot;,
             &quot;repairs and amendments may only address canonical registry questions.&quot;,
-            &quot;use a key from registry.json; run flow_runner.py --status for next_key.&quot;,
+            &quot;use a key from ssot/registry.json; run flow_runner.py --status for next_key.&quot;,
         )
     return questions[key]
 
@@ -7782,7 +8583,7 @@ def repair_report(answers_dir, date):
                 &quot;kind&quot;: &quot;unknown_key&quot;,
                 &quot;key&quot;: key,
                 &quot;block&quot;: block[&quot;block_index&quot;],
-                &quot;fix&quot;: &quot;restore registry.json or correct this header by append-only amendment.&quot;,
+                &quot;fix&quot;: &quot;restore ssot/registry.json or correct this header by append-only amendment.&quot;,
             })
             continue
         if block[&quot;kind&quot;] in (&quot;log&quot;, &quot;skip&quot;):
@@ -7962,7 +8763,7 @@ def main(argv=None):
 
 if __name__ == &quot;__main__&quot;:
     sys.exit(main())
-</pre><h2>meta_router.py</h2><p class='sched'>verbatim copy · sha256 <code>ab6e605b3191b24e3f71bee73b3281297038dbbce28805f57073ad3f48d72d84</code> · save as <code>meta_router.py</code></p><pre data-file="meta_router.py" data-sha256="ab6e605b3191b24e3f71bee73b3281297038dbbce28805f57073ad3f48d72d84">#!/usr/bin/env python3
+</pre><h2>meta_router.py</h2><p class='sched'>verbatim copy · sha256 <code>310533bb9cd5e2ff3e645953f9360a32b1894352d4394650592fbb2efefc3bec</code> · save as <code>meta_router.py</code></p><pre data-file="meta_router.py" data-sha256="310533bb9cd5e2ff3e645953f9360a32b1894352d4394650592fbb2efefc3bec">#!/usr/bin/env python3
 &quot;&quot;&quot;Meta-talk and control router with design pause.
 
 What this is: a deterministic allowlisted router in `meta_router.py` that
@@ -7989,7 +8790,7 @@ Next step: route the next utterance with `route` before logging; if it returns
 intent `answer`, pass the verbatim words to flow_runner.py. Portable: Python 3
 stdlib only.
 Attribution: adapted from Dan Koe, &quot;How to fix your entire life in 1 day&quot;;
-see registry.json _about.
+see ssot/registry.json _about.
 &quot;&quot;&quot;
 from __future__ import annotations
 
@@ -8653,52 +9454,76 @@ if __name__ == &quot;__main__&quot;:
   "attribution": "Adapted from Dan Koe, 'How to fix your entire life in 1 day', via Ariana Pineda's Instagram breakdown. Wording is an adaptation, not Dan Koe verbatim.",
   "files": {
     "SKILL.md": {
-      "sha256": "f47d14c492eb05d99168e12a55bf5e7c93d0c4563786c425fe4bd65879ddaaa5",
-      "bytes": 23048
+      "sha256": "352330b5502ff655d33947b811a72d05bb93c13b51d1ef4f31f212211686e742",
+      "bytes": 23181
     },
-    "registry.json": {
-      "sha256": "bca5e987dc12356676535fa626b5ea4c3329903db6091199ea2e2bc24ecba4bc",
-      "bytes": 13726
+    "ssot/registry.json": {
+      "sha256": "d27a130710812a63c50c42c09c681e7e32ac2e37e6c7325c6794d4914e305261",
+      "bytes": 13781
     },
-    "config.example.json": {
-      "sha256": "6145dc12f7e0b6f6d9310aa4427ffc0d673664276dfb6041ec15c886d7170395",
-      "bytes": 2259
+    "ssot/config.example.json": {
+      "sha256": "17cb5e786e7875654a0866857876751e077d67fa7a0753179782ea7f8ebbc5d2",
+      "bytes": 6055
+    },
+    "ssot/__init__.py": {
+      "sha256": "91543b2bb64728fbf6608f441a4a414735e604e80320b763f9262f7d1d4dc229",
+      "bytes": 86
+    },
+    "ssot/models.py": {
+      "sha256": "6e5d2ef8e52b49a7f1b877bd68a2bff447004629f19ffffd78fa88d76f42c421",
+      "bytes": 9401
+    },
+    "ssot/loader.py": {
+      "sha256": "ccb0255c2aa63682b61d448393e893b6a7cb66a5333ddff17717c4298a69bee0",
+      "bytes": 5129
+    },
+    "ssot/export_schema.py": {
+      "sha256": "be00e8bbd062e0ac4feb21a92a2efbb31617340138b35a72d9e900121c21acc8",
+      "bytes": 1277
+    },
+    "requirements.txt": {
+      "sha256": "86e70062633484ef2bc46ed2735e8da8ed6c1a4ac78374c9e103ccd539c99c63",
+      "bytes": 17
     },
     "registry.py": {
-      "sha256": "a479b2a75873b67fbe0d7534c6cc70aa8b627651775c4ebdb642b889243b3da5",
-      "bytes": 16060
+      "sha256": "9a26423a5c8948fbccf2df14c1eb7f93a1bc6e0060ba8b7d91dce5773162148e",
+      "bytes": 9943
     },
     "flow_runner.py": {
-      "sha256": "5fbf2614818186affe33e31e61dd4e531f85afca14c6cdea6c25d52c8d2c9b7e",
-      "bytes": 35890
+      "sha256": "dec1c602bec0184b169154d532e97b4efb485e33f02ac00dc6ba183295671957",
+      "bytes": 36471
     },
     "dialogue_state.py": {
-      "sha256": "09b3eac8dabe403a9ca4aa69f08fa8d559c957d0d4c6ae47280804df4898743c",
-      "bytes": 22825
+      "sha256": "e27ed83baef9088e0bd8431fed2f87dcdcdfd9acd90411f76c6ec6c68e2b4009",
+      "bytes": 22872
     },
     "reply_obligations.py": {
-      "sha256": "c141f516c53f1820683bfc829de00f6552864ce43a3f2feecaf9a10477394003",
-      "bytes": 60711
+      "sha256": "aa81ca9d28bad33e5dcb02a7db45a8f8d5833b1074a450bda733aaebccc8278c",
+      "bytes": 60728
+    },
+    "store.py": {
+      "sha256": "899d5727e377e0856c38a841f52031ee280f2a76cc82601ba58b107b452f4f3e",
+      "bytes": 12533
     },
     "voice_adapter.py": {
-      "sha256": "01346768a66ffdcf998aad89509086eb75a57e17de152013f8cc2b2e6301e400",
-      "bytes": 53340
+      "sha256": "c2e1259b621899a23c25452fb0c140f8b55ac6188a6ca23320bdc2daa48706a9",
+      "bytes": 53334
     },
     "playback_confirmation.py": {
-      "sha256": "f3c458bd7715dfe66ac2803526b46268fa9b1c33815c0b7969299b34acd9dc24",
-      "bytes": 30930
+      "sha256": "66f58394aaf38105af9dbb1c8b68e21a90fc4e307c71d49aaa7ee2598d141853",
+      "bytes": 30937
     },
     "watchdog.py": {
-      "sha256": "8edbbfd98a4f2bbc72de2c27754515a0f3e6386fdb4154a72d0d6de0addbe941",
-      "bytes": 31219
+      "sha256": "e4e4b14139ff866482fd464996d08912d40d07470a561ee6e58c91179d9a67b3",
+      "bytes": 31226
     },
     "repair_amend.py": {
-      "sha256": "8882b7f809cbd1daebb78cc4212e7493dc693240cf68344bae79a6f5188fcb9a",
-      "bytes": 52591
+      "sha256": "bdb29a86b45cb1a3c367a0d8bf62cf9a6c629fed40bf3b204966eba488b1197c",
+      "bytes": 52613
     },
     "meta_router.py": {
-      "sha256": "ab6e605b3191b24e3f71bee73b3281297038dbbce28805f57073ad3f48d72d84",
-      "bytes": 28465
+      "sha256": "310533bb9cd5e2ff3e645953f9360a32b1894352d4394650592fbb2efefc3bec",
+      "bytes": 28470
     }
   }
 }</script>

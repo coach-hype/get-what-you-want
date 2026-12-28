@@ -1,0 +1,696 @@
+{
+  "$defs": {
+    "CheckIn": {
+      "additionalProperties": false,
+      "description": "A daytime time that also names the question it belongs to.",
+      "properties": {
+        "key": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Key"
+        },
+        "time": {
+          "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+          "title": "Time",
+          "type": "string"
+        }
+      },
+      "required": [
+        "time"
+      ],
+      "title": "CheckIn",
+      "type": "object"
+    },
+    "Commitments": {
+      "additionalProperties": false,
+      "description": "How action items are found, filed, and noticed when they stall.",
+      "properties": {
+        "action_marker": {
+          "minLength": 1,
+          "title": "Action Marker",
+          "type": "string"
+        },
+        "structured_fields": {
+          "items": {
+            "$ref": "#/$defs/StructuredField"
+          },
+          "minItems": 1,
+          "title": "Structured Fields",
+          "type": "array"
+        },
+        "lanes": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Lanes",
+          "type": "array"
+        },
+        "commitment_stall_days": {
+          "exclusiveMinimum": 0,
+          "title": "Commitment Stall Days",
+          "type": "integer"
+        },
+        "assent_prompt": {
+          "pattern": "\\{item\\}",
+          "title": "Assent Prompt",
+          "type": "string"
+        }
+      },
+      "required": [
+        "action_marker",
+        "structured_fields",
+        "lanes",
+        "commitment_stall_days",
+        "assent_prompt"
+      ],
+      "title": "Commitments",
+      "type": "object"
+    },
+    "ConfigAbout": {
+      "additionalProperties": false,
+      "description": "Header text of ssot/config.example.json.",
+      "properties": {
+        "how_to_use": {
+          "minLength": 1,
+          "title": "How To Use",
+          "type": "string"
+        },
+        "known_limit": {
+          "minLength": 1,
+          "title": "Known Limit",
+          "type": "string"
+        },
+        "next_step": {
+          "minLength": 1,
+          "title": "Next Step",
+          "type": "string"
+        },
+        "what_this_is": {
+          "minLength": 1,
+          "title": "What This Is",
+          "type": "string"
+        },
+        "why_it_exists": {
+          "minLength": 1,
+          "title": "Why It Exists",
+          "type": "string"
+        }
+      },
+      "required": [
+        "how_to_use",
+        "known_limit",
+        "next_step",
+        "what_this_is",
+        "why_it_exists"
+      ],
+      "title": "ConfigAbout",
+      "type": "object"
+    },
+    "Endpointing": {
+      "additionalProperties": false,
+      "description": "How long a silence lasts before a spoken turn counts as finished.",
+      "properties": {
+        "base_ms": {
+          "exclusiveMinimum": 0,
+          "title": "Base Ms",
+          "type": "integer"
+        },
+        "min_ms": {
+          "exclusiveMinimum": 0,
+          "title": "Min Ms",
+          "type": "integer"
+        },
+        "max_ms": {
+          "exclusiveMinimum": 0,
+          "title": "Max Ms",
+          "type": "integer"
+        },
+        "reflection_multiplier": {
+          "exclusiveMinimum": 0,
+          "title": "Reflection Multiplier",
+          "type": "number"
+        },
+        "low_capacity_multiplier": {
+          "exclusiveMinimum": 0,
+          "title": "Low Capacity Multiplier",
+          "type": "number"
+        },
+        "assent_multiplier": {
+          "exclusiveMinimum": 0,
+          "title": "Assent Multiplier",
+          "type": "number"
+        },
+        "dysfluency_extension_ms": {
+          "exclusiveMinimum": 0,
+          "title": "Dysfluency Extension Ms",
+          "type": "integer"
+        },
+        "turn_type_by_phase": {
+          "$ref": "#/$defs/TurnTypeByPhase"
+        }
+      },
+      "required": [
+        "base_ms",
+        "min_ms",
+        "max_ms",
+        "reflection_multiplier",
+        "low_capacity_multiplier",
+        "assent_multiplier",
+        "dysfluency_extension_ms",
+        "turn_type_by_phase"
+      ],
+      "title": "Endpointing",
+      "type": "object"
+    },
+    "Launch": {
+      "additionalProperties": false,
+      "description": "Approved public copy and links.",
+      "properties": {
+        "technical_statement": {
+          "minLength": 1,
+          "title": "Technical Statement",
+          "type": "string"
+        },
+        "plain_statement": {
+          "minLength": 1,
+          "title": "Plain Statement",
+          "type": "string"
+        },
+        "origin_hook": {
+          "minLength": 1,
+          "title": "Origin Hook",
+          "type": "string"
+        },
+        "coach_hype_url": {
+          "pattern": "^https://\\S+$",
+          "title": "Coach Hype Url",
+          "type": "string"
+        },
+        "products": {
+          "items": {
+            "$ref": "#/$defs/Product"
+          },
+          "minItems": 1,
+          "title": "Products",
+          "type": "array"
+        },
+        "on_ramp": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "On Ramp"
+        },
+        "walkthroughs": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Walkthrough"
+          },
+          "title": "Walkthroughs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "technical_statement",
+        "plain_statement",
+        "origin_hook",
+        "coach_hype_url",
+        "products"
+      ],
+      "title": "Launch",
+      "type": "object"
+    },
+    "Logging": {
+      "additionalProperties": false,
+      "description": "How answers are recorded.",
+      "properties": {
+        "dropbox_state_patch": {
+          "minLength": 1,
+          "title": "Dropbox State Patch",
+          "type": "string"
+        },
+        "model": {
+          "minLength": 1,
+          "title": "Model",
+          "type": "string"
+        },
+        "sole_source_of_truth": {
+          "minLength": 1,
+          "title": "Sole Source Of Truth",
+          "type": "string"
+        },
+        "space_mirror": {
+          "minLength": 1,
+          "title": "Space Mirror",
+          "type": "string"
+        }
+      },
+      "required": [
+        "dropbox_state_patch",
+        "model",
+        "sole_source_of_truth",
+        "space_mirror"
+      ],
+      "title": "Logging",
+      "type": "object"
+    },
+    "Paths": {
+      "additionalProperties": false,
+      "description": "Folders and the Python command on the person's machine.",
+      "properties": {
+        "answers_dir": {
+          "minLength": 1,
+          "title": "Answers Dir",
+          "type": "string"
+        },
+        "python": {
+          "minLength": 1,
+          "title": "Python",
+          "type": "string"
+        },
+        "skill_dir": {
+          "minLength": 1,
+          "title": "Skill Dir",
+          "type": "string"
+        }
+      },
+      "required": [
+        "answers_dir",
+        "python",
+        "skill_dir"
+      ],
+      "title": "Paths",
+      "type": "object"
+    },
+    "Person": {
+      "additionalProperties": false,
+      "description": "Who the flow is for, and the assistant that hosts it.",
+      "properties": {
+        "host": {
+          "minLength": 1,
+          "title": "Host",
+          "type": "string"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "host",
+        "name"
+      ],
+      "title": "Person",
+      "type": "object"
+    },
+    "Product": {
+      "additionalProperties": false,
+      "description": "One product named in the public on-ramp.",
+      "properties": {
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "url": {
+          "pattern": "^https://\\S+$",
+          "title": "Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "url"
+      ],
+      "title": "Product",
+      "type": "object"
+    },
+    "Schedule": {
+      "additionalProperties": false,
+      "description": "When each phase happens.",
+      "properties": {
+        "daytime_check_ins": {
+          "anyOf": [
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+                    "type": "string"
+                  },
+                  {
+                    "$ref": "#/$defs/CheckIn"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "additionalProperties": {
+                "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+                "type": "string"
+              },
+              "type": "object"
+            }
+          ],
+          "title": "Daytime Check Ins"
+        },
+        "evening_synthesis_after": {
+          "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+          "title": "Evening Synthesis After",
+          "type": "string"
+        },
+        "morning_excavation": {
+          "anyOf": [
+            {
+              "pattern": "^(first_thing|([01]\\d|2[0-3]):[0-5]\\d)$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": "first_thing",
+          "title": "Morning Excavation"
+        },
+        "night_before": {
+          "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+          "title": "Night Before",
+          "type": "string"
+        }
+      },
+      "required": [
+        "daytime_check_ins",
+        "evening_synthesis_after",
+        "night_before"
+      ],
+      "title": "Schedule",
+      "type": "object"
+    },
+    "Space": {
+      "additionalProperties": false,
+      "description": "The optional Space mirror.",
+      "properties": {
+        "mirror_optional_may_lag": {
+          "title": "Mirror Optional May Lag",
+          "type": "boolean"
+        },
+        "slug": {
+          "minLength": 1,
+          "title": "Slug",
+          "type": "string"
+        }
+      },
+      "required": [
+        "mirror_optional_may_lag",
+        "slug"
+      ],
+      "title": "Space",
+      "type": "object"
+    },
+    "Store": {
+      "additionalProperties": false,
+      "description": "The local database that sits beside the answers files.",
+      "properties": {
+        "file_name": {
+          "pattern": "^[\\w-]+\\.db$",
+          "title": "File Name",
+          "type": "string"
+        },
+        "queries": {
+          "$ref": "#/$defs/StoreQueries"
+        }
+      },
+      "required": [
+        "file_name",
+        "queries"
+      ],
+      "title": "Store",
+      "type": "object"
+    },
+    "StoreQueries": {
+      "additionalProperties": false,
+      "description": "Default windows and limits for the store's named queries.",
+      "properties": {
+        "recent_answers_days": {
+          "exclusiveMinimum": 0,
+          "title": "Recent Answers Days",
+          "type": "integer"
+        },
+        "answers_for_question_days": {
+          "exclusiveMinimum": 0,
+          "title": "Answers For Question Days",
+          "type": "integer"
+        },
+        "search_answers_limit": {
+          "exclusiveMinimum": 0,
+          "title": "Search Answers Limit",
+          "type": "integer"
+        },
+        "search_answers_max_limit": {
+          "exclusiveMinimum": 0,
+          "title": "Search Answers Max Limit",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "recent_answers_days",
+        "answers_for_question_days",
+        "search_answers_limit",
+        "search_answers_max_limit"
+      ],
+      "title": "StoreQueries",
+      "type": "object"
+    },
+    "StructuredField": {
+      "additionalProperties": false,
+      "description": "A question slot whose fragments are always commitments.",
+      "properties": {
+        "key": {
+          "minLength": 1,
+          "title": "Key",
+          "type": "string"
+        },
+        "slot": {
+          "minLength": 1,
+          "title": "Slot",
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "slot"
+      ],
+      "title": "StructuredField",
+      "type": "object"
+    },
+    "TurnTypeByPhase": {
+      "additionalProperties": false,
+      "description": "The kind of turn each registry phase asks for.",
+      "properties": {
+        "morning_excavation": {
+          "enum": [
+            "reflection",
+            "check_in",
+            "assent",
+            "repair"
+          ],
+          "title": "Morning Excavation",
+          "type": "string"
+        },
+        "daytime": {
+          "enum": [
+            "reflection",
+            "check_in",
+            "assent",
+            "repair"
+          ],
+          "title": "Daytime",
+          "type": "string"
+        },
+        "night_before": {
+          "enum": [
+            "reflection",
+            "check_in",
+            "assent",
+            "repair"
+          ],
+          "title": "Night Before",
+          "type": "string"
+        },
+        "evening_synthesis": {
+          "enum": [
+            "reflection",
+            "check_in",
+            "assent",
+            "repair"
+          ],
+          "title": "Evening Synthesis",
+          "type": "string"
+        }
+      },
+      "required": [
+        "morning_excavation",
+        "daytime",
+        "night_before",
+        "evening_synthesis"
+      ],
+      "title": "TurnTypeByPhase",
+      "type": "object"
+    },
+    "Walkthrough": {
+      "additionalProperties": false,
+      "description": "One small real problem solved by setting up one product.",
+      "properties": {
+        "product": {
+          "minLength": 1,
+          "title": "Product",
+          "type": "string"
+        },
+        "problem": {
+          "minLength": 1,
+          "title": "Problem",
+          "type": "string"
+        },
+        "steps": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Steps",
+          "type": "array"
+        }
+      },
+      "required": [
+        "product",
+        "problem",
+        "steps"
+      ],
+      "title": "Walkthrough",
+      "type": "object"
+    },
+    "Wording": {
+      "additionalProperties": false,
+      "description": "Fixed phrases the framework says around a question.",
+      "properties": {
+        "spoken_lead_in": {
+          "minLength": 1,
+          "title": "Spoken Lead In",
+          "type": "string"
+        },
+        "place_unchanged": {
+          "minLength": 1,
+          "title": "Place Unchanged",
+          "type": "string"
+        },
+        "provenance": {
+          "minLength": 1,
+          "title": "Provenance",
+          "type": "string"
+        }
+      },
+      "required": [
+        "spoken_lead_in",
+        "place_unchanged",
+        "provenance"
+      ],
+      "title": "Wording",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "ssot/config.example.json, or a person's own config.json.",
+  "properties": {
+    "_about": {
+      "$ref": "#/$defs/ConfigAbout"
+    },
+    "bundle_version": {
+      "minLength": 1,
+      "title": "Bundle Version",
+      "type": "string"
+    },
+    "logging": {
+      "$ref": "#/$defs/Logging"
+    },
+    "paths": {
+      "$ref": "#/$defs/Paths"
+    },
+    "person": {
+      "$ref": "#/$defs/Person"
+    },
+    "schedule": {
+      "$ref": "#/$defs/Schedule"
+    },
+    "space": {
+      "$ref": "#/$defs/Space"
+    },
+    "timezone": {
+      "minLength": 1,
+      "title": "Timezone",
+      "type": "string"
+    },
+    "timezone_label": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Timezone Label"
+    },
+    "endpointing": {
+      "$ref": "#/$defs/Endpointing"
+    },
+    "wording": {
+      "$ref": "#/$defs/Wording"
+    },
+    "commitments": {
+      "$ref": "#/$defs/Commitments"
+    },
+    "launch": {
+      "$ref": "#/$defs/Launch"
+    },
+    "store": {
+      "$ref": "#/$defs/Store"
+    }
+  },
+  "required": [
+    "_about",
+    "bundle_version",
+    "logging",
+    "paths",
+    "person",
+    "schedule",
+    "space",
+    "timezone",
+    "endpointing",
+    "wording",
+    "commitments",
+    "launch",
+    "store"
+  ],
+  "title": "ConfigModel",
+  "type": "object"
+}

@@ -19,7 +19,7 @@ def ignore(directory, names):
     ignored = []
     for name in names:
         if name in (".git", ".worktrees", "__pycache__", ".pytest_cache",
-                    ".reply-obligations", "config.json", ".env"):
+                    ".reply-obligations", "config.json", ".env", ".venv"):
             ignored.append(name)
         elif name.startswith("answers-") or name.startswith("answers"):
             if name == "answers" or name.startswith("answers-") or name.endswith(".md"):

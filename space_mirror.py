@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Space mirror contract and read-only answer mirror planner.
 
-What this is: the machine-checked contract between registry.json (the
+What this is: the machine-checked contract between ssot/registry.json (the
 canonical question registry) and the optional Space mirror
 (space-src/data.ts, space-src/analysis.ts, and DATA-CONTRACT.md).
 
@@ -23,7 +23,7 @@ How to use:
   python3 space_mirror.py --check
   python3 space_mirror.py --contract
   python3 space_mirror.py --answers-file PATH [--date YYYY-MM-DD]
-Portable: Python 3 stdlib only.
+Portable: Python 3 + requirements.txt.
 """
 from __future__ import annotations
 
@@ -122,7 +122,7 @@ def _registry_entries(registry):
 
 
 def build_contract(base_dir=None):
-    """Build the mirror contract from registry.json (the key authority)."""
+    """Build the mirror contract from ssot/registry.json (the key authority)."""
     base = Path(base_dir) if base_dir else BASE_DIR
     registry = registry_mod.load_registry(base)
     entries = _registry_entries(registry)

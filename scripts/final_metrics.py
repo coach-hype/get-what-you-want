@@ -13,9 +13,9 @@ and crash-recovery success from the bundle alone.
 How to use:
   python3 scripts/final_metrics.py [--bundle-dir DIR] [--report PATH]
 Next step: run it from a temporary bundle copy together with the cold-boot
-conformance check. Portable: Python 3 stdlib only.
+conformance check. Portable: Python 3 + requirements.txt.
 Attribution: adapted from Dan Koe, "How to fix your entire life in 1 day";
-see registry.json _about.
+see ssot/registry.json _about.
 """
 from __future__ import annotations
 
@@ -30,6 +30,11 @@ import sys
 import tempfile
 from datetime import datetime
 from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from ssot import loader  # noqa: E402
 
 DATE = "1999-01-01"
 REPORT_VERSION = "1.0.0"
@@ -51,7 +56,7 @@ def _run_json(cmd, env, cwd, ok=True):
 
 def build_report(bundle_dir):
     bundle = Path(bundle_dir).resolve()
-    registry = json.loads((bundle / "registry.json").read_text(encoding="utf-8"))
+    registry = json.loads(loader.read_ssot_bytes(loader.REGISTRY_FILE, bundle))
     questions = {
         q["key"]: q for phase in registry["phases"] for q in phase["questions"]
     }
@@ -59,11 +64,11 @@ def build_report(bundle_dir):
         work = Path(td)
         answers = work / "answers"
         answers.mkdir()
-        config = json.loads((bundle / "config.example.json").read_text(encoding="utf-8"))
+        config = json.loads(loader.read_ssot_bytes(loader.CONFIG_FILE, bundle))
         config["timezone"] = "Europe/London"
         config["timezone_label"] = "GMT"
         config["paths"]["answers_dir"] = str(answers)
-        config_path = work / "config.json"
+        config_path = work / loader.LOCAL_CONFIG_NAME
         config_path.write_text(json.dumps(config, indent=2), encoding="utf-8")
         env = dict(
             os.environ,

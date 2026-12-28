@@ -1,0 +1,616 @@
+{
+  "_about": {
+    "what_this_is": "Every value the ticket runner uses.",
+    "why_it_exists": "Order, model, limits and paths change here, never in code.",
+    "how_to_use": "Tickets run from top to bottom. Private inputs are named by their SHA-256 and live in state_dir/inputs, outside the repository.",
+    "next_step": "bin/run-all-tickets --status"
+  },
+  "paths": {
+    "repo": "~/get-what-you-want",
+    "state_dir": "~/.local/state/get-what-you-want-runner",
+    "python_env": ".venv",
+    "packets": "packets",
+    "requirements": [
+      "requirements.txt"
+    ]
+  },
+  "limits": {
+    "command_minutes": 10,
+    "check_minutes": 20,
+    "failure_tail_chars": 6000,
+    "merge_tries": 6,
+    "merge_wait_seconds": 10,
+    "status_log_lines": 15,
+    "start_wait_seconds": 3,
+    "parallel_checks": 3
+  },
+  "worker": {
+    "command": [
+      "~/.opencode/bin/opencode",
+      "run",
+      "--standalone",
+      "-m",
+      "{model}",
+      "--auto",
+      "--format",
+      "json",
+      "--archived",
+      "--title",
+      "{title}",
+      "{prompt}"
+    ],
+    "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+    "prompt_file": "prompt.md",
+    "max_attempts": 5,
+    "retry_wait_seconds": 20,
+    "timeout_minutes": 60,
+    "protected_paths": [
+      "runner",
+      "bin/run-all-tickets",
+      "tests/test_run_all_tickets.py",
+      ".gitignore",
+      "scripts/check-private.mjs",
+      "scripts/check-private.config.json",
+      "scripts/private-terms.mjs"
+    ],
+    "strip_env_containing": [
+      "KEY",
+      "TOKEN",
+      "SECRET",
+      "PASSWORD",
+      "COOKIE",
+      "CREDENTIAL",
+      "SSH_AUTH_SOCK"
+    ],
+    "set_env": {
+      "GIT_TERMINAL_PROMPT": "0",
+      "GIT_SSH_COMMAND": "false"
+    },
+    "answers_env": "GET_WHAT_YOU_WANT_ANSWERS_DIR"
+  },
+  "gate": [
+    {
+      "name": "full test suite",
+      "command": "python3 -m unittest discover -s tests",
+      "counts_tests": 210
+    },
+    {
+      "name": "cold boot",
+      "command": "bash scripts/check-cold-boot.sh"
+    },
+    {
+      "name": "privacy gate",
+      "command": "node scripts/check-private.mjs"
+    }
+  ],
+  "audit": {
+    "worktree_name": "end-audit",
+    "checks": [
+      {
+        "name": "SSOT copied-value scan",
+        "command": "python3 -m unittest tests.test_ssot_spine -v"
+      },
+      {
+        "name": "setup page",
+        "command": "python3 scripts/mirror_setup.py --check-only"
+      },
+      {
+        "name": "Space drift",
+        "command": "python3 space_mirror.py --check"
+      }
+    ]
+  },
+  "start_checks": [
+    {
+      "name": "OpenCode has the model",
+      "command": "~/.opencode/bin/opencode models",
+      "expect": "openrouter/deepseek/deepseek-v4.1-flash-1214"
+    },
+    {
+      "name": "GitLab login",
+      "command": "glab auth status --hostname gitlab.com"
+    },
+    {
+      "name": "GitHub login",
+      "command": "gh auth status --hostname github.com"
+    },
+    {
+      "name": "Node",
+      "command": "node --version"
+    },
+    {
+      "name": "uv",
+      "command": "uvx --version"
+    }
+  ],
+  "git": {
+    "remote": "origin",
+    "base_branch": "main",
+    "branch_owner": "opencode",
+    "commit_trailers": [
+      "Delivers: D2",
+      "Requested: \"builds every open ticket under Linear epic COA-1403 one after another with OpenCode on DeepSeek\"",
+      "Agent: opencode"
+    ]
+  },
+  "scripts": {
+    "make_worktree": [
+      "bash",
+      "~/Documents/Machine-Norms/bin/mk-worktree.sh"
+    ],
+    "remove_worktree": [
+      "bash",
+      "~/Documents/Machine-Norms/bin/rm-worktree.sh"
+    ],
+    "glab": [
+      "glab"
+    ],
+    "publish_mirror": [
+      "bash",
+      "~/Documents/Machine-Norms/bin/publish-public-mirror.sh",
+      "~/get-what-you-want"
+    ],
+    "merge_mirror": [
+      "gh",
+      "pr",
+      "merge",
+      "--merge",
+      "--delete-branch"
+    ],
+    "keep_awake": [
+      "caffeinate",
+      "-i"
+    ]
+  },
+  "tickets": [
+    {
+      "id": "COA-1423",
+      "title": "One SSOT folder with models and a loader",
+      "blocked_by": [],
+      "packets": [],
+      "acceptance": [
+        {
+          "name": "ticket tests",
+          "command": "python3 -m unittest tests.test_ssot_spine -v"
+        }
+      ]
+    },
+    {
+      "id": "COA-1428",
+      "title": "A local database beside the answers files",
+      "blocked_by": [
+        "COA-1423"
+      ],
+      "packets": [],
+      "acceptance": [
+        {
+          "name": "ticket tests",
+          "command": "python3 -m unittest tests.test_store -v"
+        }
+      ]
+    },
+    {
+      "id": "COA-1418",
+      "title": "Spoken words always match the envelope",
+      "blocked_by": [
+        "COA-1423"
+      ],
+      "packets": [
+        "COA-1418.md"
+      ],
+      "acceptance": [
+        {
+          "name": "ticket tests",
+          "command": "python3 -m unittest tests.test_turn_ownership tests.test_voice_adapter -v"
+        },
+        {
+          "name": "independent check",
+          "command": "python3 runner/checks/coa_1418.py"
+        }
+      ],
+      "inputs": [
+        {
+          "name": "COA-1418-ticket.md",
+          "sha256": "721129559762474176b6290322c92a4e14b4ce0461df969d50b5abdd7d100698"
+        }
+      ]
+    },
+    {
+      "id": "COA-1419",
+      "title": "Hold the open question and wait long enough",
+      "blocked_by": [
+        "COA-1423"
+      ],
+      "packets": [
+        "COA-1419.md"
+      ],
+      "acceptance": [
+        {
+          "name": "ticket tests",
+          "command": "python3 -m unittest tests.test_open_question_hold tests.test_voice_adapter -v"
+        },
+        {
+          "name": "independent check",
+          "command": "python3 runner/checks/coa_1419.py"
+        },
+        {
+          "name": "no fixed wait left",
+          "command": "! git grep -n DEFAULT_ENDPOINT_SILENCE_MS -- '*.py' docs"
+        }
+      ],
+      "inputs": [
+        {
+          "name": "COA-1419-ticket.md",
+          "sha256": "fa5d702ae9c0919adda28d406ed1b1aa9f0f0cfb983ed9984ab0d717201e7698"
+        }
+      ]
+    },
+    {
+      "id": "COA-1420",
+      "title": "Mark framework words and check each session",
+      "blocked_by": [
+        "COA-1423"
+      ],
+      "packets": [
+        "COA-1420.md"
+      ],
+      "acceptance": [
+        {
+          "name": "ticket tests",
+          "command": "python3 -m unittest tests.test_conformance -v"
+        },
+        {
+          "name": "independent check",
+          "command": "python3 runner/checks/coa_1420.py"
+        },
+        {
+          "name": "honest pause words",
+          "command": "! git grep -n 'place is saved' -- '*.py' '*.md' ':!docs/audit' ':!runner'"
+        }
+      ],
+      "inputs": [
+        {
+          "name": "COA-1420-ticket.md",
+          "sha256": "afe679eca16e17f0c9e5b954123e47130936d5ea85b13059f6d35a546175a9c3"
+        }
+      ]
+    },
+    {
+      "id": "COA-1421",
+      "title": "One ledger for every commitment",
+      "blocked_by": [
+        "COA-1423",
+        "COA-1428"
+      ],
+      "packets": [
+        "COA-1421.md"
+      ],
+      "acceptance": [
+        {
+          "name": "ticket tests",
+          "command": "python3 -m unittest tests.test_commitment_ledger -v"
+        },
+        {
+          "name": "independent check",
+          "command": "python3 runner/checks/coa_1421.py"
+        }
+      ],
+      "inputs": [
+        {
+          "name": "COA-1421-ticket.md",
+          "sha256": "95d1057d37a2cd46f3339a7772008bcb7255c161293857fbe28d4d0c344a1980"
+        }
+      ]
+    },
+    {
+      "id": "COA-1424",
+      "title": "Low-energy playbook, capacity mode and a short skill",
+      "blocked_by": [
+        "COA-1423",
+        "COA-1428"
+      ],
+      "packets": [
+        "COA-1424-a.md",
+        "COA-1424-b.md",
+        "COA-1424-c.md"
+      ],
+      "acceptance": [
+        {
+          "name": "ticket tests",
+          "command": "python3 -m unittest tests.test_playbook tests.test_capacity tests.test_intervention_log tests.test_skill -v"
+        },
+        {
+          "name": "independent check",
+          "command": "python3 runner/checks/coa_1424.py"
+        },
+        {
+          "name": "spoken words",
+          "command": "python3 playbook.py check"
+        },
+        {
+          "name": "skill evals",
+          "command": "python3 scripts/check_skill_evals.py"
+        }
+      ],
+      "inputs": [
+        {
+          "name": "COA-1424-ticket.md",
+          "sha256": "dadaa7b400dead1e2eea509a72b3e60ca2c2dbb93d8a4942eff282bdcf32d213"
+        },
+        {
+          "name": "COA-1424-values.json",
+          "sha256": "4a4b13eb84c6e6631b3766821cc0e64a787047967d77845076d597fea11cdd7a"
+        },
+        {
+          "name": "COA-1424-playbook-body.md",
+          "sha256": "8a5e45bb8d90b8603fec435bd47e00bad5f19195ffdcdf030dc745f41d9dd774"
+        },
+        {
+          "name": "COA-1424-playbook.md",
+          "sha256": "ccf3e6fe25abc6fedcde16af7f5d37c67980da5acad0bf31cf287b673009a574"
+        },
+        {
+          "name": "COA-1424-capacity-research.md",
+          "sha256": "cbe49732bcc051d633b450268229dc6fde97bce9fbd7e8cbe3911b8724b1f0f0"
+        }
+      ],
+      "after_merge": [
+        {
+          "name": "private config",
+          "command": "python3 \"$MAIN_CHECKOUT/runner/owner_config.py\" \"$RUN_STATE_DIR/inputs/owner-config.json\""
+        },
+        {
+          "name": "install the skill",
+          "command": "python3 scripts/install_skill.py && python3 scripts/install_skill.py --check"
+        }
+      ]
+    },
+    {
+      "id": "COA-1425",
+      "title": "Unschedule: rest and play first",
+      "blocked_by": [
+        "COA-1423",
+        "COA-1428",
+        "COA-1424"
+      ],
+      "packets": [
+        "COA-1425-a.md",
+        "COA-1425-b.md"
+      ],
+      "acceptance": [
+        {
+          "name": "ticket tests",
+          "command": "python3 -m unittest tests.test_unschedule -v"
+        },
+        {
+          "name": "independent check",
+          "command": "python3 runner/checks/coa_1425.py"
+        },
+        {
+          "name": "spoken words",
+          "command": "python3 playbook.py check"
+        }
+      ],
+      "inputs": [
+        {
+          "name": "COA-1425-ticket.md",
+          "sha256": "40decc1dd1624c6a9f1affa42acf59aff46f0f5272b3850262de57504641ded1"
+        },
+        {
+          "name": "COA-1425-values.json",
+          "sha256": "27553354d308512c0a8de6389b56ee782603a45f9b8564f670c5eb58ae1bd70f"
+        },
+        {
+          "name": "COA-1425-unschedule-research.md",
+          "sha256": "81414f1a4b8799a0613d65ee2b8b849c28addc190beae8b38d3014926c38d948"
+        },
+        {
+          "name": "COA-1425-onboarding-research.md",
+          "sha256": "bc3ec9bafc50a5f696fdf646fc9814ce011548bef9613e3ca813318b50f68ac1"
+        }
+      ],
+      "after_merge": [
+        {
+          "name": "private config",
+          "command": "python3 \"$MAIN_CHECKOUT/runner/owner_config.py\" \"$RUN_STATE_DIR/inputs/owner-config.json\""
+        },
+        {
+          "name": "install the skill",
+          "command": "python3 scripts/install_skill.py && python3 scripts/install_skill.py --check"
+        }
+      ]
+    },
+    {
+      "id": "COA-1426",
+      "title": "One tiny step at a time",
+      "blocked_by": [
+        "COA-1423",
+        "COA-1421",
+        "COA-1424"
+      ],
+      "packets": [
+        "COA-1426.md"
+      ],
+      "acceptance": [
+        {
+          "name": "ticket tests",
+          "command": "python3 -m unittest tests.test_micro_sequence -v"
+        },
+        {
+          "name": "independent check",
+          "command": "python3 runner/checks/coa_1426.py"
+        },
+        {
+          "name": "spoken words",
+          "command": "python3 playbook.py check"
+        }
+      ],
+      "inputs": [
+        {
+          "name": "COA-1426-ticket.md",
+          "sha256": "6f81c5dee616b959d4bff401d7e645f3a82f2f79bb10f62722f2cf69e3f2095a"
+        },
+        {
+          "name": "COA-1426-values.json",
+          "sha256": "38a9bc03841bdedc6180edd3cd721f5839dd310eadfe63af0bff86206b5a33e4"
+        },
+        {
+          "name": "COA-1426-research.md",
+          "sha256": "e1cc28b9bf0022a87ce74e5355c26eaf3b15b112b4ce4f8bd73e621bc03a3a10"
+        }
+      ],
+      "after_merge": [
+        {
+          "name": "private config",
+          "command": "python3 \"$MAIN_CHECKOUT/runner/owner_config.py\" \"$RUN_STATE_DIR/inputs/owner-config.json\""
+        },
+        {
+          "name": "install the skill",
+          "command": "python3 scripts/install_skill.py && python3 scripts/install_skill.py --check"
+        }
+      ]
+    },
+    {
+      "id": "COA-1427",
+      "title": "Notice which kind of task gets heavy",
+      "blocked_by": [
+        "COA-1423",
+        "COA-1428",
+        "COA-1421",
+        "COA-1424",
+        "COA-1426"
+      ],
+      "packets": [
+        "COA-1427.md"
+      ],
+      "acceptance": [
+        {
+          "name": "ticket tests",
+          "command": "python3 -m unittest tests.test_task_types -v"
+        },
+        {
+          "name": "independent check",
+          "command": "python3 runner/checks/coa_1427.py"
+        },
+        {
+          "name": "spoken words",
+          "command": "python3 playbook.py check"
+        }
+      ],
+      "inputs": [
+        {
+          "name": "COA-1427-ticket.md",
+          "sha256": "e516917334ce79b5d94d7590fe42d1a84b65b18bfc441a023d8b5c5197cc5d56"
+        },
+        {
+          "name": "COA-1427-values.json",
+          "sha256": "cfb347df6c1d19848ddaa53376da6e5966f4a4296dfbd8bc80ecd67a487dea55"
+        },
+        {
+          "name": "COA-1427-research.md",
+          "sha256": "245d3822b6d793ca7c117969829520ff46e2ba1e45c79036afb6861e5d8e9b2a"
+        }
+      ],
+      "after_merge": [
+        {
+          "name": "private config",
+          "command": "python3 \"$MAIN_CHECKOUT/runner/owner_config.py\" \"$RUN_STATE_DIR/inputs/owner-config.json\""
+        },
+        {
+          "name": "install the skill",
+          "command": "python3 scripts/install_skill.py && python3 scripts/install_skill.py --check"
+        }
+      ]
+    },
+    {
+      "id": "COA-1429",
+      "title": "License, contributor kit and dry-run skill",
+      "blocked_by": [
+        "COA-1423",
+        "COA-1424"
+      ],
+      "packets": [
+        "COA-1429.md"
+      ],
+      "acceptance": [
+        {
+          "name": "ticket tests",
+          "command": "python3 -m unittest tests.test_docs_amnesiac tests.test_public_pages -v"
+        },
+        {
+          "name": "public pages match",
+          "command": "python3 scripts/render_public.py --check"
+        },
+        {
+          "name": "MIT license",
+          "command": "head -1 LICENSE | grep -x 'MIT License'"
+        },
+        {
+          "name": "SkillSpector score",
+          "command": "python3 scripts/check_skill_safety.py"
+        }
+      ],
+      "inputs": [
+        {
+          "name": "COA-1429-ticket.md",
+          "sha256": "4bfb33b28f98a27df15c2453c7f33fa262c23745b5922b59b0d9f6a622d49f2c"
+        }
+      ],
+      "after_merge": [
+        {
+          "name": "private config",
+          "command": "python3 \"$MAIN_CHECKOUT/runner/owner_config.py\" \"$RUN_STATE_DIR/inputs/owner-config.json\""
+        },
+        {
+          "name": "install the skill",
+          "command": "python3 scripts/install_skill.py && python3 scripts/install_skill.py --check"
+        }
+      ]
+    },
+    {
+      "id": "COA-1422",
+      "title": "Public launch page, walkthroughs and examples",
+      "blocked_by": [
+        "COA-1423",
+        "COA-1429"
+      ],
+      "packets": [
+        "COA-1422.md"
+      ],
+      "acceptance": [
+        {
+          "name": "ticket tests",
+          "command": "python3 -m unittest tests.test_public_pages tests.test_docs_amnesiac -v"
+        },
+        {
+          "name": "approved statements word for word",
+          "command": "python3 runner/checks/coa_1422.py"
+        },
+        {
+          "name": "privacy",
+          "command": "node scripts/check-private.mjs"
+        }
+      ],
+      "inputs": [
+        {
+          "name": "COA-1422-ticket.md",
+          "sha256": "be9e39fea81b162249c40c5c69f48932057c0babe3da65668c65846877960cfc"
+        }
+      ],
+      "after_merge": [
+        {
+          "name": "private config",
+          "command": "python3 \"$MAIN_CHECKOUT/runner/owner_config.py\" \"$RUN_STATE_DIR/inputs/owner-config.json\""
+        },
+        {
+          "name": "install the skill",
+          "command": "python3 scripts/install_skill.py && python3 scripts/install_skill.py --check"
+        }
+      ],
+      "left_for_owner": [
+        "Read the public README and approve the launch posts. The draft posts are in this folder: inputs/COA-1422-launch-posts-DRAFT.md. They passed the copy gate.",
+        "After your yes, an agent queues the posts for January 1, 2027 with the social-scheduler-ops skill and reads the queue back. The runner never queues or posts anything."
+      ]
+    }
+  ]
+}
