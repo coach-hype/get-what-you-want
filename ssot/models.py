@@ -10,6 +10,7 @@ How to use: add a field here, add its value to the JSON file, then run
 python3 -m ssot.export_schema. Read values only through ssot/loader.py.
 Next step: run python3 -m unittest tests.test_ssot_spine -v after any change.
 """
+import re
 from typing import Annotated, Literal, get_args
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
@@ -604,6 +605,53 @@ class Unschedule(SsotModel):
         return self
 
 
+class PhaseLines(SsotModel):
+    """The four spoken lines of the micro-sequencing protocol."""
+
+    intercept: Text
+    shrink: Text
+    confirm: Text
+    action_lock: Text
+
+
+class MicroSequence(SsotModel):
+    """Triggers, step limits, and spoken lines for one tiny step at a time."""
+
+    trigger_patterns: Annotated[tuple[Text, ...], Field(min_length=1)]
+    latency_trigger_ms: PositiveInt
+    stall_ratio_trigger: PositiveNumber
+    low_capacity_modes: Annotated[tuple[CapacityMode, ...], Field(min_length=1)]
+    high_demand_quadrants: Annotated[tuple[Text, ...], Field(min_length=1)]
+    no_quadrant: Text
+    min_steps: PositiveInt
+    max_steps: PositiveInt
+    min_step_minutes: PositiveInt
+    max_step_minutes: PositiveInt
+    intervention_id: Text
+    offer_line: Annotated[str, StringConstraints(pattern=r"\{item\}")]
+    phase_lines: PhaseLines
+    win_line: Text
+
+    @model_validator(mode="after")
+    def _patterns_compile(self) -> "MicroSequence":
+        for pattern in self.trigger_patterns:
+            try:
+                re.compile(pattern)
+            except re.error as exc:
+                raise ValueError(
+                    f"trigger pattern {pattern!r} is not a regular expression: "
+                    f"{exc}") from exc
+        return self
+
+    @model_validator(mode="after")
+    def _minimums_do_not_pass_maximums(self) -> "MicroSequence":
+        if self.min_steps > self.max_steps:
+            raise ValueError("min_steps is above max_steps")
+        if self.min_step_minutes > self.max_step_minutes:
+            raise ValueError("min_step_minutes is above max_step_minutes")
+        return self
+
+
 class ConfigModel(SsotModel):
     """ssot/config.example.json, or a person's own config.json."""
 
@@ -627,6 +675,17 @@ class ConfigModel(SsotModel):
     install: Install
     onboarding: Onboarding
     unschedule: Unschedule
+    micro_sequence: MicroSequence
+
+    @model_validator(mode="after")
+    def _micro_sequence_intervention_exists(self) -> "ConfigModel":
+        ids = {item.id for item in self.playbook.interventions}
+        if self.micro_sequence.intervention_id not in ids:
+            raise ValueError(
+                "micro_sequence intervention_id "
+                f"{self.micro_sequence.intervention_id!r} is not a playbook "
+                "intervention")
+        return self
 
     @model_validator(mode="after")
     def _capacity_steps_match_playbook(self) -> "ConfigModel":

@@ -170,7 +170,7 @@ class RefusalTests(LogCase):
             "capacity_mode_at_event": "FULL",
         }
         self.assertEqual(set(InterventionTelemetryEvent.model_fields), set(base))
-        for extra, value in (("task_energy_quadrant", "RED_HIGH_DEMAND"),
+        for extra, value in (("task_energy_quadrant", "RED_HIGH_DEMAND"),  # ssot-ok: invented forbidden field value, coincides with a config quadrant name
                              ("reward_stamped", {"gold_blocks_added": 1})):
             with self.subTest(extra):
                 with self.assertRaises(ValidationError):
