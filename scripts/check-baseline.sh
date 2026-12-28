@@ -1,4 +1,10 @@
 #!/usr/bin/env bash
+# What this is: the check that the baseline turn and dead-air numbers reproduce.
+# Why it exists: a speed claim needs a number anyone can get again.
+# Benefits: synthetic data only; your own answers are never read.
+# How to use it: run `bash scripts/check-baseline.sh` from the repository root.
+# One next step: run it after you change what it covers.
+#
 # COA-1405 acceptance verification: baseline turn/dead-air metrics reproduce
 # from synthetic fixtures, no live answer file is read, and worker isolation
 # still passes.

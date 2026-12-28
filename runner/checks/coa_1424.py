@@ -1,4 +1,11 @@
-"""COA-1424: one block at a time, crisis first, a small skill, no pushing."""
+"""COA-1424: one block at a time, crisis first, a small skill, no pushing.
+
+What this is: the acceptance check for COA-1424, the low-energy playbook and skill.
+Why it exists: one block at a time, crisis first, no pushing.
+Benefits: the worker that builds a ticket cannot edit its own exam.
+How to use it: the runner runs it; its command is in runner/settings.json.
+One next step: read runner/README.md.
+"""
 import hashlib
 import unittest
 

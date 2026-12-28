@@ -1,1 +1,8 @@
-"""The central SSOT spine. Read values through ssot/loader.py; see ssot/README.md."""
+"""The central SSOT spine. Read values through ssot/loader.py; see ssot/README.md.
+
+What this is: the central SSOT spine of values and their schema.
+Why it exists: each value has to live in exactly one place.
+Benefits: change a value once and everything follows.
+How to use it: read values through ssot/loader.py only.
+One next step: read ssot/README.md.
+"""

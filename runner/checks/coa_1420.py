@@ -1,4 +1,11 @@
-"""COA-1420: framework words are marked, and the session check is honest."""
+"""COA-1420: framework words are marked, and the session check is honest.
+
+What this is: the acceptance check for COA-1420, framework words are marked.
+Why it exists: the session check has to be honest.
+Benefits: the worker that builds a ticket cannot edit its own exam.
+How to use it: the runner runs it; its command is in runner/settings.json.
+One next step: read runner/README.md.
+"""
 import unittest
 
 from common import Case

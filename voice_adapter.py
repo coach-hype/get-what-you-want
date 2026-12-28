@@ -32,6 +32,7 @@ How to use:
   python3 voice_adapter.py --check    run the barge-in matrix and print JSON
   python3 voice_adapter.py --matrix   print the full barge-in matrix report
 Portable: Python 3 + requirements.txt.
+One next step: run `bash scripts/check-voice-adapter.sh`.
 """
 from __future__ import annotations
 
@@ -53,7 +54,7 @@ from ssot import loader  # noqa: E402
 from ssot.models import TurnType  # noqa: E402
 
 VOICE_ADAPTER_VERSION = "1.0.0"
-DEFAULT_MIN_SPEECH_MS = 120
+DEFAULT_MIN_SPEECH_MS = loader.load_config().endpointing.min_speech_ms
 CAPACITY_MODES = ("FULL", "LIGHT", "MINIMUM", "REST")
 TERMINAL_PROMPT_STATES = frozenset({"played", "cancelled"})
 ACTIVE_PROMPT_STATES = frozenset({"queued", "generating", "ready", "playing"})

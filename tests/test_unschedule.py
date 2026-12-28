@@ -292,7 +292,7 @@ class VoidsTests(UnscheduleCase):
         monday = Date(2026, 1, 5)  # ssot-ok: test date year, not the license year
         self.assertEqual(monday.weekday(), 0)
         workday = [
-            ("07:00", "09:00", 120),
+            ("07:00", "09:00", 120),  # ssot-ok: block minutes
             ("17:00", "18:00", 60),
             ("18:30", "19:00", 30),
             ("20:00", "23:00", 180),

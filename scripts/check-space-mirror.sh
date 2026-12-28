@@ -1,4 +1,10 @@
 #!/usr/bin/env bash
+# What this is: the check that the optional web page uses the same keys as the registry.
+# Why it exists: the mirror must never drift from the source or move your place.
+# Benefits: a renamed question is caught right away.
+# How to use it: run `bash scripts/check-space-mirror.sh` from the repository root.
+# One next step: run it after you change what it covers.
+#
 # COA-1407 acceptance verification: key drift between the canonical registry
 # and the Space mirror contract is zero, the mirror uses the effective answer
 # hash, and mirroring never advances flow position.

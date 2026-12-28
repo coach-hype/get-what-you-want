@@ -1,4 +1,10 @@
 #!/usr/bin/env bash
+# What this is: the check that a question counts only when it reached you.
+# Why it exists: a question nobody heard was never asked.
+# Benefits: a cancelled turn comes back the same.
+# How to use it: run `bash scripts/check-playback-confirmation.sh` from the repository root.
+# One next step: run it after you change what it covers.
+#
 # COA-1411 acceptance verification: a turn is satisfied only with proof of
 # receipt, and resuming after a cancel brings back the same owed turn.
 # Synthetic answers only.

@@ -257,7 +257,7 @@ class Runner:
         for check in self.cfg["start_checks"]:
             code, text = self.run(["bash", "-c", check["command"]])
             if code != 0 or check.get("expect", "") not in text:
-                problems.append(f"{check['name']}: {self.tail(text)[-300:]}")
+                problems.append(f"{check['name']}: {self.tail(text)[-300:]}")  # ssot-ok: output tail length
         if problems:
             raise Stop("start checks", "\n".join(problems))
         self.fetch()
@@ -651,7 +651,7 @@ class Runner:
             return
         code, text = self.run(["git", "merge", "--ff-only", "--quiet", self.main])
         say("main checkout is up to date" if code == 0 else
-            f"main checkout left as it is: {self.tail(text)[-300:]}")
+            f"main checkout left as it is: {self.tail(text)[-300:]}")  # ssot-ok: output tail length
 
     def write_receipt(self, ticket):
         """Write the ticket's one receipt file."""

@@ -1,4 +1,10 @@
 #!/usr/bin/env bash
+# What this is: the check that silence gets a re-prompt or a clear stop.
+# Why it exists: a dead session must never look like a live one.
+# Benefits: timers write no answers.
+# How to use it: run `bash scripts/check-watchdogs.sh` from the repository root.
+# One next step: run it after you change what it covers.
+#
 # COA-1412 acceptance verification: silence is followed by a re-prompt or a
 # clear stop, and watchdogs write no answer state. Synthetic answers only.
 set -euo pipefail

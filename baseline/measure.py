@@ -21,6 +21,7 @@ How to use:
   python3 baseline/measure.py --fixtures baseline/fixtures --check baseline/expected/baseline-metrics.json
   python3 baseline/measure.py --fixtures baseline/fixtures --output baseline/expected/baseline-metrics.json
 Portable: Python 3 + requirements.txt.
+One next step: run `bash scripts/check-baseline.sh`.
 """
 from __future__ import annotations
 
