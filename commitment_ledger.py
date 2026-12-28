@@ -517,6 +517,15 @@ def _candidate_source_id(candidate):
     )
 
 
+def _tag_suggestion(answers_dir, text):
+    """Return suggest for text through a guarded lazy import, or None."""
+    try:
+        import task_types
+        return task_types.suggest(text)
+    except Exception:
+        return None
+
+
 def assent(answers_dir, candidate_id, decision, now=None):
     """Record yes or no for one candidate; only yes files an item."""
     if decision not in ("yes", "no"):
@@ -555,7 +564,7 @@ def assent(answers_dir, candidate_id, decision, now=None):
                         (link["item_id"],),
                     ).fetchone()
                     item = _validate_item(dict(found)) if found else None
-            return {
+            result = {
                 "ok": True,
                 "command": "assent",
                 "candidate": candidate.model_dump(),
@@ -568,6 +577,12 @@ def assent(answers_dir, candidate_id, decision, now=None):
                     f"candidates --date {candidate.date} to see pending ones."
                 ),
             }
+            if decision == "yes":
+                text = (item.text if item is not None else candidate.text)
+                suggestion = _tag_suggestion(answers_dir, text)
+                if suggestion is not None:
+                    result["tag_suggestion"] = suggestion
+            return result
         if candidate.decision != "pending":
             raise LedgerError(
                 f"candidate {candidate_id} already has decision "
@@ -604,7 +619,7 @@ def assent(answers_dir, candidate_id, decision, now=None):
             (updated.decision, updated.decided_at, updated.id),
         )
         candidate = updated
-    return {
+    result = {
         "ok": True,
         "command": "assent",
         "candidate": candidate.model_dump(),
@@ -617,6 +632,12 @@ def assent(answers_dir, candidate_id, decision, now=None):
             f"--date {candidate.date} to see pending ones."
         ),
     }
+    if decision == "yes":
+        text = (item.text if item is not None else candidate.text)
+        suggestion = _tag_suggestion(answers_dir, text)
+        if suggestion is not None:
+            result["tag_suggestion"] = suggestion
+    return result
 
 
 def _check_due_at(value):
@@ -880,6 +901,7 @@ def stalled(answers_dir, now=None):
     threshold = config.commitments.commitment_stall_days
     now_dt = _now_dt(config, now)
     now_iso = now_dt.isoformat()
+    newly_stalled = []
     with store.connect(answers_dir) as conn, store.transaction(conn):
         rows = conn.execute(
             "SELECT * FROM commitments WHERE state IN ('open', 'stalled')"
@@ -898,10 +920,18 @@ def stalled(answers_dir, now=None):
                         "state": "stalled", "stalled_at": now_iso,
                     }),
                 )
+                newly_stalled.append(item.id)
         stalled_rows = conn.execute(
             "SELECT * FROM commitments WHERE state = 'stalled'"
         ).fetchall()
         found = [_validate_item(dict(row)) for row in stalled_rows]
+    for item_id in newly_stalled:
+        try:
+            import task_types
+            task_types.drop(answers_dir, item_id, "stalled",
+                            dropped_at=now_iso)
+        except Exception:
+            pass
     found.sort(key=lambda item: (_parse_time(item.last_moved_at, tz), item.id))
     next_step = (
         "Carry one stalled item into the next check-in as a two-minute "

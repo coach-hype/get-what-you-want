@@ -1340,6 +1340,142 @@
       "title": "StructuredField",
       "type": "object"
     },
+    "TaskType": {
+      "additionalProperties": false,
+      "description": "One kind of task that can feel heavy, its keywords, and its help.",
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "label": {
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "spoken_name": {
+          "minLength": 1,
+          "title": "Spoken Name",
+          "type": "string"
+        },
+        "keywords": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Keywords",
+          "type": "array"
+        },
+        "intervention_id": {
+          "minLength": 1,
+          "title": "Intervention Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "spoken_name",
+        "keywords",
+        "intervention_id"
+      ],
+      "title": "TaskType",
+      "type": "object"
+    },
+    "TaskTypes": {
+      "additionalProperties": false,
+      "description": "Task type suggestion, drop patterns, question cadence, and wording.",
+      "properties": {
+        "types": {
+          "items": {
+            "$ref": "#/$defs/TaskType"
+          },
+          "minItems": 1,
+          "title": "Types",
+          "type": "array"
+        },
+        "confidence_cutoff": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence Cutoff",
+          "type": "number"
+        },
+        "one_match_confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "One Match Confidence",
+          "type": "number"
+        },
+        "tie_confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Tie Confidence",
+          "type": "number"
+        },
+        "drop_threshold": {
+          "exclusiveMinimum": 0,
+          "title": "Drop Threshold",
+          "type": "integer"
+        },
+        "drop_window_days": {
+          "exclusiveMinimum": 0,
+          "title": "Drop Window Days",
+          "type": "integer"
+        },
+        "question_cadence_days": {
+          "exclusiveMinimum": 0,
+          "title": "Question Cadence Days",
+          "type": "integer"
+        },
+        "suggest_line": {
+          "pattern": "\\{type_name\\}",
+          "title": "Suggest Line",
+          "type": "string"
+        },
+        "choice_prompt": {
+          "minLength": 1,
+          "title": "Choice Prompt",
+          "type": "string"
+        },
+        "question_line": {
+          "pattern": "\\{type_name\\}",
+          "title": "Question Line",
+          "type": "string"
+        },
+        "skip_line": {
+          "minLength": 1,
+          "title": "Skip Line",
+          "type": "string"
+        },
+        "ask_in": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Ask In",
+          "type": "array"
+        }
+      },
+      "required": [
+        "types",
+        "confidence_cutoff",
+        "one_match_confidence",
+        "tie_confidence",
+        "drop_threshold",
+        "drop_window_days",
+        "question_cadence_days",
+        "suggest_line",
+        "choice_prompt",
+        "question_line",
+        "skip_line",
+        "ask_in"
+      ],
+      "title": "TaskTypes",
+      "type": "object"
+    },
     "TurnTypeByPhase": {
       "additionalProperties": false,
       "description": "The kind of turn each registry phase asks for.",
@@ -1641,6 +1777,9 @@
     },
     "micro_sequence": {
       "$ref": "#/$defs/MicroSequence"
+    },
+    "task_types": {
+      "$ref": "#/$defs/TaskTypes"
     }
   },
   "required": [
@@ -1663,7 +1802,8 @@
     "install",
     "onboarding",
     "unschedule",
-    "micro_sequence"
+    "micro_sequence",
+    "task_types"
   ],
   "title": "ConfigModel",
   "type": "object"
