@@ -9,7 +9,9 @@
     "flow",
     "space-src",
     "setup.html",
-    "README.md"
+    "README.md",
+    "space",
+    "hosts"
   ],
   "surfaces": [],
   "baseline": {
