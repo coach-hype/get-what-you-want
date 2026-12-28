@@ -99,5 +99,5 @@ These ten come from the passing level, which has many more. No badge has been ap
 - **Version tags.** The first release is planned for January 1, 2027. It should get one.
 - **A public test run.** We chose to run checks on our own computers. The cost is that you have to take a pasted result on trust, or run them yourself.
 - **Long program files.** `flow/reply_obligations.py`, `flow/voice_adapter.py` and `flow/repair_amend.py` each run past 1,000 lines. The six small examples are the way in until they are split.
-- **The main skill's folder.** It sits at the top, so its folder name depends on where you put the project. The installed copy does get the right name.
+- **The main skill's folder.** It sits at the top, so its folder name depends on where you put the project. The installed link does get the right name.
 - **GitHub's private report button.** It was switched off on 2026-12-28. Until it is on, [SECURITY.md](../../SECURITY.md) gives a second way.

@@ -32,14 +32,14 @@ Edit **every** value in `config.json`: `person.name`, `person.host`, `timezone` 
 
 ## Install the skill
 
-List your skill folders under `install.skill_dirs` in your own `config.json`. Then run the installer and check the copies:
+List your skill folders under `install.skill_dirs` in your own `config.json`. Then run the installer and check the links:
 
 ```bash
 python3 scripts/install_skill.py
 python3 scripts/install_skill.py --check
 ```
 
-The installer copies `SKILL.md`, `skill.yaml` and `references/` into each listed folder, writes a `BUNDLE_DIR` file with this bundle's path, creates a missing folder, and touches nothing else there. With an empty list it writes nothing and reports `no install folders are listed`. `--check` writes nothing and exits 1 with one `Fix:` naming each folder whose copy differs or is missing.
+The installer links each listed folder to this one, so updating this folder updates the skill everywhere. An older copied folder is moved to `install.backup_dir` first, never deleted. It creates a missing link and changes nothing on a second run. Keep this folder where it is: if you move it, run the installer again. With an empty list it writes nothing and reports `no install folders are listed`. `--check` writes nothing and exits 1 with one `Fix:` naming each folder that is not a link to this one.
 
 ## 3. Smoke-test the runner (writes nothing to real answers)
 

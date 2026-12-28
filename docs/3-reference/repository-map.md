@@ -65,7 +65,7 @@ This repository was inspired by **Dan Koe**, "How to fix your entire life in 1 d
 - `skills/template/SKILL.md` — a blank skill to copy.
 - `skills/dry-run/SKILL.md` — the read-only dry-run skill contributors run on their own model.
 - `skill.yaml` — skill metadata.
-- `scripts/install_skill.py` — copies `SKILL.md`, `skill.yaml`, and `references/` into each folder in `install.skill_dirs`, writes `BUNDLE_DIR`, and checks copies with `--check`.
+- `scripts/install_skill.py` — links each folder in `install.skill_dirs` to this one, moves an older copy to `install.backup_dir`, and checks the links with `--check`.
 - `evals/README.md` — how the skill evals work and how to run the prompt lists against a host model by hand.
 - `evals/skill-evals.json` — eight trigger prompts, eight near-miss prompts, and a three-turn sample session.
 

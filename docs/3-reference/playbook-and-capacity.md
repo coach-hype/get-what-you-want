@@ -43,7 +43,7 @@ python3 scripts/install_skill.py
 python3 scripts/install_skill.py --check
 ```
 
-The installer reads `install.skill_dirs` from the loaded configuration, expands `~`, copies `SKILL.md`, `skill.yaml`, and `references/` into each folder, and writes `BUNDLE_DIR` with this bundle's path and a newline. It creates a missing folder and touches nothing else in it. Each file is replaced in one step. A second run changes nothing. `--check` writes nothing and exits 1 with one `Fix:` naming each folder whose copy differs or is missing. With an empty list it prints `ok` and `no install folders are listed`.
+The installer reads `install.skill_dirs` from the loaded configuration, expands `~`, and links each listed folder to this one, so updating this folder updates the skill everywhere. An older copied folder is moved to `install.backup_dir` first, never deleted. A second run changes nothing. `--check` writes nothing and exits 1 with one `Fix:` naming each folder that is not a link to this one. With an empty list it prints `ok` and `no install folders are listed`.
 
 ## Attribution
 
