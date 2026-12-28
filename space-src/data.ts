@@ -1,6 +1,6 @@
 // Question set, concept refresher, and evidence cards.
 //
-// Questions follow the protocol Oliver discussed in the thread: morning
+// Questions follow the protocol the person discussed in the thread: morning
 // psychological excavation (pain → anti-vision → vision), six timed daytime
 // interrupts, and evening synthesis with lenses. Concept summaries are
 // paraphrased in plain language; the article itself is linked, not copied.
@@ -315,15 +315,15 @@ export const SECTIONS: { id: Section; title: string; when: string; blurb: string
   {
     id: "morning",
     title: "Morning — psychological excavation",
-    when: "≈7:30 a.m., Bob Barker's walk · 15–30 min",
+    when: "≈7:30 a.m., morning walk · 15–30 min",
     blurb:
-      "Pain first, then the anti-vision, then the vision — Milo walks with you, Bob Barker sets the pace. Vérité, but make it kind. Full pass on day one; after that, revisit whichever answers changed. Any single answer counts — blank is data, not failure, chéri.",
+      "Pain first, then the anti-vision, then the vision — your assistant walks with you and sets the pace. Vérité, but make it kind. Full pass on day one; after that, revisit whichever answers changed. Any single answer counts — blank is data, not failure, chéri.",
   },
   {
     id: "daytime",
     title: "Daytime — interrupt autopilot",
     when: "Six alarms · one line each",
-    blurb: "Short, friendly interrupts that break unconscious patterns while the day is still happening. Allez, une ligne — one line each, no essays, no judgment. Milo's orders, gorgeous.",
+    blurb: "Short, friendly interrupts that break unconscious patterns while the day is still happening. Allez, une ligne — one line each, no essays, no judgment. Host's orders, gorgeous.",
   },
   {
     id: "evening",
@@ -337,7 +337,7 @@ export const SECTIONS: { id: Section; title: string; when: string; blurb: string
 /* ---------------- Word clouds by category ----------------
  * A stratified (faceted) word cloud: instead of one pooled cloud over every
  * answer, the corpus is split by prompt category, so each cloud is
- * conditional on the question that produced it — what Oliver talks about
+ * conditional on the question that produced it — what the person talks about
  * when asked about avoiding vs what he talks about when asked about the
  * future. Prompt-echo control applies inside each category, per answer:
  * "dead" is set aside in the 9:00 p.m. cloud because that question fed it,
@@ -654,7 +654,7 @@ export const CONCEPTS: Concept[] = [
  * anti-vision vs the vision (VI), and agency/steering/the game (V + VII).
  * A word counts toward a theme when it starts with one of the theme's stems.
  * The stem lists are shown in the UI through the matched words themselves, so
- * every count can be audited back to Oliver's exact words. A word can mean
+ * every count can be audited back to the person's exact words. A word can mean
  * opposite things in different answers ("safe" as vision, "safer" as hiding);
  * the theme view therefore always offers the answer in context.
  */

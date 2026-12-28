@@ -46,7 +46,7 @@ adaptation, not Dan Koe verbatim. The Space links all three sources
 - `server/src/actions.ts` (152 lines), `server/src/schema.ts` (19 lines),
   `drizzle/` migrations 0001–0003. See DATA-CONTRACT.md.
 - Assets: `rel8r-me-logo.webp`, `rel8r-cast-cafe.webp`, `milo-anxious.webp`
-  (Milo host portrait + Rel8r cast). Not copied; binary brand assets.
+  (host portrait + Rel8r cast). Not copied; binary brand assets.
 
 ## 2. Information architecture (post-Dec-24 ADHD pass)
 
@@ -57,15 +57,15 @@ stuff"**; the daily surface keeps one plain sentence plus the attribution line.
 - **Phone nav (below `lg`): Today · Patterns · More.** More expands to
   concepts, evidence, history, the tech stuff. Nothing is hidden, just one tap
   deeper. Desktop gets the full left rail (252px): wordmark "what you want.",
-  Milo host card, mono-capped nav groups (Today: answer today / your patterns,
+  host card, mono-capped nav groups (Today: answer today / your patterns,
   with count badges; You: concepts / evidence / the tech stuff; Archive:
   history, badge = days logged), footer with online dot, last-answer date,
   REL8R logo + rel8r.me.
 - **Ticker strip** above everything: tagline left ("Your words, kept" on phone;
   "Your life, measured by the words you keep · reviewed daily" wider), today's
   progress right ("N of 27 answered today") — never hidden or truncated.
-- **First viewport, one job** (`TodayHero`): long date + "Milo hosting" mono
-  label; serif headline "one ordinary *Tuesday* at a time."; one-line Milo
+- **First viewport, one job** (`TodayHero`): long date + a "<host> hosting" mono
+  label; serif headline "one ordinary *Tuesday* at a time."; one-line host
   greeting (time-of-day variants, French tappable to English); **Next** line
   naming the exact next unanswered question verbatim (with its time for daytime
   interrupts); progress "N of 27 answered today" + "M answers all time" with a
@@ -118,14 +118,14 @@ stuff"**; the daily surface keeps one plain sentence plus the attribution line.
 `App` (state: tab, date, openSection; one `listAnswers({limit:5000})` query;
 `normalizeAnswers`; next-question derivation) · `Rail` (phone bar + desktop
 rail) · `Rel8rLogo` · `Fr`/`FrenchText` (tappable French→English, dictionary
-`FRENCH_TRANSLATIONS`, longest-phrase-first) · `MiloNote` · `Rel8rEasterEgg`
+`FRENCH_TRANSLATIONS`, longest-phrase-first) · `HostNote` · `Rel8rEasterEgg`
 (footer logo art) · `TodayHero` · `StatsDashboard` · `CastFigure` · `TechView`
 · `SkillSection` · `TodayView` · `QuestionList` · `AnswerField` · `WordCloud`
 · `PatternsView` · `ThemeCard` · `Tile` · `History` · `ConceptsView` ·
 `EvidenceView`. Constants: `FIELDS` (action field metadata macro),
 `TONE_COLOR`/`TONE_LABEL`, `FEATURE_SET`, `MUSE_POST`, `EVIDENCE_BADGE`.
 
-Voice: Milo hosts (Parlez-vous French Gay — sass, French lines, nobody shamed,
+Voice: your host (Parlez-vous French Gay — sass, French lines, nobody shamed,
 blank is data). Every French phrase taps to English (dotted gold underline).
 Amnesiac protocol: the page self-announces what/why/how/next in plain language;
 technical vocabulary is quarantined in the tech tab.
@@ -204,7 +204,7 @@ scores. Stored answers are never altered; analysis only decides what counts.
 - **Normalization**: `canonicalKey`/`normalizeAnswers` (legacy aliases, section
   repair, canonical-row-wins dedupe, sort) — see DATA-CONTRACT.md §4.
 - **Tokenize**: strips logging wrappers first (leading "Lyric synthesis, not
-  Oliver verbatim:" prefix; any `[...]` bracketed marker such as scheduled/
+  <person> verbatim:" prefix; any `[...]` bracketed marker such as scheduled/
   logged timestamps), lowercases, removes apostrophes, splits on
   `[^a-z0-9]+`, drops tokens <3 chars, pure numbers, and a ~230-word stopword
   list (function words plus journaling fillers: thing/stuff/day/today/feel/
@@ -367,7 +367,7 @@ borders instead).
   App.tsx or a reimplementation from §2–§4 + `data.ts`.
 - `analysis.ts` is not standalone: it imports `QUESTIONS`, `THEMES`, `ThemeId`,
   `Tone` from `./data` (hence `data.ts` included). `wordCloud.ts` is standalone.
-- Personalization is hard-coded for Oliver (name, Milo host, Bob Barker,
+- Personalization is hard-coded for one person (name, host, pet,
   Coach Hype, chat-thread link, French voice). A product bundle needs a
   de-personalization pass; none was done here.
 - `streak()` remains exported but unused by the Dec-24 UI; cumulative counts

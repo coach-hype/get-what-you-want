@@ -15,7 +15,7 @@
      adapted 2026-12-23): a Sunday-paper column rendered as software.
      Newsreader serif carries headlines and metric numerals; IBM Plex
      Mono carries labels/ticker/captions in spaced caps; Nunito Sans
-     stays for answer text and forms, where Oliver reads and types. */
+     stays for answer text and forms, where the person reads and types. */
   --font-display: "Newsreader", "Iowan Old Style", Palatino, Georgia, serif;
   --font-headline: "Nunito Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-body: "Nunito Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
