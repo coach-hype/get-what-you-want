@@ -58,6 +58,7 @@ Answers are private and local. The shareable artifact is the empty system — th
 - `INSTALL.md` — step-by-step install and smoke test.
 - `SKILL.md` — the canonical skill an agent reads.
 - `ssot/` — the one home for every question and setting: data, Pydantic models, the only loader, and generated schemas. Start at `ssot/README.md`.
+- `store.py` — the local database beside your answers files, so the assistant can search across days. See `docs/store.md`.
 - `ssot/registry.json` — the canonical registry for question wording, order, keys, slots, and approved totals (`questions.json` is a compatibility symlink).
 - `ssot/config.example.json` — canonical configuration for timezone, schedule, paths, and host; copy to local `config.json` to override.
 - `registry.py` — canonical loader that validates registry/config, derives counts, and builds schedule labels.

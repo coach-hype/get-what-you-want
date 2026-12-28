@@ -6,11 +6,11 @@
 <p><strong>Why it exists:</strong> LLM turns are stateless and context dilutes, so agents improvise questions. This system holds state in files: one questions single-source-of-truth, an append-only answers file, and a fail-closed runner.</p>
 <p><strong>Attribution:</strong> adapted from Dan Koe, “How to fix your entire life in 1 day” (<a href="https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1">letter</a> · <a href="https://x.com/thedankoe/status/2010751592346030461">X</a>), via Ariana Pineda’s <a href="https://www.instagram.com/share/BAgcXOvWs7">Instagram breakdown</a>. Wording below is an adaptation, not Dan Koe verbatim.</p>
 <p><strong>Logging (one leg):</strong> the answers file written by <code>flow_runner.py</code>, confirmed by its hash receipt, is the sole source of truth. Space mirror <code>fix-your-life-in-1-day</code> is optional and may lag; it never blocks logging. No Dropbox state patch is part of logging.</p>
-<p><strong>How to use it:</strong> 1) Save the 17 blocks at the bottom as <code>SKILL.md</code>, <code>ssot/registry.json</code>, <code>ssot/config.example.json</code>, <code>ssot/__init__.py</code>, <code>ssot/models.py</code>, <code>ssot/loader.py</code>, <code>ssot/export_schema.py</code>, <code>requirements.txt</code>, <code>registry.py</code>, <code>flow_runner.py</code>, <code>dialogue_state.py</code>, <code>reply_obligations.py</code>, <code>voice_adapter.py</code>, <code>playback_confirmation.py</code>, <code>watchdog.py</code>, <code>repair_amend.py</code>, <code>meta_router.py</code> in one folder, keeping the <code>ssot/</code> subfolder (keep the bundle's <code>scripts/</code> and <code>INSTALL.md</code> too when sharing the full skill; this page embeds the canonical SSOT files). 2) Install the one dependency, Pydantic, in that folder: <code>python3 -m venv .venv &amp;&amp; . .venv/bin/activate &amp;&amp; pip install -r requirements.txt</code>. 3) Point your agent at <code>SKILL.md</code>. 4) Each session it runs <code>flow_runner.py --date YYYY-MM-DD --next</code>, asks only that exact question, and logs your verbatim answer (multi-part questions: <code>--partial</code> per required slot until all slots fill, then <code>--log</code>; missed question: <code>--nudge</code> once, <code>--skip</code>, backfill with <code>--late</code>). <strong>Next step:</strong> run <code>python3 flow_runner.py --date $(TZ=America/New_York date +%F) --next</code> and answer the exact question it prints.</p>
+<p><strong>How to use it:</strong> 1) Save the 18 blocks at the bottom as <code>SKILL.md</code>, <code>ssot/registry.json</code>, <code>ssot/config.example.json</code>, <code>ssot/__init__.py</code>, <code>ssot/models.py</code>, <code>ssot/loader.py</code>, <code>ssot/export_schema.py</code>, <code>requirements.txt</code>, <code>registry.py</code>, <code>flow_runner.py</code>, <code>dialogue_state.py</code>, <code>reply_obligations.py</code>, <code>store.py</code>, <code>voice_adapter.py</code>, <code>playback_confirmation.py</code>, <code>watchdog.py</code>, <code>repair_amend.py</code>, <code>meta_router.py</code> in one folder, keeping the <code>ssot/</code> subfolder (keep the bundle's <code>scripts/</code> and <code>INSTALL.md</code> too when sharing the full skill; this page embeds the canonical SSOT files). 2) Install the one dependency, Pydantic, in that folder: <code>python3 -m venv .venv &amp;&amp; . .venv/bin/activate &amp;&amp; pip install -r requirements.txt</code>. 3) Point your agent at <code>SKILL.md</code>. 4) Each session it runs <code>flow_runner.py --date YYYY-MM-DD --next</code>, asks only that exact question, and logs your verbatim answer (multi-part questions: <code>--partial</code> per required slot until all slots fill, then <code>--log</code>; missed question: <code>--nudge</code> once, <code>--skip</code>, backfill with <code>--late</code>). <strong>Next step:</strong> run <code>python3 flow_runner.py --date $(TZ=America/New_York date +%F) --next</code> and answer the exact question it prints.</p>
 <p><button onclick="const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([document.documentElement.outerHTML],{type:'text/html'}));a.download='get-what-you-want-setup.html';a.click()">Download this setup page</button></p>
 <h2>Hash manifest</h2>
 <p class='sched'>bundle version 2.4.0 · questions version 2.0.0 · verify an extracted copy with <code>sha256sum</code> against this table, or run <code>scripts/mirror_setup.py --check-only</code>.</p>
-<table><tr><td><strong>file</strong></td><td><strong>bytes</strong></td><td><strong>sha256</strong></td></tr><tr><td><code>SKILL.md</code></td><td>23181</td><td><code>352330b5502ff655d33947b811a72d05bb93c13b51d1ef4f31f212211686e742</code></td></tr><tr><td><code>ssot/registry.json</code></td><td>13781</td><td><code>d27a130710812a63c50c42c09c681e7e32ac2e37e6c7325c6794d4914e305261</code></td></tr><tr><td><code>ssot/config.example.json</code></td><td>5844</td><td><code>feb61e0c2ee203fc1f88ccbb3c8354fa98440b063db00a422f8909cab0230f54</code></td></tr><tr><td><code>ssot/__init__.py</code></td><td>86</td><td><code>91543b2bb64728fbf6608f441a4a414735e604e80320b763f9262f7d1d4dc229</code></td></tr><tr><td><code>ssot/models.py</code></td><td>8061</td><td><code>e12bf43b7d3abcab12d7b8ee9b6d48ccbff149cf44e47872c3eed6d548673459</code></td></tr><tr><td><code>ssot/loader.py</code></td><td>5129</td><td><code>ccb0255c2aa63682b61d448393e893b6a7cb66a5333ddff17717c4298a69bee0</code></td></tr><tr><td><code>ssot/export_schema.py</code></td><td>1277</td><td><code>be00e8bbd062e0ac4feb21a92a2efbb31617340138b35a72d9e900121c21acc8</code></td></tr><tr><td><code>requirements.txt</code></td><td>17</td><td><code>86e70062633484ef2bc46ed2735e8da8ed6c1a4ac78374c9e103ccd539c99c63</code></td></tr><tr><td><code>registry.py</code></td><td>9943</td><td><code>9a26423a5c8948fbccf2df14c1eb7f93a1bc6e0060ba8b7d91dce5773162148e</code></td></tr><tr><td><code>flow_runner.py</code></td><td>35927</td><td><code>1ad7df2d22b7a207e12b9d079042844d86a639fc933c74b96460343df2a7f9c4</code></td></tr><tr><td><code>dialogue_state.py</code></td><td>22872</td><td><code>e27ed83baef9088e0bd8431fed2f87dcdcdfd9acd90411f76c6ec6c68e2b4009</code></td></tr><tr><td><code>reply_obligations.py</code></td><td>60728</td><td><code>aa81ca9d28bad33e5dcb02a7db45a8f8d5833b1074a450bda733aaebccc8278c</code></td></tr><tr><td><code>voice_adapter.py</code></td><td>53334</td><td><code>c2e1259b621899a23c25452fb0c140f8b55ac6188a6ca23320bdc2daa48706a9</code></td></tr><tr><td><code>playback_confirmation.py</code></td><td>30937</td><td><code>66f58394aaf38105af9dbb1c8b68e21a90fc4e307c71d49aaa7ee2598d141853</code></td></tr><tr><td><code>watchdog.py</code></td><td>31226</td><td><code>e4e4b14139ff866482fd464996d08912d40d07470a561ee6e58c91179d9a67b3</code></td></tr><tr><td><code>repair_amend.py</code></td><td>52613</td><td><code>bdb29a86b45cb1a3c367a0d8bf62cf9a6c629fed40bf3b204966eba488b1197c</code></td></tr><tr><td><code>meta_router.py</code></td><td>28470</td><td><code>310533bb9cd5e2ff3e645953f9360a32b1894352d4394650592fbb2efefc3bec</code></td></tr></table>
+<table><tr><td><strong>file</strong></td><td><strong>bytes</strong></td><td><strong>sha256</strong></td></tr><tr><td><code>SKILL.md</code></td><td>23181</td><td><code>352330b5502ff655d33947b811a72d05bb93c13b51d1ef4f31f212211686e742</code></td></tr><tr><td><code>ssot/registry.json</code></td><td>13781</td><td><code>d27a130710812a63c50c42c09c681e7e32ac2e37e6c7325c6794d4914e305261</code></td></tr><tr><td><code>ssot/config.example.json</code></td><td>6055</td><td><code>17cb5e786e7875654a0866857876751e077d67fa7a0753179782ea7f8ebbc5d2</code></td></tr><tr><td><code>ssot/__init__.py</code></td><td>86</td><td><code>91543b2bb64728fbf6608f441a4a414735e604e80320b763f9262f7d1d4dc229</code></td></tr><tr><td><code>ssot/models.py</code></td><td>9401</td><td><code>6e5d2ef8e52b49a7f1b877bd68a2bff447004629f19ffffd78fa88d76f42c421</code></td></tr><tr><td><code>ssot/loader.py</code></td><td>5129</td><td><code>ccb0255c2aa63682b61d448393e893b6a7cb66a5333ddff17717c4298a69bee0</code></td></tr><tr><td><code>ssot/export_schema.py</code></td><td>1277</td><td><code>be00e8bbd062e0ac4feb21a92a2efbb31617340138b35a72d9e900121c21acc8</code></td></tr><tr><td><code>requirements.txt</code></td><td>17</td><td><code>86e70062633484ef2bc46ed2735e8da8ed6c1a4ac78374c9e103ccd539c99c63</code></td></tr><tr><td><code>registry.py</code></td><td>9943</td><td><code>9a26423a5c8948fbccf2df14c1eb7f93a1bc6e0060ba8b7d91dce5773162148e</code></td></tr><tr><td><code>flow_runner.py</code></td><td>36471</td><td><code>dec1c602bec0184b169154d532e97b4efb485e33f02ac00dc6ba183295671957</code></td></tr><tr><td><code>dialogue_state.py</code></td><td>22872</td><td><code>e27ed83baef9088e0bd8431fed2f87dcdcdfd9acd90411f76c6ec6c68e2b4009</code></td></tr><tr><td><code>reply_obligations.py</code></td><td>60728</td><td><code>aa81ca9d28bad33e5dcb02a7db45a8f8d5833b1074a450bda733aaebccc8278c</code></td></tr><tr><td><code>store.py</code></td><td>12533</td><td><code>899d5727e377e0856c38a841f52031ee280f2a76cc82601ba58b107b452f4f3e</code></td></tr><tr><td><code>voice_adapter.py</code></td><td>53334</td><td><code>c2e1259b621899a23c25452fb0c140f8b55ac6188a6ca23320bdc2daa48706a9</code></td></tr><tr><td><code>playback_confirmation.py</code></td><td>30937</td><td><code>66f58394aaf38105af9dbb1c8b68e21a90fc4e307c71d49aaa7ee2598d141853</code></td></tr><tr><td><code>watchdog.py</code></td><td>31226</td><td><code>e4e4b14139ff866482fd464996d08912d40d07470a561ee6e58c91179d9a67b3</code></td></tr><tr><td><code>repair_amend.py</code></td><td>52613</td><td><code>bdb29a86b45cb1a3c367a0d8bf62cf9a6c629fed40bf3b204966eba488b1197c</code></td></tr><tr><td><code>meta_router.py</code></td><td>28470</td><td><code>310533bb9cd5e2ff3e645953f9360a32b1894352d4394650592fbb2efefc3bec</code></td></tr></table>
 <h2>Morning excavation</h2><p class='sched'>first thing ET</p><ol><li><strong>M01 · pain_tolerate</strong><br>What is the dull, persistent dissatisfaction you have learned to tolerate?</li><li><strong>M02 · pain_complaints</strong><br>What are the three complaints you have repeated most over the past year, and what has not changed about them?<br><span class='sched'>slots: complaints (complaints repeated most over the past year, min 3, max 3); unchanged (what has not changed about them, min 1, max 1)</span></li><li><strong>M03 · pain_behavior</strong><br>For each of those complaints, what would someone watching your behavior conclude you actually want?<br><span class='sched'>slots: behavior_conclusion (what someone watching your behavior would conclude you actually want, one per complaint, min 3, max 3)</span></li><li><strong>M04 · pain_truth</strong><br>What is the truth that would be unbearable to admit to someone you deeply respect?</li><li><strong>M05 · anti_5y</strong><br>If nothing changes for five years, what does an average Tuesday look like in detail: where you wake up, your body, your first thought, the people around you, your day from nine to six, and how you feel at ten at night?<br><span class='sched'>slots: wake_up (where you wake up, min 1, max 1); body (your body, min 1, max 1); first_thought (your first thought, min 1, max 1); people (the people around you, min 1, max 1); day_nine_to_six (your day from nine to six, min 1, max 1); feeling_ten_at_night (how you feel at ten at night, min 1, max 1)</span></li><li><strong>M06 · anti_10y</strong><br>If nothing changes for ten years, what have you missed, what doors have closed, who has given up on you, and what is said about you when you are not in the room?<br><span class='sched'>slots: missed (what you have missed, min 1, max 1); doors_closed (what doors have closed, min 1, max 1); given_up (who has given up on you, min 1, max 1); said_when_absent (what is said about you when you are not in the room, min 1, max 1)</span></li><li><strong>M07 · anti_end</strong><br>At the end of your life, if you played the safe version and never broke the pattern, what did it cost you, and what did you never get to feel, try, or become?<br><span class='sched'>slots: cost (what it cost you, min 1, max 1); never_feel_try_become (what you never got to feel, try, or become, min 1, max 1)</span></li><li><strong>M08 · anti_person</strong><br>Who is already living the future you want, five, ten, or twenty years ahead of you, and how do you feel about becoming them?<br><span class='sched'>slots: person (who is already living the future you want, min 1, max 1); feeling_about_becoming (how you feel about becoming them, min 1, max 1)</span></li><li><strong>M09 · anti_identity</strong><br>What identity would you have to give up to change, and what is the social cost of no longer being that person?<br><span class='sched'>slots: identity_to_give_up (identity you would have to give up to change, min 1, max 1); social_cost (social cost of no longer being that person, min 1, max 1)</span></li><li><strong>M10 · anti_embarrassing</strong><br>What is the most embarrassing reason you have not changed?</li><li><strong>M11 · anti_protecting</strong><br>If your behavior is self-protection, what is being protected, and what does that protection cost you?<br><span class='sched'>slots: protected (what is being protected, min 1, max 1); protection_cost (what that protection costs you, min 1, max 1)</span></li><li><strong>M12 · vision_tuesday</strong><br>Practicality aside, three years from now, what does an average Tuesday look like in detail?</li><li><strong>M13 · vision_week</strong><br>What belief about yourself would make that life feel natural, in the form &#x27;I am the type of person who...&#x27;, and what is one thing you would do this week if you were already that person?<br><span class='sched'>slots: belief (belief, in the form &#x27;I am the type of person who...&#x27;, min 1, max 1); one_action_this_week (one thing you would do this week if you were already that person, min 1, max 1)</span></li></ol><h2>Daytime interrupts</h2><p class='sched'>timed ET, one at a time</p><ol><li><strong>D1100 · day_1100</strong> · 11:00 ET<br>What am I avoiding right now by doing what I&#x27;m doing?</li><li><strong>D1330 · day_1330</strong> · 13:30 ET<br>If someone filmed the last two hours, what would they conclude I want from my life?</li><li><strong>D1515 · day_1515</strong> · 15:15 ET<br>Am I moving toward the life I hate or the life I want?</li><li><strong>D1700 · day_1700</strong> · 17:00 ET<br>What&#x27;s the most important thing I&#x27;m pretending isn&#x27;t important?</li><li><strong>D1930 · day_1930</strong> · 19:30 ET<br>What did I do today out of identity protection rather than genuine desire?</li><li><strong>D2100 · day_2100</strong> · 21:00 ET<br>When did I feel most alive today? When did I feel most dead?<br><span class='sched'>slots: most_alive (when you felt most alive today, min 1, max 1); most_dead (when you felt most dead today, min 1, max 1)</span></li></ol><h2>Night-before plan</h2><p class='sched'>20:45 ET, plan_date = tomorrow ET</p><ol><li><strong>NB1 · nb_fixed</strong><br>Look at tomorrow&#x27;s calendar: what is already fixed?</li><li><strong>NB2 · nb_nonnegotiables</strong><br>What are tomorrow&#x27;s non-negotiables? (max 3)<br><span class='sched'>slots: nonnegotiable (tomorrow&#x27;s non-negotiables (max 3), min 1, max 3)</span></li><li><strong>NB3 · nb_blocks</strong><br>Where does each non-negotiable go in tomorrow&#x27;s blocks? (Muse proposes; Oliver confirms by voice)</li><li><strong>NB4 · nb_rest_first</strong><br>What rest/play/walk blocks are locked first? (Fiore Unschedule)</li></ol><h2>Evening synthesis</h2><p class='sched'>after 21:00 ET</p><ol><li><strong>EVE1 · eve_stuck</strong><br>What feels most true about why you are stuck?</li><li><strong>EVE2 · eve_enemy</strong><br>What is the enemy: the internal pattern or belief, not the circumstances or the people?</li><li><strong>EVE3 · eve_anti_sentence</strong><br>What is your anti-vision in one sentence?</li><li><strong>EVE4 · eve_vision_sentence</strong><br>What is your vision in one sentence?</li><li><strong>EVE5 · eve_lens_year</strong><br>What would have to be true in one year for you to know the pattern is broken?</li><li><strong>EVE6 · eve_lens_month</strong><br>What would have to be true in thirty days for that year to stay possible?</li><li><strong>EVE7 · eve_lens_daily</strong><br>What are the two or three actions tomorrow that the emerging version of you would do?<br><span class='sched'>slots: action (actions tomorrow that the emerging version of you would do (two or three), min 2, max 3)</span></li></ol>
 <h2>SKILL.md</h2><p class='sched'>verbatim copy · sha256 <code>352330b5502ff655d33947b811a72d05bb93c13b51d1ef4f31f212211686e742</code> · save as <code>SKILL.md</code></p><pre data-file="SKILL.md" data-sha256="352330b5502ff655d33947b811a72d05bb93c13b51d1ef4f31f212211686e742">---
 name: get-what-you-want-flow
@@ -525,7 +525,7 @@ This folder is the canonical bundle and single source of truth: `SKILL.md`, `sso
   ],
   &quot;version&quot;: &quot;2.0.0&quot;
 }
-</pre><h2>ssot/config.example.json</h2><p class='sched'>verbatim copy · sha256 <code>feb61e0c2ee203fc1f88ccbb3c8354fa98440b063db00a422f8909cab0230f54</code> · save as <code>ssot/config.example.json</code></p><pre data-file="ssot/config.example.json" data-sha256="feb61e0c2ee203fc1f88ccbb3c8354fa98440b063db00a422f8909cab0230f54">{
+</pre><h2>ssot/config.example.json</h2><p class='sched'>verbatim copy · sha256 <code>17cb5e786e7875654a0866857876751e077d67fa7a0753179782ea7f8ebbc5d2</code> · save as <code>ssot/config.example.json</code></p><pre data-file="ssot/config.example.json" data-sha256="17cb5e786e7875654a0866857876751e077d67fa7a0753179782ea7f8ebbc5d2">{
   &quot;_about&quot;: {
     &quot;how_to_use&quot;: &quot;cp ssot/config.example.json config.json (at the repo root), edit config.json, then run python3 registry.py to verify counts/config, scripts/install_scheduler.py (dry-run by default), and scripts/mirror_setup.py. The example values below are Oliver&#x27;s; another Muse must replace them before use.&quot;,
     &quot;known_limit&quot;: &quot;flow_runner.py, registry.py, baseline/measure.py, and the scripts read this configuration through ssot/loader.py (GET_WHAT_YOU_WANT_CONFIG, then root config.json, then ssot/config.example.json). Question wording, ids, keys, slots, and order live in ssot/registry.json (root questions.json is a compatibility symlink); schedule times, timezone, and timezone_label live here. Changing them retimes the runner and generated schedule. Legacy answer files with fixed-zone headers remain readable through dual-read parsing.&quot;,
@@ -632,10 +632,19 @@ This folder is the canonical bundle and single source of truth: `SKILL.md`, `sso
         &quot;url&quot;: &quot;https://github.com/enclave402/continuity-bible&quot;
       }
     ]
+  },
+  &quot;store&quot;: {
+    &quot;file_name&quot;: &quot;store.db&quot;,
+    &quot;queries&quot;: {
+      &quot;recent_answers_days&quot;: 7,
+      &quot;answers_for_question_days&quot;: 30,
+      &quot;search_answers_limit&quot;: 5,
+      &quot;search_answers_max_limit&quot;: 50
+    }
   }
 }
 </pre><h2>ssot/__init__.py</h2><p class='sched'>verbatim copy · sha256 <code>91543b2bb64728fbf6608f441a4a414735e604e80320b763f9262f7d1d4dc229</code> · save as <code>ssot/__init__.py</code></p><pre data-file="ssot/__init__.py" data-sha256="91543b2bb64728fbf6608f441a4a414735e604e80320b763f9262f7d1d4dc229">&quot;&quot;&quot;The central SSOT spine. Read values through ssot/loader.py; see ssot/README.md.&quot;&quot;&quot;
-</pre><h2>ssot/models.py</h2><p class='sched'>verbatim copy · sha256 <code>e12bf43b7d3abcab12d7b8ee9b6d48ccbff149cf44e47872c3eed6d548673459</code> · save as <code>ssot/models.py</code></p><pre data-file="ssot/models.py" data-sha256="e12bf43b7d3abcab12d7b8ee9b6d48ccbff149cf44e47872c3eed6d548673459">&quot;&quot;&quot;Pydantic models that define the shape of both SSOT data files.
+</pre><h2>ssot/models.py</h2><p class='sched'>verbatim copy · sha256 <code>6e5d2ef8e52b49a7f1b877bd68a2bff447004629f19ffffd78fa88d76f42c421</code> · save as <code>ssot/models.py</code></p><pre data-file="ssot/models.py" data-sha256="6e5d2ef8e52b49a7f1b877bd68a2bff447004629f19ffffd78fa88d76f42c421">&quot;&quot;&quot;Pydantic models that define the shape of both SSOT data files.
 
 What this is: one frozen, extra-forbid, strict model per section of
 ssot/registry.json (RegistryModel) and ssot/config.example.json (ConfigModel).
@@ -927,6 +936,28 @@ class Launch(SsotModel):
     walkthroughs: tuple[Walkthrough, ...] = ()
 
 
+class StoreQueries(SsotModel):
+    &quot;&quot;&quot;Default windows and limits for the store&#x27;s named queries.&quot;&quot;&quot;
+
+    recent_answers_days: PositiveInt
+    answers_for_question_days: PositiveInt
+    search_answers_limit: PositiveInt
+    search_answers_max_limit: PositiveInt
+
+    @model_validator(mode=&quot;after&quot;)
+    def _default_inside_max(self) -&gt; &quot;StoreQueries&quot;:
+        if self.search_answers_limit &gt; self.search_answers_max_limit:
+            raise ValueError(&quot;search_answers_limit is above search_answers_max_limit&quot;)
+        return self
+
+
+class Store(SsotModel):
+    &quot;&quot;&quot;The local database that sits beside the answers files.&quot;&quot;&quot;
+
+    file_name: Annotated[str, StringConstraints(pattern=r&quot;^[\w-]+\.db$&quot;)]
+    queries: StoreQueries
+
+
 class ConfigModel(SsotModel):
     &quot;&quot;&quot;ssot/config.example.json, or a person&#x27;s own config.json.&quot;&quot;&quot;
 
@@ -943,6 +974,27 @@ class ConfigModel(SsotModel):
     wording: Wording
     commitments: Commitments
     launch: Launch
+    store: Store
+
+
+# -------------------------------------------------------------- store rows
+# Shapes of rows in the local database. store.py validates every row it
+# writes and reads with these. They hold no shared values.
+
+IsoDate = Annotated[str, StringConstraints(pattern=r&quot;^\d{4}-\d{2}-\d{2}$&quot;)]
+Sha256 = Annotated[str, StringConstraints(pattern=r&quot;^[0-9a-f]{64}$&quot;)]
+
+
+class CheckinAnswerRow(SsotModel):
+    &quot;&quot;&quot;One logged answer, copied from an answers file for search.&quot;&quot;&quot;
+
+    date: IsoDate
+    block_index: PositiveInt
+    question_id: Text
+    key: Text
+    late: bool
+    answer: str
+    answer_sha256: Sha256
 </pre><h2>ssot/loader.py</h2><p class='sched'>verbatim copy · sha256 <code>ccb0255c2aa63682b61d448393e893b6a7cb66a5333ddff17717c4298a69bee0</code> · save as <code>ssot/loader.py</code></p><pre data-file="ssot/loader.py" data-sha256="ccb0255c2aa63682b61d448393e893b6a7cb66a5333ddff17717c4298a69bee0">&quot;&quot;&quot;The one door to the SSOT data files.
 
 What this is: the only code that opens ssot/registry.json,
@@ -1395,7 +1447,7 @@ def main(argv=None):
 
 if __name__ == &quot;__main__&quot;:
     sys.exit(main())
-</pre><h2>flow_runner.py</h2><p class='sched'>verbatim copy · sha256 <code>1ad7df2d22b7a207e12b9d079042844d86a639fc933c74b96460343df2a7f9c4</code> · save as <code>flow_runner.py</code></p><pre data-file="flow_runner.py" data-sha256="1ad7df2d22b7a207e12b9d079042844d86a639fc933c74b96460343df2a7f9c4">#!/usr/bin/env python3
+</pre><h2>flow_runner.py</h2><p class='sched'>verbatim copy · sha256 <code>dec1c602bec0184b169154d532e97b4efb485e33f02ac00dc6ba183295671957</code> · save as <code>flow_runner.py</code></p><pre data-file="flow_runner.py" data-sha256="dec1c602bec0184b169154d532e97b4efb485e33f02ac00dc6ba183295671957">#!/usr/bin/env python3
 &quot;&quot;&quot;Get What You Want flow runner — deterministic session state machine.
 
 What this is: the only way to ask/log Get What You Want questions.
@@ -1991,6 +2043,19 @@ def assemble_from_partials(date, q):
         parts.append(f&quot;[{s[&#x27;name&#x27;]}]\n&quot; + &quot;\n&quot;.join(have.get(s[&quot;name&quot;], [])))
     return &quot;\n\n&quot;.join(parts)
 
+def index_answer(path):
+    &quot;&quot;&quot;Copy a committed answer into the search index.
+
+    The answers file is already saved and stays the authority, so a failure
+    here is one stderr line. It never changes the receipt or the exit code.
+    &quot;&quot;&quot;
+    try:
+        import store
+        store.index_answers_file(path.parent, path)
+    except (Exception, SystemExit) as exc:
+        print(f&quot;WARNING: the answer is saved, but the search index was not &quot;
+              f&quot;updated ({exc}). Fix: python3 store.py reindex&quot;, file=sys.stderr)
+
 def log_answer(date, key, actual_dt, answer, late=False):
     ph, label, q, nxt = require_next(date, key, &quot;log&quot;, late=late)
     if q.get(&quot;slots&quot;):
@@ -2040,6 +2105,7 @@ def log_answer(date, key, actual_dt, answer, late=False):
         request={&quot;mode&quot;: &quot;log&quot;, &quot;date&quot;: date, &quot;key&quot;: key,
                  &quot;late&quot;: bool(late)},
     )
+    index_answer(p)
     print(json.dumps(receipt, indent=2))
 
 def skip_answer(date, key):
@@ -4339,6 +4405,318 @@ def main(argv=None):
         return 1
     print(json.dumps(result, indent=2))
     return 0 if result.get(&quot;ok&quot;, False) else 1
+
+
+if __name__ == &quot;__main__&quot;:
+    sys.exit(main())
+</pre><h2>store.py</h2><p class='sched'>verbatim copy · sha256 <code>899d5727e377e0856c38a841f52031ee280f2a76cc82601ba58b107b452f4f3e</code> · save as <code>store.py</code></p><pre data-file="store.py" data-sha256="899d5727e377e0856c38a841f52031ee280f2a76cc82601ba58b107b452f4f3e">#!/usr/bin/env python3
+&quot;&quot;&quot;NAME
+  store.py: the one local database for a person&#x27;s changing data.
+
+PURPOSE
+  What this is: a small SQLite file that sits beside the answers files.
+  Why it exists: questions such as &quot;what did I say about this last week&quot; need
+  one place to look across days.
+  Benefits: fast search, one file to back up, and nothing leaves the machine.
+  The answers files stay the authority. The answer index here is a copy that
+  can be rebuilt at any time.
+
+USAGE
+  python3 store.py [--answers-dir DIR] init
+  python3 store.py [--answers-dir DIR] reindex
+  python3 store.py [--answers-dir DIR] recent-answers [--days N]
+  python3 store.py [--answers-dir DIR] answers-for-question KEY [--days N]
+  python3 store.py [--answers-dir DIR] search-answers TEXT [--limit N]
+  Every command prints JSON. Default windows and limits come from the SSOT.
+
+RECOMMENDED NEXT STEP
+  Run: python3 store.py reindex
+&quot;&quot;&quot;
+import argparse
+import contextlib
+import hashlib
+import json
+import sqlite3
+import sys
+from datetime import date as Date
+from datetime import datetime, timedelta
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+HERE = Path(__file__).resolve().parent
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
+import reply_obligations as ro  # noqa: E402
+from ssot import loader  # noqa: E402
+from ssot.models import CheckinAnswerRow  # noqa: E402
+
+# Ordered schema steps. Step N moves a file from user_version N-1 to N.
+# Add new steps at the end. Never edit or reorder a step that has shipped.
+MIGRATIONS = (
+    (
+        &quot;&quot;&quot;CREATE TABLE checkin_answers (
+            id INTEGER PRIMARY KEY,
+            date TEXT NOT NULL,
+            block_index INTEGER NOT NULL,
+            question_id TEXT NOT NULL,
+            key TEXT NOT NULL,
+            late INTEGER NOT NULL,
+            answer TEXT NOT NULL,
+            answer_sha256 TEXT NOT NULL,
+            UNIQUE (date, block_index)
+        )&quot;&quot;&quot;,
+        &quot;CREATE INDEX checkin_answers_by_key ON checkin_answers (key, date)&quot;,
+    ),
+    (
+        &quot;&quot;&quot;CREATE VIRTUAL TABLE checkin_answers_fts USING fts5(
+            answer, content=&#x27;checkin_answers&#x27;, content_rowid=&#x27;id&#x27;
+        )&quot;&quot;&quot;,
+        &quot;&quot;&quot;CREATE TRIGGER checkin_answers_added AFTER INSERT ON checkin_answers
+        BEGIN
+            INSERT INTO checkin_answers_fts (rowid, answer)
+            VALUES (new.id, new.answer);
+        END&quot;&quot;&quot;,
+        &quot;&quot;&quot;CREATE TRIGGER checkin_answers_removed AFTER DELETE ON checkin_answers
+        BEGIN
+            INSERT INTO checkin_answers_fts (checkin_answers_fts, rowid, answer)
+            VALUES (&#x27;delete&#x27;, old.id, old.answer);
+        END&quot;&quot;&quot;,
+        &quot;&quot;&quot;CREATE TRIGGER checkin_answers_changed AFTER UPDATE ON checkin_answers
+        BEGIN
+            INSERT INTO checkin_answers_fts (checkin_answers_fts, rowid, answer)
+            VALUES (&#x27;delete&#x27;, old.id, old.answer);
+            INSERT INTO checkin_answers_fts (rowid, answer)
+            VALUES (new.id, new.answer);
+        END&quot;&quot;&quot;,
+        &quot;INSERT INTO checkin_answers_fts (checkin_answers_fts) VALUES (&#x27;rebuild&#x27;)&quot;,
+    ),
+)
+
+ANSWER_COLUMNS = (&quot;date, block_index, question_id, key, late, answer, &quot;
+                  &quot;answer_sha256&quot;)
+
+
+class StoreError(Exception):
+    &quot;&quot;&quot;Fail-closed error naming what failed, why, and the one fix.&quot;&quot;&quot;
+
+    def __init__(self, message, why, fix):
+        super().__init__(f&quot;{message} Why: {why} Fix: {fix}&quot;)
+
+
+def database_path(answers_dir) -&gt; Path:
+    &quot;&quot;&quot;Return the database path beside the answers files.&quot;&quot;&quot;
+    return Path(answers_dir) / loader.load_config().store.file_name
+
+
+@contextlib.contextmanager
+def transaction(conn):
+    &quot;&quot;&quot;Commit everything inside the block, or nothing.&quot;&quot;&quot;
+    conn.execute(&quot;BEGIN IMMEDIATE&quot;)
+    try:
+        yield conn
+    except BaseException:
+        conn.execute(&quot;ROLLBACK&quot;)
+        raise
+    conn.execute(&quot;COMMIT&quot;)
+
+
+def migrate(conn, steps=MIGRATIONS) -&gt; int:
+    &quot;&quot;&quot;Run the missing schema steps in one transaction; return the version.&quot;&quot;&quot;
+    with transaction(conn):
+        version = conn.execute(&quot;PRAGMA user_version&quot;).fetchone()[0]
+        if version &gt; len(steps):
+            raise StoreError(
+                f&quot;the database is at version {version}, newer than this code.&quot;,
+                &quot;an older program could damage newer data.&quot;,
+                &quot;update this folder to the latest version and re-run.&quot;,
+            )
+        for step in steps[version:]:
+            for statement in step:
+                conn.execute(statement)
+        conn.execute(f&quot;PRAGMA user_version = {len(steps)}&quot;)
+    return len(steps)
+
+
+@contextlib.contextmanager
+def connect(answers_dir):
+    &quot;&quot;&quot;Open the migrated database, and always close it.&quot;&quot;&quot;
+    path = database_path(answers_dir)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with contextlib.closing(sqlite3.connect(path, isolation_level=None)) as conn:
+        conn.row_factory = sqlite3.Row
+        conn.execute(&quot;PRAGMA journal_mode = WAL&quot;)
+        conn.execute(&quot;PRAGMA foreign_keys = ON&quot;)
+        migrate(conn)
+        yield conn
+
+
+# ------------------------------------------------------------ answer index
+
+
+def _answer_rows(text, date):
+    &quot;&quot;&quot;Yield one validated row per logged answer in an answers file.&quot;&quot;&quot;
+    for block in ro.parse_answer_blocks(text):
+        if block[&quot;kind&quot;] == &quot;log&quot;:
+            answer = block[&quot;fragment&quot;]
+            yield CheckinAnswerRow(
+                date=date,
+                block_index=block[&quot;block_index&quot;],
+                question_id=block[&quot;question_id&quot;],
+                key=block[&quot;key&quot;],
+                late=block[&quot;late&quot;],
+                answer=answer,
+                answer_sha256=hashlib.sha256(answer.encode()).hexdigest(),
+            )
+
+
+def _replace_date(conn, path):
+    &quot;&quot;&quot;Make one day&#x27;s index match its answers file.&quot;&quot;&quot;
+    date = path.stem.removeprefix(&quot;answers-&quot;)
+    conn.execute(&quot;DELETE FROM checkin_answers WHERE date = ?&quot;, (date,))
+    rows = [row.model_dump() for row in _answer_rows(path.read_text(&quot;utf-8&quot;), date)]
+    conn.executemany(
+        f&quot;INSERT INTO checkin_answers ({ANSWER_COLUMNS}) VALUES (:date, &quot;
+        &quot;:block_index, :question_id, :key, :late, :answer, :answer_sha256)&quot;,
+        rows,
+    )
+    return len(rows)
+
+
+def index_answers_file(answers_dir, path) -&gt; int:
+    &quot;&quot;&quot;Index one day&#x27;s answers file after a commit.&quot;&quot;&quot;
+    with connect(answers_dir) as conn, transaction(conn):
+        return _replace_date(conn, Path(path))
+
+
+def reindex(answers_dir) -&gt; int:
+    &quot;&quot;&quot;Rebuild the whole answer index from the answers files.&quot;&quot;&quot;
+    files = [path for path in sorted(Path(answers_dir).glob(&quot;answers-*.md&quot;))
+             if _is_date(path.stem.removeprefix(&quot;answers-&quot;))]
+    with connect(answers_dir) as conn, transaction(conn):
+        conn.execute(&quot;DELETE FROM checkin_answers&quot;)
+        return sum(_replace_date(conn, path) for path in files)
+
+
+def _is_date(text):
+    try:
+        return Date.fromisoformat(text).isoformat() == text
+    except ValueError:
+        return False
+
+
+# ----------------------------------------------------------- named queries
+
+
+def _first_day(days, today):
+    if days &lt; 1:
+        raise StoreError(f&quot;--days must be 1 or more, got {days}.&quot;,
+                         &quot;a window needs at least one day.&quot;, &quot;pass --days 1 or more.&quot;)
+    today = today or datetime.now(ZoneInfo(loader.load_config().timezone)).date()
+    return (today - timedelta(days=days - 1)).isoformat()
+
+
+def _answers(answers_dir, tail, values):
+    columns = &quot;, &quot;.join(f&quot;a.{name.strip()}&quot; for name in ANSWER_COLUMNS.split(&quot;,&quot;))
+    with connect(answers_dir) as conn:
+        rows = conn.execute(f&quot;SELECT {columns} FROM checkin_answers a {tail}&quot;, values)
+        return [CheckinAnswerRow(**{**dict(row), &quot;late&quot;: bool(row[&quot;late&quot;])})
+                for row in rows]
+
+
+def recent_answers(answers_dir, days=None, today=None):
+    &quot;&quot;&quot;Answers from the last days, newest first.&quot;&quot;&quot;
+    days = loader.load_config().store.queries.recent_answers_days if days is None else days
+    return _answers(answers_dir, &quot;WHERE a.date &gt;= ? &quot;
+                    &quot;ORDER BY a.date DESC, a.block_index DESC&quot;,
+                    (_first_day(days, today),))
+
+
+def answers_for_question(answers_dir, question_key, days=None, today=None):
+    &quot;&quot;&quot;Answers to one question from the last days, newest first.&quot;&quot;&quot;
+    keys = [q.key for phase in loader.load_registry().phases for q in phase.questions]
+    if question_key not in keys:
+        raise StoreError(f&quot;unknown question key {question_key!r}.&quot;,
+                         &quot;keys come from the question registry.&quot;,
+                         &quot;use a key printed by python3 flow_runner.py --status.&quot;)
+    if days is None:
+        days = loader.load_config().store.queries.answers_for_question_days
+    return _answers(answers_dir, &quot;WHERE a.key = ? AND a.date &gt;= ? &quot;
+                    &quot;ORDER BY a.date DESC, a.block_index DESC&quot;,
+                    (question_key, _first_day(days, today)))
+
+
+def search_answers(answers_dir, text, limit=None):
+    &quot;&quot;&quot;Answers that contain every word in text, best match first.&quot;&quot;&quot;
+    queries = loader.load_config().store.queries
+    limit = queries.search_answers_limit if limit is None else limit
+    if not 1 &lt;= limit &lt;= queries.search_answers_max_limit:
+        raise StoreError(
+            f&quot;--limit {limit} is outside 1 to {queries.search_answers_max_limit}.&quot;,
+            &quot;a short list is easier to use than a long one.&quot;,
+            f&quot;pass a --limit from 1 to {queries.search_answers_max_limit}.&quot;,
+        )
+    words = [&#x27;&quot;&#x27; + word.replace(&#x27;&quot;&#x27;, &#x27;&quot;&quot;&#x27;) + &#x27;&quot;&#x27; for word in text.split()]
+    if not words:
+        raise StoreError(&quot;the search text is empty.&quot;, &quot;there is nothing to look for.&quot;,
+                         &quot;pass at least one word.&quot;)
+    return _answers(
+        answers_dir,
+        &quot;JOIN checkin_answers_fts f ON f.rowid = a.id &quot;
+        &quot;WHERE checkin_answers_fts MATCH ? &quot;
+        &quot;ORDER BY f.rank, a.date DESC, a.block_index DESC LIMIT ?&quot;,
+        (&quot; &quot;.join(words), limit),
+    )
+
+
+def main(argv=None) -&gt; int:
+    &quot;&quot;&quot;Run one command and print its JSON.&quot;&quot;&quot;
+    parser = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument(&quot;--answers-dir&quot;, help=&quot;answers folder (default: configured)&quot;)
+    commands = parser.add_subparsers(dest=&quot;command&quot;, required=True)
+    commands.add_parser(&quot;init&quot;, help=&quot;create or update the database&quot;)
+    commands.add_parser(&quot;reindex&quot;, help=&quot;rebuild the answer index&quot;)
+    recent = commands.add_parser(&quot;recent-answers&quot;, help=&quot;answers from the last days&quot;)
+    recent.add_argument(&quot;--days&quot;, type=int)
+    one = commands.add_parser(&quot;answers-for-question&quot;, help=&quot;answers to one question&quot;)
+    one.add_argument(&quot;key&quot;)
+    one.add_argument(&quot;--days&quot;, type=int)
+    search = commands.add_parser(&quot;search-answers&quot;, help=&quot;answers containing the words&quot;)
+    search.add_argument(&quot;text&quot;)
+    search.add_argument(&quot;--limit&quot;, type=int)
+    args = parser.parse_args(argv)
+    try:
+        folder = ro.resolve_answers_dir(args.answers_dir)
+        out = {&quot;ok&quot;: True, &quot;command&quot;: args.command}
+        if args.command == &quot;init&quot;:
+            with connect(folder) as conn:
+                out[&quot;version&quot;] = conn.execute(&quot;PRAGMA user_version&quot;).fetchone()[0]
+            out[&quot;database&quot;] = str(database_path(folder))
+            out[&quot;next_step&quot;] = &quot;python3 store.py reindex&quot;
+        elif args.command == &quot;reindex&quot;:
+            out[&quot;indexed_answers&quot;] = reindex(folder)
+            out[&quot;next_step&quot;] = &quot;python3 store.py recent-answers&quot;
+        else:
+            if args.command == &quot;recent-answers&quot;:
+                rows = recent_answers(folder, args.days)
+            elif args.command == &quot;answers-for-question&quot;:
+                rows = answers_for_question(folder, args.key, args.days)
+            else:
+                rows = search_answers(folder, args.text, args.limit)
+            out[&quot;answers&quot;] = [row.model_dump() for row in rows]
+            out[&quot;next_step&quot;] = (&quot;Read the answers above.&quot; if rows else
+                                &quot;Nothing matched. If that looks wrong, run &quot;
+                                &quot;python3 store.py reindex.&quot;)
+    except (StoreError, loader.SsotError, ro.ObligationError) as exc:
+        print(f&quot;REFUSED: {exc}&quot;, file=sys.stderr)
+        return 1
+    except (sqlite3.Error, OSError) as exc:
+        print(f&quot;REFUSED: the database could not be used ({exc}). Why: search needs &quot;
+              &quot;it; your answers files are untouched. Fix: run python3 store.py &quot;
+              &quot;reindex.&quot;, file=sys.stderr)
+        return 1
+    print(json.dumps(out, indent=2, ensure_ascii=False))
+    return 0
 
 
 if __name__ == &quot;__main__&quot;:
@@ -9084,16 +9462,16 @@ if __name__ == &quot;__main__&quot;:
       "bytes": 13781
     },
     "ssot/config.example.json": {
-      "sha256": "feb61e0c2ee203fc1f88ccbb3c8354fa98440b063db00a422f8909cab0230f54",
-      "bytes": 5844
+      "sha256": "17cb5e786e7875654a0866857876751e077d67fa7a0753179782ea7f8ebbc5d2",
+      "bytes": 6055
     },
     "ssot/__init__.py": {
       "sha256": "91543b2bb64728fbf6608f441a4a414735e604e80320b763f9262f7d1d4dc229",
       "bytes": 86
     },
     "ssot/models.py": {
-      "sha256": "e12bf43b7d3abcab12d7b8ee9b6d48ccbff149cf44e47872c3eed6d548673459",
-      "bytes": 8061
+      "sha256": "6e5d2ef8e52b49a7f1b877bd68a2bff447004629f19ffffd78fa88d76f42c421",
+      "bytes": 9401
     },
     "ssot/loader.py": {
       "sha256": "ccb0255c2aa63682b61d448393e893b6a7cb66a5333ddff17717c4298a69bee0",
@@ -9112,8 +9490,8 @@ if __name__ == &quot;__main__&quot;:
       "bytes": 9943
     },
     "flow_runner.py": {
-      "sha256": "1ad7df2d22b7a207e12b9d079042844d86a639fc933c74b96460343df2a7f9c4",
-      "bytes": 35927
+      "sha256": "dec1c602bec0184b169154d532e97b4efb485e33f02ac00dc6ba183295671957",
+      "bytes": 36471
     },
     "dialogue_state.py": {
       "sha256": "e27ed83baef9088e0bd8431fed2f87dcdcdfd9acd90411f76c6ec6c68e2b4009",
@@ -9122,6 +9500,10 @@ if __name__ == &quot;__main__&quot;:
     "reply_obligations.py": {
       "sha256": "aa81ca9d28bad33e5dcb02a7db45a8f8d5833b1074a450bda733aaebccc8278c",
       "bytes": 60728
+    },
+    "store.py": {
+      "sha256": "899d5727e377e0856c38a841f52031ee280f2a76cc82601ba58b107b452f4f3e",
+      "bytes": 12533
     },
     "voice_adapter.py": {
       "sha256": "c2e1259b621899a23c25452fb0c140f8b55ac6188a6ca23320bdc2daa48706a9",

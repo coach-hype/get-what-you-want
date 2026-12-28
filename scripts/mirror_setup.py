@@ -52,6 +52,7 @@ SETUP_EMBED_FILES = [
     "flow_runner.py",
     "dialogue_state.py",
     "reply_obligations.py",
+    "store.py",
     "voice_adapter.py",
     "playback_confirmation.py",
     "watchdog.py",

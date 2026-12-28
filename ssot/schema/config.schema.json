@@ -425,6 +425,60 @@
       "title": "Space",
       "type": "object"
     },
+    "Store": {
+      "additionalProperties": false,
+      "description": "The local database that sits beside the answers files.",
+      "properties": {
+        "file_name": {
+          "pattern": "^[\\w-]+\\.db$",
+          "title": "File Name",
+          "type": "string"
+        },
+        "queries": {
+          "$ref": "#/$defs/StoreQueries"
+        }
+      },
+      "required": [
+        "file_name",
+        "queries"
+      ],
+      "title": "Store",
+      "type": "object"
+    },
+    "StoreQueries": {
+      "additionalProperties": false,
+      "description": "Default windows and limits for the store's named queries.",
+      "properties": {
+        "recent_answers_days": {
+          "exclusiveMinimum": 0,
+          "title": "Recent Answers Days",
+          "type": "integer"
+        },
+        "answers_for_question_days": {
+          "exclusiveMinimum": 0,
+          "title": "Answers For Question Days",
+          "type": "integer"
+        },
+        "search_answers_limit": {
+          "exclusiveMinimum": 0,
+          "title": "Search Answers Limit",
+          "type": "integer"
+        },
+        "search_answers_max_limit": {
+          "exclusiveMinimum": 0,
+          "title": "Search Answers Max Limit",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "recent_answers_days",
+        "answers_for_question_days",
+        "search_answers_limit",
+        "search_answers_max_limit"
+      ],
+      "title": "StoreQueries",
+      "type": "object"
+    },
     "StructuredField": {
       "additionalProperties": false,
       "description": "A question slot whose fragments are always commitments.",
@@ -617,6 +671,9 @@
     },
     "launch": {
       "$ref": "#/$defs/Launch"
+    },
+    "store": {
+      "$ref": "#/$defs/Store"
     }
   },
   "required": [
@@ -631,7 +688,8 @@
     "endpointing",
     "wording",
     "commitments",
-    "launch"
+    "launch",
+    "store"
   ],
   "title": "ConfigModel",
   "type": "object"

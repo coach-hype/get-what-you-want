@@ -594,6 +594,19 @@ def assemble_from_partials(date, q):
         parts.append(f"[{s['name']}]\n" + "\n".join(have.get(s["name"], [])))
     return "\n\n".join(parts)
 
+def index_answer(path):
+    """Copy a committed answer into the search index.
+
+    The answers file is already saved and stays the authority, so a failure
+    here is one stderr line. It never changes the receipt or the exit code.
+    """
+    try:
+        import store
+        store.index_answers_file(path.parent, path)
+    except (Exception, SystemExit) as exc:
+        print(f"WARNING: the answer is saved, but the search index was not "
+              f"updated ({exc}). Fix: python3 store.py reindex", file=sys.stderr)
+
 def log_answer(date, key, actual_dt, answer, late=False):
     ph, label, q, nxt = require_next(date, key, "log", late=late)
     if q.get("slots"):
@@ -643,6 +656,7 @@ def log_answer(date, key, actual_dt, answer, late=False):
         request={"mode": "log", "date": date, "key": key,
                  "late": bool(late)},
     )
+    index_answer(p)
     print(json.dumps(receipt, indent=2))
 
 def skip_answer(date, key):

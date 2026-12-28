@@ -105,5 +105,14 @@
         "url": "https://github.com/enclave402/continuity-bible"
       }
     ]
+  },
+  "store": {
+    "file_name": "store.db",
+    "queries": {
+      "recent_answers_days": 7,
+      "answers_for_question_days": 30,
+      "search_answers_limit": 5,
+      "search_answers_max_limit": 50
+    }
   }
 }

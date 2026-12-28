@@ -102,6 +102,20 @@ def _filename(node):
     return None
 
 
+def database_opens(tree):
+    """Yield the line of each direct sqlite3 connection."""
+    names = {alias.asname or alias.name for node in ast.walk(tree)
+             if isinstance(node, ast.Import)
+             for alias in node.names if alias.name == "sqlite3"}
+    for node in ast.walk(tree):
+        if isinstance(node, ast.ImportFrom) and node.module == "sqlite3":
+            if any(alias.name == "connect" for alias in node.names):
+                yield node.lineno
+        elif (isinstance(node, ast.Attribute) and node.attr == "connect"
+              and getattr(node.value, "id", None) in names):
+            yield node.lineno
+
+
 def leaves(value, path):
     """Yield (key path, value) for every leaf of a JSON value."""
     if isinstance(value, dict):
@@ -230,6 +244,18 @@ class SingleDoorTests(unittest.TestCase):
             with self.subTest(source):
                 self.assertTrue(list(path_uses(ast.parse(source))))
         self.assertFalse(list(path_uses(ast.parse('print("see registry.json")'))))
+
+    def test_only_store_opens_the_database(self):
+        found = [f"{path.relative_to(ROOT)}:{line} opens a database. "
+                 "Fix: go through store.py"
+                 for path in python_files() if path != ROOT / "store.py"
+                 for line in database_opens(ast.parse(path.read_text("utf-8")))]
+        self.assertEqual(found, [])
+        for source in ("import sqlite3\nsqlite3.connect(p)",
+                       "import sqlite3 as db\ndb.connect(p)",
+                       "from sqlite3 import connect"):
+            with self.subTest(source):
+                self.assertTrue(list(database_opens(ast.parse(source))))
 
     def test_f_no_copied_values(self):
         owned = distinctive_values(
