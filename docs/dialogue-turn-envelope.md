@@ -24,8 +24,9 @@ JSON output from `flow_runner.py` (`--next`, `--status`, `--log`, `--partial`,
 The envelope also carries the same `dialogue_state` object, so consumers can
 read turn data through dialogue state without reparsing answers files. Existing
 runner fields (`next_key`, `next_question`, `logged`, `file_sha256`,
-`answer_sha256`, `slot_progress`, `next_in_phase`, `next_step`, `warnings`,
-etc.) remain present and unchanged during transition.
+`answer_sha256`, `slot_progress`, `next_in_phase`, `warnings`,
+etc.) remain present and unchanged during transition. Only `--partial` emits
+`next_step`.
 
 ## Turn outcomes
 
