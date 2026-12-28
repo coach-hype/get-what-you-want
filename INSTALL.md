@@ -26,6 +26,17 @@ cp ssot/config.example.json config.json
 
 Edit **every** value in `config.json`: `person.name`, `person.host`, `timezone` (IANA name), `timezone_label` (short display label), `schedule` (one daytime check-in per daytime question, night-before, evening-synthesis-after), `paths.skill_dir`, `paths.answers_dir`, `space.slug`. The example values are Oliver's (America/New_York; 11:00/13:30/15:15/17:00/19:30/21:00; night-before 20:45; host Milo; slug `fix-your-life-in-1-day`) — replace them. `flow_runner.py` and the scripts read config.json when present (else ssot/config.example.json, or `GET_WHAT_YOU_WANT_CONFIG`), so changing timezone/schedule retimes the runner and generated schedule; answer headers carry timezone-aware ISO timestamps plus the configured IANA zone. Schedule content is not stored in `ssot/registry.json` or `questions.json`; question/slot counts are derived from `ssot/registry.json` by `registry.py`. `GET_WHAT_YOU_WANT_ANSWERS_DIR` still overrides `paths.answers_dir`. Legacy answer files with old fixed-zone `HH:MM` headers remain readable unchanged.
 
+## Install the skill
+
+List your skill folders under `install.skill_dirs` in your own `config.json`. Then run the installer and check the copies:
+
+```bash
+python3 scripts/install_skill.py
+python3 scripts/install_skill.py --check
+```
+
+The installer copies `SKILL.md`, `skill.yaml` and `references/` into each listed folder, writes a `BUNDLE_DIR` file with this bundle's path, creates a missing folder, and touches nothing else there. With an empty list it writes nothing and reports `no install folders are listed`. `--check` writes nothing and exits 1 with one `Fix:` naming each folder whose copy differs or is missing.
+
 ## 3. Smoke-test the runner (writes nothing to real answers)
 
 ```bash

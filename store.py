@@ -127,6 +127,25 @@ MIGRATIONS = (
             decided_at TEXT
         )""",
     ),
+    (
+        """CREATE TABLE capacity_state (
+            id INTEGER PRIMARY KEY CHECK (id = 1),
+            mode TEXT NOT NULL,
+            updated_at TEXT NOT NULL,
+            trigger_reason TEXT NOT NULL
+        )""",
+        """CREATE TABLE intervention_events (
+            event_id TEXT PRIMARY KEY,
+            timestamp TEXT NOT NULL,
+            checkin_slot INTEGER NOT NULL,
+            detected_state TEXT NOT NULL,
+            confidence_score REAL,
+            intervention_id TEXT NOT NULL,
+            user_response TEXT NOT NULL,
+            execution_outcome TEXT NOT NULL,
+            capacity_mode_at_event TEXT
+        )""",
+    ),
 )
 
 ANSWER_COLUMNS = ("date, block_index, question_id, key, late, answer, "
@@ -184,6 +203,17 @@ def connect(answers_dir):
         conn.execute("PRAGMA journal_mode = WAL")
         conn.execute("PRAGMA foreign_keys = ON")
         migrate(conn)
+        yield conn
+
+
+@contextlib.contextmanager
+def read_only(answers_dir):
+    """Open an existing database for reading without creating or writing it."""
+    path = database_path(answers_dir)
+    with contextlib.closing(sqlite3.connect(
+            f"{path.resolve().as_uri()}?mode=ro",
+            uri=True, isolation_level=None)) as conn:
+        conn.row_factory = sqlite3.Row
         yield conn
 
 
