@@ -56,6 +56,14 @@ _CONFIG = loader.load_config()
 _WORDING = _CONFIG.wording
 _LAUNCH = _CONFIG.launch
 LOW_CONFIDENCE = _CONFIG.router.low_confidence
+# Which route each list of whole-sentence patterns in the SSOT leads to.
+PATTERN_ROUTES = (
+    ("pause_patterns", ("control", "pause", "control_pattern")),
+    ("skip_patterns", ("control", "skip", "control_pattern")),
+    ("repeat_patterns", ("control", "repeat", "control_pattern")),
+    ("change_patterns", ("control", "change", "control_pattern")),
+    ("explain_patterns", ("meta", "explain", "meta_explain")),
+)
 ATTRIBUTION_LINKS = {
     "letter": _LAUNCH.letter_url,
     "x_post": _LAUNCH.x_post_url,
@@ -280,6 +288,9 @@ def classify(utterance):
             if re.search(r"^(why (are you|is this|do you) (asking|ask))", text):
                 return "meta", "explain", "meta_explain"
             return "meta", "process", "meta"
+    for name, routed in PATTERN_ROUTES:
+        if any(re.fullmatch(p, text) for p in getattr(_CONFIG.router, name) or ()):
+            return routed
     control_map = {
         "skip": "skip",
         "skip this": "skip",

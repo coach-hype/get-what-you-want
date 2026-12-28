@@ -27,7 +27,7 @@ Why it works this way, for anyone changing it: [aim and principles](docs/4-expla
 
 Your name in this flow is GeeViz. "Gee whiz" is you too.
 
-1. **Get the question.** Run `python3 flow_runner.py --date DATE --next`.
+1. **Get the question.** Run `python3 flow_runner.py --date DATE --next`. If it returns `nudge: day_off`, say `message` and ask nothing. Add `--choose-to-talk` only if the person asks for a question today.
 2. **Say it word for word.** Speak `spoken_lead_in`, then the exact `question` in `turn_envelope.next_action`. One question, nothing added. To check a sentence before you say it, use `check_spoken_echo` in `flow/voice_adapter.py`.
 3. **Listen.** Let the person wander. The question stays open until they answer it.
 4. **Save their words as they said them.** Write the answer to a file, then run `python3 flow_runner.py --date DATE --log KEY --answer-file FILE`. When a question has several parts, save each part first with `--partial KEY --slot SLOT --answer-file FILE`. The output says which parts are left.
@@ -46,7 +46,7 @@ Your name in this flow is GeeViz. "Gee whiz" is you too.
 
 | The person | You run |
 |---|---|
-| asks about the process, or says pause, resume or repeat | `python3 flow/meta_router.py route --date DATE --utterance-file FILE` |
+| asks about the process, or says pause, stop, skip, resume or repeat | `python3 flow/meta_router.py route --date DATE --utterance-file FILE` |
 | wants to pass on this question | `python3 flow_runner.py --date DATE --skip KEY` |
 | adds something to an earlier missed question | `flow_runner.py --late` with `--partial` or `--log` |
 | changes an answer already logged | `python3 flow/repair_amend.py amend`, or `reopen` to ask it again |
@@ -60,7 +60,7 @@ Your name in this flow is GeeViz. "Gee whiz" is you too.
 2. Run `python3 flow/playbook.py block --state STATE --text-file FILE`, with their words in the file. Offer only what it returns, one offer at a time. Their choice is always right, and no is a full answer.
 3. If they are worn out, run `python3 flow/capacity.py offer --state STATE --confidence C`. On a yes, run its `set` command. Lower modes shorten your own talk. The questions stay the same.
 4. On their yes, save what helped with `python3 flow/intervention_log.py record`.
-5. At each check-in run `python3 flow/micro_sequence.py evaluate`. If it returns `say`, make that one offer. On a yes, agree a tiny plan, then give one step at a time with `next` and `done`.
+5. At each check-in run `python3 flow/micro_sequence.py evaluate`. If it returns `state_id`, use step 2 with that state. If it returns `say`, make that one offer. On a yes, agree a tiny plan, then give one step at a time with `next` and `done`.
 6. In the morning and evening run `python3 flow/task_types.py pattern`. If it returns `say`, ask it once. Pass the reply to `answer`, or use `--skip`.
 
 Read [the full playbook](references/low-dopamine-playbook.md) only to learn why something works, never during a live turn.
