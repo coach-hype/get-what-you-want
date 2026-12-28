@@ -753,7 +753,7 @@ class NoAnswerStateTests(WatchdogTestBase):
 class CommandLineTests(WatchdogTestBase):
     def run_cli(self, *args):
         return subprocess.run(
-            [sys.executable, str(ROOT / "watchdog.py"), "--answers-dir",
+            [sys.executable, str(ROOT / "flow/watchdog.py"), "--answers-dir",
              str(self.answers), "--date", DATE, *args],
             env=self.env, capture_output=True, text=True,
         )

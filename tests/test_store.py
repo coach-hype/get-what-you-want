@@ -10,8 +10,9 @@ from pathlib import Path
 from unittest import mock
 
 ROOT = Path(__file__).resolve().parent.parent
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
+for _folder in (ROOT / "flow", ROOT):
+    if str(_folder) not in sys.path:
+        sys.path.insert(0, str(_folder))
 
 import store  # noqa: E402
 from ssot import loader  # noqa: E402
@@ -168,12 +169,12 @@ class RunnerAndCliTests(StoreCase):
         logged = self.log("a synthetic cobalt answer")
         self.assertEqual((logged.returncode, logged.stderr), (0, ""))
         found = json.loads(
-            self.run_tool("store.py", "search-answers", "cobalt").stdout)["answers"]
+            self.run_tool("flow/store.py", "search-answers", "cobalt").stdout)["answers"]
         self.assertEqual([row["answer_sha256"] for row in found],
                          [json.loads(logged.stdout)["answer_sha256"]])
         for args in (["init"], ["reindex"], ["recent-answers", "--days", "3650"],
                      ["answers-for-question", "pain_tolerate"]):
-            proc = self.run_tool("store.py", *args)
+            proc = self.run_tool("flow/store.py", *args)
             self.assertEqual(proc.returncode, 0, proc.stderr)
             self.assertTrue(json.loads(proc.stdout)["ok"])
 
@@ -188,7 +189,7 @@ class RunnerAndCliTests(StoreCase):
         self.assertIn("still saved", Path(receipt["file"]).read_text("utf-8"))
 
     def test_help_names_all_four_parts(self):
-        text = self.run_tool("store.py", "--help").stdout
+        text = self.run_tool("flow/store.py", "--help").stdout
         for part in ("NAME", "PURPOSE", "USAGE", "RECOMMENDED NEXT STEP"):
             self.assertIn(part, text)
 

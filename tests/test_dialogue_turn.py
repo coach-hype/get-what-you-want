@@ -7,7 +7,7 @@ HOME; tests never read the live answers directory. They prove:
   - emitted question wording is compared byte-for-byte against ssot/registry.json
     for all 30 questions and the composer fails closed on wording drift;
   - existing runner output fields remain present and unchanged;
-  - the setup mirror embeds dialogue_state.py byte-exact.
+  - the setup mirror embeds flow/dialogue_state.py byte-exact.
 """
 import json
 import os
@@ -18,8 +18,9 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
+for _folder in (ROOT / "flow", ROOT):
+    if str(_folder) not in sys.path:
+        sys.path.insert(0, str(_folder))
 
 import dialogue_state  # noqa: E402
 import registry as registry_mod  # noqa: E402
@@ -530,7 +531,7 @@ class SetupMirrorTests(unittest.TestCase):
         self.assertEqual(proc.returncode, 0, proc.stderr)
         report = json.loads(proc.stdout)
         self.assertTrue(report["ok"], report["verification"]["problems"])
-        self.assertIn("dialogue_state.py", report["verification"]["extracted"])
+        self.assertIn("flow/dialogue_state.py", report["verification"]["extracted"])
 
 
 if __name__ == "__main__":

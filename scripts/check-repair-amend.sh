@@ -43,7 +43,7 @@ def runner(date, *args, ok=True):
     return run("flow_runner.py", "--date", date, *args, ok=ok)
 
 def repair(date, *args, ok=True):
-    return run("repair_amend.py", "--answers-dir", str(answers),
+    return run("flow/repair_amend.py", "--answers-dir", str(answers),
                "--date", date, *args, ok=ok)
 
 def path(date):

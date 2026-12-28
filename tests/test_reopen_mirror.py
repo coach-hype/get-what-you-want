@@ -11,7 +11,6 @@ fake HOME; tests never read live answers. They prove:
     the effective answer state, while the mirror never becomes authoritative;
   - repair, meta routing, runner position, and mirror hash agree end to end.
 """
-import hashlib
 import json
 import os
 import subprocess
@@ -21,8 +20,9 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
+for _folder in (ROOT / "flow", ROOT):
+    if str(_folder) not in sys.path:
+        sys.path.insert(0, str(_folder))
 
 import meta_router as mr  # noqa: E402
 import registry as registry_mod  # noqa: E402
@@ -72,7 +72,7 @@ class ReopenMirrorTestBase(unittest.TestCase):
 
     def cli(self, *args, ok=True):
         proc = subprocess.run(
-            [sys.executable, str(ROOT / "repair_amend.py"),
+            [sys.executable, str(ROOT / "flow/repair_amend.py"),
              "--answers-dir", str(self.answers), "--date", DATE, *args],
             env=self.env, capture_output=True, text=True,
         )
@@ -185,7 +185,7 @@ class ReopenTests(ReopenMirrorTestBase):
             "--reason", "shorten answer", ok=False,
         )
         self.assertIn("drop required slots below minimum", refused.stderr)
-        self.assertIn("repair_amend.py reopen", refused.stderr)
+        self.assertIn("flow/repair_amend.py reopen", refused.stderr)
         self.assertEqual(self.answer_bytes(), before)
         self.assertEqual(self.state()["position"], pos)
         # Explicit reopen opens the question and moves current place to it.

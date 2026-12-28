@@ -26,7 +26,7 @@ paste the score here, or write: no skill changed
 
 ## 3. Tests
 
-- [ ] `python3 -m unittest discover -s tests -v` passes.
+- [ ] `python3 -m unittest discover -s tests -v` and `bash scripts/check-lint.sh` pass.
 
 ```text
 paste the last five lines here

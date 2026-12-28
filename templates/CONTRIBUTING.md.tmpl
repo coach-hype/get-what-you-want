@@ -46,7 +46,11 @@ python3 -m unittest discover -s tests -v
 bash scripts/check-cold-boot.sh
 ```
 
-Both end with a clear pass or a clear reason. If one fails, its last lines say what to fix.
+```bash
+bash scripts/check-lint.sh
+```
+
+Each ends with a clear pass or a clear reason. If one fails, its last lines say what to fix.
 
 ### 4. Paste the results
 
@@ -56,5 +60,8 @@ Open your pull request. The form has one box for each step above. Paste what eac
 
 - Every word, number and list has one home, in `ssot/`. Code reads it from there. See [ssot/README.md](ssot/README.md).
 - Never add real answers, names, keys or home folder paths. Use made-up ones.
+- Let the rules check themselves: `bash scripts/install_hook.sh`, once. Then a commit that breaks the docs layout, the five opening lines or the one-home rule is refused, and it names the fix.
+- New behavior comes with a test that fails without it.
+- A new doc goes where [the three questions](docs/TRIADIC.md) say. Then run `python3 scripts/triadic.py`.
 - Change only what your pull request is about.
 - Each doc opens with the same five lines as this one. A test checks them.

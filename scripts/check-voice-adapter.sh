@@ -17,7 +17,7 @@ cd "$ROOT"
 echo "[1/4] Voice adapter barge-in matrix (zero stale plays + resume)"
 TMP_MATRIX="$(mktemp "${TMPDIR:-/tmp}/gwyw-voice-matrix.XXXXXX")"
 trap 'rm -f "$TMP_MATRIX"' EXIT
-python3 "$ROOT/voice_adapter.py" --check > "$TMP_MATRIX"
+python3 "$ROOT/flow/voice_adapter.py" --check > "$TMP_MATRIX"
 python3 - "$TMP_MATRIX" <<'PY'
 import json, sys
 from pathlib import Path
@@ -47,7 +47,7 @@ python3 - "$ROOT" <<'PY'
 import json, sys
 from pathlib import Path
 root = Path(sys.argv[1])
-sys.path.insert(0, str(root))
+sys.path[:0] = [str(root), str(root / "flow")]
 import registry as registry_mod
 import voice_adapter as va
 registry = registry_mod.load_registry(root)

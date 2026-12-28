@@ -19,8 +19,9 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
+for _folder in (ROOT / "flow", ROOT):
+    if str(_folder) not in sys.path:
+        sys.path.insert(0, str(_folder))
 
 import playback_confirmation as pc  # noqa: E402
 import registry as registry_mod  # noqa: E402
@@ -89,7 +90,7 @@ class DeliveryTestBase(unittest.TestCase):
 
     def cli(self, *args):
         return subprocess.run(
-            [sys.executable, str(ROOT / "playback_confirmation.py"),
+            [sys.executable, str(ROOT / "flow/playback_confirmation.py"),
              "--answers-dir", str(self.answers), "--date", DATE, *args],
             env=self.env, capture_output=True, text=True,
         )
@@ -737,7 +738,7 @@ class AuditRegressionTests(DeliveryTestBase):
                 self.assertIn("remove", delivery.present()["problem"])
                 path.unlink()
                 subprocess.run(
-                    [sys.executable, str(ROOT / "reply_obligations.py"),
+                    [sys.executable, str(ROOT / "flow/reply_obligations.py"),
                      "reconcile", "--answers-dir", str(self.answers)],
                     env=self.env, check=True, capture_output=True,
                 )

@@ -20,11 +20,11 @@ class Types(Case):
         all_words = [w for kind in rules["types"] for w in kind["keywords"]]
         for kind in rules["types"]:
             word = next(w for w in kind["keywords"] if all_words.count(w) == 1)
-            out = self.tool("task_types.py", "--answers-dir", self.answers,
+            out = self.tool("flow/task_types.py", "--answers-dir", self.answers,
                             "suggest", "--text", word)
             self.assertIn(kind["id"], (out["type"], (out["type"] or {}).get("id")
                                        if isinstance(out["type"], dict) else None))
-        out = self.tool("task_types.py", "--answers-dir", self.answers,
+        out = self.tool("flow/task_types.py", "--answers-dir", self.answers,
                         "suggest", "--text", "zzz qqq")
         self.assertIsNone(out["type"])
         self.assertEqual(out["say"], rules["choice_prompt"])

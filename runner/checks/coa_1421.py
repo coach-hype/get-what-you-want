@@ -17,7 +17,7 @@ class Ledger(Case):
 
     def ledger(self, *words, code=0):
         """Run the ledger on this test's folder."""
-        return self.tool("commitment_ledger.py", "--answers-dir", self.answers,
+        return self.tool("flow/commitment_ledger.py", "--answers-dir", self.answers,
                          *words, code=code)
 
     def test_file_dedupe_and_close(self):

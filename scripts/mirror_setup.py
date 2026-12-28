@@ -3,7 +3,7 @@
 
 What this is: the mirror step for the shareable Get What You Want setup page.
 Why it exists: setup.html embeds copies of SKILL.md, the canonical registry
-(ssot/registry.json), ssot/config.example.json, the ssot/ code, registry.py, and flow_runner.py so one
+(ssot/registry.json), ssot/config.example.json, the ssot/ code, flow/registry.py, and flow_runner.py so one
 saved file carries the whole empty system offline.
 Embedded copies go stale the moment an SSOT file changes, and a stale
 share teaches the wrong flow. This script regenerates the page from the
@@ -20,7 +20,7 @@ How to use:
                (default: config.json if present, else ssot/config.example.json)
   --check-only verify the existing --out file against the SSOT files and
                its manifest; write nothing
-Next step: run after any change to SKILL.md, ssot/, registry.py, or flow_runner.py, and before sharing
+Next step: run after any change to SKILL.md, ssot/, flow/registry.py, or flow_runner.py, and before sharing
 setup.html anywhere.
 Attribution: adapted from Dan Koe, "How to fix your entire life in 1 day",
 via Ariana Pineda; carried in the generated page and in SKILL.md.
@@ -35,8 +35,9 @@ import sys
 from pathlib import Path
 
 BUNDLE_DIR_DEFAULT = Path(__file__).resolve().parent.parent
-if str(BUNDLE_DIR_DEFAULT) not in sys.path:
-    sys.path.insert(0, str(BUNDLE_DIR_DEFAULT))
+for _folder in (BUNDLE_DIR_DEFAULT / "flow", BUNDLE_DIR_DEFAULT):
+    if str(_folder) not in sys.path:
+        sys.path.insert(0, str(_folder))
 import registry as registry_mod  # noqa: E402
 from ssot import loader  # noqa: E402
 
@@ -48,18 +49,19 @@ SETUP_EMBED_FILES = [
     "ssot/loader.py",
     "ssot/export_schema.py",
     "requirements.txt",
-    "registry.py",
+    "flow/registry.py",
     "flow_runner.py",
-    "dialogue_state.py",
-    "reply_obligations.py",
-    "store.py",
-    "voice_adapter.py",
-    "playback_confirmation.py",
-    "watchdog.py",
-    "repair_amend.py",
-    "meta_router.py",
+    "flow/dialogue_state.py",
+    "flow/reply_obligations.py",
+    "flow/store.py",
+    "flow/voice_adapter.py",
+    "flow/playback_confirmation.py",
+    "flow/watchdog.py",
+    "flow/repair_amend.py",
+    "flow/meta_router.py",
 ]
-BUNDLE_VERSION = "2.4.0"
+BUNDLE_VERSION = loader.load_config(
+    loader.ssot_paths()[loader.CONFIG_FILE]).bundle_version
 PRE_RE = re.compile(
     r'<pre data-file="(?P<name>[^"]+)" data-sha256="(?P<sha>[0-9a-f]{64})">'
     r'(?P<body>.*?)</pre>', re.S)
@@ -133,7 +135,9 @@ def render(bundle_dir, files, config):
     slug = config.get("space", {}).get("slug")
     counts = registry_mod.derive_counts(questions)
 
-    esc = lambda s: html.escape(str(s), quote=True)
+    def esc(value):
+        return html.escape(str(value), quote=True)
+
     phase_html = []
     total = 0
     for phase in registry_mod.phases_with_schedule(questions, schedule):

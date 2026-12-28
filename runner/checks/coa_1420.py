@@ -19,7 +19,7 @@ class Marks(Case):
         words = self.config["wording"]
         out = self.log_first("a made-up answer")
         self.assertEqual(out["turn_envelope"]["provenance"], words["provenance"])
-        stderr = self.tool("conformance.py", "--answers-dir", self.answers,
+        stderr = self.tool("flow/conformance.py", "--answers-dir", self.answers,
                            "--date", self.today, code=1)
         self.assertNotIn("pain_tolerate", stderr)
         self.assertIn("pain_complaints", stderr)

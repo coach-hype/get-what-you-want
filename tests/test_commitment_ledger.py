@@ -8,8 +8,9 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent.parent
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
+for _folder in (ROOT / "flow", ROOT):
+    if str(_folder) not in sys.path:
+        sys.path.insert(0, str(_folder))
 
 import commitment_ledger  # noqa: E402
 import store  # noqa: E402
@@ -22,7 +23,7 @@ DAY2 = "2026-12-28"
 class LedgerCase(StoreCase):
     def ledger(self, *args):
         return self.run_tool(
-            "commitment_ledger.py", "--answers-dir", str(self.answers), *args
+            "flow/commitment_ledger.py", "--answers-dir", str(self.answers), *args
         )
 
     def ledger_json(self, *args):

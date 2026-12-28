@@ -8,8 +8,9 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
+for _folder in (ROOT / "flow", ROOT):
+    if str(_folder) not in sys.path:
+        sys.path.insert(0, str(_folder))
 
 from ssot import loader  # noqa: E402
 from tests.test_store import StoreCase  # noqa: E402
@@ -147,7 +148,7 @@ class PublicPagesTests(StoreCase):
         self.assertEqual(len(launch.walkthroughs), len(WALKTHROUGH_FILES))
         for item, walkthrough_name, example_name in zip(
                 launch.walkthroughs, WALKTHROUGH_FILES, EXAMPLE_FILES):
-            walkthrough_rel = f"docs/walkthroughs/{walkthrough_name}"
+            walkthrough_rel = f"docs/2-how-to/{walkthrough_name}"
             example_rel = f"examples/{example_name}"
             walkthrough = ROOT / walkthrough_rel
             example = ROOT / example_rel
@@ -162,7 +163,7 @@ class PublicPagesTests(StoreCase):
             loader.ssot_paths(ROOT)[loader.CONFIG_FILE], ROOT).launch
         for item, walkthrough_name in zip(launch.walkthroughs,
                                           WALKTHROUGH_FILES):
-            text = (ROOT / "docs" / "walkthroughs" /
+            text = (ROOT / "docs" / "2-how-to" /
                     walkthrough_name).read_text("utf-8")
             self.assertIn(item.problem, text)
             for step in item.steps:
@@ -190,7 +191,7 @@ class PublicPagesTests(StoreCase):
         self.assertNotIn(old_plain, readme)
         self.assertIn(new_url, readme)
         self.assertNotIn(old_url, readme)
-        walkthrough = (root / "docs" / "walkthroughs" /
+        walkthrough = (root / "docs" / "2-how-to" /
                        WALKTHROUGH_FILES[0]).read_text("utf-8")
         self.assertIn(new_step, walkthrough)
         self.assertNotIn(old_step, walkthrough)

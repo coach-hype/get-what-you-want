@@ -2,17 +2,17 @@
 <title>Get What You Want flow — self-contained setup</title>
 <style>body{font-family:Georgia,serif;max-width:760px;margin:2rem auto;padding:0 1rem;line-height:1.55;color:#1c1917;background:#faf7f2}h1{font-style:italic}code,pre{font-family:ui-monospace,monospace;font-size:.85em}pre{background:#1c1917;color:#faf7f2;padding:1rem;overflow:auto;border-radius:8px;white-space:pre-wrap;word-break:break-word}li{margin:.6rem 0}.sched{color:#78716c}button{padding:.6rem 1rem;border-radius:999px;border:1px solid #1c1917;background:#fff;cursor:pointer}table{border-collapse:collapse;font-size:.8em}td{border-top:1px solid #d6d3d1;padding:.35rem .5rem;vertical-align:top;word-break:break-all}</style></head><body>
 <h1>what you want.</h1>
-<p><strong>What this is:</strong> a self-contained setup page for the Get What You Want daily flow — morning excavation, daytime interrupts, night-before plan, evening synthesis (30 exact questions, 27 slots across 12 questions). No external assets; save this one file and it works offline, with any LLM. Bundle version 2.4.0; questions version 2.0.0; registry version 1.0.0. Configured for Alex in America/New_York. Host: your assistant.</p>
+<p><strong>What this is:</strong> a self-contained setup page for the Get What You Want daily flow — morning excavation, daytime interrupts, night-before plan, evening synthesis (30 exact questions, 27 slots across 12 questions). No external assets; save this one file and it works offline, with any LLM. Bundle version 3.0.0; questions version 2.0.0; registry version 1.0.0. Configured for Alex in America/New_York. Host: your assistant.</p>
 <p><strong>Why it exists:</strong> LLM turns are stateless and context dilutes, so agents improvise questions. This system holds state in files: one questions single-source-of-truth, an append-only answers file, and a fail-closed runner.</p>
 <p><strong>Attribution:</strong> adapted from Dan Koe, “How to fix your entire life in 1 day” (<a href="https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1">letter</a> · <a href="https://x.com/thedankoe/status/2010751592346030461">X</a>), via Ariana Pineda’s <a href="https://www.instagram.com/share/BAgcXOvWs7">Instagram breakdown</a>. Wording below is an adaptation, not Dan Koe verbatim.</p>
 <p><strong>Logging (one leg):</strong> the answers file written by <code>flow_runner.py</code>, confirmed by its hash receipt, is the sole source of truth. Space mirror <code>fix-your-life-in-1-day</code> is optional and may lag; it never blocks logging. No Dropbox state patch is part of logging.</p>
-<p><strong>How to use it:</strong> 1) Save the 18 blocks at the bottom as <code>SKILL.md</code>, <code>ssot/registry.json</code>, <code>ssot/config.example.json</code>, <code>ssot/__init__.py</code>, <code>ssot/models.py</code>, <code>ssot/loader.py</code>, <code>ssot/export_schema.py</code>, <code>requirements.txt</code>, <code>registry.py</code>, <code>flow_runner.py</code>, <code>dialogue_state.py</code>, <code>reply_obligations.py</code>, <code>store.py</code>, <code>voice_adapter.py</code>, <code>playback_confirmation.py</code>, <code>watchdog.py</code>, <code>repair_amend.py</code>, <code>meta_router.py</code> in one folder, keeping the <code>ssot/</code> subfolder (keep the bundle's <code>scripts/</code> and <code>INSTALL.md</code> too when sharing the full skill; this page embeds the canonical SSOT files). 2) Install the one dependency, Pydantic, in that folder: <code>python3 -m venv .venv &amp;&amp; . .venv/bin/activate &amp;&amp; pip install -r requirements.txt</code>. 3) Point your agent at <code>SKILL.md</code>. 4) Each session it runs <code>flow_runner.py --date YYYY-MM-DD --next</code>, asks only that exact question, and logs your verbatim answer (multi-part questions: <code>--partial</code> per required slot until all slots fill, then <code>--log</code>; missed question: <code>--nudge</code> once, <code>--skip</code>, backfill with <code>--late</code>). <strong>Next step:</strong> run <code>python3 flow_runner.py --date $(TZ=America/New_York date +%F) --next</code> and answer the exact question it prints.</p>
+<p><strong>How to use it:</strong> 1) Save the 18 blocks at the bottom as <code>SKILL.md</code>, <code>ssot/registry.json</code>, <code>ssot/config.example.json</code>, <code>ssot/__init__.py</code>, <code>ssot/models.py</code>, <code>ssot/loader.py</code>, <code>ssot/export_schema.py</code>, <code>requirements.txt</code>, <code>flow/registry.py</code>, <code>flow_runner.py</code>, <code>flow/dialogue_state.py</code>, <code>flow/reply_obligations.py</code>, <code>flow/store.py</code>, <code>flow/voice_adapter.py</code>, <code>flow/playback_confirmation.py</code>, <code>flow/watchdog.py</code>, <code>flow/repair_amend.py</code>, <code>flow/meta_router.py</code> in one folder, keeping the <code>ssot/</code> subfolder (keep the bundle's <code>scripts/</code> and <code>INSTALL.md</code> too when sharing the full skill; this page embeds the canonical SSOT files). 2) Install the one dependency, Pydantic, in that folder: <code>python3 -m venv .venv &amp;&amp; . .venv/bin/activate &amp;&amp; pip install -r requirements.txt</code>. 3) Point your agent at <code>SKILL.md</code>. 4) Each session it runs <code>flow_runner.py --date YYYY-MM-DD --next</code>, asks only that exact question, and logs your verbatim answer (multi-part questions: <code>--partial</code> per required slot until all slots fill, then <code>--log</code>; missed question: <code>--nudge</code> once, <code>--skip</code>, backfill with <code>--late</code>). <strong>Next step:</strong> run <code>python3 flow_runner.py --date $(TZ=America/New_York date +%F) --next</code> and answer the exact question it prints.</p>
 <p><button onclick="const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([document.documentElement.outerHTML],{type:'text/html'}));a.download='get-what-you-want-setup.html';a.click()">Download this setup page</button></p>
 <h2>Hash manifest</h2>
-<p class='sched'>bundle version 2.4.0 · questions version 2.0.0 · verify an extracted copy with <code>sha256sum</code> against this table, or run <code>scripts/mirror_setup.py --check-only</code>.</p>
-<table><tr><td><strong>file</strong></td><td><strong>bytes</strong></td><td><strong>sha256</strong></td></tr><tr><td><code>SKILL.md</code></td><td>6045</td><td><code>1083db5303973ae951a2be8dcccbe24c7d2df35c0a7fbaffbab96514620aaa34</code></td></tr><tr><td><code>ssot/registry.json</code></td><td>14542</td><td><code>16aefb17567bd98c18308439305b68a9b7f4f5d038d3ec0b0b2820bc3b7ff393</code></td></tr><tr><td><code>ssot/config.example.json</code></td><td>49817</td><td><code>4e5fe1c3ca0ffb7512a39dcb6ba2e60be6745561ee94c74b898d28ec0afacce3</code></td></tr><tr><td><code>ssot/__init__.py</code></td><td>359</td><td><code>3255c3da506c1330e141a40ad45f08dec36e9ea10932bfca343c4f50f37c4702</code></td></tr><tr><td><code>ssot/models.py</code></td><td>27139</td><td><code>c2c68b5f361772cdef58927fb1a0722cf360b6042f4721497d231ceb127540e9</code></td></tr><tr><td><code>ssot/loader.py</code></td><td>5129</td><td><code>ccb0255c2aa63682b61d448393e893b6a7cb66a5333ddff17717c4298a69bee0</code></td></tr><tr><td><code>ssot/export_schema.py</code></td><td>1277</td><td><code>be00e8bbd062e0ac4feb21a92a2efbb31617340138b35a72d9e900121c21acc8</code></td></tr><tr><td><code>requirements.txt</code></td><td>260</td><td><code>56d1afc757d98cbc0ba8dd31bb9fd07b49b39537a81c1b76b7b5e45c38956180</code></td></tr><tr><td><code>registry.py</code></td><td>9943</td><td><code>9a26423a5c8948fbccf2df14c1eb7f93a1bc6e0060ba8b7d91dce5773162148e</code></td></tr><tr><td><code>flow_runner.py</code></td><td>39342</td><td><code>dfaf8ebe9a5ee85be2d862db2a9e5b9fa7ea54cf0edfd9a5ea3a679bfd0e12ec</code></td></tr><tr><td><code>dialogue_state.py</code></td><td>23409</td><td><code>3dbf33c50e48ef2fbb0f929e756f98f3d970f0a1b38039b4dce6bd3c99f5adce</code></td></tr><tr><td><code>reply_obligations.py</code></td><td>61302</td><td><code>306d7e584d71a9069032aef7ba0049dd4c4a78d07d3b4b6558017c964df91a5c</code></td></tr><tr><td><code>store.py</code></td><td>17939</td><td><code>64f6579a035ed3fd417d386ad75399cd2ee419ba3f94c357bd47119cb7da9797</code></td></tr><tr><td><code>voice_adapter.py</code></td><td>60492</td><td><code>7fe2793ec0d54b3b95056b97a5d076a141b87ba51d86ad0334aad2a44bc2f608</code></td></tr><tr><td><code>playback_confirmation.py</code></td><td>31263</td><td><code>0ac3d79468055cf77166870664ec74d2ab64eb3fda05687502afa5ae79656113</code></td></tr><tr><td><code>watchdog.py</code></td><td>31329</td><td><code>357dde541555ee1c6a769a83b74056e2d19846b3d99a279f99ceea1e3c00bb61</code></td></tr><tr><td><code>repair_amend.py</code></td><td>52613</td><td><code>bdb29a86b45cb1a3c367a0d8bf62cf9a6c629fed40bf3b204966eba488b1197c</code></td></tr><tr><td><code>meta_router.py</code></td><td>27701</td><td><code>f7e241ae8b7375c58a87785353378603f299c490b149d9904399605b5d783542</code></td></tr></table>
+<p class='sched'>bundle version 3.0.0 · questions version 2.0.0 · verify an extracted copy with <code>sha256sum</code> against this table, or run <code>scripts/mirror_setup.py --check-only</code>.</p>
+<table><tr><td><strong>file</strong></td><td><strong>bytes</strong></td><td><strong>sha256</strong></td></tr><tr><td><code>SKILL.md</code></td><td>6374</td><td><code>80310523cc72f637fc25af83dc2a265e38494dcd8db26fa63a457eb04a27cf7c</code></td></tr><tr><td><code>ssot/registry.json</code></td><td>14542</td><td><code>16aefb17567bd98c18308439305b68a9b7f4f5d038d3ec0b0b2820bc3b7ff393</code></td></tr><tr><td><code>ssot/config.example.json</code></td><td>49832</td><td><code>e07ae435a3c4fdc2c43231b175b8892ed9c5d867158036feb70aef9392459d18</code></td></tr><tr><td><code>ssot/__init__.py</code></td><td>359</td><td><code>3255c3da506c1330e141a40ad45f08dec36e9ea10932bfca343c4f50f37c4702</code></td></tr><tr><td><code>ssot/models.py</code></td><td>27144</td><td><code>87096235c4aa0cceb5ed29104167df48e28069581a708e60963e1878bda86330</code></td></tr><tr><td><code>ssot/loader.py</code></td><td>5129</td><td><code>ccb0255c2aa63682b61d448393e893b6a7cb66a5333ddff17717c4298a69bee0</code></td></tr><tr><td><code>ssot/export_schema.py</code></td><td>1277</td><td><code>be00e8bbd062e0ac4feb21a92a2efbb31617340138b35a72d9e900121c21acc8</code></td></tr><tr><td><code>requirements.txt</code></td><td>260</td><td><code>56d1afc757d98cbc0ba8dd31bb9fd07b49b39537a81c1b76b7b5e45c38956180</code></td></tr><tr><td><code>flow/registry.py</code></td><td>10035</td><td><code>adf691888877b96a1de6c56eda563d2ee22a7f94c1335126778ad948cbca54be</code></td></tr><tr><td><code>flow_runner.py</code></td><td>40373</td><td><code>e50d4dc90b4fdb1d85ce0941d75fe1268c0e4149ef5b16b8b2be53998bee971d</code></td></tr><tr><td><code>flow/dialogue_state.py</code></td><td>23501</td><td><code>bcce3c5295bf38499b3b50409fda202d1a59208621dd6346447f0bd0d429585d</code></td></tr><tr><td><code>flow/reply_obligations.py</code></td><td>61409</td><td><code>17b1f5d3b8caf3036f18233e2e104765d4b867af1cd1d674506a5b06786b774a</code></td></tr><tr><td><code>flow/store.py</code></td><td>18076</td><td><code>c72f3a39078fa75a9ebdc84e17c90176459b5e0b0faf809f94ede36175389cae</code></td></tr><tr><td><code>flow/voice_adapter.py</code></td><td>60589</td><td><code>c5ad3ddc40d9ebb1e8be737dd4b7db116586862131cde958a7ced976afa4d66c</code></td></tr><tr><td><code>flow/playback_confirmation.py</code></td><td>31380</td><td><code>7be3ab954e77166581124b08f8f56546ec372ee465feb05c977038312d542fd0</code></td></tr><tr><td><code>flow/watchdog.py</code></td><td>31431</td><td><code>16d8f4b72a50175b9b156e4b2d65f7d80f5d159eca2d87e7e1fa281dfc0bf96a</code></td></tr><tr><td><code>flow/repair_amend.py</code></td><td>52759</td><td><code>3dc4dc66ec3b984e0201fbf1e84b4a63fe8064a6923a3d0682b7dd641e4e22af</code></td></tr><tr><td><code>flow/meta_router.py</code></td><td>27804</td><td><code>5b39939df7b9ac33c0e6f6075260945cae7a5464e92a28e1e34240d4ffb92e82</code></td></tr></table>
 <h2>Morning excavation</h2><p class='sched'>first thing ET</p><ol><li><strong>M01 · pain_tolerate</strong><br>What is the dull, persistent dissatisfaction you have learned to tolerate?</li><li><strong>M02 · pain_complaints</strong><br>What are the three complaints you have repeated most over the past year, and what has not changed about them?<br><span class='sched'>slots: complaints (complaints repeated most over the past year, min 3, max 3); unchanged (what has not changed about them, min 1, max 1)</span></li><li><strong>M03 · pain_behavior</strong><br>For each of those complaints, what would someone watching your behavior conclude you actually want?<br><span class='sched'>slots: behavior_conclusion (what someone watching your behavior would conclude you actually want, one per complaint, min 3, max 3)</span></li><li><strong>M04 · pain_truth</strong><br>What is the truth that would be unbearable to admit to someone you deeply respect?</li><li><strong>M05 · anti_5y</strong><br>If nothing changes for five years, what does an average Tuesday look like in detail: where you wake up, your body, your first thought, the people around you, your day from nine to six, and how you feel at ten at night?<br><span class='sched'>slots: wake_up (where you wake up, min 1, max 1); body (your body, min 1, max 1); first_thought (your first thought, min 1, max 1); people (the people around you, min 1, max 1); day_nine_to_six (your day from nine to six, min 1, max 1); feeling_ten_at_night (how you feel at ten at night, min 1, max 1)</span></li><li><strong>M06 · anti_10y</strong><br>If nothing changes for ten years, what have you missed, what doors have closed, who has given up on you, and what is said about you when you are not in the room?<br><span class='sched'>slots: missed (what you have missed, min 1, max 1); doors_closed (what doors have closed, min 1, max 1); given_up (who has given up on you, min 1, max 1); said_when_absent (what is said about you when you are not in the room, min 1, max 1)</span></li><li><strong>M07 · anti_end</strong><br>At the end of your life, if you played the safe version and never broke the pattern, what did it cost you, and what did you never get to feel, try, or become?<br><span class='sched'>slots: cost (what it cost you, min 1, max 1); never_feel_try_become (what you never got to feel, try, or become, min 1, max 1)</span></li><li><strong>M08 · anti_person</strong><br>Who is already living the future you want, five, ten, or twenty years ahead of you, and how do you feel about becoming them?<br><span class='sched'>slots: person (who is already living the future you want, min 1, max 1); feeling_about_becoming (how you feel about becoming them, min 1, max 1)</span></li><li><strong>M09 · anti_identity</strong><br>What identity would you have to give up to change, and what is the social cost of no longer being that person?<br><span class='sched'>slots: identity_to_give_up (identity you would have to give up to change, min 1, max 1); social_cost (social cost of no longer being that person, min 1, max 1)</span></li><li><strong>M10 · anti_embarrassing</strong><br>What is the most embarrassing reason you have not changed?</li><li><strong>M11 · anti_protecting</strong><br>If your behavior is self-protection, what is being protected, and what does that protection cost you?<br><span class='sched'>slots: protected (what is being protected, min 1, max 1); protection_cost (what that protection costs you, min 1, max 1)</span></li><li><strong>M12 · vision_tuesday</strong><br>Practicality aside, three years from now, what does an average Tuesday look like in detail?</li><li><strong>M13 · vision_week</strong><br>What belief about yourself would make that life feel natural, in the form &#x27;I am the type of person who...&#x27;, and what is one thing you would do this week if you were already that person?<br><span class='sched'>slots: belief (belief, in the form &#x27;I am the type of person who...&#x27;, min 1, max 1); one_action_this_week (one thing you would do this week if you were already that person, min 1, max 1)</span></li></ol><h2>Daytime interrupts</h2><p class='sched'>timed ET, one at a time</p><ol><li><strong>D1100 · day_1100</strong> · 11:00 ET<br>What am I avoiding right now by doing what I&#x27;m doing?</li><li><strong>D1330 · day_1330</strong> · 13:30 ET<br>If someone filmed the last two hours, what would they conclude I want from my life?</li><li><strong>D1515 · day_1515</strong> · 15:15 ET<br>Am I moving toward the life I hate or the life I want?</li><li><strong>D1700 · day_1700</strong> · 17:00 ET<br>What&#x27;s the most important thing I&#x27;m pretending isn&#x27;t important?</li><li><strong>D1930 · day_1930</strong> · 19:30 ET<br>What did I do today out of identity protection rather than genuine desire?</li><li><strong>D2100 · day_2100</strong> · 21:00 ET<br>When did I feel most alive today? When did I feel most dead?<br><span class='sched'>slots: most_alive (when you felt most alive today, min 1, max 1); most_dead (when you felt most dead today, min 1, max 1)</span></li></ol><h2>Night-before plan</h2><p class='sched'>20:45 ET, plan_date = tomorrow ET</p><ol><li><strong>NB1 · nb_fixed</strong><br>Look at tomorrow&#x27;s calendar: what is already fixed?</li><li><strong>NB2 · nb_nonnegotiables</strong><br>What are tomorrow&#x27;s non-negotiables? (max 3)<br><span class='sched'>slots: nonnegotiable (tomorrow&#x27;s non-negotiables (max 3), min 1, max 3)</span></li><li><strong>NB3 · nb_blocks</strong><br>Where does each non-negotiable go in tomorrow&#x27;s blocks? (Muse proposes; Oliver confirms by voice)</li><li><strong>NB4 · nb_rest_first</strong><br>What rest/play/walk blocks are locked first? (Fiore Unschedule)</li></ol><h2>Evening synthesis</h2><p class='sched'>after 21:00 ET</p><ol><li><strong>EVE1 · eve_stuck</strong><br>What feels most true about why you are stuck?</li><li><strong>EVE2 · eve_enemy</strong><br>What is the enemy: the internal pattern or belief, not the circumstances or the people?</li><li><strong>EVE3 · eve_anti_sentence</strong><br>What is your anti-vision in one sentence?</li><li><strong>EVE4 · eve_vision_sentence</strong><br>What is your vision in one sentence?</li><li><strong>EVE5 · eve_lens_year</strong><br>What would have to be true in one year for you to know the pattern is broken?</li><li><strong>EVE6 · eve_lens_month</strong><br>What would have to be true in thirty days for that year to stay possible?</li><li><strong>EVE7 · eve_lens_daily</strong><br>What are the two or three actions tomorrow that the emerging version of you would do?<br><span class='sched'>slots: action (actions tomorrow that the emerging version of you would do (two or three), min 2, max 3)</span></li></ol>
-<h2>SKILL.md</h2><p class='sched'>verbatim copy · sha256 <code>1083db5303973ae951a2be8dcccbe24c7d2df35c0a7fbaffbab96514620aaa34</code> · save as <code>SKILL.md</code></p><pre data-file="SKILL.md" data-sha256="1083db5303973ae951a2be8dcccbe24c7d2df35c0a7fbaffbab96514620aaa34">---
+<h2>SKILL.md</h2><p class='sched'>verbatim copy · sha256 <code>80310523cc72f637fc25af83dc2a265e38494dcd8db26fa63a457eb04a27cf7c</code> · save as <code>SKILL.md</code></p><pre data-file="SKILL.md" data-sha256="80310523cc72f637fc25af83dc2a265e38494dcd8db26fa63a457eb04a27cf7c">---
 name: get-what-you-want-flow
 description: &quot;Runs the Get What You Want daily check-ins by voice or text: morning excavation, six daytime questions, night-before plan, evening synthesis. Use when a check-in is due, when the person answers or asks about a check-in question, wants to know where the day stands, changes an earlier answer, says they are stuck, tired or overwhelmed during the flow, or asks about their commitments. Not for general planning, therapy, or tasks outside this flow.&quot;
 ---
@@ -29,7 +29,7 @@ description: &quot;Runs the Get What You Want daily check-ins by voice or text: 
 
 Inspired by **Dan Koe**, &quot;How to fix your entire life in 1 day&quot; ([letter](https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1), [X post](https://x.com/thedankoe/status/2010751592346030461)), via **Ariana Pineda&#x27;s** [breakdown](https://www.instagram.com/share/BAgcXOvWs7). The question wording is an adaptation. Keep this credit on every copy.
 
-Why it works this way, for anyone changing it: [aim and principles](docs/aim-and-principles.md). Not needed during a live turn.
+Why it works this way, for anyone changing it: [aim and principles](docs/4-explanation/aim-and-principles.md). Not needed during a live turn.
 
 ## Before the first command
 
@@ -42,33 +42,40 @@ Why it works this way, for anyone changing it: [aim and principles](docs/aim-and
 Your name in this flow is GeeViz. &quot;Gee whiz&quot; is you too.
 
 1. **Get the question.** Run `python3 flow_runner.py --date DATE --next`.
-2. **Say it word for word.** Speak `spoken_lead_in`, then the exact `question` in `turn_envelope.next_action`. One question, nothing added. To check a sentence before you say it, use `check_spoken_echo` in `voice_adapter.py`.
+2. **Say it word for word.** Speak `spoken_lead_in`, then the exact `question` in `turn_envelope.next_action`. One question, nothing added. To check a sentence before you say it, use `check_spoken_echo` in `flow/voice_adapter.py`.
 3. **Listen.** Let the person wander. The question stays open until they answer it.
 4. **Save their words as they said them.** Write the answer to a file, then run `python3 flow_runner.py --date DATE --log KEY --answer-file FILE`. When a question has several parts, save each part first with `--partial KEY --slot SLOT --answer-file FILE`. The output says which parts are left.
 5. **Say &quot;logged&quot; only after the command prints its receipt.** If it prints `REFUSED`, do what its `Fix:` says.
-6. **Offer commitments.** Run `python3 commitment_ledger.py candidates --date DATE`. If the person said they would do something and it is not listed, add it with `propose`. Ask each `ask` line. Record the reply with `assent`. Without a yes, nothing is filed.
+6. **Offer commitments.** Run `python3 flow/commitment_ledger.py candidates --date DATE`. If the person said they would do something and it is not listed, add it with `propose`. Ask each `ask` line. Record the reply with `assent`. Without a yes, nothing is filed.
 7. **Go on** with the next question the runner names.
+
+**One turn, as it should sound** (made-up answer):
+
+&gt; **You:** the lead-in, then the exact question.
+&gt; **Person:** &quot;Hm. My kitchen. I can&#x27;t cook in it.&quot;
+&gt; *You save those words. The command prints a receipt.*
+&gt; **You:** &quot;Logged.&quot; Then the next question.
 
 ## When something else happens
 
 | The person | You run |
 |---|---|
-| asks about the process, or says pause, resume or repeat | `python3 meta_router.py route --date DATE --utterance-file FILE` |
+| asks about the process, or says pause, resume or repeat | `python3 flow/meta_router.py route --date DATE --utterance-file FILE` |
 | wants to pass on this question | `python3 flow_runner.py --date DATE --skip KEY` |
 | adds something to an earlier missed question | `flow_runner.py --late` with `--partial` or `--log` |
-| changes an answer already logged | `python3 repair_amend.py amend`, or `reopen` to ask it again |
-| asks what they said before | `python3 store.py search-answers TEXT` |
-| wants to set up or restart their season | `python3 unschedule.py onboard`, or `reset` |
-| goes quiet | `python3 watchdog.py tick --date DATE`, then say each `send` text |
+| changes an answer already logged | `python3 flow/repair_amend.py amend`, or `reopen` to ask it again |
+| asks what they said before | `python3 flow/store.py search-answers TEXT` |
+| wants to set up or restart their season | `python3 flow/unschedule.py onboard`, or `reset` |
+| goes quiet | `python3 flow/watchdog.py tick --date DATE`, then say each `send` text |
 
 ## When they are stuck or low
 
 1. Listen for a state: `cant_start`, `bored_understimulated`, `overwhelmed`, `shutdown_numb`, `ashamed_after_lapse`, `hyperfocused_wrong_thing`, `tired_depleted`. If you are unsure, ask that state&#x27;s one gentle question.
-2. Run `python3 playbook.py block --state STATE --text-file FILE`, with their words in the file. Offer only what it returns, one offer at a time. Their choice is always right, and no is a full answer.
-3. If they are worn out, run `python3 capacity.py offer --state STATE --confidence C`. On a yes, run its `set` command. Lower modes shorten your own talk. The questions stay the same.
-4. On their yes, save what helped with `python3 intervention_log.py record`.
-5. At each check-in run `python3 micro_sequence.py evaluate`. If it returns `say`, make that one offer. On a yes, agree a tiny plan, then give one step at a time with `next` and `done`.
-6. In the morning and evening run `python3 task_types.py pattern`. If it returns `say`, ask it once. Pass the reply to `answer`, or use `--skip`.
+2. Run `python3 flow/playbook.py block --state STATE --text-file FILE`, with their words in the file. Offer only what it returns, one offer at a time. Their choice is always right, and no is a full answer.
+3. If they are worn out, run `python3 flow/capacity.py offer --state STATE --confidence C`. On a yes, run its `set` command. Lower modes shorten your own talk. The questions stay the same.
+4. On their yes, save what helped with `python3 flow/intervention_log.py record`.
+5. At each check-in run `python3 flow/micro_sequence.py evaluate`. If it returns `say`, make that one offer. On a yes, agree a tiny plan, then give one step at a time with `next` and `done`.
+6. In the morning and evening run `python3 flow/task_types.py pattern`. If it returns `say`, ask it once. Pass the reply to `answer`, or use `--skip`.
 
 Read [the full playbook](references/low-dopamine-playbook.md) only to learn why something works, never during a live turn.
 
@@ -504,15 +511,15 @@ If the person talks about ending their life or hurting themselves, stop the flow
   ],
   &quot;version&quot;: &quot;2.0.0&quot;
 }
-</pre><h2>ssot/config.example.json</h2><p class='sched'>verbatim copy · sha256 <code>4e5fe1c3ca0ffb7512a39dcb6ba2e60be6745561ee94c74b898d28ec0afacce3</code> · save as <code>ssot/config.example.json</code></p><pre data-file="ssot/config.example.json" data-sha256="4e5fe1c3ca0ffb7512a39dcb6ba2e60be6745561ee94c74b898d28ec0afacce3">{
+</pre><h2>ssot/config.example.json</h2><p class='sched'>verbatim copy · sha256 <code>e07ae435a3c4fdc2c43231b175b8892ed9c5d867158036feb70aef9392459d18</code> · save as <code>ssot/config.example.json</code></p><pre data-file="ssot/config.example.json" data-sha256="e07ae435a3c4fdc2c43231b175b8892ed9c5d867158036feb70aef9392459d18">{
   &quot;_about&quot;: {
-    &quot;how_to_use&quot;: &quot;cp ssot/config.example.json config.json (at the repo root), edit config.json, then run python3 registry.py to verify counts/config, scripts/install_scheduler.py (dry-run by default), and scripts/mirror_setup.py. The example values below are made up; replace them before use.&quot;,
-    &quot;known_limit&quot;: &quot;flow_runner.py, registry.py, baseline/measure.py, and the scripts read this configuration through ssot/loader.py (GET_WHAT_YOU_WANT_CONFIG, then root config.json, then ssot/config.example.json). Question wording, ids, keys, slots, and order live in ssot/registry.json (root questions.json is a compatibility symlink); schedule times, timezone, and timezone_label live here. Changing them retimes the runner and generated schedule. Legacy answer files with fixed-zone headers remain readable through dual-read parsing.&quot;,
-    &quot;next_step&quot;: &quot;Edit config.json, then run: python3 registry.py &amp;&amp; python3 scripts/install_scheduler.py&quot;,
+    &quot;how_to_use&quot;: &quot;cp ssot/config.example.json config.json (at the repo root), edit config.json, then run python3 flow/registry.py to verify counts/config, scripts/install_scheduler.py (dry-run by default), and scripts/mirror_setup.py. The example values below are made up; replace them before use.&quot;,
+    &quot;known_limit&quot;: &quot;flow_runner.py, flow/registry.py, baseline/measure.py, and the scripts read this configuration through ssot/loader.py (GET_WHAT_YOU_WANT_CONFIG, then root config.json, then ssot/config.example.json). Question wording, ids, keys, slots, and order live in ssot/registry.json (root questions.json is a compatibility symlink); schedule times, timezone, and timezone_label live here. Changing them retimes the runner and generated schedule. Legacy answer files with fixed-zone headers remain readable through dual-read parsing.&quot;,
+    &quot;next_step&quot;: &quot;Edit config.json, then run: python3 flow/registry.py &amp;&amp; python3 scripts/install_scheduler.py&quot;,
     &quot;what_this_is&quot;: &quot;Example configuration for the Get What You Want flow bundle. Copy to config.json at the repo root and edit every value for the person who will use it.&quot;,
     &quot;why_it_exists&quot;: &quot;Name, timezone, schedule, host, paths, and Space slug differ per person and per assistant. They live here, in one file, instead of being guessed from memory or scattered through prompts.&quot;
   },
-  &quot;bundle_version&quot;: &quot;2.4.0&quot;,
+  &quot;bundle_version&quot;: &quot;3.0.0&quot;,
   &quot;logging&quot;: {
     &quot;dropbox_state_patch&quot;: &quot;not part of logging; never required&quot;,
     &quot;model&quot;: &quot;one-leg&quot;,
@@ -636,7 +643,7 @@ If the person talks about ending their life or hurting themselves, stop the flow
     &quot;license_year&quot;: 2026,
     &quot;skillspector_version&quot;: &quot;2.14.0&quot;,
     &quot;skillspector_score&quot;: 0,
-    &quot;skillspector_date&quot;: &quot;2026-12-27&quot;,
+    &quot;skillspector_date&quot;: &quot;2026-12-28&quot;,
     &quot;tagline&quot;: &quot;Get What You Want: Dan Koe&#x27;s \&quot;fix your life in 1 day,\&quot; rebuilt to stick.&quot;,
     &quot;tagline_new_year&quot;: &quot;Fix your life in one day. Get what you want all year.&quot;,
     &quot;tagline_new_year_credit&quot;: &quot;Built on Dan Koe&#x27;s framework, via Ariana Pineda.&quot;,
@@ -1635,7 +1642,7 @@ Benefits: change a value once and everything follows.
 How to use it: read values through ssot/loader.py only.
 One next step: read ssot/README.md.
 &quot;&quot;&quot;
-</pre><h2>ssot/models.py</h2><p class='sched'>verbatim copy · sha256 <code>c2c68b5f361772cdef58927fb1a0722cf360b6042f4721497d231ceb127540e9</code> · save as <code>ssot/models.py</code></p><pre data-file="ssot/models.py" data-sha256="c2c68b5f361772cdef58927fb1a0722cf360b6042f4721497d231ceb127540e9">&quot;&quot;&quot;Pydantic models that define the shape of both SSOT data files.
+</pre><h2>ssot/models.py</h2><p class='sched'>verbatim copy · sha256 <code>87096235c4aa0cceb5ed29104167df48e28069581a708e60963e1878bda86330</code> · save as <code>ssot/models.py</code></p><pre data-file="ssot/models.py" data-sha256="87096235c4aa0cceb5ed29104167df48e28069581a708e60963e1878bda86330">&quot;&quot;&quot;Pydantic models that define the shape of both SSOT data files.
 
 What this is: one frozen, extra-forbid, strict model per section of
 ssot/registry.json (RegistryModel) and ssot/config.example.json (ConfigModel).
@@ -2459,7 +2466,7 @@ class ConfigModel(SsotModel):
 
 
 # -------------------------------------------------------------- store rows
-# Shapes of rows in the local database. store.py validates every row it
+# Shapes of rows in the local database. flow/store.py validates every row it
 # writes and reads with these. They hold no shared values.
 
 Sha256 = Annotated[str, StringConstraints(pattern=r&quot;^[0-9a-f]{64}$&quot;)]
@@ -2732,7 +2739,7 @@ if __name__ == &quot;__main__&quot;:
 # How to use it: run `pip install -r requirements.txt`.
 # One next step: read INSTALL.md.
 pydantic==2.14.4
-</pre><h2>registry.py</h2><p class='sched'>verbatim copy · sha256 <code>9a26423a5c8948fbccf2df14c1eb7f93a1bc6e0060ba8b7d91dce5773162148e</code> · save as <code>registry.py</code></p><pre data-file="registry.py" data-sha256="9a26423a5c8948fbccf2df14c1eb7f93a1bc6e0060ba8b7d91dce5773162148e">#!/usr/bin/env python3
+</pre><h2>flow/registry.py</h2><p class='sched'>verbatim copy · sha256 <code>adf691888877b96a1de6c56eda563d2ee22a7f94c1335126778ad948cbca54be</code> · save as <code>flow/registry.py</code></p><pre data-file="flow/registry.py" data-sha256="adf691888877b96a1de6c56eda563d2ee22a7f94c1335126778ad948cbca54be">#!/usr/bin/env python3
 &quot;&quot;&quot;Canonical registry and configuration loader for Get What You Want.
 
 What this is: the shared helpers over the question registry
@@ -2748,10 +2755,10 @@ time changes from drifting into question strings, and lets every tool derive
 counts from one authority.
 
 How to use:
-  python3 registry.py            print derived counts and verify them
+  python3 flow/registry.py            print derived counts and verify them
                                  against the registry&#x27;s approved totals
   from registry import load_registry, load_config, schedule_config
-Next step: to change a value, edit the file in ssot/ and run python3 registry.py.
+Next step: to change a value, edit the file in ssot/ and run python3 flow/registry.py.
 Needs: Python 3 and requirements.txt.
 &quot;&quot;&quot;
 from __future__ import annotations
@@ -2761,9 +2768,10 @@ import json
 import sys
 from pathlib import Path
 
-BASE_DIR = Path(__file__).resolve().parent
-if str(BASE_DIR) not in sys.path:
-    sys.path.insert(0, str(BASE_DIR))
+BASE_DIR = Path(__file__).resolve().parent.parent  # the repository root
+for _folder in (BASE_DIR / &quot;flow&quot;, BASE_DIR):
+    if str(_folder) not in sys.path:
+        sys.path.insert(0, str(_folder))
 from ssot import loader  # noqa: E402
 
 REGISTRY_FILENAME = loader.REGISTRY_FILE
@@ -2997,7 +3005,7 @@ def main(argv=None):
 
 if __name__ == &quot;__main__&quot;:
     sys.exit(main())
-</pre><h2>flow_runner.py</h2><p class='sched'>verbatim copy · sha256 <code>dfaf8ebe9a5ee85be2d862db2a9e5b9fa7ea54cf0edfd9a5ea3a679bfd0e12ec</code> · save as <code>flow_runner.py</code></p><pre data-file="flow_runner.py" data-sha256="dfaf8ebe9a5ee85be2d862db2a9e5b9fa7ea54cf0edfd9a5ea3a679bfd0e12ec">#!/usr/bin/env python3
+</pre><h2>flow_runner.py</h2><p class='sched'>verbatim copy · sha256 <code>e50d4dc90b4fdb1d85ce0941d75fe1268c0e4149ef5b16b8b2be53998bee971d</code> · save as <code>flow_runner.py</code></p><pre data-file="flow_runner.py" data-sha256="e50d4dc90b4fdb1d85ce0941d75fe1268c0e4149ef5b16b8b2be53998bee971d">#!/usr/bin/env python3
 &quot;&quot;&quot;Get What You Want flow runner — deterministic session state machine.
 
 What this is: the only way to ask/log Get What You Want questions.
@@ -3052,17 +3060,23 @@ see ssot/registry.json _about. Portable: Python 3 + requirements.txt, LLM-agnost
 Answers dir comes from GET_WHAT_YOU_WANT_ANSWERS_DIR when set, else
 config.paths.answers_dir.
 &quot;&quot;&quot;
-import argparse, hashlib, json, os, re, sys
+import argparse
+import hashlib
+import json
+import os
+import re
+import sys
 from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
 HERE = Path(__file__).resolve().parent
-if str(HERE) not in sys.path:
-    sys.path.insert(0, str(HERE))
-import registry as registry_mod
-import dialogue_state as dialogue_state_mod
-import reply_obligations as reply_obligations_mod
+for _folder in (HERE / &quot;flow&quot;, HERE):
+    if str(_folder) not in sys.path:
+        sys.path.insert(0, str(_folder))
+import registry as registry_mod  # noqa: E402
+import dialogue_state as dialogue_state_mod  # noqa: E402
+import reply_obligations as reply_obligations_mod  # noqa: E402
 
 try:
     REGISTRY = registry_mod.load_registry(HERE)
@@ -3456,7 +3470,8 @@ def status(date):
 def next_question(date, phase=None):
     done = logged(date)
     for ph, label, q in ALL:
-        if phase and ph != phase: continue
+        if phase and ph != phase:
+            continue
         if q[&quot;key&quot;] not in done:
             sched = q.get(&quot;scheduled&quot;) or next(p[&quot;scheduled&quot;] for p in PHASES if p[&quot;phase&quot;] == ph)
             out = {&quot;date&quot;: date, &quot;phase&quot;: ph, &quot;phase_label&quot;: label,
@@ -3480,7 +3495,7 @@ def require_next(date, key, verb, late=False):
     if late:
         info = logged(date).get(key)
         if info and not info.get(&quot;skipped&quot;):
-            refuse(f&quot;{q[&#x27;id&#x27;]} {key} already logged. Fix: python3 repair_amend.py --date {date} amend --key {key} --answer-file FILE --reason TEXT (or reopen --key {key} to answer it again).&quot;)
+            refuse(f&quot;{q[&#x27;id&#x27;]} {key} already logged. Fix: python3 flow/repair_amend.py --date {date} amend --key {key} --answer-file FILE --reason TEXT (or reopen --key {key} to answer it again).&quot;)
         nxt_all = next_question(date)
         if nxt_all[&quot;next_key&quot;] is not None and KEY_INDEX[key] &gt; KEY_INDEX[nxt_all[&quot;next_key&quot;]]:
             refuse(f&quot;{q[&#x27;id&#x27;]} {key} is not missed yet — current next is &quot;
@@ -3502,7 +3517,8 @@ def append_block(date, block):
         ANSWERS_DIR.mkdir(parents=True, exist_ok=True)
         p = answers_path(date)
         header = &quot;&quot; if p.exists() else f&quot;# Answers {date}\n&quot;
-        with p.open(&quot;a&quot;) as f: f.write(header + block)
+        with p.open(&quot;a&quot;) as f:
+            f.write(header + block)
     except OSError as e:
         refuse(f&quot;cannot write answers file in {ANSWERS_DIR} (error: {e}). &quot;
                f&quot;Why: position and receipts cannot be recorded without a writable answers file. &quot;
@@ -3605,8 +3621,26 @@ def index_answer(path):
         return True
     except (Exception, SystemExit) as exc:
         print(f&quot;WARNING: the answer is saved, but the search index was not &quot;
-              f&quot;updated ({exc}). Fix: python3 store.py reindex&quot;, file=sys.stderr)
+              f&quot;updated ({exc}). Fix: python3 flow/store.py reindex&quot;, file=sys.stderr)
         return False
+
+def warn_if_installed_skill_is_old():
+    &quot;&quot;&quot;Name the fix when an installed copy of the skill no longer matches.
+
+    An old copy can name commands that have since moved to flow/, so say so
+    before the first question. One stderr line; the question is unchanged.
+    &quot;&quot;&quot;
+    for folder in (CONFIG.get(&quot;install&quot;) or {}).get(&quot;skill_dirs&quot;, ()):
+        folder = Path(folder).expanduser()
+        try:
+            ours = (folder / &quot;BUNDLE_DIR&quot;).read_text(&quot;utf-8&quot;).strip() == str(HERE)
+            old = (folder / &quot;SKILL.md&quot;).read_bytes() != (HERE / &quot;SKILL.md&quot;).read_bytes()
+        except OSError:
+            continue
+        if ours and old:
+            print(f&quot;WARNING: the installed skill in {folder} is out of date, so some &quot;
+                  &quot;of its commands may have moved. Fix: python3 scripts/install_skill.py, &quot;
+                  &quot;then read SKILL.md again.&quot;, file=sys.stderr)
 
 def file_commitments(date, key, index_ok=True):
     &quot;&quot;&quot;File commitments from a committed answer.
@@ -3614,7 +3648,7 @@ def file_commitments(date, key, index_ok=True):
     The answers file is already saved and stays the authority, so a failure
     here is one stderr line. It never changes the receipt or the exit code.
     &quot;&quot;&quot;
-    if not (Path(__file__).resolve().parent / &quot;commitment_ledger.py&quot;).exists():
+    if not (HERE / &quot;flow/commitment_ledger.py&quot;).exists():
         return
     try:
         import commitment_ledger
@@ -3623,7 +3657,7 @@ def file_commitments(date, key, index_ok=True):
         if not index_ok:
             return
         print(f&quot;WARNING: the answer is saved, but its commitments were not &quot;
-              f&quot;filed ({exc}). Fix: python3 commitment_ledger.py extract &quot;
+              f&quot;filed ({exc}). Fix: python3 flow/commitment_ledger.py extract &quot;
               f&quot;--date {date} --key {key}&quot;, file=sys.stderr)
 
 def refresh_capacity(date):
@@ -3632,7 +3666,7 @@ def refresh_capacity(date):
     The missing module returns quietly in an extracted bundle, and any
     problem stays silent so no receipt or question output changes.
     &quot;&quot;&quot;
-    if not (Path(__file__).resolve().parent / &quot;capacity.py&quot;).exists():
+    if not (HERE / &quot;flow/capacity.py&quot;).exists():
         return
     try:
         import capacity
@@ -3652,7 +3686,7 @@ def day_off_for(date):
     The missing module returns quietly in an extracted bundle, and any
     problem stays silent so no receipt or question output changes.
     &quot;&quot;&quot;
-    if not (Path(__file__).resolve().parent / &quot;unschedule.py&quot;).exists():
+    if not (HERE / &quot;flow/unschedule.py&quot;).exists():
         return None
     try:
         import unschedule
@@ -3874,6 +3908,7 @@ if __name__ == &quot;__main__&quot;:
     if a.status:
         print(json.dumps(status(a.date), indent=2))
     elif a.next:
+        warn_if_installed_skill_is_old()
         refresh_capacity(a.date)
         nxt = next_question(a.date, a.phase)
         payload = dict(nxt)
@@ -3926,8 +3961,9 @@ if __name__ == &quot;__main__&quot;:
         log_answer(a.date, a.log, resolve_actual(actual_arg, a.date),
                    read_answer_file(a.answer_file) if a.answer_file else None, a.late)
     else:
-        ap.print_help(); sys.exit(2)
-</pre><h2>dialogue_state.py</h2><p class='sched'>verbatim copy · sha256 <code>3dbf33c50e48ef2fbb0f929e756f98f3d970f0a1b38039b4dce6bd3c99f5adce</code> · save as <code>dialogue_state.py</code></p><pre data-file="dialogue_state.py" data-sha256="3dbf33c50e48ef2fbb0f929e756f98f3d970f0a1b38039b4dce6bd3c99f5adce">#!/usr/bin/env python3
+        ap.print_help()
+        sys.exit(2)
+</pre><h2>flow/dialogue_state.py</h2><p class='sched'>verbatim copy · sha256 <code>bcce3c5295bf38499b3b50409fda202d1a59208621dd6346447f0bd0d429585d</code> · save as <code>flow/dialogue_state.py</code></p><pre data-file="flow/dialogue_state.py" data-sha256="bcce3c5295bf38499b3b50409fda202d1a59208621dd6346447f0bd0d429585d">#!/usr/bin/env python3
 &quot;&quot;&quot;Dialogue state and turn envelope composer for Get What You Want.
 
 What this is: the machine-readable dialogue state snapshot and the turn
@@ -3945,9 +3981,9 @@ fails closed on wording drift; it never addresses questions by shorthand.
 
 How to use:
   from dialogue_state import build_dialogue_state, compose_turn_envelope
-  python3 dialogue_state.py --check    verify exact registry wording bindings
+  python3 flow/dialogue_state.py --check    verify exact registry wording bindings
 Portable: Python 3 + requirements.txt.
-One next step: run `python3 dialogue_state.py --check`.
+One next step: run `python3 flow/dialogue_state.py --check`.
 &quot;&quot;&quot;
 from __future__ import annotations
 
@@ -3957,9 +3993,10 @@ import json
 import sys
 from pathlib import Path
 
-HERE = Path(__file__).resolve().parent
-if str(HERE) not in sys.path:
-    sys.path.insert(0, str(HERE))
+HERE = Path(__file__).resolve().parent.parent  # the repository root
+for _folder in (HERE / &quot;flow&quot;, HERE):
+    if str(_folder) not in sys.path:
+        sys.path.insert(0, str(_folder))
 import registry as registry_mod  # noqa: E402
 from ssot import loader  # noqa: E402
 
@@ -4525,7 +4562,7 @@ def main(argv=None):
 
 if __name__ == &quot;__main__&quot;:
     sys.exit(main())
-</pre><h2>reply_obligations.py</h2><p class='sched'>verbatim copy · sha256 <code>306d7e584d71a9069032aef7ba0049dd4c4a78d07d3b4b6558017c964df91a5c</code> · save as <code>reply_obligations.py</code></p><pre data-file="reply_obligations.py" data-sha256="306d7e584d71a9069032aef7ba0049dd4c4a78d07d3b4b6558017c964df91a5c">#!/usr/bin/env python3
+</pre><h2>flow/reply_obligations.py</h2><p class='sched'>verbatim copy · sha256 <code>17b1f5d3b8caf3036f18233e2e104765d4b867af1cd1d674506a5b06786b774a</code> · save as <code>flow/reply_obligations.py</code></p><pre data-file="flow/reply_obligations.py" data-sha256="17b1f5d3b8caf3036f18233e2e104765d4b867af1cd1d674506a5b06786b774a">#!/usr/bin/env python3
 &quot;&quot;&quot;Durable reply obligations, outbox, reconciler, and delivery gate.
 
 What this is: the durable guarantee that every accepted Get What You Want
@@ -4544,15 +4581,15 @@ from receipts and answers-file commit blocks without ever rewriting the
 answers file.
 
 How to use:
-  python3 reply_obligations.py --answers-dir DIR reconcile
-  python3 reply_obligations.py --answers-dir DIR deliver
-  python3 reply_obligations.py --answers-dir DIR outbox
-  python3 reply_obligations.py --answers-dir DIR hook
+  python3 flow/reply_obligations.py --answers-dir DIR reconcile
+  python3 flow/reply_obligations.py --answers-dir DIR deliver
+  python3 flow/reply_obligations.py --answers-dir DIR outbox
+  python3 flow/reply_obligations.py --answers-dir DIR hook
   from reply_obligations import ObligationStore, record_turn, record_refusal
 State lives in &lt;answers_dir&gt;/.reply-obligations (override with
 GET_WHAT_YOU_WANT_OBLIGATIONS_DIR). The answers file is never modified by
 reconciliation or delivery. Portable: Python 3 + requirements.txt.
-One next step: run `python3 reply_obligations.py --answers-dir DIR reconcile`.
+One next step: run `python3 flow/reply_obligations.py --answers-dir DIR reconcile`.
 &quot;&quot;&quot;
 from __future__ import annotations
 
@@ -4569,9 +4606,10 @@ from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 
-HERE = Path(__file__).resolve().parent
-if str(HERE) not in sys.path:
-    sys.path.insert(0, str(HERE))
+HERE = Path(__file__).resolve().parent.parent  # the repository root
+for _folder in (HERE / &quot;flow&quot;, HERE):
+    if str(_folder) not in sys.path:
+        sys.path.insert(0, str(_folder))
 import dialogue_state as dialogue_state_mod  # noqa: E402
 import registry as registry_mod  # noqa: E402
 from ssot import loader  # noqa: E402
@@ -6061,9 +6099,9 @@ def main(argv=None):
 
 if __name__ == &quot;__main__&quot;:
     sys.exit(main())
-</pre><h2>store.py</h2><p class='sched'>verbatim copy · sha256 <code>64f6579a035ed3fd417d386ad75399cd2ee419ba3f94c357bd47119cb7da9797</code> · save as <code>store.py</code></p><pre data-file="store.py" data-sha256="64f6579a035ed3fd417d386ad75399cd2ee419ba3f94c357bd47119cb7da9797">#!/usr/bin/env python3
+</pre><h2>flow/store.py</h2><p class='sched'>verbatim copy · sha256 <code>c72f3a39078fa75a9ebdc84e17c90176459b5e0b0faf809f94ede36175389cae</code> · save as <code>flow/store.py</code></p><pre data-file="flow/store.py" data-sha256="c72f3a39078fa75a9ebdc84e17c90176459b5e0b0faf809f94ede36175389cae">#!/usr/bin/env python3
 &quot;&quot;&quot;NAME
-  store.py: the one local database for a person&#x27;s changing data.
+  flow/store.py: the one local database for a person&#x27;s changing data.
 
 PURPOSE
   What this is: a small SQLite file that sits beside the answers files.
@@ -6074,15 +6112,15 @@ PURPOSE
   can be rebuilt at any time.
 
 USAGE
-  python3 store.py [--answers-dir DIR] init
-  python3 store.py [--answers-dir DIR] reindex
-  python3 store.py [--answers-dir DIR] recent-answers [--days N]
-  python3 store.py [--answers-dir DIR] answers-for-question KEY [--days N]
-  python3 store.py [--answers-dir DIR] search-answers TEXT [--limit N]
+  python3 flow/store.py [--answers-dir DIR] init
+  python3 flow/store.py [--answers-dir DIR] reindex
+  python3 flow/store.py [--answers-dir DIR] recent-answers [--days N]
+  python3 flow/store.py [--answers-dir DIR] answers-for-question KEY [--days N]
+  python3 flow/store.py [--answers-dir DIR] search-answers TEXT [--limit N]
   Every command prints JSON. Default windows and limits come from the SSOT.
 
 RECOMMENDED NEXT STEP
-  Run: python3 store.py reindex
+  Run: python3 flow/store.py reindex
 &quot;&quot;&quot;
 import argparse
 import contextlib
@@ -6095,9 +6133,10 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-HERE = Path(__file__).resolve().parent
-if str(HERE) not in sys.path:
-    sys.path.insert(0, str(HERE))
+HERE = Path(__file__).resolve().parent.parent  # the repository root
+for _folder in (HERE / &quot;flow&quot;, HERE):
+    if str(_folder) not in sys.path:
+        sys.path.insert(0, str(_folder))
 import reply_obligations as ro  # noqa: E402
 from ssot import loader  # noqa: E402
 from ssot.models import CheckinAnswerRow  # noqa: E402
@@ -6504,10 +6543,10 @@ def main(argv=None) -&gt; int:
             with connect(folder) as conn:
                 out[&quot;version&quot;] = conn.execute(&quot;PRAGMA user_version&quot;).fetchone()[0]
             out[&quot;database&quot;] = str(database_path(folder))
-            out[&quot;next_step&quot;] = &quot;python3 store.py reindex&quot;
+            out[&quot;next_step&quot;] = &quot;python3 flow/store.py reindex&quot;
         elif args.command == &quot;reindex&quot;:
             out[&quot;indexed_answers&quot;] = reindex(folder)
-            out[&quot;next_step&quot;] = &quot;python3 store.py recent-answers&quot;
+            out[&quot;next_step&quot;] = &quot;python3 flow/store.py recent-answers&quot;
         else:
             if args.command == &quot;recent-answers&quot;:
                 rows = recent_answers(folder, args.days)
@@ -6518,13 +6557,13 @@ def main(argv=None) -&gt; int:
             out[&quot;answers&quot;] = [row.model_dump() for row in rows]
             out[&quot;next_step&quot;] = (&quot;Read the answers above.&quot; if rows else
                                 &quot;Nothing matched. If that looks wrong, run &quot;
-                                &quot;python3 store.py reindex.&quot;)
+                                &quot;python3 flow/store.py reindex.&quot;)
     except (StoreError, loader.SsotError, ro.ObligationError) as exc:
         print(f&quot;REFUSED: {exc}&quot;, file=sys.stderr)
         return 1
     except (sqlite3.Error, OSError) as exc:
         print(f&quot;REFUSED: the database could not be used ({exc}). Why: search needs &quot;
-              &quot;it; your answers files are untouched. Fix: run python3 store.py &quot;
+              &quot;it; your answers files are untouched. Fix: run python3 flow/store.py &quot;
               &quot;reindex.&quot;, file=sys.stderr)
         return 1
     print(json.dumps(out, indent=2, ensure_ascii=False))
@@ -6533,11 +6572,11 @@ def main(argv=None) -&gt; int:
 
 if __name__ == &quot;__main__&quot;:
     sys.exit(main())
-</pre><h2>voice_adapter.py</h2><p class='sched'>verbatim copy · sha256 <code>7fe2793ec0d54b3b95056b97a5d076a141b87ba51d86ad0334aad2a44bc2f608</code> · save as <code>voice_adapter.py</code></p><pre data-file="voice_adapter.py" data-sha256="7fe2793ec0d54b3b95056b97a5d076a141b87ba51d86ad0334aad2a44bc2f608">#!/usr/bin/env python3
+</pre><h2>flow/voice_adapter.py</h2><p class='sched'>verbatim copy · sha256 <code>c5ad3ddc40d9ebb1e8be737dd4b7db116586862131cde958a7ced976afa4d66c</code> · save as <code>flow/voice_adapter.py</code></p><pre data-file="flow/voice_adapter.py" data-sha256="c5ad3ddc40d9ebb1e8be737dd4b7db116586862131cde958a7ced976afa4d66c">#!/usr/bin/env python3
 &quot;&quot;&quot;Voice endpointing, playback lifecycle, and barge-in handling for Get What You Want.
 
 What this is: a deterministic voice I/O adapter state machine that
-takes the canonical turn envelopes emitted by flow_runner.py / dialogue_state.py
+takes the canonical turn envelopes emitted by flow_runner.py / flow/dialogue_state.py
 and decides when a prompt may be generated, played, cancelled, or requeued. It
 also owns endpointing (speech onset -&gt; silence threshold) and a liveness report.
 
@@ -6564,8 +6603,8 @@ How to use:
   result = adapter.handle_event({&quot;type&quot;: &quot;turn&quot;, &quot;envelope&quot;: envelope})
   for command in result[&quot;commands&quot;]:
       ...  # start_generation / play / cancel_playback / cancel_generation / requeue
-  python3 voice_adapter.py --check    run the barge-in matrix and print JSON
-  python3 voice_adapter.py --matrix   print the full barge-in matrix report
+  python3 flow/voice_adapter.py --check    run the barge-in matrix and print JSON
+  python3 flow/voice_adapter.py --matrix   print the full barge-in matrix report
 Portable: Python 3 + requirements.txt.
 One next step: run `bash scripts/check-voice-adapter.sh`.
 &quot;&quot;&quot;
@@ -6580,9 +6619,10 @@ import sys
 from pathlib import Path
 from typing import get_args
 
-HERE = Path(__file__).resolve().parent
-if str(HERE) not in sys.path:
-    sys.path.insert(0, str(HERE))
+HERE = Path(__file__).resolve().parent.parent  # the repository root
+for _folder in (HERE / &quot;flow&quot;, HERE):
+    if str(_folder) not in sys.path:
+        sys.path.insert(0, str(_folder))
 import dialogue_state as dialogue_state_mod  # noqa: E402
 import registry as registry_mod  # noqa: E402
 from ssot import loader  # noqa: E402
@@ -7984,7 +8024,7 @@ def main(argv=None):
 
 if __name__ == &quot;__main__&quot;:
     sys.exit(main())
-</pre><h2>playback_confirmation.py</h2><p class='sched'>verbatim copy · sha256 <code>0ac3d79468055cf77166870664ec74d2ab64eb3fda05687502afa5ae79656113</code> · save as <code>playback_confirmation.py</code></p><pre data-file="playback_confirmation.py" data-sha256="0ac3d79468055cf77166870664ec74d2ab64eb3fda05687502afa5ae79656113">#!/usr/bin/env python3
+</pre><h2>flow/playback_confirmation.py</h2><p class='sched'>verbatim copy · sha256 <code>7be3ab954e77166581124b08f8f56546ec372ee465feb05c977038312d542fd0</code> · save as <code>flow/playback_confirmation.py</code></p><pre data-file="flow/playback_confirmation.py" data-sha256="7be3ab954e77166581124b08f8f56546ec372ee465feb05c977038312d542fd0">#!/usr/bin/env python3
 &quot;&quot;&quot;Playback confirmation and channel fallback for Get What You Want.
 
 What this is: the rule that a reply is satisfied only when there is proof the
@@ -7994,7 +8034,7 @@ person received it. Proof is one of two things:
 Everything else (handed to the outbox, generated, started playing, cancelled,
 sent without a receipt, failed) leaves the turn owed.
 
-Why it exists: reply_obligations.py marks a reply &quot;delivered&quot; when it reaches
+Why it exists: flow/reply_obligations.py marks a reply &quot;delivered&quot; when it reaches
 the durable outbox. That is a handoff, not proof. A prompt cut off by speech, a
 dead speaker, or a failed text send would otherwise look finished, and the
 person would be left in silence after a save.
@@ -8008,8 +8048,8 @@ How to use:
   delivery.present()                 speak (or send) what is owed
   delivery.handle_event(event)       pass every voice event through here
   delivery.resume()                  re-present the owed turn after a cancel
-  python3 playback_confirmation.py --answers-dir DIR --date DATE owed
-  python3 playback_confirmation.py --answers-dir DIR --date DATE confirm \\
+  python3 flow/playback_confirmation.py --answers-dir DIR --date DATE owed
+  python3 flow/playback_confirmation.py --answers-dir DIR --date DATE confirm \\
     --obligation-id ID --channel NAME --message-id ID --text-sha256 SHA
 Next step: run `owed` for the current date to see what still needs proof.
 State lives in &lt;answers_dir&gt;/.reply-obligations/confirmations.json. Answers
@@ -8025,16 +8065,17 @@ import uuid
 from datetime import datetime
 from pathlib import Path
 
-HERE = Path(__file__).resolve().parent
-if str(HERE) not in sys.path:
-    sys.path.insert(0, str(HERE))
+HERE = Path(__file__).resolve().parent.parent  # the repository root
+for _folder in (HERE / &quot;flow&quot;, HERE):
+    if str(_folder) not in sys.path:
+        sys.path.insert(0, str(_folder))
 import registry as registry_mod  # noqa: E402
 import reply_obligations as ro  # noqa: E402
 import voice_adapter as va  # noqa: E402
 
 PLAYBACK_CONFIRMATION_VERSION = &quot;1.0.0&quot;
 VOICE_CHANNEL = &quot;voice&quot;
-REPROMPT_MODE = &quot;watchdog&quot;  # turns re-asked by watchdog.py after silence
+REPROMPT_MODE = &quot;watchdog&quot;  # turns re-asked by flow/watchdog.py after silence
 
 
 class ConfirmationError(ro.ObligationError):
@@ -8095,15 +8136,15 @@ def refuses_damaged_state(method):
                 f&quot;saved reply state is damaged ({type(exc).__name__}: {exc}).&quot;,
                 &quot;a damaged record cannot show what the person has received.&quot;,
                 &quot;repair or remove the damaged file in .reply-obligations and &quot;
-                &quot;run reply_obligations.py reconcile.&quot;,
+                &quot;run flow/reply_obligations.py reconcile.&quot;,
             ) from exc
 
     return wrapper
 
 
 def capacity_mode_for(store):
-    &quot;&quot;&quot;Return the saved capacity mode, or FULL when capacity.py is absent.&quot;&quot;&quot;
-    if not (HERE / &quot;capacity.py&quot;).exists():
+    &quot;&quot;&quot;Return the saved capacity mode, or FULL when flow/capacity.py is absent.&quot;&quot;&quot;
+    if not (HERE / &quot;flow/capacity.py&quot;).exists():
         return &quot;FULL&quot;
     import capacity
     return capacity.current(store.answers_dir)
@@ -8733,7 +8774,7 @@ def main(argv=None):
 
 if __name__ == &quot;__main__&quot;:
     sys.exit(main())
-</pre><h2>watchdog.py</h2><p class='sched'>verbatim copy · sha256 <code>357dde541555ee1c6a769a83b74056e2d19846b3d99a279f99ceea1e3c00bb61</code> · save as <code>watchdog.py</code></p><pre data-file="watchdog.py" data-sha256="357dde541555ee1c6a769a83b74056e2d19846b3d99a279f99ceea1e3c00bb61">#!/usr/bin/env python3
+</pre><h2>flow/watchdog.py</h2><p class='sched'>verbatim copy · sha256 <code>16d8f4b72a50175b9b156e4b2d65f7d80f5d159eca2d87e7e1fa281dfc0bf96a</code> · save as <code>flow/watchdog.py</code></p><pre data-file="flow/watchdog.py" data-sha256="16d8f4b72a50175b9b156e4b2d65f7d80f5d159eca2d87e7e1fa281dfc0bf96a">#!/usr/bin/env python3
 &quot;&quot;&quot;Delivery and response watchdogs for Get What You Want.
 
 What this is: two timers that make sure a turn never just goes quiet.
@@ -8755,9 +8796,9 @@ How to use:
   dog.handle_event(event)       pass every voice event through here
   dog.tick()                    call every few seconds
   dog.pause() / dog.resume()    when the person asks
-  python3 watchdog.py --answers-dir DIR --date DATE status
-  python3 watchdog.py --answers-dir DIR --date DATE tick|pause|resume
-  python3 watchdog.py --answers-dir DIR --date DATE confirm-notice \\
+  python3 flow/watchdog.py --answers-dir DIR --date DATE status
+  python3 flow/watchdog.py --answers-dir DIR --date DATE tick|pause|resume
+  python3 flow/watchdog.py --answers-dir DIR --date DATE confirm-notice \\
     --notice-id ID --message-id ID --text-sha256 SHA
 Next step: run `status` for the current date to see which timer is running.
 Watchdogs never log, skip, or advance a question, and never write an answers
@@ -8778,9 +8819,10 @@ from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
 
-HERE = Path(__file__).resolve().parent
-if str(HERE) not in sys.path:
-    sys.path.insert(0, str(HERE))
+HERE = Path(__file__).resolve().parent.parent  # the repository root
+for _folder in (HERE / &quot;flow&quot;, HERE):
+    if str(_folder) not in sys.path:
+        sys.path.insert(0, str(_folder))
 import playback_confirmation as pc  # noqa: E402
 import registry as registry_mod  # noqa: E402
 import reply_obligations as ro  # noqa: E402
@@ -8920,7 +8962,7 @@ class Watchdog:
 
     With `delivery` (a playback_confirmation.TurnDelivery) it re-prompts by
     voice or fallback itself. Without it, results list `send`: the exact texts
-    the host must send and then confirm with playback_confirmation.py.
+    the host must send and then confirm with flow/playback_confirmation.py.
     &quot;&quot;&quot;
 
     def __init__(self, store, *, date, delivery=None, policy=None, clock=time.time):
@@ -9492,7 +9534,7 @@ def main(argv=None):
 
 if __name__ == &quot;__main__&quot;:
     sys.exit(main())
-</pre><h2>repair_amend.py</h2><p class='sched'>verbatim copy · sha256 <code>bdb29a86b45cb1a3c367a0d8bf62cf9a6c629fed40bf3b204966eba488b1197c</code> · save as <code>repair_amend.py</code></p><pre data-file="repair_amend.py" data-sha256="bdb29a86b45cb1a3c367a0d8bf62cf9a6c629fed40bf3b204966eba488b1197c">#!/usr/bin/env python3
+</pre><h2>flow/repair_amend.py</h2><p class='sched'>verbatim copy · sha256 <code>3dc4dc66ec3b984e0201fbf1e84b4a63fe8064a6923a3d0682b7dd641e4e22af</code> · save as <code>flow/repair_amend.py</code></p><pre data-file="flow/repair_amend.py" data-sha256="3dc4dc66ec3b984e0201fbf1e84b4a63fe8064a6923a3d0682b7dd641e4e22af">#!/usr/bin/env python3
 &quot;&quot;&quot;Repair, overflow capture, and append-only amendment records.
 
 What this is: a fail-closed record keeper for incomplete answers, stacked
@@ -9511,16 +9553,16 @@ one fix and write nothing. Overflow capture is held outside the answers file
 until the person confirms it and the runner accepts it in order.
 
 How to use:
-  python3 repair_amend.py --answers-dir DIR --date DATE effective [--key KEY]
-  python3 repair_amend.py --answers-dir DIR --date DATE position
-  python3 repair_amend.py --answers-dir DIR --date DATE repair-report
-  python3 repair_amend.py --answers-dir DIR --date DATE amend \\
+  python3 flow/repair_amend.py --answers-dir DIR --date DATE effective [--key KEY]
+  python3 flow/repair_amend.py --answers-dir DIR --date DATE position
+  python3 flow/repair_amend.py --answers-dir DIR --date DATE repair-report
+  python3 flow/repair_amend.py --answers-dir DIR --date DATE amend \\
     --key KEY --answer-file FILE --reason TEXT --actor NAME [--slot SLOT] \\
     [--target-block N] [--target-sha256 SHA]
-  python3 repair_amend.py --answers-dir DIR --date DATE capture \\
+  python3 flow/repair_amend.py --answers-dir DIR --date DATE capture \\
     --source-key KEY --answer-file FILE [--target-hint KEY] [--actor NAME]
-  python3 repair_amend.py --answers-dir DIR --date DATE captures
-  python3 repair_amend.py --answers-dir DIR --date DATE apply-capture \\
+  python3 flow/repair_amend.py --answers-dir DIR --date DATE captures
+  python3 flow/repair_amend.py --answers-dir DIR --date DATE apply-capture \\
     --capture-id ID --key KEY --confirm
 Next step: run `effective` to verify the replay, then run the runner for the
 current question. Portable: Python 3 + requirements.txt.
@@ -9541,9 +9583,10 @@ import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 
-HERE = Path(__file__).resolve().parent
-if str(HERE) not in sys.path:
-    sys.path.insert(0, str(HERE))
+HERE = Path(__file__).resolve().parent.parent  # the repository root
+for _folder in (HERE / &quot;flow&quot;, HERE):
+    if str(_folder) not in sys.path:
+        sys.path.insert(0, str(_folder))
 import registry as registry_mod  # noqa: E402
 import reply_obligations as ro  # noqa: E402
 
@@ -9657,7 +9700,7 @@ def _parse_amendments(text):
             raise RepairError(
                 f&quot;malformed amendment header: {first_line[:80]!r}.&quot;,
                 &quot;every amendment header carries question id, key, and JSON metadata.&quot;,
-                &quot;restore the answers file and re-apply the amendment with repair_amend.py.&quot;,
+                &quot;restore the answers file and re-apply the amendment with flow/repair_amend.py.&quot;,
             )
         qid, key, raw_meta = match.groups()
         try:
@@ -9674,7 +9717,7 @@ def _parse_amendments(text):
             raise RepairError(
                 f&quot;amendment for {key} is missing metadata: {&#x27;, &#x27;.join(missing)}.&quot;,
                 &quot;an amendment must name target, field, reason, actor, and time.&quot;,
-                &quot;re-apply the amendment with repair_amend.py amend.&quot;,
+                &quot;re-apply the amendment with flow/repair_amend.py amend.&quot;,
             )
         amendments.append({
             &quot;amendment_order&quot;: order,
@@ -9705,7 +9748,7 @@ def _parse_reopens(text):
             raise RepairError(
                 f&quot;malformed reopen header: {header_match.group(0)[:80]!r}.&quot;,
                 &quot;every reopen record names the question id, key, and JSON metadata.&quot;,
-                &quot;restore the answers file and re-run reopen with repair_amend.py.&quot;,
+                &quot;restore the answers file and re-run reopen with flow/repair_amend.py.&quot;,
             )
         qid, key, raw_meta = match.groups()
         try:
@@ -9722,7 +9765,7 @@ def _parse_reopens(text):
             raise RepairError(
                 f&quot;reopen for {key} is missing metadata: {&#x27;, &#x27;.join(missing)}.&quot;,
                 &quot;a reopen record must name target, reason, actor, and time.&quot;,
-                &quot;re-run reopen with repair_amend.py.&quot;,
+                &quot;re-run reopen with flow/repair_amend.py.&quot;,
             )
         reopens.append({
             &quot;question_id&quot;: qid,
@@ -10127,7 +10170,7 @@ def append_amendment(
                         f&quot;amendment for {key} would drop required slots below &quot;
                         f&quot;minimum: {coverage[&#x27;remaining_text&#x27;]}.&quot;,
                         &quot;a multi-part answer is never closed early or left below its minimum.&quot;,
-                        f&quot;run repair_amend.py reopen --key {key} --reason TEXT --actor NAME &quot;
+                        f&quot;run flow/repair_amend.py reopen --key {key} --reason TEXT --actor NAME &quot;
                         &quot;first, then amend; the question stays open and asks for the missing part.&quot;,
                     )
                 slot_warning = coverage
@@ -10233,7 +10276,7 @@ def reopen_question(answers_dir, date, *, key, reason, actor):
             raise RepairError(
                 f&quot;{key} is already open.&quot;,
                 &quot;reopen never duplicates an open question.&quot;,
-                f&quot;answer it with flow_runner.py or amend it with repair_amend.py amend.&quot;,
+                &quot;answer it with flow_runner.py or amend it with flow/repair_amend.py amend.&quot;,
             )
         target = closes[-1]
         actual_sha = sha256_text(target[&quot;raw&quot;])
@@ -10770,10 +10813,10 @@ def main(argv=None):
 
 if __name__ == &quot;__main__&quot;:
     sys.exit(main())
-</pre><h2>meta_router.py</h2><p class='sched'>verbatim copy · sha256 <code>f7e241ae8b7375c58a87785353378603f299c490b149d9904399605b5d783542</code> · save as <code>meta_router.py</code></p><pre data-file="meta_router.py" data-sha256="f7e241ae8b7375c58a87785353378603f299c490b149d9904399605b5d783542">#!/usr/bin/env python3
+</pre><h2>flow/meta_router.py</h2><p class='sched'>verbatim copy · sha256 <code>5b39939df7b9ac33c0e6f6075260945cae7a5464e92a28e1e34240d4ffb92e82</code> · save as <code>flow/meta_router.py</code></p><pre data-file="flow/meta_router.py" data-sha256="5b39939df7b9ac33c0e6f6075260945cae7a5464e92a28e1e34240d4ffb92e82">#!/usr/bin/env python3
 &quot;&quot;&quot;Meta-talk and control router with design pause.
 
-What this is: a deterministic allowlisted router in `meta_router.py` that
+What this is: a deterministic allowlisted router in `flow/meta_router.py` that
 separates process talk from answers before any answer logging happens. It
 recognizes status, repeat, skip, pause/resume, change, why/attribution, help,
 and design talk; anything else routes as an answer candidate for the runner.
@@ -10789,10 +10832,10 @@ explicit control command is executed through the runner, and design talk
 pauses the flow and records that no build is authorized.
 
 How to use:
-  python3 meta_router.py --answers-dir DIR --date DATE route \\
+  python3 flow/meta_router.py --answers-dir DIR --date DATE route \\
     --utterance-file FILE [--execute] [--key KEY]
-  python3 meta_router.py --answers-dir DIR --date DATE status
-  python3 meta_router.py --answers-dir DIR --date DATE records
+  python3 flow/meta_router.py --answers-dir DIR --date DATE status
+  python3 flow/meta_router.py --answers-dir DIR --date DATE records
 Next step: route the next utterance with `route` before logging; if it returns
 intent `answer`, pass the verbatim words to flow_runner.py. Portable: Python 3
 stdlib only.
@@ -10812,9 +10855,10 @@ import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 
-HERE = Path(__file__).resolve().parent
-if str(HERE) not in sys.path:
-    sys.path.insert(0, str(HERE))
+HERE = Path(__file__).resolve().parent.parent  # the repository root
+for _folder in (HERE / &quot;flow&quot;, HERE):
+    if str(_folder) not in sys.path:
+        sys.path.insert(0, str(_folder))
 import registry as registry_mod  # noqa: E402
 import repair_amend as ra  # noqa: E402
 import reply_obligations as ro  # noqa: E402
@@ -11166,7 +11210,7 @@ class MetaRouter:
                     matched = &quot;classifier_meta&quot;
                 elif label == &quot;design_talk&quot;:
                     matched = &quot;classifier_design_talk&quot;
-        paused_before = self.journal.read_state()[&quot;paused&quot;]
+        self.journal.read_state()  # refuse a damaged record before acting on it
         response = &quot;&quot;
         design_talk = intent == &quot;design_talk&quot;
         executed = False
@@ -11243,7 +11287,7 @@ class MetaRouter:
             elif control == &quot;change&quot;:
                 response = (
                     &quot;No answer was changed and your place is unchanged. &quot;
-                    &quot;Fix: use repair_amend.py amend with the exact target and &quot;
+                    &quot;Fix: use flow/repair_amend.py amend with the exact target and &quot;
                     &quot;reason, or reopen the question when a required slot is missing.&quot;
                 )
             elif control == &quot;skip&quot;:
@@ -11418,9 +11462,8 @@ def main(argv=None):
             if args.classifier_label:
                 label = args.classifier_label
                 conf = args.confidence if args.confidence is not None else 1.0
-                classifier = lambda _text, l=label, c=conf: {
-                    &quot;label&quot;: l, &quot;confidence&quot;: c
-                }
+                def classifier(_text):
+                    return {&quot;label&quot;: label, &quot;confidence&quot;: conf}
             result = router.route(
                 path.read_text(encoding=&quot;utf-8&quot;),
                 classifier=classifier,
@@ -11439,30 +11482,30 @@ if __name__ == &quot;__main__&quot;:
 </pre>
 <script type="application/json" id="bundle-manifest">{
   "bundle": "get-what-you-want-flow",
-  "bundle_version": "2.4.0",
+  "bundle_version": "3.0.0",
   "questions_version": "2.0.0",
   "logging_model": "one-leg: answers file sole source of truth; Space mirror optional/may lag; no Dropbox patch",
   "attribution": "Adapted from Dan Koe, 'How to fix your entire life in 1 day', via Ariana Pineda's Instagram breakdown. Wording is an adaptation, not Dan Koe verbatim.",
   "files": {
     "SKILL.md": {
-      "sha256": "1083db5303973ae951a2be8dcccbe24c7d2df35c0a7fbaffbab96514620aaa34",
-      "bytes": 6045
+      "sha256": "80310523cc72f637fc25af83dc2a265e38494dcd8db26fa63a457eb04a27cf7c",
+      "bytes": 6374
     },
     "ssot/registry.json": {
       "sha256": "16aefb17567bd98c18308439305b68a9b7f4f5d038d3ec0b0b2820bc3b7ff393",
       "bytes": 14542
     },
     "ssot/config.example.json": {
-      "sha256": "4e5fe1c3ca0ffb7512a39dcb6ba2e60be6745561ee94c74b898d28ec0afacce3",
-      "bytes": 49817
+      "sha256": "e07ae435a3c4fdc2c43231b175b8892ed9c5d867158036feb70aef9392459d18",
+      "bytes": 49832
     },
     "ssot/__init__.py": {
       "sha256": "3255c3da506c1330e141a40ad45f08dec36e9ea10932bfca343c4f50f37c4702",
       "bytes": 359
     },
     "ssot/models.py": {
-      "sha256": "c2c68b5f361772cdef58927fb1a0722cf360b6042f4721497d231ceb127540e9",
-      "bytes": 27139
+      "sha256": "87096235c4aa0cceb5ed29104167df48e28069581a708e60963e1878bda86330",
+      "bytes": 27144
     },
     "ssot/loader.py": {
       "sha256": "ccb0255c2aa63682b61d448393e893b6a7cb66a5333ddff17717c4298a69bee0",
@@ -11476,45 +11519,45 @@ if __name__ == &quot;__main__&quot;:
       "sha256": "56d1afc757d98cbc0ba8dd31bb9fd07b49b39537a81c1b76b7b5e45c38956180",
       "bytes": 260
     },
-    "registry.py": {
-      "sha256": "9a26423a5c8948fbccf2df14c1eb7f93a1bc6e0060ba8b7d91dce5773162148e",
-      "bytes": 9943
+    "flow/registry.py": {
+      "sha256": "adf691888877b96a1de6c56eda563d2ee22a7f94c1335126778ad948cbca54be",
+      "bytes": 10035
     },
     "flow_runner.py": {
-      "sha256": "dfaf8ebe9a5ee85be2d862db2a9e5b9fa7ea54cf0edfd9a5ea3a679bfd0e12ec",
-      "bytes": 39342
+      "sha256": "e50d4dc90b4fdb1d85ce0941d75fe1268c0e4149ef5b16b8b2be53998bee971d",
+      "bytes": 40373
     },
-    "dialogue_state.py": {
-      "sha256": "3dbf33c50e48ef2fbb0f929e756f98f3d970f0a1b38039b4dce6bd3c99f5adce",
-      "bytes": 23409
+    "flow/dialogue_state.py": {
+      "sha256": "bcce3c5295bf38499b3b50409fda202d1a59208621dd6346447f0bd0d429585d",
+      "bytes": 23501
     },
-    "reply_obligations.py": {
-      "sha256": "306d7e584d71a9069032aef7ba0049dd4c4a78d07d3b4b6558017c964df91a5c",
-      "bytes": 61302
+    "flow/reply_obligations.py": {
+      "sha256": "17b1f5d3b8caf3036f18233e2e104765d4b867af1cd1d674506a5b06786b774a",
+      "bytes": 61409
     },
-    "store.py": {
-      "sha256": "64f6579a035ed3fd417d386ad75399cd2ee419ba3f94c357bd47119cb7da9797",
-      "bytes": 17939
+    "flow/store.py": {
+      "sha256": "c72f3a39078fa75a9ebdc84e17c90176459b5e0b0faf809f94ede36175389cae",
+      "bytes": 18076
     },
-    "voice_adapter.py": {
-      "sha256": "7fe2793ec0d54b3b95056b97a5d076a141b87ba51d86ad0334aad2a44bc2f608",
-      "bytes": 60492
+    "flow/voice_adapter.py": {
+      "sha256": "c5ad3ddc40d9ebb1e8be737dd4b7db116586862131cde958a7ced976afa4d66c",
+      "bytes": 60589
     },
-    "playback_confirmation.py": {
-      "sha256": "0ac3d79468055cf77166870664ec74d2ab64eb3fda05687502afa5ae79656113",
-      "bytes": 31263
+    "flow/playback_confirmation.py": {
+      "sha256": "7be3ab954e77166581124b08f8f56546ec372ee465feb05c977038312d542fd0",
+      "bytes": 31380
     },
-    "watchdog.py": {
-      "sha256": "357dde541555ee1c6a769a83b74056e2d19846b3d99a279f99ceea1e3c00bb61",
-      "bytes": 31329
+    "flow/watchdog.py": {
+      "sha256": "16d8f4b72a50175b9b156e4b2d65f7d80f5d159eca2d87e7e1fa281dfc0bf96a",
+      "bytes": 31431
     },
-    "repair_amend.py": {
-      "sha256": "bdb29a86b45cb1a3c367a0d8bf62cf9a6c629fed40bf3b204966eba488b1197c",
-      "bytes": 52613
+    "flow/repair_amend.py": {
+      "sha256": "3dc4dc66ec3b984e0201fbf1e84b4a63fe8064a6923a3d0682b7dd641e4e22af",
+      "bytes": 52759
     },
-    "meta_router.py": {
-      "sha256": "f7e241ae8b7375c58a87785353378603f299c490b149d9904399605b5d783542",
-      "bytes": 27701
+    "flow/meta_router.py": {
+      "sha256": "5b39939df7b9ac33c0e6f6075260945cae7a5464e92a28e1e34240d4ffb92e82",
+      "bytes": 27804
     }
   }
 }</script>

@@ -43,7 +43,7 @@ def runner(*args, ok=True):
     return run("flow_runner.py", "--date", DATE, *args, ok=ok)
 
 def meta(*args, ok=True):
-    return run("meta_router.py", "--answers-dir", str(answers),
+    return run("flow/meta_router.py", "--answers-dir", str(answers),
                "--date", DATE, *args, ok=ok)
 
 def write(name, text):
@@ -56,7 +56,7 @@ def data():
     return p.read_bytes() if p.exists() else b""
 
 def pos():
-    return json.loads(run("repair_amend.py", "--answers-dir", str(answers),
+    return json.loads(run("flow/repair_amend.py", "--answers-dir", str(answers),
                           "--date", DATE, "position").stdout)["position"]
 
 runner("--next")

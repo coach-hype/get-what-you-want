@@ -18,7 +18,7 @@ class Season(Case):
 
     def plan(self, *words, code=0):
         """Run the unschedule on this test's folder."""
-        return self.tool("unschedule.py", "--answers-dir", self.answers, *words, code=code)
+        return self.tool("flow/unschedule.py", "--answers-dir", self.answers, *words, code=code)
 
     def start(self, season):
         """Answer the four questions, then save a season."""

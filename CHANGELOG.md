@@ -1,0 +1,39 @@
+# What changed
+
+**What this is:** the changes a user would notice, newest first.
+**Why it exists:** you should be able to see what an update will do before you take it.
+**Benefits:** anything you have to do is written next to the change that needs it.
+**How to use it:** find your version, then read upward. Yours is `bundle_version` in `ssot/config.example.json`.
+**One next step:** updating from 2.4.0? Do the two steps right below.
+
+The first number goes up when something you use has moved or stopped working. The second goes up for something new, and the third for a fix.
+
+## 3.0.0 (2026-12-28)
+
+**If you already use it, do this once:**
+
+1. Update your installed copy of the skill: `python3 scripts/install_skill.py`
+2. If you wrote down any command other than `flow_runner.py`, add `flow/` in front. `python3 store.py` is now `python3 flow/store.py`.
+
+Your answers and your `config.json` need no change.
+
+Moved:
+
+- Eighteen program files are now in `flow/`. `flow_runner.py` stays where it was.
+- The docs follow [triADiC](docs/TRIADIC.md). `BUILD-YOUR-SPACE.md`, `SPACE-SPEC.md` and `DATA-CONTRACT.md` moved into `docs/`, and so did the walkthroughs.
+
+New:
+
+- A demo you can watch: `python3 examples/demo.py`
+- Six [good habits](examples/good-habits/README.md) to copy, a [blank skill](skills/template/SKILL.md), and two [lessons](docs/README.md).
+- `flow_runner.py --next` warns when your installed skill is out of date.
+- `bash scripts/install_hook.sh` makes git refuse a commit that breaks the docs layout, the five opening lines or the one-home rule.
+- This file, [SECURITY.md](SECURITY.md), and a [scorecard](docs/3-reference/repo-scorecard.md) against five model projects.
+
+Security fixes: none in this version.
+
+## 2.4.0 (2026-12-26 to 2026-12-28)
+
+The version built before the public launch. It went from the first public files to the whole daily flow: the check-ins, the answers file, voice timing, the commitment list, low-energy help and rest-first planning. The reasons are in [the decisions](docs/arc42/decisions.md).
+
+Security fixes: none recorded.

@@ -6,8 +6,9 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
+for _folder in (ROOT / "flow", ROOT):
+    if str(_folder) not in sys.path:
+        sys.path.insert(0, str(_folder))
 
 from ssot import loader  # noqa: E402
 from tests.test_store import StoreCase  # noqa: E402
@@ -78,7 +79,7 @@ class SkillTextTests(StoreCase):
             )
 
     def test_playbook_check_passes(self):
-        proc = self.run_tool("playbook.py", "check")
+        proc = self.run_tool("flow/playbook.py", "check")
         self.assertEqual(proc.returncode, 0, proc.stderr)
         self.assertTrue(json.loads(proc.stdout)["ok"])
 

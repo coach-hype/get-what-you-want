@@ -3,7 +3,7 @@
  * Why it exists: the look is set in one place.
  * Benefits: one edit restyles the page.
  * How to use it: the Space page loads it.
- * One next step: read SPACE-SPEC.md.
+ * One next step: read docs/3-reference/space-spec.md.
  */
 @import "tailwindcss";
 @import "tailwindcss-safe-area";
