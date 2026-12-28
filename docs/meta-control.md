@@ -17,6 +17,7 @@ This repository was inspired by **Dan Koe**, "How to fix your entire life in 1 d
 - `meta`: process questions, explain, attribution, help, skip discussion. Annotated and retained; no answer slot filled.
 - `control`: `status`, `repeat`, `skip`, `pause`, `resume`, `change`. Routing alone never moves position. Only `route --execute` for an explicit command calls the runner, and only for the current exact question. `change` never rewrites history; it points to `repair_amend.py amend` or the reopen path.
 - `design_talk`: pauses the flow, returns no prompt command and `build_authorized: false`. Resume clears the pause with the place unchanged.
+- Pause responses and design-pause responses read `wording.place_unchanged` from the SSOT and say that no answer was logged and the place is unchanged. They never claim an answer was logged or the place was saved.
 - Low confidence from an optional classifier, or a label outside the allowlist, returns one clarifying question instead of guessing.
 
 ## Commands
