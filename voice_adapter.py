@@ -39,18 +39,22 @@ import argparse
 import copy
 import hashlib
 import json
+import math
 import sys
 from pathlib import Path
+from typing import get_args
 
 HERE = Path(__file__).resolve().parent
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 import dialogue_state as dialogue_state_mod  # noqa: E402
 import registry as registry_mod  # noqa: E402
+from ssot import loader  # noqa: E402
+from ssot.models import TurnType  # noqa: E402
 
 VOICE_ADAPTER_VERSION = "1.0.0"
-DEFAULT_ENDPOINT_SILENCE_MS = 800
 DEFAULT_MIN_SPEECH_MS = 120
+CAPACITY_MODES = ("FULL", "LIGHT", "MINIMUM", "REST")
 TERMINAL_PROMPT_STATES = frozenset({"played", "cancelled"})
 ACTIVE_PROMPT_STATES = frozenset({"queued", "generating", "ready", "playing"})
 
@@ -186,17 +190,23 @@ class VoiceAdapter:
         self,
         *,
         registry=None,
-        endpoint_silence_ms=DEFAULT_ENDPOINT_SILENCE_MS,
+        endpoint_silence_ms=None,
         min_speech_ms=DEFAULT_MIN_SPEECH_MS,
         route_enabled=True,
         route_disabled_reason=None,
         generation_prefix="",
     ):
-        if not isinstance(endpoint_silence_ms, int) or endpoint_silence_ms <= 0:
+        self.endpointing = loader.load_config().endpointing
+        shortest = self.endpoint_threshold_ms("check_in")
+        if endpoint_silence_ms is not None and (
+            not isinstance(endpoint_silence_ms, int)
+            or isinstance(endpoint_silence_ms, bool)
+            or endpoint_silence_ms < shortest
+        ):
             raise VoiceAdapterError(
                 f"invalid endpoint_silence_ms {endpoint_silence_ms!r}.",
-                "endpointing needs a positive silence threshold in milliseconds.",
-                "pass an integer > 0 such as 800.",
+                "a shorter wait would cut the person off",
+                f"pass an integer of at least {shortest}, or leave it out.",
             )
         if not isinstance(min_speech_ms, int) or min_speech_ms <= 0:
             raise VoiceAdapterError(
@@ -205,7 +215,8 @@ class VoiceAdapter:
                 "pass an integer > 0 such as 120.",
             )
         self.registry = registry if registry is not None else registry_mod.load_registry(HERE)
-        self.endpoint_silence_ms = endpoint_silence_ms
+        self._host_silence_ms = 0 if endpoint_silence_ms is None else endpoint_silence_ms
+        self.endpoint_silence_ms = max(shortest, self._host_silence_ms)
         self.min_speech_ms = min_speech_ms
         # A per-session prefix keeps a late callback from a previous process
         # from matching a generation id issued by this one.
@@ -235,6 +246,34 @@ class VoiceAdapter:
         self._stale_generations_dropped = 0
         self._stale_playback_finished_ignored = 0
         self._superseded_prompts = 0
+
+    def endpoint_threshold_ms(self, turn_type, capacity_mode="FULL", dysfluency=False):
+        """Silence, in ms, that ends this kind of turn. All numbers are SSOT values."""
+        rules = self.endpointing
+        if turn_type not in get_args(TurnType):
+            raise VoiceAdapterError(
+                f"unknown turn type {turn_type!r}.",
+                "the silence threshold depends on the kind of turn.",
+                "use one of: " + ", ".join(get_args(TurnType)) + ".",
+            )
+        if capacity_mode not in CAPACITY_MODES:
+            raise VoiceAdapterError(
+                f"unknown capacity mode {capacity_mode!r}.",
+                "the silence threshold depends on the person's capacity.",
+                "use one of: " + ", ".join(CAPACITY_MODES) + ".",
+            )
+        if capacity_mode == "REST":
+            return rules.max_ms
+        wait = rules.base_ms
+        if turn_type == "reflection":
+            wait *= rules.reflection_multiplier
+        elif turn_type == "assent":
+            wait *= rules.assent_multiplier
+        if capacity_mode in ("LIGHT", "MINIMUM"):
+            wait *= rules.low_capacity_multiplier
+        if dysfluency:
+            wait += rules.dysfluency_extension_ms
+        return min(max(round(wait), rules.min_ms), rules.max_ms)
 
     # ------------------------------------------------------------------ state
     def _disable_route_state(self, reason):
@@ -537,6 +576,27 @@ class VoiceAdapter:
         envelope_sha = sha256_json(copied)
         state_sha = sha256_json(copied["dialogue_state"])
         action = copied["next_action"]
+        turn_type = event.get("turn_type")
+        if turn_type is None:
+            key = action.get("key")
+            if action.get("question") and isinstance(key, str):
+                for phase in self.registry["phases"]:
+                    if any(
+                        question.get("key") == key
+                        for question in phase.get("questions", [])
+                    ):
+                        turn_type = getattr(
+                            self.endpointing.turn_type_by_phase, phase["phase"]
+                        )
+                        break
+            if turn_type is None:
+                turn_type = "check_in"
+        capacity_mode = event.get("capacity_mode", "FULL")
+        dysfluency = event.get("dysfluency", False)
+        threshold = self.endpoint_threshold_ms(
+            turn_type, capacity_mode, dysfluency
+        )
+        self.endpoint_silence_ms = max(threshold, self._host_silence_ms)
 
         # A new canonical turn supersedes any older active work (cancel and
         # requeue the newest prompt only). Old tokens become stale.
@@ -557,6 +617,8 @@ class VoiceAdapter:
             "next_action_type": action.get("type"),
             "next_action_key": action.get("key"),
             "question_id": action.get("id"),
+            "turn_type": turn_type,
+            "endpoint_silence_ms": self.endpoint_silence_ms,
             "text": text,
             "text_sha256": sha256_text(text),
             "envelope": copied,
@@ -586,6 +648,8 @@ class VoiceAdapter:
             "dialogue_state_sha256": state_sha,
             "queued_during_speech": bool(self._user_speaking),
             "route_enabled": self._route_enabled,
+            "turn_type": turn_type,
+            "endpoint_silence_ms": self.endpoint_silence_ms,
         }
 
     def _find_generation(self, generation_id, prompt_id=None):
@@ -986,7 +1050,12 @@ class _MatrixCase:
         )
         return result
 
-    def feed_frames(self, *, speech_frames, silence_frames, frame_ms=20):
+    def silence_frames(self, frame_ms=20):
+        return math.ceil(self.adapter.endpoint_silence_ms / frame_ms)
+
+    def feed_frames(self, *, speech_frames, silence_frames=None, frame_ms=20):
+        if silence_frames is None:
+            silence_frames = self.silence_frames(frame_ms)
         results = []
         for _ in range(speech_frames):
             results.append(
@@ -1058,7 +1127,7 @@ def run_barge_in_matrix():
     case.feed({"type": "turn", "envelope": env["pain_tolerate"]})
     gid1 = case.adapter.prompt("prompt-0001")["generation_id"]
     case.complete_generation(gid1)
-    case.feed_frames(speech_frames=8, silence_frames=40)  # 160ms speech, 800ms silence
+    case.feed_frames(speech_frames=8)
     after_barge_stale = case.complete_generation(gid1, audio_id="late-audio")
     stale_finished = case.finish_playback(gid1)
     case.feed({"type": "turn", "envelope": env["pain_complaints"]})
@@ -1084,7 +1153,7 @@ def run_barge_in_matrix():
     case = _MatrixCase("barge_in_during_generation", registry)
     case.feed({"type": "turn", "envelope": env["pain_tolerate"]})
     gid1 = case.adapter.prompt("prompt-0001")["generation_id"]
-    case.feed_frames(speech_frames=7, silence_frames=40)
+    case.feed_frames(speech_frames=7)
     late = case.complete_generation(gid1, audio_id="late-generation-audio")
     case.feed({"type": "turn", "envelope": env["pain_complaints"]})
     gid2 = case.adapter.prompt("prompt-0002")["generation_id"]
@@ -1106,7 +1175,7 @@ def run_barge_in_matrix():
     p1 = case.adapter.prompt("prompt-0001")
     gid1 = p1["generation_id"]
     case.complete_generation(gid1)
-    case.feed_frames(speech_frames=3, silence_frames=40)  # 60ms < 120ms threshold
+    case.feed_frames(speech_frames=3)  # 60ms < 120ms threshold
     p1_after = case.adapter.prompt("prompt-0001")
     gid2 = p1_after["generation_id"]
     stale_finished = case.finish_playback(gid1)
@@ -1157,7 +1226,7 @@ def run_barge_in_matrix():
     p2_during = case.adapter.prompt("prompt-0002")
     p2_during_status = p2_during["status"]
     p2_during_during_speech = p2_during["submitted_during_speech"]
-    for _ in range(40):
+    for _ in range(case.silence_frames()):
         res = case.feed({"type": "audio_frame", "speech": False, "duration_ms": 20})
     gid2 = case.adapter.prompt("prompt-0002")["generation_id"]
     case.complete_generation(gid2)
@@ -1181,7 +1250,7 @@ def run_barge_in_matrix():
     for _ in range(3):
         case.feed({"type": "audio_frame", "speech": True, "duration_ms": 20})
     case.feed({"type": "turn", "envelope": env["pain_complaints"]})
-    for _ in range(40):
+    for _ in range(case.silence_frames()):
         res = case.feed({"type": "audio_frame", "speech": False, "duration_ms": 20})
     gid2 = case.adapter.prompt("prompt-0002")["generation_id"]
     case.complete_generation(gid2)
@@ -1201,11 +1270,11 @@ def run_barge_in_matrix():
     case.feed({"type": "turn", "envelope": env["pain_tolerate"]})
     gid1 = case.adapter.prompt("prompt-0001")["generation_id"]
     case.complete_generation(gid1)
-    case.feed_frames(speech_frames=8, silence_frames=40)
+    case.feed_frames(speech_frames=8)
     case.feed({"type": "turn", "envelope": env["pain_complaints"]})
     gid2 = case.adapter.prompt("prompt-0002")["generation_id"]
     case.complete_generation(gid2)
-    case.feed_frames(speech_frames=8, silence_frames=40)
+    case.feed_frames(speech_frames=8)
     case.feed({"type": "turn", "envelope": env["pain_behavior"]})
     gid3 = case.adapter.prompt("prompt-0003")["generation_id"]
     case.complete_generation(gid3)

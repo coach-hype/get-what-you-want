@@ -13,6 +13,7 @@ HOME; tests never read live answers. They prove:
 import copy
 import hashlib
 import json
+import math
 import os
 import subprocess
 import sys
@@ -236,7 +237,9 @@ class PlaybackAndCancelTests(unittest.TestCase):
         # so pass an explicit short duration to model noise.
         start = adapter.handle_event({"type": "speech_start", "duration_ms": 40})
         self.assertEqual([c["type"] for c in start["commands"]], ["cancel_playback"])
-        stop = adapter.handle_event({"type": "speech_stop", "silence_ms": 800})
+        stop = adapter.handle_event(
+            {"type": "speech_stop", "silence_ms": adapter.endpoint_silence_ms}
+        )
         self.assertEqual([c["type"] for c in stop["commands"]], ["requeue", "start_generation"])
         self.assertFalse(stop["payload"]["endpoint_emitted"])
         rec = adapter.prompt("prompt-0001")
@@ -334,7 +337,7 @@ class CoreDialogueStateUntouchedTests(unittest.TestCase):
         adapter.handle_event({"type": "generation_complete", "generation_id": gen})
         for _ in range(8):
             adapter.handle_event({"type": "audio_frame", "speech": True, "duration_ms": 20})
-        for _ in range(40):
+        for _ in range(math.ceil(adapter.endpoint_silence_ms / 20)):
             adapter.handle_event({"type": "audio_frame", "speech": False, "duration_ms": 20})
         adapter.disable_route("test")
         adapter.enable_route()
