@@ -603,9 +603,29 @@ def index_answer(path):
     try:
         import store
         store.index_answers_file(path.parent, path)
+        return True
     except (Exception, SystemExit) as exc:
         print(f"WARNING: the answer is saved, but the search index was not "
               f"updated ({exc}). Fix: python3 store.py reindex", file=sys.stderr)
+        return False
+
+def file_commitments(date, key, index_ok=True):
+    """File commitments from a committed answer.
+
+    The answers file is already saved and stays the authority, so a failure
+    here is one stderr line. It never changes the receipt or the exit code.
+    """
+    if not (Path(__file__).resolve().parent / "commitment_ledger.py").exists():
+        return
+    try:
+        import commitment_ledger
+        commitment_ledger.extract(ANSWERS_DIR, date, key)
+    except (Exception, SystemExit) as exc:
+        if not index_ok:
+            return
+        print(f"WARNING: the answer is saved, but its commitments were not "
+              f"filed ({exc}). Fix: python3 commitment_ledger.py extract "
+              f"--date {date} --key {key}", file=sys.stderr)
 
 def log_answer(date, key, actual_dt, answer, late=False):
     ph, label, q, nxt = require_next(date, key, "log", late=late)
@@ -656,7 +676,8 @@ def log_answer(date, key, actual_dt, answer, late=False):
         request={"mode": "log", "date": date, "key": key,
                  "late": bool(late)},
     )
-    index_answer(p)
+    index_ok = index_answer(p)
+    file_commitments(date, key, index_ok=index_ok)
     print(json.dumps(receipt, indent=2))
 
 def skip_answer(date, key):
