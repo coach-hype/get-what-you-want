@@ -42,11 +42,11 @@ def runner(*args, ok=True):
     return run("flow_runner.py", "--date", DATE, *args, ok=ok)
 
 def ra(*args, ok=True):
-    return run("repair_amend.py", "--answers-dir", str(answers),
+    return run("flow/repair_amend.py", "--answers-dir", str(answers),
                "--date", DATE, *args, ok=ok)
 
 def meta(*args, ok=True):
-    return run("meta_router.py", "--answers-dir", str(answers),
+    return run("flow/meta_router.py", "--answers-dir", str(answers),
                "--date", DATE, *args, ok=ok)
 
 def write(name, text):
@@ -64,7 +64,7 @@ def state():
     return json.loads(ra("effective").stdout)
 
 def plan():
-    return json.loads(run("space_mirror.py", "--answers-file", str(path())).stdout)
+    return json.loads(run("flow/space_mirror.py", "--answers-file", str(path())).stdout)
 
 runner("--next")
 runner("--log", "pain_tolerate", "--answer-file", write("m01.txt", "synthetic original answer"))

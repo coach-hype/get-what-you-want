@@ -17,7 +17,7 @@ class Steps(Case):
 
     def micro(self, *words, code=0):
         """Run the micro sequence on this test's folder."""
-        return self.tool("micro_sequence.py", "--answers-dir", self.answers,
+        return self.tool("flow/micro_sequence.py", "--answers-dir", self.answers,
                          *words, code=code)
 
     def test_stuck_then_steps(self):

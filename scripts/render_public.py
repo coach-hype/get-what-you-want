@@ -14,6 +14,8 @@ USAGE
 
   templates/NAME.tmpl becomes NAME. A field such as {{launch.license_year}}
   is replaced by that SSOT value. {{path|numbered}} makes a numbered list.
+  {{run:examples/demo.py}} runs that script and shows what it printed, so a
+  demo on a page is always real output.
 
 RECOMMENDED NEXT STEP
   Run: python3 scripts/render_public.py --check
@@ -21,6 +23,7 @@ RECOMMENDED NEXT STEP
 import argparse
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -30,6 +33,7 @@ sys.path.insert(0, str(ROOT))
 from ssot import loader  # noqa: E402
 
 FIELD = re.compile(r"\{\{([a-z0-9_.]+)(\|numbered)?\}\}")
+RUN = re.compile(r"\{\{run:(examples/[a-z0-9_/-]+\.py)\}\}")
 
 
 def value_at(config, path):
@@ -40,6 +44,13 @@ def value_at(config, path):
     return value
 
 
+def output_of(match):
+    """Run one of this repository's examples and return what it printed."""
+    done = subprocess.run([sys.executable, str(ROOT / match[1])],
+                          capture_output=True, text=True, check=True)
+    return done.stdout.rstrip()
+
+
 def render(text, config):
     """Fill in every field of one template."""
     def fill(match):
@@ -47,7 +58,7 @@ def render(text, config):
         if match[2]:
             return "\n".join(f"{n}. {item}" for n, item in enumerate(value, 1))
         return str(value)
-    return FIELD.sub(fill, text)
+    return RUN.sub(output_of, FIELD.sub(fill, text))
 
 
 def pages(root):

@@ -16,7 +16,7 @@ cd "$ROOT"
 echo "[1/4] Dialogue state / turn composer registry wording bindings"
 TMP_BINDINGS="$(mktemp "${TMPDIR:-/tmp}/gwyw-dialogue-bindings.XXXXXX")"
 trap 'rm -f "$TMP_BINDINGS"' EXIT
-python3 "$ROOT/dialogue_state.py" --check > "$TMP_BINDINGS"
+python3 "$ROOT/flow/dialogue_state.py" --check > "$TMP_BINDINGS"
 python3 - "$TMP_BINDINGS" <<'PY'
 import json, sys
 from pathlib import Path
@@ -42,7 +42,7 @@ root = Path(sys.argv[1])
 work = Path(sys.argv[2])
 answers = work / "answers"
 answers.mkdir()
-sys.path.insert(0, str(root))
+sys.path[:0] = [str(root), str(root / "flow")]
 from ssot import loader
 config = json.loads(loader.read_ssot_bytes(loader.CONFIG_FILE, root))
 config["timezone"] = "Europe/London"

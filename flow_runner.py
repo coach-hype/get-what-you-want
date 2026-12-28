@@ -53,17 +53,23 @@ see ssot/registry.json _about. Portable: Python 3 + requirements.txt, LLM-agnost
 Answers dir comes from GET_WHAT_YOU_WANT_ANSWERS_DIR when set, else
 config.paths.answers_dir.
 """
-import argparse, hashlib, json, os, re, sys
+import argparse
+import hashlib
+import json
+import os
+import re
+import sys
 from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
 HERE = Path(__file__).resolve().parent
-if str(HERE) not in sys.path:
-    sys.path.insert(0, str(HERE))
-import registry as registry_mod
-import dialogue_state as dialogue_state_mod
-import reply_obligations as reply_obligations_mod
+for _folder in (HERE / "flow", HERE):
+    if str(_folder) not in sys.path:
+        sys.path.insert(0, str(_folder))
+import registry as registry_mod  # noqa: E402
+import dialogue_state as dialogue_state_mod  # noqa: E402
+import reply_obligations as reply_obligations_mod  # noqa: E402
 
 try:
     REGISTRY = registry_mod.load_registry(HERE)
@@ -457,7 +463,8 @@ def status(date):
 def next_question(date, phase=None):
     done = logged(date)
     for ph, label, q in ALL:
-        if phase and ph != phase: continue
+        if phase and ph != phase:
+            continue
         if q["key"] not in done:
             sched = q.get("scheduled") or next(p["scheduled"] for p in PHASES if p["phase"] == ph)
             out = {"date": date, "phase": ph, "phase_label": label,
@@ -481,7 +488,7 @@ def require_next(date, key, verb, late=False):
     if late:
         info = logged(date).get(key)
         if info and not info.get("skipped"):
-            refuse(f"{q['id']} {key} already logged. Fix: python3 repair_amend.py --date {date} amend --key {key} --answer-file FILE --reason TEXT (or reopen --key {key} to answer it again).")
+            refuse(f"{q['id']} {key} already logged. Fix: python3 flow/repair_amend.py --date {date} amend --key {key} --answer-file FILE --reason TEXT (or reopen --key {key} to answer it again).")
         nxt_all = next_question(date)
         if nxt_all["next_key"] is not None and KEY_INDEX[key] > KEY_INDEX[nxt_all["next_key"]]:
             refuse(f"{q['id']} {key} is not missed yet — current next is "
@@ -503,7 +510,8 @@ def append_block(date, block):
         ANSWERS_DIR.mkdir(parents=True, exist_ok=True)
         p = answers_path(date)
         header = "" if p.exists() else f"# Answers {date}\n"
-        with p.open("a") as f: f.write(header + block)
+        with p.open("a") as f:
+            f.write(header + block)
     except OSError as e:
         refuse(f"cannot write answers file in {ANSWERS_DIR} (error: {e}). "
                f"Why: position and receipts cannot be recorded without a writable answers file. "
@@ -606,8 +614,26 @@ def index_answer(path):
         return True
     except (Exception, SystemExit) as exc:
         print(f"WARNING: the answer is saved, but the search index was not "
-              f"updated ({exc}). Fix: python3 store.py reindex", file=sys.stderr)
+              f"updated ({exc}). Fix: python3 flow/store.py reindex", file=sys.stderr)
         return False
+
+def warn_if_installed_skill_is_old():
+    """Name the fix when an installed copy of the skill no longer matches.
+
+    An old copy can name commands that have since moved to flow/, so say so
+    before the first question. One stderr line; the question is unchanged.
+    """
+    for folder in (CONFIG.get("install") or {}).get("skill_dirs", ()):
+        folder = Path(folder).expanduser()
+        try:
+            ours = (folder / "BUNDLE_DIR").read_text("utf-8").strip() == str(HERE)
+            old = (folder / "SKILL.md").read_bytes() != (HERE / "SKILL.md").read_bytes()
+        except OSError:
+            continue
+        if ours and old:
+            print(f"WARNING: the installed skill in {folder} is out of date, so some "
+                  "of its commands may have moved. Fix: python3 scripts/install_skill.py, "
+                  "then read SKILL.md again.", file=sys.stderr)
 
 def file_commitments(date, key, index_ok=True):
     """File commitments from a committed answer.
@@ -615,7 +641,7 @@ def file_commitments(date, key, index_ok=True):
     The answers file is already saved and stays the authority, so a failure
     here is one stderr line. It never changes the receipt or the exit code.
     """
-    if not (Path(__file__).resolve().parent / "commitment_ledger.py").exists():
+    if not (HERE / "flow/commitment_ledger.py").exists():
         return
     try:
         import commitment_ledger
@@ -624,7 +650,7 @@ def file_commitments(date, key, index_ok=True):
         if not index_ok:
             return
         print(f"WARNING: the answer is saved, but its commitments were not "
-              f"filed ({exc}). Fix: python3 commitment_ledger.py extract "
+              f"filed ({exc}). Fix: python3 flow/commitment_ledger.py extract "
               f"--date {date} --key {key}", file=sys.stderr)
 
 def refresh_capacity(date):
@@ -633,7 +659,7 @@ def refresh_capacity(date):
     The missing module returns quietly in an extracted bundle, and any
     problem stays silent so no receipt or question output changes.
     """
-    if not (Path(__file__).resolve().parent / "capacity.py").exists():
+    if not (HERE / "flow/capacity.py").exists():
         return
     try:
         import capacity
@@ -653,7 +679,7 @@ def day_off_for(date):
     The missing module returns quietly in an extracted bundle, and any
     problem stays silent so no receipt or question output changes.
     """
-    if not (Path(__file__).resolve().parent / "unschedule.py").exists():
+    if not (HERE / "flow/unschedule.py").exists():
         return None
     try:
         import unschedule
@@ -875,6 +901,7 @@ if __name__ == "__main__":
     if a.status:
         print(json.dumps(status(a.date), indent=2))
     elif a.next:
+        warn_if_installed_skill_is_old()
         refresh_capacity(a.date)
         nxt = next_question(a.date, a.phase)
         payload = dict(nxt)
@@ -927,4 +954,5 @@ if __name__ == "__main__":
         log_answer(a.date, a.log, resolve_actual(actual_arg, a.date),
                    read_answer_file(a.answer_file) if a.answer_file else None, a.late)
     else:
-        ap.print_help(); sys.exit(2)
+        ap.print_help()
+        sys.exit(2)

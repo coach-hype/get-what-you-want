@@ -19,8 +19,9 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
+for _folder in (ROOT / "flow", ROOT):
+    if str(_folder) not in sys.path:
+        sys.path.insert(0, str(_folder))
 
 import registry as registry_mod  # noqa: E402
 import repair_amend as ra  # noqa: E402
@@ -72,7 +73,7 @@ class RepairTestBase(unittest.TestCase):
 
     def cli(self, *args, ok=True):
         proc = subprocess.run(
-            [sys.executable, str(ROOT / "repair_amend.py"),
+            [sys.executable, str(ROOT / "flow/repair_amend.py"),
              "--answers-dir", str(self.answers), "--date", DATE, *args],
             env=self.env, capture_output=True, text=True,
         )
@@ -377,7 +378,7 @@ class AmendmentTests(RepairTestBase):
         store = ro.ObligationStore(self.answers)
         # Reconcile after an amendment keeps the same commit count and bytes.
         proc = subprocess.run(
-            [sys.executable, str(ROOT / "reply_obligations.py"),
+            [sys.executable, str(ROOT / "flow/reply_obligations.py"),
              "--answers-dir", str(self.answers), "--date", DATE, "reconcile"],
             env=self.env, capture_output=True, text=True,
         )

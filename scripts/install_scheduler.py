@@ -31,8 +31,9 @@ import sys
 from pathlib import Path
 
 BUNDLE_DIR = Path(__file__).resolve().parent.parent
-if str(BUNDLE_DIR) not in sys.path:
-    sys.path.insert(0, str(BUNDLE_DIR))
+for _folder in (BUNDLE_DIR / "flow", BUNDLE_DIR):
+    if str(_folder) not in sys.path:
+        sys.path.insert(0, str(_folder))
 import registry as registry_mod  # noqa: E402
 
 
@@ -89,7 +90,7 @@ def main():
                  "thu": 4, "fri": 5, "sat": 6}
     day_off_info = None
     try:
-        if (BUNDLE_DIR / "unschedule.py").exists():
+        if (BUNDLE_DIR / "flow/unschedule.py").exists():
             import unschedule  # noqa: E402
             opened = unschedule.open_season(answers_dir)
             if opened is not None:
@@ -213,7 +214,7 @@ def main():
                 f"# {e['name']}")
 
     spec = {
-        "bundle_version": config.get("bundle_version", "2.4.0"),
+        "bundle_version": config["bundle_version"],
         "person": name,
         "host": host,
         "timezone": tz_name,

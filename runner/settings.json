@@ -96,7 +96,7 @@
       },
       {
         "name": "Space drift",
-        "command": "python3 space_mirror.py --check"
+        "command": "python3 flow/space_mirror.py --check"
       }
     ]
   },
@@ -265,7 +265,7 @@
         },
         {
           "name": "honest pause words",
-          "command": "! git grep -n 'place is saved' -- '*.py' '*.md' ':!docs/audit' ':!runner'"
+          "command": "! git grep -n 'place is saved' -- '*.py' '*.md' ':!docs/3-reference/audit' ':!runner'"
         }
       ],
       "inputs": [
@@ -325,7 +325,7 @@
         },
         {
           "name": "spoken words",
-          "command": "python3 playbook.py check"
+          "command": "python3 flow/playbook.py check"
         },
         {
           "name": "skill evals",
@@ -388,7 +388,7 @@
         },
         {
           "name": "spoken words",
-          "command": "python3 playbook.py check"
+          "command": "python3 flow/playbook.py check"
         }
       ],
       "inputs": [
@@ -442,7 +442,7 @@
         },
         {
           "name": "spoken words",
-          "command": "python3 playbook.py check"
+          "command": "python3 flow/playbook.py check"
         }
       ],
       "inputs": [
@@ -494,7 +494,7 @@
         },
         {
           "name": "spoken words",
-          "command": "python3 playbook.py check"
+          "command": "python3 flow/playbook.py check"
         }
       ],
       "inputs": [

@@ -3,5 +3,6 @@
 # Benefits: the safety scan can be repeated.
 # How to use it: see CONTRIBUTING.md.
 # One next step: read CONTRIBUTING.md.
-Tools for contributors. Run through uvx on Python 3.13; see CONTRIBUTING.md.
+# Run through uvx on Python 3.13; see CONTRIBUTING.md.
+ruff==0.14.0
 skillspector==2.14.0

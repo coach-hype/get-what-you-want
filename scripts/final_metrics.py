@@ -32,8 +32,9 @@ from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
+for _folder in (ROOT / "flow", ROOT):
+    if str(_folder) not in sys.path:
+        sys.path.insert(0, str(_folder))
 from ssot import loader  # noqa: E402
 
 DATE = "1999-01-01"
@@ -145,7 +146,7 @@ def build_report(bundle_dir):
 
         # Snapshot before simulating loss of all obligation state.
         obligation_cmd = [
-            sys.executable, str(bundle / "reply_obligations.py"),
+            sys.executable, str(bundle / "flow/reply_obligations.py"),
             "--answers-dir", str(answers), "--date", DATE, "outbox",
         ]
         snapshot = _run_json(obligation_cmd, env, bundle)
@@ -185,7 +186,7 @@ def build_report(bundle_dir):
         shutil.rmtree(answers / ".reply-obligations")
         reconcile = _run_json(
             [
-                sys.executable, str(bundle / "reply_obligations.py"),
+                sys.executable, str(bundle / "flow/reply_obligations.py"),
                 "--answers-dir", str(answers), "--date", DATE, "reconcile",
             ],
             env, bundle,

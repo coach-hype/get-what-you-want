@@ -247,8 +247,8 @@ class SingleDoorTests(unittest.TestCase):
 
     def test_only_store_opens_the_database(self):
         found = [f"{path.relative_to(ROOT)}:{line} opens a database. "
-                 "Fix: go through store.py"
-                 for path in python_files() if path != ROOT / "store.py"
+                 "Fix: go through flow/store.py"
+                 for path in python_files() if path != ROOT / "flow/store.py"
                  for line in database_opens(ast.parse(path.read_text("utf-8")))]
         self.assertEqual(found, [])
         for source in ("import sqlite3\nsqlite3.connect(p)",

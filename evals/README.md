@@ -23,7 +23,7 @@ python3 scripts/check_skill_evals.py
 python3 scripts/check_skill_evals.py --evals path/to/other.json
 ```
 
-The checker verifies the JSON shape, the eight-prompt counts, the three-turn sample session, and that no prompt repeats across the two lists. It then replays the sample session in a temporary folder with temporary answers and config through `flow_runner.py` and `meta_router.py`, comparing each turn's expected `outcome` and next key with the real receipts. It prints JSON and exits 1 on any difference. The checker makes no model calls.
+The checker verifies the JSON shape, the eight-prompt counts, the three-turn sample session, and that no prompt repeats across the two lists. It then replays the sample session in a temporary folder with temporary answers and config through `flow_runner.py` and `flow/meta_router.py`, comparing each turn's expected `outcome` and next key with the real receipts. It prints JSON and exits 1 on any difference. The checker makes no model calls.
 
 ## Run the prompt lists by hand against a host model
 

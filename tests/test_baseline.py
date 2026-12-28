@@ -5,7 +5,6 @@ live answers directory; the isolation test points both HOME and the runner's
 override env var at fake live directories containing a sentinel and proves
 the baseline code never opens them.
 """
-import json
 import os
 import subprocess
 import sys
@@ -14,8 +13,9 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
+for _folder in (ROOT / "flow", ROOT):
+    if str(_folder) not in sys.path:
+        sys.path.insert(0, str(_folder))
 
 from baseline import measure  # noqa: E402
 

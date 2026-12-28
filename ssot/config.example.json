@@ -1,12 +1,12 @@
 {
   "_about": {
-    "how_to_use": "cp ssot/config.example.json config.json (at the repo root), edit config.json, then run python3 registry.py to verify counts/config, scripts/install_scheduler.py (dry-run by default), and scripts/mirror_setup.py. The example values below are made up; replace them before use.",
-    "known_limit": "flow_runner.py, registry.py, baseline/measure.py, and the scripts read this configuration through ssot/loader.py (GET_WHAT_YOU_WANT_CONFIG, then root config.json, then ssot/config.example.json). Question wording, ids, keys, slots, and order live in ssot/registry.json (root questions.json is a compatibility symlink); schedule times, timezone, and timezone_label live here. Changing them retimes the runner and generated schedule. Legacy answer files with fixed-zone headers remain readable through dual-read parsing.",
-    "next_step": "Edit config.json, then run: python3 registry.py && python3 scripts/install_scheduler.py",
+    "how_to_use": "cp ssot/config.example.json config.json (at the repo root), edit config.json, then run python3 flow/registry.py to verify counts/config, scripts/install_scheduler.py (dry-run by default), and scripts/mirror_setup.py. The example values below are made up; replace them before use.",
+    "known_limit": "flow_runner.py, flow/registry.py, baseline/measure.py, and the scripts read this configuration through ssot/loader.py (GET_WHAT_YOU_WANT_CONFIG, then root config.json, then ssot/config.example.json). Question wording, ids, keys, slots, and order live in ssot/registry.json (root questions.json is a compatibility symlink); schedule times, timezone, and timezone_label live here. Changing them retimes the runner and generated schedule. Legacy answer files with fixed-zone headers remain readable through dual-read parsing.",
+    "next_step": "Edit config.json, then run: python3 flow/registry.py && python3 scripts/install_scheduler.py",
     "what_this_is": "Example configuration for the Get What You Want flow bundle. Copy to config.json at the repo root and edit every value for the person who will use it.",
     "why_it_exists": "Name, timezone, schedule, host, paths, and Space slug differ per person and per assistant. They live here, in one file, instead of being guessed from memory or scattered through prompts."
   },
-  "bundle_version": "2.4.0",
+  "bundle_version": "3.0.0",
   "logging": {
     "dropbox_state_patch": "not part of logging; never required",
     "model": "one-leg",
@@ -130,7 +130,7 @@
     "license_year": 2026,
     "skillspector_version": "2.14.0",
     "skillspector_score": 0,
-    "skillspector_date": "2026-12-27",
+    "skillspector_date": "2026-12-28",
     "tagline": "Get What You Want: Dan Koe's \"fix your life in 1 day,\" rebuilt to stick.",
     "tagline_new_year": "Fix your life in one day. Get what you want all year.",
     "tagline_new_year_credit": "Built on Dan Koe's framework, via Ariana Pineda.",

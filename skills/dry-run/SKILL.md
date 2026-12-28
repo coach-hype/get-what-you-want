@@ -46,16 +46,4 @@ Example:
 >
 > Always loaded: 120 lines, about 1,500 tokens.
 
-## Test prompts
-
-These should start this skill:
-
-- "Do a dry run of these three issues on my branch."
-- "Before I build this, check the plan against the repo."
-- "What would break if I did this change? Don't edit anything."
-
-These should not:
-
-- "Build this feature."
-- "Review my pull request."
-- "Why does this test fail?"
+Changing the description above? Try the [test prompts](references/test-prompts.md).

@@ -6,8 +6,9 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
+for _folder in (ROOT / "flow", ROOT):
+    if str(_folder) not in sys.path:
+        sys.path.insert(0, str(_folder))
 
 import playbook  # noqa: E402
 from ssot import loader  # noqa: E402
@@ -78,7 +79,7 @@ class PlaybookTests(StoreCase):
             self.assertNotIn("offer_count", out)
 
     def test_check_passes(self):
-        proc = self.run_tool("playbook.py", "check")
+        proc = self.run_tool("flow/playbook.py", "check")
         self.assertEqual(proc.returncode, 0, proc.stderr)
         out = json.loads(proc.stdout)
         self.assertTrue(out["ok"])
@@ -91,7 +92,7 @@ class PlaybookTests(StoreCase):
         replacement = group["replacements"][0]
         book["decline_reply"] = f"{phrase} {book['decline_reply']}"
         self.save_config()
-        proc = self.run_tool("playbook.py", "check")
+        proc = self.run_tool("flow/playbook.py", "check")
         self.assertEqual(proc.returncode, 1)
         output = proc.stdout + proc.stderr
         path = next(p for p in book["framework_spoken_paths"]

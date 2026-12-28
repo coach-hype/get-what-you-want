@@ -822,7 +822,7 @@ class ConfigModel(SsotModel):
 
 
 # -------------------------------------------------------------- store rows
-# Shapes of rows in the local database. store.py validates every row it
+# Shapes of rows in the local database. flow/store.py validates every row it
 # writes and reads with these. They hold no shared values.
 
 Sha256 = Annotated[str, StringConstraints(pattern=r"^[0-9a-f]{64}$")]

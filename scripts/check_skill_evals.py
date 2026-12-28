@@ -28,8 +28,9 @@ from datetime import date as Date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
+for _folder in (ROOT / "flow", ROOT):
+    if str(_folder) not in sys.path:
+        sys.path.insert(0, str(_folder))
 import store  # noqa: E402
 from ssot import loader  # noqa: E402
 
@@ -226,7 +227,7 @@ def _replay(session, mismatches):
                     real_next = action_next.get("key")
             else:
                 receipt = _run_json(
-                    [sys.executable, str(ROOT / "meta_router.py"),
+                    [sys.executable, str(ROOT / "flow/meta_router.py"),
                      "--answers-dir", str(answers),
                      "--date", date_text, "route",
                      "--utterance-file", str(words)],

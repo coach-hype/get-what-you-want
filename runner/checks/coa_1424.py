@@ -27,7 +27,7 @@ class Playbook(Case):
     def test_crisis_wins(self):
         """A crisis phrase returns the protocol and no offer."""
         book = self.config["playbook"]
-        out = self.tool("playbook.py", "block", "--state", "overwhelmed",
+        out = self.tool("flow/playbook.py", "block", "--state", "overwhelmed",
                         "--text-file", self.say(f"I {book['crisis_phrases'][0]}"))
         self.assertEqual(out["say"], book["crisis_protocol"])
         self.assertNotIn("interventions", out)
@@ -35,14 +35,14 @@ class Playbook(Case):
     def test_one_state_only(self):
         """The output of one state names no other state's block."""
         for state in self.config["playbook"]["states"]:
-            out = self.tool("playbook.py", "block", "--state", state["state_id"])
+            out = self.tool("flow/playbook.py", "block", "--state", state["state_id"])
             self.assertEqual(out["state"]["state_id"], state["state_id"])
             self.assertNotIn("states", out)
 
     def test_mode_needs_a_yes(self):
         """The mode changes only with a yes; REST only when the person asks."""
         def mode(*words, code=0):
-            return self.tool("capacity.py", "--answers-dir", self.answers,
+            return self.tool("flow/capacity.py", "--answers-dir", self.answers,
                              *words, code=code)
         self.assertIn("Fix:", mode("set", "--mode", "LIGHT", "--confirmed", "no", code=1))
         self.assertIn("Fix:", mode("set", "--mode", "REST", "--confirmed", "yes", code=1))

@@ -25,10 +25,10 @@ from typing import get_args
 from unittest import mock
 
 ROOT = Path(__file__).resolve().parent.parent
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
+for _folder in (ROOT / "flow", ROOT):
+    if str(_folder) not in sys.path:
+        sys.path.insert(0, str(_folder))
 
-import meta_router as mr  # noqa: E402
 import playback_confirmation as pc  # noqa: E402
 import registry as registry_mod  # noqa: E402
 import repair_amend as ra  # noqa: E402
@@ -77,7 +77,7 @@ class HoldCase(StoreCase):
 
     def repair_cli(self, *args, ok=True):
         proc = self.run_tool(
-            "repair_amend.py",
+            "flow/repair_amend.py",
             "--answers-dir", str(self.answers),
             "--date", DAY,
             *args,
@@ -87,7 +87,7 @@ class HoldCase(StoreCase):
 
     def meta_cli(self, *args, ok=True):
         proc = self.run_tool(
-            "meta_router.py",
+            "flow/meta_router.py",
             "--answers-dir", str(self.answers),
             "--date", DAY,
             *args,
@@ -625,7 +625,7 @@ class LateTests(HoldCase):
             ok=False,
         )
         self.assertEqual(proc.returncode, 1)
-        self.assertIn("repair_amend.py", proc.stderr)
+        self.assertIn("flow/repair_amend.py", proc.stderr)
         self.assertRegex(proc.stderr, r"repair_amend\.py .*amend")
         self.assertIn("reopen", proc.stderr)
         self.assertEqual(proc.stderr.count("Fix:"), 1)

@@ -27,8 +27,9 @@ import tempfile
 from pathlib import Path
 
 BUNDLE_DIR = Path(__file__).resolve().parent.parent
-if str(BUNDLE_DIR) not in sys.path:
-    sys.path.insert(0, str(BUNDLE_DIR))
+for _folder in (BUNDLE_DIR / "flow", BUNDLE_DIR):
+    if str(_folder) not in sys.path:
+        sys.path.insert(0, str(_folder))
 import store  # noqa: E402
 from ssot import loader  # noqa: E402
 

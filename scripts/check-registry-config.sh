@@ -14,7 +14,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
 echo "[1/5] Canonical registry counts + config validation"
-python3 "$ROOT/registry.py"
+python3 "$ROOT/flow/registry.py"
 
 echo "[2/5] Registry/config and dual-read unit tests (synthetic only)"
 python3 -m unittest discover -s "$ROOT/tests" -v
@@ -28,7 +28,7 @@ import re, sys
 from pathlib import Path
 
 root = Path(sys.argv[1])
-files = [root / "flow_runner.py", root / "registry.py", root / "dialogue_state.py", root / "reply_obligations.py", root / "voice_adapter.py", root / "playback_confirmation.py", root / "watchdog.py", root / "repair_amend.py", root / "meta_router.py", root / "baseline" / "measure.py"]
+files = [root / "flow_runner.py", root / "flow/registry.py", root / "flow/dialogue_state.py", root / "flow/reply_obligations.py", root / "flow/voice_adapter.py", root / "flow/playback_confirmation.py", root / "flow/watchdog.py", root / "flow/repair_amend.py", root / "flow/meta_router.py", root / "baseline" / "measure.py"]
 files += sorted((root / "scripts").glob("*.py"))
 patterns = [
     re.compile(r"America/New_York"),

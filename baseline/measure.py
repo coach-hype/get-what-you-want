@@ -35,8 +35,9 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 REPO_ROOT = HERE.parent
-if str(REPO_ROOT) not in sys.path:
-    sys.path.insert(0, str(REPO_ROOT))
+for _folder in (REPO_ROOT / "flow", REPO_ROOT):
+    if str(_folder) not in sys.path:
+        sys.path.insert(0, str(_folder))
 import registry as registry_mod  # noqa: E402
 
 BASELINE_SCHEDULE_PATH = HERE / "schedule-baseline.json"

@@ -18,8 +18,9 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
+for _folder in (ROOT / "flow", ROOT):
+    if str(_folder) not in sys.path:
+        sys.path.insert(0, str(_folder))
 
 import meta_router as mr  # noqa: E402
 import registry as registry_mod  # noqa: E402
@@ -68,7 +69,7 @@ class MetaRouterTestBase(unittest.TestCase):
 
     def cli(self, *args, ok=True):
         proc = subprocess.run(
-            [sys.executable, str(ROOT / "meta_router.py"),
+            [sys.executable, str(ROOT / "flow/meta_router.py"),
              "--answers-dir", str(self.answers), "--date", DATE, *args],
             env=self.env, capture_output=True, text=True,
         )
@@ -194,7 +195,7 @@ class PositionUnchangedTests(MetaRouterTestBase):
         self.assertFalse(result["executed"])
         self.assertEqual(self.answer_bytes(), before)
         self.assertEqual(self.position(), pos)
-        self.assertIn("repair_amend.py amend", result["response"])
+        self.assertIn("flow/repair_amend.py amend", result["response"])
 
 
 class MetaRetentionTests(MetaRouterTestBase):

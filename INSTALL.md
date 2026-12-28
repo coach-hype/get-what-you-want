@@ -16,11 +16,11 @@ Copy this whole folder to `~/workspace/custom-skills/get-what-you-want-flow/` (o
 cd ~/workspace/custom-skills/get-what-you-want-flow
 python3 -m venv .venv && . .venv/bin/activate   # a private Python for this folder
 pip install -r requirements.txt                # the one dependency: Pydantic, pinned
-python3 registry.py                            # derives question/slot counts from ssot/registry.json and verifies approved totals
+python3 flow/registry.py                            # derives question/slot counts from ssot/registry.json and verifies approved totals
 python3 scripts/mirror_setup.py --check-only   # verifies setup.html embeds the canonical SSOT files byte-exact; prints "ok": true
 ```
 
-`setup.html` carries the SHA-256 of every embedded file, so the last command is the hash check. Any mismatch: stop, re-copy from the source bundle, never hand-edit an SSOT file to make it match. `setup.html` alone is the shareable empty system; it embeds the canonical SSOT files, so share the folder when the recipient also needs the scheduler/mirror scripts. To build the Space itself, follow `BUILD-YOUR-SPACE.md` — it describes the parts not shipped as code (app UI, host images) completely enough for your Muse to rebuild them, with a paste-ready prompt and verification checklist.
+`setup.html` carries the SHA-256 of every embedded file, so the last command is the hash check. Any mismatch: stop, re-copy from the source bundle, never hand-edit an SSOT file to make it match. `setup.html` alone is the shareable empty system; it embeds the canonical SSOT files, so share the folder when the recipient also needs the scheduler/mirror scripts. To build the Space itself, follow `docs/2-how-to/build-your-space.md` — it describes the parts not shipped as code (app UI, host images) completely enough for your Muse to rebuild them, with a paste-ready prompt and verification checklist.
 
 ## 2. Configure for your person
 
@@ -28,7 +28,7 @@ python3 scripts/mirror_setup.py --check-only   # verifies setup.html embeds the 
 cp ssot/config.example.json config.json
 ```
 
-Edit **every** value in `config.json`: `person.name`, `person.host`, `timezone` (IANA name), `timezone_label` (short display label), `schedule` (one daytime check-in per daytime question, night-before, evening-synthesis-after), `paths.skill_dir`, `paths.answers_dir`, `space.slug`. The example values are made up (America/New_York; 11:00/13:30/15:15/17:00/19:30/21:00; night-before 20:45; host your assistant; slug `fix-your-life-in-1-day`) — replace them. The six daytime times are Dan Koe's own. `flow_runner.py` and the scripts read config.json when present (else ssot/config.example.json, or `GET_WHAT_YOU_WANT_CONFIG`), so changing timezone/schedule retimes the runner and generated schedule; answer headers carry timezone-aware ISO timestamps plus the configured IANA zone. Schedule content is not stored in `ssot/registry.json` or `questions.json`; question/slot counts are derived from `ssot/registry.json` by `registry.py`. `GET_WHAT_YOU_WANT_ANSWERS_DIR` still overrides `paths.answers_dir`. Legacy answer files with old fixed-zone `HH:MM` headers remain readable unchanged.
+Edit **every** value in `config.json`: `person.name`, `person.host`, `timezone` (IANA name), `timezone_label` (short display label), `schedule` (one daytime check-in per daytime question, night-before, evening-synthesis-after), `paths.skill_dir`, `paths.answers_dir`, `space.slug`. The example values are made up (America/New_York; 11:00/13:30/15:15/17:00/19:30/21:00; night-before 20:45; host your assistant; slug `fix-your-life-in-1-day`) — replace them. The six daytime times are Dan Koe's own. `flow_runner.py` and the scripts read config.json when present (else ssot/config.example.json, or `GET_WHAT_YOU_WANT_CONFIG`), so changing timezone/schedule retimes the runner and generated schedule; answer headers carry timezone-aware ISO timestamps plus the configured IANA zone. Schedule content is not stored in `ssot/registry.json` or `questions.json`; question/slot counts are derived from `ssot/registry.json` by `flow/registry.py`. `GET_WHAT_YOU_WANT_ANSWERS_DIR` still overrides `paths.answers_dir`. Legacy answer files with old fixed-zone `HH:MM` headers remain readable unchanged.
 
 ## Install the skill
 
