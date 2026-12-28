@@ -844,7 +844,7 @@ class NoSatisfiedWithoutConfirmationTests(DeliveryTestBase):
                         "generated": {"type": "generation_complete", "generation_id": gid},
                         "finished": {"type": "playback_finished", "generation_id": gid},
                         "failed": {"type": "playback_failed", "generation_id": gid},
-                        "cancel": {"type": "cancel", "requeue": rng.random() < 0.5},
+                        "cancel": {"type": "cancel", "requeue": rng.random() < 0.5},  # ssot-ok: a different ratio
                         "speech": SPEECH, "noise": NOISE, "silence": SILENCE,
                         "off": {"type": "set_route", "enabled": False},
                         "on": {"type": "set_route", "enabled": True},

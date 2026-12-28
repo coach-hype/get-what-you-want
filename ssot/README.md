@@ -14,8 +14,8 @@
 
 | File | What it holds |
 | --- | --- |
-| `registry.json` | Question wording, ids, keys, slots, and order |
-| `config.example.json` | Timezone, schedule, paths, spoken-turn timing, wording, commitments, launch copy |
+| `registry.json` | Daily question wording, ids, keys, slots, and order, plus the four onboarding questions |
+| `config.example.json` | Timezone, schedule, paths, spoken-turn timing, wording, commitments, launch copy, onboarding window, unschedule rules |
 | `models.py` | The shape of both files. Unknown keys are refused |
 | `loader.py` | The only code that opens either file |
 | `schema/` | Generated from `models.py`. Never edited by hand |

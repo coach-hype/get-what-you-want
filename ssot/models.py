@@ -10,7 +10,7 @@ How to use: add a field here, add its value to the JSON file, then run
 python3 -m ssot.export_schema. Read values only through ssot/loader.py.
 Next step: run python3 -m unittest tests.test_ssot_spine -v after any change.
 """
-from typing import Annotated, Literal
+from typing import Annotated, Literal, get_args
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from pydantic import (
@@ -125,6 +125,14 @@ class Phase(SsotModel):
     questions: tuple[Question, ...]
 
 
+class OnboardingQuestion(SsotModel):
+    """One season onboarding question, apart from the daily phases."""
+
+    id: Text
+    key: Text
+    question: Text
+
+
 class RegistryModel(SsotModel):
     """ssot/registry.json: question wording, ids, keys, slots, and order."""
 
@@ -132,11 +140,13 @@ class RegistryModel(SsotModel):
     registry_version: Text
     approved_totals: ApprovedTotals
     phases: Annotated[tuple[Phase, ...], Field(min_length=1)]
+    onboarding: Annotated[tuple[OnboardingQuestion, ...], Field(min_length=1)]
     version: Text
 
     @model_validator(mode="after")
     def _unique_ids_and_keys(self) -> "RegistryModel":
         questions = [q for phase in self.phases for q in phase.questions]
+        questions.extend(self.onboarding)
         for field in ("id", "key"):
             seen = set()
             for question in questions:
@@ -438,6 +448,162 @@ class Install(SsotModel):
     skill_dirs: tuple[Text, ...] = ()
 
 
+Weekday = Literal["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
+WEEKDAYS = get_args(Weekday)
+
+
+class Block(SsotModel):
+    """A fixed calendar block during the season."""
+
+    id: Text
+    label: Text
+    days: Annotated[tuple[Weekday, ...], Field(min_length=1)]
+    start: ClockTime
+    end: ClockTime
+
+
+class PlayBlock(SsotModel):
+    """A defended guilt-free play block, scheduled before any work."""
+
+    id: Text
+    label: Text
+    days: Annotated[tuple[Weekday, ...], Field(min_length=1)]
+    start: ClockTime
+    end: ClockTime
+    min_minutes: PositiveInt
+    defended: Literal[True]
+    category: Text
+
+
+class Season(SsotModel):
+    """One validated season: rest and play first, never booked work."""
+
+    season_label: Text
+    self_care: tuple[Block, ...]
+    hard_landscape: tuple[Block, ...]
+    guilt_free_play: tuple[PlayBlock, ...]
+    day_off: Weekday
+
+
+def _field(value, name, default=None):
+    """Read a model or plain dict field."""
+    if isinstance(value, dict):
+        return value.get(name, default)
+    return getattr(value, name, default)
+
+
+def _minutes(clock):
+    """Turn an HH:MM clock time into minutes after midnight."""
+    hours, minutes = clock.split(":")
+    return int(hours) * 60 + int(minutes)
+
+
+def check_season(season, rules):
+    """Refuse a season with under-minimum play, booked work, or overlaps."""
+    minimum = _field(rules, "play_min_minutes_per_day")
+    for block in _field(season, "hard_landscape"):
+        for marker in ("id", "label", "category"):
+            value = _field(block, marker)
+            if isinstance(value, str) and value.lower().startswith("work_sprint"):
+                raise ValueError(
+                    f"Hard landscape block {_field(block, 'id')!r} books work "
+                    "ahead.")
+    play_by_day = {day: 0 for day in WEEKDAYS}
+    for block in _field(season, "guilt_free_play"):
+        for day in _field(block, "days"):
+            play_by_day[day] += _field(block, "min_minutes")
+    for day in WEEKDAYS:
+        if play_by_day[day] < minimum:
+            raise ValueError(
+                f"Play on {day} is {play_by_day[day]} minutes, below the "
+                f"{minimum} minute daily minimum.")
+    week = 7 * 24 * 60
+    intervals = []
+    for field_name in ("self_care", "hard_landscape", "guilt_free_play"):
+        for block in _field(season, field_name):
+            start = _minutes(_field(block, "start"))
+            end = _minutes(_field(block, "end"))
+            if end <= start:
+                end += 24 * 60
+            for day in _field(block, "days"):
+                offset = WEEKDAYS.index(day) * 24 * 60
+                for shift in (-week, 0, week):
+                    intervals.append(
+                        (offset + start + shift, offset + end + shift,
+                         _field(block, "id")))
+    intervals.sort()
+    for first, second in zip(intervals, intervals[1:]):
+        if first[1] > second[0]:
+            raise ValueError(
+                f"Blocks {first[2]!r} and {second[2]!r} overlap.")
+    return season
+
+
+class BreakTier(SsotModel):
+    """One break tier for a completed work sprint."""
+
+    from_minutes: PositiveInt
+    break_min: PositiveInt
+    break_max: PositiveInt
+    movement: bool
+
+    @model_validator(mode="after")
+    def _break_min_not_above_max(self) -> "BreakTier":
+        if self.break_min > self.break_max:
+            raise ValueError("break_min is above break_max")
+        return self
+
+
+class WorkVoidRules(SsotModel):
+    """Rules for open work time and breaks after a sprint."""
+
+    pre_booking_allowed: Literal[False]
+    min_sprint_minutes: PositiveInt
+    honest_start_fallback_minutes: PositiveInt
+    transition_buffer_pct: PositiveNumber
+    break_tiers: Annotated[tuple[BreakTier, ...], Field(min_length=1)]
+
+    @model_validator(mode="after")
+    def _break_tiers_go_up(self) -> "WorkVoidRules":
+        minutes = [tier.from_minutes for tier in self.break_tiers]
+        if minutes != sorted(set(minutes)):
+            raise ValueError("break_tiers from_minutes go up in order")
+        return self
+
+
+class DayOff(SsotModel):
+    """The weekly day off status line."""
+
+    standby_line_time: ClockTime
+    standby_line: Text
+
+
+class Onboarding(SsotModel):
+    """The resettable season onboarding window."""
+
+    window_days: PositiveInt
+
+
+class Unschedule(SsotModel):
+    """The unschedule minimums, break tiers, lines and example season."""
+
+    play_min_minutes_per_day: PositiveInt
+    days_off_per_week: PositiveInt
+    work_void_rules: WorkVoidRules
+    break_line: Text
+    break_offer_line: Text
+    movement_line: Text
+    day_off: DayOff
+    reset_line: Text
+    parked_label: Text
+    example_season: Season
+
+    @model_validator(mode="after")
+    def _example_season_is_valid(self) -> "Unschedule":
+        check_season(self.example_season, self)
+        return self
+
+
 class ConfigModel(SsotModel):
     """ssot/config.example.json, or a person's own config.json."""
 
@@ -459,6 +625,8 @@ class ConfigModel(SsotModel):
     capacity: Capacity
     skill: Skill
     install: Install
+    onboarding: Onboarding
+    unschedule: Unschedule
 
     @model_validator(mode="after")
     def _capacity_steps_match_playbook(self) -> "ConfigModel":

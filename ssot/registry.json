@@ -24,6 +24,28 @@
     "slot_min_total": 32,
     "slot_max_total": 35
   },
+  "onboarding": [
+    {
+      "id": "ON1",
+      "key": "onboard_self_care",
+      "question": "Before we talk about work or schedules, what times do you choose for sleep, meals, and daily self-care this season?"
+    },
+    {
+      "id": "ON2",
+      "key": "onboard_hard_landscape",
+      "question": "What fixed commitments, work shifts, or commutes are locked into your schedule for the next 90 days?"
+    },
+    {
+      "id": "ON3",
+      "key": "onboard_play",
+      "question": "What guilt-free play, exercise, or hobbies will you defend for at least one hour every day?"
+    },
+    {
+      "id": "ON4",
+      "key": "onboard_day_off",
+      "question": "Which day of the week do you claim as your full day off for complete rest and recovery?"
+    }
+  ],
   "phases": [
     {
       "label": "Morning excavation",
