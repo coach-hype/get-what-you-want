@@ -88,6 +88,8 @@ Answers are private and local. The shareable artifact is the empty system — th
 - `tests/` — synthetic-only baseline, registry/config, Space mirror, turn envelope, reply obligation, voice adapter, playback confirmation, watchdog, repair/amendment, meta/control, and reopen/mirror integration acceptance tests; scripts/ carries the cold-boot conformance proof and final metrics generator.
 - `BUILD-YOUR-SPACE.md`, `SPACE-SPEC.md`, `DATA-CONTRACT.md`, `space-src/` — specification and source for building the companion Space UI.
 - `skill.yaml` — skill metadata.
+- `bin/run-all-tickets`, `runner/` — builds the open tickets one after another with an AI worker, checks and merges each one, then audits the result. Start at `runner/README.md`.
+- `scripts/check-private.mjs` — the privacy gate: no personal paths, keys or emails in public files.
 
 ## Build status
 
