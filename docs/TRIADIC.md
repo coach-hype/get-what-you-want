@@ -46,7 +46,11 @@ For step 2, pick by what the reader says:
 2. A choice we made goes in arc42. An idea to understand goes in explanation.
 3. Each fact is written once. Link to it; do not copy it.
 4. Make a folder when its first file arrives, not before.
-5. Every page opens with the same five lines as this one.
+5. Every page opens with the four answers of the Amnesiac Protocol, as this one does.
+
+## The opening lines
+
+The four answers of the Amnesiac Protocol are for a reader who remembers nothing: what this is, why it exists, how to use it, and the next step. This project adds a fifth line, the benefits. A test checks all five.
 
 ## What is not typed by hand
 
@@ -56,7 +60,7 @@ There is no second list to keep up, and no empty folder.
 
 ## Where this page comes from
 
-This is a published copy. The maintainer keeps the original of the triADiC rule outside this project, and changes are made there first. The three questions, the five rules and the picture match it; the examples are this project's own. Fingerprint: `e3f336d64b78f4ee`
+This is a published copy. The maintainer keeps the original of the triADiC rule outside this project, and changes are made there first. The three questions, the five rules and the picture match it; the examples are this project's own. Fingerprint: `f70d4aa362fbaef8`
 
 `python3 scripts/check_triadic_copy.py` fails if the copy was edited by hand.
 

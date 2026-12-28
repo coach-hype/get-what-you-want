@@ -21,16 +21,20 @@ ROOT = Path(__file__).resolve().parent.parent
 PAGE, PICTURE = "TRIADIC.md", "triadic.svg"
 # The parts every copy shares. The examples and commands may differ.
 SHARED = ("3 letters, 3 words, 3 questions", "Five rules")
+LINK = re.compile(r"\[([^\]]+)\]\([^)]+\)")
 STAMP = re.compile(r"Fingerprint: `([0-9a-f]+)`")
 
 
 def sections(text):
-    """Return the shared sections of the page, by heading."""
+    """Return the shared sections by heading, with links as plain words.
+
+    A link in the original may lead to a page that is not published.
+    """
     found = {}
     for part in re.split(r"^## ", text, flags=re.M)[1:]:
         heading, _, body = part.partition("\n")
         if heading in SHARED:
-            found[heading] = body.strip()
+            found[heading] = LINK.sub(r"\1", body.strip())
     if set(found) != set(SHARED):
         raise ValueError(f"needs the headings {', '.join(SHARED)}")
     return found

@@ -85,6 +85,8 @@ class DocsLayoutTests(StoreCase):
             page.write_text(text.replace(old, new), "utf-8")
 
         self.assertEqual((check(), check(original)), (0, 0))
+        edit(original, "Amnesiac Protocol", "[Amnesiac Protocol](../private.md)")
+        self.assertEqual(check(original), 0, "a link is not a change to the rule")
         edit(mine / "docs", "One file, one job.", "Many jobs.")
         self.assertEqual(check(), 1)
         edit(mine / "docs", "Many jobs.", "One file, one job.")
