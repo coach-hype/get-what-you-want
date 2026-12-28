@@ -39,6 +39,12 @@ registry `question` string unchanged; close actions speak the envelope
 `next_action.message`. Question hashes match
 `dialogue_state.question_sha256(registry, key)`.
 
+## Echo check
+
+Text hosts call `check_spoken_echo(envelope, spoken_text)` and speak only the
+returned `text`. A mismatch comes back repaired to the envelope's exact text
+with `repaired: true` and a `mismatch` record; drifted text is never returned.
+
 ## Events and commands
 
 `adapter.handle_event(event)` returns
@@ -48,8 +54,8 @@ Input events:
 
 | Event | Fields | Effect |
 |---|---|---|
-| `turn` | `envelope` (validated turn envelope) | Supersedes older active work; starts generation when route enabled and user not speaking, otherwise queues until endpoint. |
-| `generation_complete` | `generation_id`, optional `audio_id`, `prompt_id` | Plays only the current active generation; stale tokens are dropped. |
+| `turn` | `envelope` (validated turn envelope), optional `spoken_text` | Supersedes older active work; starts generation when route enabled and user not speaking, otherwise queues until endpoint. |
+| `generation_complete` | `generation_id`, optional `audio_id`, `prompt_id`, `spoken_text` | Plays only the current active generation; stale tokens are dropped. |
 | `playback_finished` | `generation_id`, optional `prompt_id` | Marks the current playing prompt played; stale tokens are ignored. |
 | `audio_frame` | `speech` (bool), `duration_ms` | Endpointing frame; speech onset triggers barge-in, silence threshold triggers endpoint or noise requeue. |
 | `speech_start` / `speech_stop` | optional `duration_ms` / `silence_ms` | Convenience aliases for one speech or silence frame (defaults `min_speech_ms` / `endpoint_silence_ms`). |
@@ -61,8 +67,8 @@ Output commands:
 
 | Command | Meaning |
 |---|---|
-| `start_generation` | Generate audio for `prompt_id` / `generation_id` / `epoch` with exact `text`. |
-| `play` | Play the exact `generation_id` audio; carries `text` and `text_sha256`. |
+| `start_generation` | Generate audio for `prompt_id` / `generation_id` / `epoch` with exact `text`; carries `repaired` and `mismatch`. |
+| `play` | Play the exact `generation_id` audio; carries `text`, `text_sha256`, `repaired`, and `mismatch`. |
 | `cancel_playback` | Stop the named `prompt_id` / `generation_id` playback. |
 | `cancel_generation` | Drop the named in-flight generation so its late result cannot play. |
 | `requeue` | Requeue the named prompt with a fresh generation token. |

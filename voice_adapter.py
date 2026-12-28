@@ -108,6 +108,77 @@ def prompt_text_from_envelope(envelope):
     )
 
 
+def check_spoken_echo(envelope, spoken_text=None):
+    """Compare what a host is about to say with the envelope's exact text.
+
+    A match passes through. Anything else is replaced by the exact text and
+    comes back with a mismatch record. Drifted text is never returned.
+    """
+    expected = prompt_text_from_envelope(envelope)
+    if spoken_text is None or spoken_text == expected:
+        return {"ok": True, "text": expected, "repaired": False, "mismatch": None}
+    return {
+        "ok": False, "text": expected, "repaired": True,
+        "mismatch": {
+            "expected_sha256": sha256_text(expected),
+            "spoken_sha256": sha256_text(str(spoken_text)),
+            "spoken_text": str(spoken_text),
+        },
+    }
+
+
+class _PromptView(dict):
+    """Live prompt record view with the large envelope left out."""
+
+    def __init__(self, rec):
+        self._rec = rec
+        dict.__init__(self, ((k, v) for k, v in rec.items() if k != "envelope"))
+
+    def _keys(self):
+        return [k for k in self._rec if k != "envelope"]
+
+    def __getitem__(self, key):
+        if key == "envelope":
+            raise KeyError(key)
+        value = self._rec[key]
+        dict.__setitem__(self, key, value)
+        return value
+
+    def get(self, key, default=None):
+        if key == "envelope":
+            return default
+        return self[key]
+
+    def __contains__(self, key):
+        return key != "envelope" and key in self._rec
+
+    def __iter__(self):
+        return iter(self._keys())
+
+    def __len__(self):
+        return len(self._keys())
+
+    def keys(self):
+        return self._keys()
+
+    def items(self):
+        return [(key, self[key]) for key in self._keys()]
+
+    def values(self):
+        return [self[key] for key in self._keys()]
+
+    def copy(self):
+        return {key: self[key] for key in self._keys()}
+
+    def __eq__(self, other):
+        if isinstance(other, dict):
+            return self.copy() == {k: v for k, v in other.items() if k != "envelope"}
+        return NotImplemented
+
+    def __repr__(self):
+        return repr(self.copy())
+
+
 class VoiceAdapter:
     """Deterministic voice prompt lifecycle with endpointing and barge-in."""
 
@@ -177,11 +248,16 @@ class VoiceAdapter:
         self._route_disabled_reason = None
         self._liveness_warning = None
 
+    @staticmethod
+    def _public_prompt(rec):
+        return copy.deepcopy({k: v for k, v in rec.items() if k != "envelope"})
+
     def prompt(self, prompt_id):
-        return self._prompts.get(prompt_id)
+        rec = self._prompts.get(prompt_id)
+        return None if rec is None else _PromptView(rec)
 
     def prompts(self):
-        return self._prompts
+        return {pid: _PromptView(rec) for pid, rec in self._prompts.items()}
 
     def liveness(self):
         """Always-on liveness report; route disable is explicit, never silent."""
@@ -234,7 +310,10 @@ class VoiceAdapter:
             "user_speaking": self._user_speaking,
             "speech_ms": self._speech_ms,
             "silence_ms": self._silence_ms,
-            "prompts": copy.deepcopy(self._prompts),
+            "prompts": {
+                pid: self._public_prompt(rec)
+                for pid, rec in self._prompts.items()
+            },
             "utterances": copy.deepcopy(self._utterances),
             "stale_generations_dropped": self._stale_generations_dropped,
             "stale_playback_finished_ignored": self._stale_playback_finished_ignored,
@@ -335,6 +414,7 @@ class VoiceAdapter:
         rec["epoch"] = self._epoch
         rec["generating_event"] = self._event_counter
         self._generating_id = prompt_id
+        echo = check_spoken_echo(rec["envelope"], rec["spoken_text"])
         self._emit(
             commands,
             {
@@ -342,9 +422,11 @@ class VoiceAdapter:
                 "prompt_id": prompt_id,
                 "generation_id": gid,
                 "epoch": self._epoch,
-                "text": rec["text"],
+                "text": echo["text"],
                 "text_sha256": rec["text_sha256"],
                 "dialogue_state_sha256": rec["dialogue_state_sha256"],
+                "repaired": echo["repaired"],
+                "mismatch": echo["mismatch"],
             },
         )
         return gid
@@ -451,6 +533,7 @@ class VoiceAdapter:
         # state held by the caller or a runner payload.
         copied = copy.deepcopy(envelope)
         text = prompt_text_from_envelope(copied)
+        spoken = event.get("spoken_text")
         envelope_sha = sha256_json(copied)
         state_sha = sha256_json(copied["dialogue_state"])
         action = copied["next_action"]
@@ -476,6 +559,8 @@ class VoiceAdapter:
             "question_id": action.get("id"),
             "text": text,
             "text_sha256": sha256_text(text),
+            "envelope": copied,
+            "spoken_text": spoken,
             "envelope_sha256": envelope_sha,
             "dialogue_state_sha256": state_sha,
             "status": "queued",
@@ -556,6 +641,9 @@ class VoiceAdapter:
         rec["audio_id"] = event.get("audio_id")
         self._generating_id = None
         self._playing_id = rec["prompt_id"]
+        echo = check_spoken_echo(
+            rec["envelope"], event.get("spoken_text", rec["spoken_text"])
+        )
         self._emit(
             commands,
             {
@@ -563,9 +651,11 @@ class VoiceAdapter:
                 "prompt_id": rec["prompt_id"],
                 "generation_id": generation_id,
                 "epoch": self._epoch,
-                "text": rec["text"],
+                "text": echo["text"],
                 "text_sha256": rec["text_sha256"],
                 "audio_id": event.get("audio_id"),
+                "repaired": echo["repaired"],
+                "mismatch": echo["mismatch"],
             },
         )
         return {
