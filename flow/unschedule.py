@@ -703,8 +703,12 @@ def reset_season(answers_dir, confirmed, park=(), now=None):
         pass
     quality_hours = _hours_text(total_minutes)
     play_hours = _hours_text(_planned_play_minutes(season, started_date, days))
-    say = config.unschedule.reset_line.format(
-        quality_hours=quality_hours, play_hours=play_hours)
+    if elapsed < window_days and config.unschedule.early_reset_line:
+        say = config.unschedule.early_reset_line.format(
+            days=days, window=window_days)
+    else:
+        say = config.unschedule.reset_line.format(
+            quality_hours=quality_hours, play_hours=play_hours)
     return {
         "ok": True,
         "command": "reset",

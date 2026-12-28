@@ -713,6 +713,14 @@
           "title": "Trigger Patterns",
           "type": "array"
         },
+        "playbook_cues": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/PlaybookCue"
+          },
+          "title": "Playbook Cues",
+          "type": "array"
+        },
         "latency_trigger_ms": {
           "exclusiveMinimum": 0,
           "title": "Latency Trigger Ms",
@@ -1117,6 +1125,32 @@
       "title": "Playbook",
       "type": "object"
     },
+    "PlaybookCue": {
+      "additionalProperties": false,
+      "description": "Words that point to one playbook state.",
+      "properties": {
+        "state_id": {
+          "minLength": 1,
+          "title": "State Id",
+          "type": "string"
+        },
+        "patterns": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Patterns",
+          "type": "array"
+        }
+      },
+      "required": [
+        "state_id",
+        "patterns"
+      ],
+      "title": "PlaybookCue",
+      "type": "object"
+    },
     "PlaybookState": {
       "additionalProperties": false,
       "description": "One neurocognitive friction state and how to notice it.",
@@ -1200,13 +1234,98 @@
     },
     "Router": {
       "additionalProperties": false,
-      "description": "Limits for telling an answer from talk about the process.",
+      "description": "Limits and whole-sentence patterns that tell an answer from process talk.\n\nThe pattern lists may be missing, so a settings file from before 3.1.0 loads.",
       "properties": {
         "low_confidence": {
           "maximum": 1,
           "minimum": 0,
           "title": "Low Confidence",
           "type": "number"
+        },
+        "pause_patterns": {
+          "anyOf": [
+            {
+              "items": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pause Patterns"
+        },
+        "skip_patterns": {
+          "anyOf": [
+            {
+              "items": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Skip Patterns"
+        },
+        "explain_patterns": {
+          "anyOf": [
+            {
+              "items": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Explain Patterns"
+        },
+        "repeat_patterns": {
+          "anyOf": [
+            {
+              "items": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Repeat Patterns"
+        },
+        "change_patterns": {
+          "anyOf": [
+            {
+              "items": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Change Patterns"
         }
       },
       "required": [
@@ -1720,6 +1839,19 @@
           "minLength": 1,
           "title": "Reset Line",
           "type": "string"
+        },
+        "early_reset_line": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Early Reset Line"
         },
         "parked_label": {
           "minLength": 1,

@@ -784,8 +784,8 @@ def nudge(date):
             "date": date,
             "message": standby["standby_line"],
             "next_step": (
-                "Enjoy the rest; nothing is counted as missed, and --next "
-                "still works if you choose to talk."
+                "Say the message and ask nothing. If the person chooses to "
+                "talk today, run --next --choose-to-talk."
             ),
         }
         nxt = next_question(date)
@@ -869,6 +869,8 @@ if __name__ == "__main__":
                     help=f"YYYY-MM-DD in configured timezone ({TZ_NAME})")
     ap.add_argument("--phase", choices=[p["phase"] for p in PHASES])
     ap.add_argument("--next", action="store_true")
+    ap.add_argument("--choose-to-talk", action="store_true",
+                    help="with --next on a day off: the person asked for a question")
     ap.add_argument("--status", action="store_true")
     ap.add_argument("--log", metavar="KEY")
     ap.add_argument("--partial", metavar="KEY")
@@ -900,6 +902,8 @@ if __name__ == "__main__":
     actual_arg = a.actual_at if a.actual_at else a.actual_et
     if a.status:
         print(json.dumps(status(a.date), indent=2))
+    elif a.next and not a.choose_to_talk and day_off_for(a.date):
+        nudge(a.date)
     elif a.next:
         warn_if_installed_skill_is_old()
         refresh_capacity(a.date)

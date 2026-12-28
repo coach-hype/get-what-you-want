@@ -496,8 +496,8 @@ class ResetTests(UnscheduleCase):
         out = unschedule.reset_season(
             self.answers, "yes", ["garden", "book"], now=later)
         cfg = self.config["unschedule"]
-        expected_say = cfg["reset_line"].format(
-            quality_hours="1.5", play_hours="10")
+        expected_say = cfg["early_reset_line"].format(
+            days=10, window=self.config["onboarding"]["window_days"])
         self.assertEqual(out["say"], expected_say)
         self.assertNotIn("missed", out["say"].lower())
         self.assertEqual(out["parked"], {
@@ -549,7 +549,7 @@ class DayOffTests(UnscheduleCase):
             unschedule.day_off_status(self.answers, self.today.isoformat()))
         self.assertFalse(store.database_path(self.answers).exists())
 
-    def test_day_off_nudge_writes_nothing_and_next_still_works(self):
+    def test_day_off_nudge_writes_nothing_and_next_works_when_chosen(self):
         off = "wed"
         self.create_season(self.season_copy(day_off=off))
         monday = self.today - timedelta(days=self.today.weekday())
@@ -580,7 +580,8 @@ class DayOffTests(UnscheduleCase):
         if not had_state:
             self.assertFalse(state_dir.exists())
         nxt_proc = self.run_tool(
-            "flow_runner.py", "--date", wednesday.isoformat(), "--next")
+            "flow_runner.py", "--date", wednesday.isoformat(), "--next",
+            "--choose-to-talk")
         self.assertEqual(nxt_proc.returncode, 0, nxt_proc.stderr)
         nxt = json.loads(nxt_proc.stdout)
         first_key = loader.load_registry().phases[0].questions[0].key

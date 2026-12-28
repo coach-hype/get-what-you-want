@@ -8,6 +8,22 @@
 
 The first number goes up when something you use has moved or stopped working. The second goes up for something new, and the third for a fix.
 
+## 3.1.0 (2026-12-28)
+
+Seven fixes from the [simulated ADHD dry run](docs/4-explanation/evidence/adhd-dry-run/README.md).
+
+**If you already use it, do this once:** update your installed copy of the skill with `python3 scripts/install_skill.py`. Your own `config.json` still works. To get the plain talk, silence, early reset and shame fixes, copy these from `ssot/config.example.json` into it: the `router` block, `response_retries`, `early_reset_line` and `playbook_cues`.
+
+- **Day off:** `flow_runner.py --next` says the rest line and asks nothing. Add `--choose-to-talk` when you want a question anyway.
+- **Plain talk:** whole sentences such as "Can we stop for a minute" now pause, skip, repeat or explain. An answer that only contains those words is still saved as an answer.
+- **Silence:** a question is repeated once, then held for you.
+- **Early reset:** starting a season over before it ends no longer says the season is complete.
+- **Shame:** words such as "I completely ruined this week" now lead to the help the playbook has for that.
+- **Two night questions:** the builder notes at the end are gone, so they are no longer read aloud.
+- **Corrections:** changing one part of an answer that was logged whole is refused, with the way to fix it. It used to say "amended" when nothing had changed.
+
+Security fixes: none in this version.
+
 ## 3.0.0 (2026-12-28)
 
 **If you already use it, do this once:**
