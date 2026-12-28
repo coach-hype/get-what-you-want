@@ -1,5 +1,95 @@
 {
   "$defs": {
+    "BannedGroup": {
+      "additionalProperties": false,
+      "description": "One group of banned phrases and the replacements to say instead.",
+      "properties": {
+        "phrases": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Phrases",
+          "type": "array"
+        },
+        "replacements": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Replacements",
+          "type": "array"
+        }
+      },
+      "required": [
+        "phrases",
+        "replacements"
+      ],
+      "title": "BannedGroup",
+      "type": "object"
+    },
+    "Capacity": {
+      "additionalProperties": false,
+      "description": "Capacity modes, their offers, and the step-down map.",
+      "properties": {
+        "default_mode": {
+          "enum": [
+            "FULL",
+            "LIGHT",
+            "MINIMUM",
+            "REST"
+          ],
+          "title": "Default Mode",
+          "type": "string"
+        },
+        "confidence_cutoff": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence Cutoff",
+          "type": "number"
+        },
+        "owner_only_mode": {
+          "enum": [
+            "FULL",
+            "LIGHT",
+            "MINIMUM",
+            "REST"
+          ],
+          "title": "Owner Only Mode",
+          "type": "string"
+        },
+        "owner_reason": {
+          "minLength": 1,
+          "title": "Owner Reason",
+          "type": "string"
+        },
+        "step_down": {
+          "items": {
+            "$ref": "#/$defs/StepDown"
+          },
+          "title": "Step Down",
+          "type": "array"
+        },
+        "offers": {
+          "additionalProperties": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Offers",
+          "type": "object"
+        }
+      },
+      "required": [
+        "default_mode",
+        "confidence_cutoff",
+        "owner_only_mode",
+        "owner_reason",
+        "step_down",
+        "offers"
+      ],
+      "title": "Capacity",
+      "type": "object"
+    },
     "CheckIn": {
       "additionalProperties": false,
       "description": "A daytime time that also names the question it belongs to.",
@@ -172,6 +262,105 @@
       "title": "Endpointing",
       "type": "object"
     },
+    "Install": {
+      "additionalProperties": false,
+      "description": "The folders the skill installer copies the skill into.",
+      "properties": {
+        "skill_dirs": {
+          "default": [],
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Skill Dirs",
+          "type": "array"
+        }
+      },
+      "title": "Install",
+      "type": "object"
+    },
+    "Intervention": {
+      "additionalProperties": false,
+      "description": "One evidence-based intervention offered for fitting states.",
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "fitting_states": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Fitting States",
+          "type": "array"
+        },
+        "mechanism": {
+          "minLength": 1,
+          "title": "Mechanism",
+          "type": "string"
+        },
+        "exact_steps": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Exact Steps",
+          "type": "array"
+        },
+        "time_duration": {
+          "minLength": 1,
+          "title": "Time Duration",
+          "type": "string"
+        },
+        "example_spoken_offers": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Example Spoken Offers",
+          "type": "array"
+        },
+        "contraindications": {
+          "minLength": 1,
+          "title": "Contraindications",
+          "type": "string"
+        },
+        "evidence_strength": {
+          "minLength": 1,
+          "title": "Evidence Strength",
+          "type": "string"
+        },
+        "source": {
+          "enum": [
+            "playbook",
+            "authored"
+          ],
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "fitting_states",
+        "mechanism",
+        "exact_steps",
+        "time_duration",
+        "example_spoken_offers",
+        "contraindications",
+        "evidence_strength",
+        "source"
+      ],
+      "title": "Intervention",
+      "type": "object"
+    },
     "Launch": {
       "additionalProperties": false,
       "description": "Approved public copy and links.",
@@ -270,6 +459,43 @@
       "title": "Logging",
       "type": "object"
     },
+    "Offering": {
+      "additionalProperties": false,
+      "description": "How many choices to offer, and the Rule of Three on overwhelm.",
+      "properties": {
+        "default_count": {
+          "exclusiveMinimum": 0,
+          "title": "Default Count",
+          "type": "integer"
+        },
+        "overwhelm_state": {
+          "minLength": 1,
+          "title": "Overwhelm State",
+          "type": "string"
+        },
+        "overwhelm_count": {
+          "exclusiveMinimum": 0,
+          "title": "Overwhelm Count",
+          "type": "integer"
+        },
+        "rule_of_three": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Rule Of Three",
+          "type": "array"
+        }
+      },
+      "required": [
+        "default_count",
+        "overwhelm_state",
+        "overwhelm_count",
+        "rule_of_three"
+      ],
+      "title": "Offering",
+      "type": "object"
+    },
     "Paths": {
       "additionalProperties": false,
       "description": "Folders and the Python command on the person's machine.",
@@ -318,6 +544,166 @@
         "name"
       ],
       "title": "Person",
+      "type": "object"
+    },
+    "Playbook": {
+      "additionalProperties": false,
+      "description": "The low-dopamine playbook states, interventions, and wording rules.",
+      "properties": {
+        "states": {
+          "items": {
+            "$ref": "#/$defs/PlaybookState"
+          },
+          "title": "States",
+          "type": "array"
+        },
+        "interventions": {
+          "items": {
+            "$ref": "#/$defs/Intervention"
+          },
+          "title": "Interventions",
+          "type": "array"
+        },
+        "screen_only_phrases": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Screen Only Phrases",
+          "type": "array"
+        },
+        "spoken_equivalents": {
+          "additionalProperties": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Spoken Equivalents",
+          "type": "object"
+        },
+        "offering": {
+          "$ref": "#/$defs/Offering"
+        },
+        "low_capacity_first": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Low Capacity First",
+          "type": "array"
+        },
+        "decline_reply": {
+          "minLength": 1,
+          "title": "Decline Reply",
+          "type": "string"
+        },
+        "follow_up_line": {
+          "minLength": 1,
+          "title": "Follow Up Line",
+          "type": "string"
+        },
+        "banned_language": {
+          "items": {
+            "$ref": "#/$defs/BannedGroup"
+          },
+          "title": "Banned Language",
+          "type": "array"
+        },
+        "framework_spoken_paths": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Framework Spoken Paths",
+          "type": "array"
+        },
+        "crisis_phrases": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Crisis Phrases",
+          "type": "array"
+        },
+        "crisis_protocol": {
+          "minLength": 1,
+          "title": "Crisis Protocol",
+          "type": "string"
+        }
+      },
+      "required": [
+        "states",
+        "interventions",
+        "screen_only_phrases",
+        "spoken_equivalents",
+        "offering",
+        "low_capacity_first",
+        "decline_reply",
+        "follow_up_line",
+        "banned_language",
+        "framework_spoken_paths",
+        "crisis_phrases",
+        "crisis_protocol"
+      ],
+      "title": "Playbook",
+      "type": "object"
+    },
+    "PlaybookState": {
+      "additionalProperties": false,
+      "description": "One neurocognitive friction state and how to notice it.",
+      "properties": {
+        "state_id": {
+          "minLength": 1,
+          "title": "State Id",
+          "type": "string"
+        },
+        "state_name": {
+          "minLength": 1,
+          "title": "State Name",
+          "type": "string"
+        },
+        "neurobiological_mechanism": {
+          "minLength": 1,
+          "title": "Neurobiological Mechanism",
+          "type": "string"
+        },
+        "typical_phrases": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Typical Phrases",
+          "type": "array"
+        },
+        "voice_and_behavioral_cues": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Voice And Behavioral Cues",
+          "type": "array"
+        },
+        "confidence_threshold": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence Threshold",
+          "type": "number"
+        },
+        "gentle_clarification_question": {
+          "minLength": 1,
+          "title": "Gentle Clarification Question",
+          "type": "string"
+        }
+      },
+      "required": [
+        "state_id",
+        "state_name",
+        "neurobiological_mechanism",
+        "typical_phrases",
+        "voice_and_behavioral_cues",
+        "confidence_threshold",
+        "gentle_clarification_question"
+      ],
+      "title": "PlaybookState",
       "type": "object"
     },
     "Product": {
@@ -404,6 +790,31 @@
       "title": "Schedule",
       "type": "object"
     },
+    "Skill": {
+      "additionalProperties": false,
+      "description": "The always-loaded skill files and their size budget.",
+      "properties": {
+        "live_budget_bytes": {
+          "exclusiveMinimum": 0,
+          "title": "Live Budget Bytes",
+          "type": "integer"
+        },
+        "live_files": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Live Files",
+          "type": "array"
+        }
+      },
+      "required": [
+        "live_budget_bytes",
+        "live_files"
+      ],
+      "title": "Skill",
+      "type": "object"
+    },
     "Space": {
       "additionalProperties": false,
       "description": "The optional Space mirror.",
@@ -423,6 +834,44 @@
         "slug"
       ],
       "title": "Space",
+      "type": "object"
+    },
+    "StepDown": {
+      "additionalProperties": false,
+      "description": "One allowed capacity mode step-down for a state.",
+      "properties": {
+        "state": {
+          "minLength": 1,
+          "title": "State",
+          "type": "string"
+        },
+        "from_mode": {
+          "enum": [
+            "FULL",
+            "LIGHT",
+            "MINIMUM",
+            "REST"
+          ],
+          "title": "From Mode",
+          "type": "string"
+        },
+        "to_mode": {
+          "enum": [
+            "FULL",
+            "LIGHT",
+            "MINIMUM",
+            "REST"
+          ],
+          "title": "To Mode",
+          "type": "string"
+        }
+      },
+      "required": [
+        "state",
+        "from_mode",
+        "to_mode"
+      ],
+      "title": "StepDown",
       "type": "object"
     },
     "Store": {
@@ -674,6 +1123,18 @@
     },
     "store": {
       "$ref": "#/$defs/Store"
+    },
+    "playbook": {
+      "$ref": "#/$defs/Playbook"
+    },
+    "capacity": {
+      "$ref": "#/$defs/Capacity"
+    },
+    "skill": {
+      "$ref": "#/$defs/Skill"
+    },
+    "install": {
+      "$ref": "#/$defs/Install"
     }
   },
   "required": [
@@ -689,7 +1150,11 @@
     "wording",
     "commitments",
     "launch",
-    "store"
+    "store",
+    "playbook",
+    "capacity",
+    "skill",
+    "install"
   ],
   "title": "ConfigModel",
   "type": "object"

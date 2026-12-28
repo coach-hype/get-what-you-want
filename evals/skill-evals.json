@@ -1,0 +1,48 @@
+{
+  "should_trigger": [
+    "Start my morning check-in.",
+    "What's my next question?",
+    "I want to log my answer.",
+    "Where does my day stand?",
+    "I need to change an answer I logged.",
+    "I'm stuck on this question.",
+    "What did I commit to earlier?",
+    "Skip this check-in for now."
+  ],
+  "should_not_trigger": [
+    "write my quarterly plan",
+    "I need a therapist",
+    "Draft a cover letter for a job.",
+    "Remind me to buy milk tomorrow.",
+    "Explain how compound interest works.",
+    "Plan a weekend trip to the coast.",
+    "Debug this Python function for me.",
+    "Summarize this article in three bullets."
+  ],
+  "sample_session": {
+    "date": "2026-12-27",
+    "turns": [
+      {
+        "action": "log",
+        "key": "pain_tolerate",
+        "answer": "I keep saying yes to every request until my own work gets pushed aside.",
+        "outcome": "answer_logged",
+        "next_key": "pain_complaints"
+      },
+      {
+        "action": "partial",
+        "key": "pain_complaints",
+        "slot": "complaints",
+        "answer": "The house never feels calm enough to think.",
+        "outcome": "partial_logged",
+        "next_key": "pain_complaints"
+      },
+      {
+        "action": "meta",
+        "utterance": "What does this question mean?",
+        "outcome": "meta_retained",
+        "next_key": "pain_complaints"
+      }
+    ]
+  }
+}

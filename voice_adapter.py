@@ -195,8 +195,16 @@ class VoiceAdapter:
         route_enabled=True,
         route_disabled_reason=None,
         generation_prefix="",
+        capacity_mode=None,
     ):
         self.endpointing = loader.load_config().endpointing
+        if capacity_mode is not None and not callable(capacity_mode):
+            raise VoiceAdapterError(
+                f"invalid capacity_mode {capacity_mode!r}.",
+                "the wait follows the person's stored capacity mode.",
+                "pass a callable that returns the mode, or leave it out.",
+            )
+        self.capacity_mode = capacity_mode
         shortest = self.endpoint_threshold_ms("check_in")
         if endpoint_silence_ms is not None and (
             not isinstance(endpoint_silence_ms, int)
@@ -598,7 +606,14 @@ class VoiceAdapter:
                         break
             if turn_type is None:
                 turn_type = "check_in"
-        capacity_mode = event.get("capacity_mode", "FULL")
+        if event.get("capacity_mode") is not None:
+            capacity_mode = event["capacity_mode"]
+        elif self.capacity_mode is not None:
+            capacity_mode = self.capacity_mode()
+        else:
+            capacity_mode = "FULL"
+        if capacity_mode is None:
+            capacity_mode = "FULL"
         dysfluency = event.get("dysfluency", False)
         threshold = self.endpoint_threshold_ms(
             turn_type, capacity_mode, dysfluency
