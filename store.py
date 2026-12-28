@@ -79,6 +79,54 @@ MIGRATIONS = (
         END""",
         "INSERT INTO checkin_answers_fts (checkin_answers_fts) VALUES ('rebuild')",
     ),
+    (
+        """CREATE TABLE commitments (
+            id TEXT PRIMARY KEY,
+            date TEXT NOT NULL,
+            question_id TEXT NOT NULL,
+            key TEXT NOT NULL,
+            block_index INTEGER NOT NULL,
+            block_sha256 TEXT NOT NULL,
+            slot TEXT NOT NULL,
+            item_index INTEGER NOT NULL,
+            text TEXT NOT NULL,
+            normalized_text TEXT NOT NULL,
+            owner TEXT NOT NULL,
+            next_step TEXT NOT NULL,
+            state TEXT NOT NULL,
+            lane TEXT NOT NULL,
+            park_reason TEXT NOT NULL,
+            calendar_stopgap INTEGER NOT NULL,
+            approval TEXT NOT NULL,
+            due_at TEXT,
+            last_moved_at TEXT NOT NULL,
+            stalled_at TEXT,
+            receipt TEXT
+        )""",
+        """CREATE TABLE commitment_events (
+            id INTEGER PRIMARY KEY,
+            item_id TEXT NOT NULL REFERENCES commitments (id),
+            event TEXT NOT NULL,
+            at TEXT NOT NULL,
+            detail TEXT NOT NULL
+        )""",
+        """CREATE TABLE commitment_sources (
+            source_id TEXT PRIMARY KEY,
+            item_id TEXT NOT NULL REFERENCES commitments (id)
+        )""",
+        """CREATE TABLE commitment_candidates (
+            id TEXT PRIMARY KEY,
+            date TEXT NOT NULL,
+            question_id TEXT NOT NULL,
+            key TEXT NOT NULL,
+            block_index INTEGER NOT NULL,
+            block_sha256 TEXT NOT NULL,
+            text TEXT NOT NULL,
+            decision TEXT NOT NULL,
+            created_at TEXT NOT NULL,
+            decided_at TEXT
+        )""",
+    ),
 )
 
 ANSWER_COLUMNS = ("date, block_index, question_id, key, late, answer, "
