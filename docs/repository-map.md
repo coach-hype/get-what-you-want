@@ -43,6 +43,7 @@ This repository was inspired by **Dan Koe**, "How to fix your entire life in 1 d
 - `docs/aim-and-principles.md` — why the project exists and what its owner wants it to feel like, with his words.
 - `docs/decisions.md` — every product decision and its reason, with the owner's words, and what was left out.
 - `docs/research/` — the research behind each feature and the tagline test results. Start at `docs/research/README.md`.
+- `docs/research/adhd-dry-run/` — seven simulated ADHD users play one full day: profiles, sources, turn logs and ranked sticking points.
 - `docs/worker-isolation.md` — the worker isolation rule and how to verify it.
 - `docs/space-mirror-contract.md` — the Space mirror contract, effective answer hash rule, and verification command.
 - `docs/dialogue-turn-envelope.md` — the turn envelope schema, dialogue state fields, exact registry wording rule, and verification command.
