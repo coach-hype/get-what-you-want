@@ -33,6 +33,7 @@ MorningTime = Annotated[
 Url = Annotated[str, StringConstraints(pattern=r"^https://\S+$")]
 PositiveInt = Annotated[int, Field(gt=0)]
 PositiveNumber = Annotated[float, Field(gt=0)]
+IsoDate = Annotated[str, StringConstraints(pattern=r"^\d{4}-\d{2}-\d{2}$")]
 
 
 def _known_timezone(value: str) -> str:
@@ -171,6 +172,12 @@ class ConfigAbout(SsotModel):
     why_it_exists: Text
 
 
+class Docs(SsotModel):
+    """Rules every doc follows, such as the headings each one opens with."""
+
+    amnesiac_headings: Annotated[tuple[Text, ...], Field(min_length=1)]
+
+
 class Logging(SsotModel):
     """How answers are recorded."""
 
@@ -299,6 +306,11 @@ class Launch(SsotModel):
     products: Annotated[tuple[Product, ...], Field(min_length=1)]
     on_ramp: Text | None = None
     walkthroughs: tuple[Walkthrough, ...] = ()
+    license_holder: Text
+    license_year: PositiveInt
+    skillspector_version: Text
+    skillspector_score: Annotated[int, Field(ge=0, le=100)]
+    skillspector_date: IsoDate
 
 
 class StoreQueries(SsotModel):
@@ -713,6 +725,7 @@ class ConfigModel(SsotModel):
     unschedule: Unschedule
     micro_sequence: MicroSequence
     task_types: TaskTypes
+    docs: Docs
 
     @model_validator(mode="after")
     def _micro_sequence_intervention_exists(self) -> "ConfigModel":
@@ -756,7 +769,6 @@ class ConfigModel(SsotModel):
 # Shapes of rows in the local database. store.py validates every row it
 # writes and reads with these. They hold no shared values.
 
-IsoDate = Annotated[str, StringConstraints(pattern=r"^\d{4}-\d{2}-\d{2}$")]
 Sha256 = Annotated[str, StringConstraints(pattern=r"^[0-9a-f]{64}$")]
 
 

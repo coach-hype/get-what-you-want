@@ -433,9 +433,9 @@ class StalledTests(LedgerCase):
         first = next(item for item in items if item["text"] == "call the dentist")
         second = next(item for item in items if item["text"] == "buy a lamp")
         tz = ZoneInfo(self.config["timezone"])
-        older = datetime(2026, 12, 20, 9, 0, tzinfo=tz)
-        newer = datetime(2026, 12, 21, 9, 0, tzinfo=tz)
-        now = datetime(2026, 12, 27, 9, 0, tzinfo=tz)
+        older = datetime(2026, 12, 20, 9, 0, tzinfo=tz)  # ssot-ok: test date year, not the license year
+        newer = datetime(2026, 12, 21, 9, 0, tzinfo=tz)  # ssot-ok: test date year, not the license year
+        now = datetime(2026, 12, 27, 9, 0, tzinfo=tz)  # ssot-ok: test date year, not the license year
         commitment_ledger.bind(
             self.answers, first["id"],
             self.config["commitments"]["lanes"][0], now=older,
@@ -469,7 +469,7 @@ class StalledTests(LedgerCase):
         item = self.file_marker_items("call the dentist")[0]
         do_now = self.config["commitments"]["lanes"][0]
         tz = ZoneInfo(self.config["timezone"])
-        moved = datetime(2026, 12, 27, 9, 0, tzinfo=tz)
+        moved = datetime(2026, 12, 27, 9, 0, tzinfo=tz)  # ssot-ok: test date year, not the license year
         commitment_ledger.bind(
             self.answers, item["id"], do_now,
             due_at="2026-12-26", now=moved,
@@ -538,7 +538,7 @@ class FailureAndDerivationTests(LedgerCase):
         marker = self.marker()
         self.write_day(DAY, ("M01", "pain_tolerate", f"{marker} call the dentist"))
         tz = ZoneInfo(self.config["timezone"])
-        start = datetime(2026, 12, 20, 9, 0, tzinfo=tz)
+        start = datetime(2026, 12, 20, 9, 0, tzinfo=tz)  # ssot-ok: test date year, not the license year
         commitment_ledger.extract(self.answers, DAY, "pain_tolerate", now=start)
         days = self.config["commitments"]["commitment_stall_days"]
         later = start + timedelta(days=days - 1)

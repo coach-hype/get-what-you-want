@@ -25,7 +25,7 @@ class TaskTypesCase(StoreCase):
     def setUp(self):
         super().setUp()
         self.tz = ZoneInfo(self.config["timezone"])
-        self.now = datetime(2026, 12, 27, 12, 0, tzinfo=self.tz)
+        self.now = datetime(2026, 12, 27, 12, 0, tzinfo=self.tz)  # ssot-ok: test date year, not the license year
         self.rules = self.config["task_types"]
         self.types = self.rules["types"]
         self.playbook = self.config["playbook"]

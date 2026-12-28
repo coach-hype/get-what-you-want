@@ -1,5 +1,11 @@
 # Space mirror contract (COA-1407)
 
+**What this is:** the agreement between the question list and the optional Space page.
+**Why it exists:** the Space shows a copy, and a copy can fall behind or use old names.
+**Benefits:** a check finds any difference, and the page can never move your place in the day.
+**How to use it:** run the check after any change to the questions or the Space source.
+**One next step:** run `python3 space_mirror.py --check` and see zero drift.
+
 ## What this is
 
 `space_mirror.py` is the machine-checked contract between `ssot/registry.json`

@@ -1,7 +1,11 @@
 # Install Get What You Want (for another Muse)
 
-> **What this is:** a portable daily identity flow — morning excavation (13), daytime interrupts (6), night-before plan (4), evening synthesis (7); 30 exact questions, one at a time, answers logged verbatim. Bundle v2.4.0, questions v2.0.0.
-> **Why it exists:** LLM turns are stateless and context dilutes, so agents improvise questions and lose position. State lives in files: `ssot/registry.json` (canonical wording/order/slots; `questions.json` compatibility symlink), configuration (`config.json` / `ssot/config.example.json` for timezone and schedule), a fail-closed runner (Python 3 plus the pinned Pydantic in `requirements.txt`), an append-only answers file.
+**What this is:** the steps to set up the daily check-ins on your own computer.
+**Why it exists:** a fresh reader, or a fresh assistant, needs each step written out.
+**Benefits:** you go from an empty folder to a first question, and test runs never touch real answers.
+**How to use it:** do the sections in order and run each command as written.
+**One next step:** start with section 1 and check the files.
+
 > **Attribution (keep everywhere):** this repository was inspired by Dan Koe's framework via Ariana Pineda's Instagram breakdown; adapted from Dan Koe, "How to fix your entire life in 1 day" (https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1 · https://x.com/thedankoe/status/2010751592346030461), via Ariana Pineda's Instagram breakdown (https://www.instagram.com/share/BAgcXOvWs7). Wording is an adaptation, not Dan Koe verbatim.
 
 ## 1. Place the bundle and verify it

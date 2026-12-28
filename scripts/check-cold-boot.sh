@@ -41,4 +41,7 @@ python3 "$BUNDLE/scripts/cold_boot_conformance.py" --bundle-dir "$BUNDLE" --bund
 echo "[3/3] Repository acceptance checks: registry, full suite, baseline, setup mirror"
 bash "$ROOT/scripts/check-registry-config.sh"
 
+echo "[+] Public pages match their templates"
+python3 "$ROOT/scripts/render_public.py" --check
+
 echo "PASS: COA-1416 cold-boot portability, setup regeneration, and zero-dead-air metrics"

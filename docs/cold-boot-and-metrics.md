@@ -1,10 +1,10 @@
 # Cold-boot portability and final metrics (COA-1416)
 
-> **What this is:** the final proof that an empty copy of this bundle runs the whole Get What You Want flow from cold, plus the Space drift gate, byte-exact setup regeneration, and a synthetic-only final metrics report showing zero dead air.
-> **Why it exists:** portability and reliability must be proven from a temporary bundle and temporary answers, never asserted from hidden chat context or a live answer directory.
-> **Benefits:** one command proves fresh-agent conformance (exact wording, verbatim answers, partial slots, early-log refusal, swallowed-prompt recovery, meta talk, design pause, amendment without rewriting, completion), zero Space key drift, byte-exact setup regeneration, and zero dead air in the final metrics fixture.
-> **How to use it:** run `bash scripts/check-cold-boot.sh`. For the metrics report alone, run `python3 scripts/final_metrics.py --report docs/final-metrics-report.json`.
-> **Next step:** run `bash scripts/check-cold-boot.sh` from the repo root and confirm it exits 0.
+**What this is:** the proof that an empty copy of this folder runs a whole day by itself.
+**Why it exists:** a system that needs an old chat to work is not one you can share.
+**Benefits:** one command checks the questions, the answers, the setup page and the quiet gaps.
+**How to use it:** run the check after any change. For the numbers alone, run `scripts/final_metrics.py`.
+**One next step:** run `bash scripts/check-cold-boot.sh` and see it end in PASS.
 
 ## Attribution
 

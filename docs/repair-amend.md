@@ -1,10 +1,10 @@
 # Repair, overflow, and amendments (COA-1413)
 
-> **What this is:** append-only repair and overflow records in `repair_amend.py`. A late addition, missing slot, or correction becomes a new record; original answer bytes are never rewritten.
-> **Why it exists:** people add a word, correct a name, or keep talking past the question, and editing history or auto-filling a future question breaks verbatim answers and position.
-> **Benefits:** original bytes and position survive every repair, one effective answer replays from the original plus amendments, and invalid amendments refuse with one fix without writing.
-> **How to use it:** run `flow_runner.py` for normal answers and `--partial`/`--late` for missing parts. Use `repair_amend.py capture` for overflow; a change to a logged answer goes through `repair_amend.py amend` or `repair_amend.py reopen`.
-> **One next step:** run `bash scripts/check-repair-amend.sh` from the repo root and confirm it exits 0.
+**What this is:** how to add to an answer or fix it without erasing the first words.
+**Why it exists:** people add a thought late or fix a name, and history has to stay true.
+**Benefits:** the first words are kept, and one current answer comes out.
+**How to use it:** use `--partial` or `--late` for missing parts, and `repair_amend.py amend` for changes.
+**One next step:** run `bash scripts/check-repair-amend.sh` and see it pass.
 
 ## Attribution
 

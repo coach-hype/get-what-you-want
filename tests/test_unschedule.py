@@ -289,7 +289,7 @@ class VoidsTests(UnscheduleCase):
 
     def test_week_worked_by_hand(self):
         self.create_season()
-        monday = Date(2026, 1, 5)
+        monday = Date(2026, 1, 5)  # ssot-ok: test date year, not the license year
         self.assertEqual(monday.weekday(), 0)
         workday = [
             ("07:00", "09:00", 120),

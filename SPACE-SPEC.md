@@ -1,5 +1,11 @@
 # SPACE-SPEC (draft) — Get What You Want Space (`fix-your-life-in-1-day`)
 
+**What this is:** the design of the companion Space: its pages, words, colors and behavior.
+**Why it exists:** a page built from memory drifts, and a written design does not.
+**Benefits:** anyone can build the same Space from this folder alone.
+**How to use it:** read it next to `DATA-CONTRACT.md`, then follow `BUILD-YOUR-SPACE.md`.
+**One next step:** open `BUILD-YOUR-SPACE.md` and paste its prompt to your assistant.
+
 Extracted 2026-12-24 (ET) from live Space source
 `~/workspace/ts-spaces/fix-your-life-in-1-day/` (live version marker `v20`;
 redesigned P1–P6 on Dec 24). No Space edits were made. Companion files in this

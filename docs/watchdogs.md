@@ -1,10 +1,10 @@
 # Delivery and response watchdogs (COA-1412)
 
-> **What this is:** two timers, in `watchdog.py`, that repeat a question when it does not arrive or gets no answer.
-> **Why it exists:** a missed prompt or a long silence used to end the conversation with nothing on either side.
-> **Benefits:** silence is followed by a prompt or a clear stop, a restart keeps every timer, and nobody is prompted without end.
-> **How to use it:** a voice host drives a `Watchdog` and calls `tick()` every few seconds. A text host runs the `tick` command on a schedule.
-> **Next step:** run `bash scripts/check-watchdogs.sh` from the repo root and confirm it exits 0.
+**What this is:** the two timers that notice when a question did not arrive or got no answer.
+**Why it exists:** silence can mean a lost message, and nobody should have to notice that alone.
+**Benefits:** the same question comes back a few times, then the flow pauses and says so.
+**How to use it:** call `watchdog.py tick` often and say what it returns.
+**One next step:** run `bash scripts/check-watchdogs.sh` and see it pass.
 
 ## Attribution
 

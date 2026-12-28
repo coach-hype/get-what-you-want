@@ -313,6 +313,26 @@
       "title": "DayOff",
       "type": "object"
     },
+    "Docs": {
+      "additionalProperties": false,
+      "description": "Rules every doc follows, such as the headings each one opens with.",
+      "properties": {
+        "amnesiac_headings": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Amnesiac Headings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "amnesiac_headings"
+      ],
+      "title": "Docs",
+      "type": "object"
+    },
     "Endpointing": {
       "additionalProperties": false,
       "description": "How long a silence lasts before a spoken turn counts as finished.",
@@ -520,6 +540,32 @@
           },
           "title": "Walkthroughs",
           "type": "array"
+        },
+        "license_holder": {
+          "minLength": 1,
+          "title": "License Holder",
+          "type": "string"
+        },
+        "license_year": {
+          "exclusiveMinimum": 0,
+          "title": "License Year",
+          "type": "integer"
+        },
+        "skillspector_version": {
+          "minLength": 1,
+          "title": "Skillspector Version",
+          "type": "string"
+        },
+        "skillspector_score": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Skillspector Score",
+          "type": "integer"
+        },
+        "skillspector_date": {
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "title": "Skillspector Date",
+          "type": "string"
         }
       },
       "required": [
@@ -527,7 +573,12 @@
         "plain_statement",
         "origin_hook",
         "coach_hype_url",
-        "products"
+        "products",
+        "license_holder",
+        "license_year",
+        "skillspector_version",
+        "skillspector_score",
+        "skillspector_date"
       ],
       "title": "Launch",
       "type": "object"
@@ -1780,6 +1831,9 @@
     },
     "task_types": {
       "$ref": "#/$defs/TaskTypes"
+    },
+    "docs": {
+      "$ref": "#/$defs/Docs"
     }
   },
   "required": [
@@ -1803,7 +1857,8 @@
     "onboarding",
     "unschedule",
     "micro_sequence",
-    "task_types"
+    "task_types",
+    "docs"
   ],
   "title": "ConfigModel",
   "type": "object"
