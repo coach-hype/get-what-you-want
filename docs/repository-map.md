@@ -71,7 +71,12 @@ This repository was inspired by **Dan Koe**, "How to fix your entire life in 1 d
 - `skills/dry-run/SKILL.md` — the read-only dry-run skill contributors run on their own model.
 - `scripts/render_public.py` — writes the public pages from `templates/` and the SSOT, with a `--check` mode.
 - `scripts/check_skill_safety.py` — scans every `SKILL.md` with the pinned SkillSpector version.
-- `templates/` — templates for `LICENSE`, `CONTRIBUTING.md` and `README.md`.
+- `templates/` — templates for `LICENSE`, `CONTRIBUTING.md`, `README.md`, `docs/walkthroughs/` and `examples/`.
+- `docs/walkthroughs/flourishing-engine.md` — one small real problem fixed with the Flourishing Engine.
+- `docs/walkthroughs/the-antidote.md` — one small real problem fixed with The Antidote.
+- `docs/walkthroughs/rel8r.md` — one small real problem fixed with Rel8r.
+- `docs/walkthroughs/continuity-bible.md` — one small real problem fixed with the Continuity Bible.
+- `examples/flourishing-engine-example.md`, `examples/the-antidote-example.md`, `examples/rel8r-example.md`, `examples/continuity-bible-example.md` — made-up filled-in examples paired with the walkthroughs.
 - `docs/repository-map.md` — this map of the code.
 - `tests/test_docs_amnesiac.py` — checks that every doc opens with the headings from the SSOT.
 - `tests/test_public_pages.py` — checks the generated pages, contributor files and dry-run skill.

@@ -32,7 +32,7 @@ Inspired by **Dan Koe**, "How to fix your entire life in 1 day" ([letter](https:
 ## The flow (times from config in the configured timezone, never invent)
 - **Morning excavation, first thing** when Oliver is up, before other agenda: M01–M13 in order (pain → anti-vision → vision). `--phase morning_excavation`.
 - **Daytime interrupts:** the configured check-in times (six questions: avoiding, filmed, toward, pretending, identity, alive/dead). `--phase daytime`.
-- **Night-before:** NB1–NB4 at the configured night-before time. `plan_date = tomorrow` in the configured timezone. lock rest/sleep/meals/Bob walks before peak work. `--phase night_before`.
+- **Night-before:** NB1–NB4 at the configured night-before time. `plan_date = tomorrow` in the configured timezone. lock rest/sleep/meals/walks before peak work. `--phase night_before`.
 - **Evening synthesis:** EVE1–EVE7 after the configured evening-synthesis anchor. `--phase evening_synthesis`.
 - Design conversations are not the flow: if Oliver is troubleshooting/designing the process, say so and do not fire questions or build work until he says go. Approval = execution. a question about design is not approval to build.
 

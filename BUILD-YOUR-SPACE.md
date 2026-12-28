@@ -11,7 +11,7 @@
 ## 1. The prompt to paste to your Muse
 
 ```text
-Build my Get What You Want Space from the bundle in ~/workspace/custom-skills/get-what-you-want-flow/ (adjust path if I gave you another). Read BUILD-YOUR-SPACE.md, SPACE-SPEC.md, DATA-CONTRACT.md, SKILL.md, questions.json, config.json, and space-src/ in full before building. Build a Space (slug from config.json) implementing: Today / Patterns / Concepts / Evidence / "the tech stuff" tabs; first viewport with date, host greeting, exact next unanswered question, progress bar, and exactly one solid-pink button; phone nav Today · Patterns · More; all technical terms only behind "the tech stuff"; answer form with phases morning/daytime/evening, save on blur, blank-is-data copy; Patterns with stats, prompt-echo control, frequency word clouds using space-src/wordCloud.ts (d3-cloud algorithm, size by square root of frequency, largest centred); data actions listanswers/saveanswer/deleteday per DATA-CONTRACT.md; attribution to Dan Koe and Ariana Pineda visible on the surface and in the tech tab. Use my config.json values (name, timezone, schedule, host persona, slug) — never Oliver's. Generate or placeholder the host image; do not require any brand asset from the bundle. Embed SKILL.md, questions.json, flow_runner.py, setup.html byte-exact in the tech tab with a download. When done, run the §9 verification checklist in BUILD-YOUR-SPACE.md and report each item pass/fail with evidence; flag anything you could not build exactly instead of approximating silently.
+Build my Get What You Want Space from the bundle in ~/workspace/custom-skills/get-what-you-want-flow/ (adjust path if I gave you another). Read BUILD-YOUR-SPACE.md, SPACE-SPEC.md, DATA-CONTRACT.md, SKILL.md, questions.json, config.json, and space-src/ in full before building. Build a Space (slug from config.json) implementing: Today / Patterns / Concepts / Evidence / "the tech stuff" tabs; first viewport with date, host greeting, exact next unanswered question, progress bar, and exactly one solid-pink button; phone nav Today · Patterns · More; all technical terms only behind "the tech stuff"; answer form with phases morning/daytime/evening, save on blur, blank-is-data copy; Patterns with stats, prompt-echo control, frequency word clouds using space-src/wordCloud.ts (d3-cloud algorithm, size by square root of frequency, largest centred); data actions listanswers/saveanswer/deleteday per DATA-CONTRACT.md; attribution to Dan Koe and Ariana Pineda visible on the surface and in the tech tab. Use my config.json values (name, timezone, schedule, host persona, slug) — never the example's. Generate or placeholder the host image; do not require any brand asset from the bundle. Embed SKILL.md, questions.json, flow_runner.py, setup.html byte-exact in the tech tab with a download. When done, run the §9 verification checklist in BUILD-YOUR-SPACE.md and report each item pass/fail with evidence; flag anything you could not build exactly instead of approximating silently.
 ```
 
 ## 2. What you are building (the missing App.tsx, described)
@@ -36,13 +36,13 @@ Full component map, section order, and copy contracts: SPACE-SPEC.md §2–§3. 
 
 ## 3. Host persona and images (no brand assets required)
 
-The original uses a host character (Milo) with a portrait, a cast illustration, and a logo — binary files not in this bundle, and you do not need them.
+The original uses a host character with a portrait, a cast illustration, and a logo — binary files not in this bundle, and you do not need them.
 
 - Pick any host persona from config.json (`person.host`): a name, one-line greeting variants by time of day, warm zero-shame voice.
 - Image: generate one friendly portrait for the host, or use a simple placeholder (initials in a coloured circle). One functional image per viewport maximum. Alt text required.
 - Logo/wordmark: plain text wordmark is fine.
 - Optional playfulness (original: tappable French words translating to English) — include only if it fits your person; it is decoration, never on the answer path's critical route.
-- Never ship Oliver's name, dog, timezone, paths, or anecdotes. Your config values everywhere.
+- Never ship the example person's name, pet, timezone, paths, or anecdotes. Your config values everywhere.
 
 ## 4. Data and actions
 
@@ -73,7 +73,7 @@ Embed SKILL.md, questions.json, flow_runner.py, setup.html byte-exact (hashes in
 5. Saving an answer persists; reload shows it; blank shows "blank is data, not failure"; no streak anywhere; cumulative total shown.
 6. Word cloud: top word = most frequent word in saved answers (show counts), sizes monotonic in frequency, no overlaps, largest centred.
 7. Attribution to Dan Koe and Ariana Pineda visible on surface and in tech tab.
-8. No Oliver-specific values anywhere (name, timezone, paths, slug) unless they are also yours.
+8. No example-person values anywhere (name, timezone, paths, slug) unless they are also yours.
 9. Mobile overflow 0px, no console errors, reduced-motion honoured.
 10. Existing answers preserved across rebuilds (count before = count after).
 
