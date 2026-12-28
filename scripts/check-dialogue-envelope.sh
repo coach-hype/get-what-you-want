@@ -1,4 +1,10 @@
 #!/usr/bin/env bash
+# What this is: the check of the turn data the runner hands the host.
+# Why it exists: the host must get exact question wording in a readable shape.
+# Benefits: a wording change is caught before anyone hears it.
+# How to use it: run `bash scripts/check-dialogue-envelope.sh` from the repository root.
+# One next step: run it after you change what it covers.
+#
 # COA-1408 acceptance verification: turn envelope and composer emit
 # machine-readable turn data through dialogue state while existing outputs
 # remain valid, and exact question wording matches ssot/registry.json.

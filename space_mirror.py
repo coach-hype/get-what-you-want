@@ -24,6 +24,7 @@ How to use:
   python3 space_mirror.py --contract
   python3 space_mirror.py --answers-file PATH [--date YYYY-MM-DD]
 Portable: Python 3 + requirements.txt.
+One next step: run `python3 space_mirror.py --check`.
 """
 from __future__ import annotations
 

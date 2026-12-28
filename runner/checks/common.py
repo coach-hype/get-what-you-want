@@ -2,6 +2,12 @@
 
 These checks are written apart from the workers' tests. They use only the
 commands and functions the packets name, temporary answers and SSOT values.
+
+What this is: shared helpers for the runner's own acceptance checks.
+Why it exists: the checks are written apart from the workers' tests.
+Benefits: the worker that builds a ticket cannot edit its own exam.
+How to use it: the runner runs it; its command is in runner/settings.json.
+One next step: read runner/README.md.
 """
 import json
 import os

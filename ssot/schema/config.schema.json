@@ -397,6 +397,11 @@
           "title": "Dysfluency Extension Ms",
           "type": "integer"
         },
+        "min_speech_ms": {
+          "exclusiveMinimum": 0,
+          "title": "Min Speech Ms",
+          "type": "integer"
+        },
         "turn_type_by_phase": {
           "$ref": "#/$defs/TurnTypeByPhase"
         }
@@ -409,6 +414,7 @@
         "low_capacity_multiplier",
         "assent_multiplier",
         "dysfluency_extension_ms",
+        "min_speech_ms",
         "turn_type_by_phase"
       ],
       "title": "Endpointing",
@@ -570,6 +576,21 @@
           "title": "Article Title",
           "type": "string"
         },
+        "letter_url": {
+          "minLength": 1,
+          "title": "Letter Url",
+          "type": "string"
+        },
+        "x_post_url": {
+          "minLength": 1,
+          "title": "X Post Url",
+          "type": "string"
+        },
+        "breakdown_url": {
+          "minLength": 1,
+          "title": "Breakdown Url",
+          "type": "string"
+        },
         "hosts": {
           "minLength": 1,
           "title": "Hosts",
@@ -629,6 +650,9 @@
         "tagline_new_year_credit",
         "second_line",
         "article_title",
+        "letter_url",
+        "x_post_url",
+        "breakdown_url",
         "hosts",
         "companion",
         "on_ramp",
@@ -1172,6 +1196,23 @@
         "url"
       ],
       "title": "Product",
+      "type": "object"
+    },
+    "Router": {
+      "additionalProperties": false,
+      "description": "Limits for telling an answer from talk about the process.",
+      "properties": {
+        "low_confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Low Confidence",
+          "type": "number"
+        }
+      },
+      "required": [
+        "low_confidence"
+      ],
+      "title": "Router",
       "type": "object"
     },
     "Schedule": {
@@ -1736,6 +1777,46 @@
       "title": "Walkthrough",
       "type": "object"
     },
+    "Watchdog": {
+      "additionalProperties": false,
+      "description": "How long each watchdog waits, in seconds, and how often it retries.",
+      "properties": {
+        "delivery_wait": {
+          "exclusiveMinimum": 0,
+          "title": "Delivery Wait",
+          "type": "number"
+        },
+        "delivery_retries": {
+          "minimum": 0,
+          "title": "Delivery Retries",
+          "type": "integer"
+        },
+        "response_wait": {
+          "exclusiveMinimum": 0,
+          "title": "Response Wait",
+          "type": "number"
+        },
+        "response_retries": {
+          "minimum": 0,
+          "title": "Response Retries",
+          "type": "integer"
+        },
+        "max_outage_wait": {
+          "exclusiveMinimum": 0,
+          "title": "Max Outage Wait",
+          "type": "number"
+        }
+      },
+      "required": [
+        "delivery_wait",
+        "delivery_retries",
+        "response_wait",
+        "response_retries",
+        "max_outage_wait"
+      ],
+      "title": "Watchdog",
+      "type": "object"
+    },
     "Wording": {
       "additionalProperties": false,
       "description": "Fixed phrases the framework says around a question.",
@@ -1754,12 +1835,72 @@
           "minLength": 1,
           "title": "Provenance",
           "type": "string"
+        },
+        "attribution": {
+          "minLength": 1,
+          "title": "Attribution",
+          "type": "string"
+        },
+        "help": {
+          "minLength": 1,
+          "title": "Help",
+          "type": "string"
+        },
+        "design_paused": {
+          "minLength": 1,
+          "title": "Design Paused",
+          "type": "string"
+        },
+        "paused": {
+          "minLength": 1,
+          "title": "Paused",
+          "type": "string"
+        },
+        "resumed": {
+          "minLength": 1,
+          "title": "Resumed",
+          "type": "string"
+        },
+        "unsure": {
+          "minLength": 1,
+          "title": "Unsure",
+          "type": "string"
+        },
+        "watchdog_safe": {
+          "minLength": 1,
+          "title": "Watchdog Safe",
+          "type": "string"
+        },
+        "watchdog_paused_by_user": {
+          "minLength": 1,
+          "title": "Watchdog Paused By User",
+          "type": "string"
+        },
+        "watchdog_paused_no_response": {
+          "minLength": 1,
+          "title": "Watchdog Paused No Response",
+          "type": "string"
+        },
+        "watchdog_escalated": {
+          "minLength": 1,
+          "title": "Watchdog Escalated",
+          "type": "string"
         }
       },
       "required": [
         "spoken_lead_in",
         "place_unchanged",
-        "provenance"
+        "provenance",
+        "attribution",
+        "help",
+        "design_paused",
+        "paused",
+        "resumed",
+        "unsure",
+        "watchdog_safe",
+        "watchdog_paused_by_user",
+        "watchdog_paused_no_response",
+        "watchdog_escalated"
       ],
       "title": "Wording",
       "type": "object"
@@ -1858,6 +1999,12 @@
     "wording": {
       "$ref": "#/$defs/Wording"
     },
+    "watchdog": {
+      "$ref": "#/$defs/Watchdog"
+    },
+    "router": {
+      "$ref": "#/$defs/Router"
+    },
     "commitments": {
       "$ref": "#/$defs/Commitments"
     },
@@ -1906,6 +2053,8 @@
     "timezone",
     "endpointing",
     "wording",
+    "watchdog",
+    "router",
     "commitments",
     "launch",
     "store",

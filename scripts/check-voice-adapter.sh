@@ -1,4 +1,10 @@
 #!/usr/bin/env bash
+# What this is: the check of waiting, interrupting and playback for voice.
+# Why it exists: an old prompt must never play over you.
+# Benefits: voice bugs show up without a microphone.
+# How to use it: run `bash scripts/check-voice-adapter.sh` from the repository root.
+# One next step: run it after you change what it covers.
+#
 # COA-1410 acceptance verification: voice endpointing, playback-finished
 # handling, cancel/requeue behavior, barge-in generation handling, and
 # explicit liveness keep zero stale plays and leave core dialogue state

@@ -18,6 +18,7 @@ How to use:
   from dialogue_state import build_dialogue_state, compose_turn_envelope
   python3 dialogue_state.py --check    verify exact registry wording bindings
 Portable: Python 3 + requirements.txt.
+One next step: run `python3 dialogue_state.py --check`.
 """
 from __future__ import annotations
 

@@ -1,4 +1,11 @@
-"""COA-1426: one step at a time, and oversize steps are refused."""
+"""COA-1426: one step at a time, and oversize steps are refused.
+
+What this is: the acceptance check for COA-1426, micro-steps.
+Why it exists: oversize steps must be refused.
+Benefits: the worker that builds a ticket cannot edit its own exam.
+How to use it: the runner runs it; its command is in runner/settings.json.
+One next step: read runner/README.md.
+"""
 import json
 import unittest
 

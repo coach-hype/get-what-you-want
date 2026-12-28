@@ -42,7 +42,7 @@ from tests.test_store import StoreCase, DAY  # noqa: E402
 FAST = wd.Policy(
     delivery_wait=60,
     delivery_retries=2,
-    response_wait=300,
+    response_wait=300,  # ssot-ok: test policy
     response_retries=2,
 )
 

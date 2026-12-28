@@ -25,6 +25,7 @@ How to use:
 State lives in <answers_dir>/.reply-obligations (override with
 GET_WHAT_YOU_WANT_OBLIGATIONS_DIR). The answers file is never modified by
 reconciliation or delivery. Portable: Python 3 + requirements.txt.
+One next step: run `python3 reply_obligations.py --answers-dir DIR reconcile`.
 """
 from __future__ import annotations
 

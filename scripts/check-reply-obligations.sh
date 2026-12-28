@@ -1,4 +1,10 @@
 #!/usr/bin/env bash
+# What this is: the check that every accepted input gets exactly one reply.
+# Why it exists: a crash must not eat the reply you are owed.
+# Benefits: no lost turns and no double turns.
+# How to use it: run `bash scripts/check-reply-obligations.sh` from the repository root.
+# One next step: run it after you change what it covers.
+#
 # COA-1409 acceptance verification: durable reply obligations, outbox,
 # reconciler, delivery gate, and fallback delivery recover every owed turn
 # exactly once in effect without rolling back answers.

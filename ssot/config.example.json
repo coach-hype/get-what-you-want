@@ -54,12 +54,33 @@
       "daytime": "check_in",
       "night_before": "reflection",
       "evening_synthesis": "reflection"
-    }
+    },
+    "min_speech_ms": 120
   },
   "wording": {
     "spoken_lead_in": "Get What You Want question.",
     "place_unchanged": "your place is unchanged",
-    "provenance": "framework"
+    "provenance": "framework",
+    "attribution": "This repository was inspired by Dan Koe's \"{article_title}\" via Ariana Pineda's Instagram breakdown. The wording is an adaptation, not verbatim. Letter: {letter_url} X post: {x_post_url} Instagram: {breakdown_url}",
+    "help": "This is a voice-first daily identity flow adapted from Dan Koe via Ariana Pineda. Use: ask only the runner's exact question, log each answer verbatim, and meta talk is retained without filling a slot. Next step: answer the current exact question or run status.",
+    "design_paused": "Design talk noted. The flow is paused and nothing is being built or changed. No answer was logged and {place_unchanged}. Say resume when you are ready to continue the flow.",
+    "paused": "Flow paused. No answer was logged and {place_unchanged}. Say resume when you are ready.",
+    "resumed": "Flow resumed. Your place is unchanged; the current exact question stands.",
+    "unsure": "I am not sure whether that is an answer or process talk, so I have not logged it. Please answer the current exact question, or say status, pause, or skip explicitly.",
+    "watchdog_safe": "Nothing was logged or skipped, and {place_unchanged}.",
+    "watchdog_paused_by_user": "Paused. {safe} Say resume when you are ready.",
+    "watchdog_paused_no_response": "I have not heard back, so I am pausing here. {safe} Say resume when you are ready.",
+    "watchdog_escalated": "I could not confirm that my last message reached you. {safe} Check the speaker or the text channel, then say resume."
+  },
+  "watchdog": {
+    "delivery_wait": 60,
+    "delivery_retries": 3,
+    "response_wait": 300,
+    "response_retries": 3,
+    "max_outage_wait": 3600
+  },
+  "router": {
+    "low_confidence": 0.6
   },
   "commitments": {
     "action_marker": "ACTION:",
@@ -115,6 +136,9 @@
     "tagline_new_year_credit": "Built on Dan Koe's framework, via Ariana Pineda.",
     "second_line": "Free, open-source, voice-first. Built for ADHD brains.",
     "article_title": "How to fix your entire life in 1 day",
+    "letter_url": "https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1",
+    "x_post_url": "https://x.com/thedankoe/status/2010751592346030461",
+    "breakdown_url": "https://www.instagram.com/share/BAgcXOvWs7",
     "companion": {
       "name": "GeeViz",
       "aliases": [

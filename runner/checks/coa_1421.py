@@ -1,4 +1,11 @@
-"""COA-1421: a logged commitment is filed once and closes only with proof."""
+"""COA-1421: a logged commitment is filed once and closes only with proof.
+
+What this is: the acceptance check for COA-1421, commitments.
+Why it exists: a commitment is filed once and closes only with proof.
+Benefits: the worker that builds a ticket cannot edit its own exam.
+How to use it: the runner runs it; its command is in runner/settings.json.
+One next step: read runner/README.md.
+"""
 import json
 import unittest
 

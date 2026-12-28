@@ -1,4 +1,10 @@
 #!/usr/bin/env bash
+# What this is: the check that talk about the process never moves your place.
+# Why it exists: a side remark must not be saved as an answer.
+# Benefits: you can pause or wander and lose nothing.
+# How to use it: run `bash scripts/check-meta-router.sh` from the repository root.
+# One next step: run it after you change what it covers.
+#
 # COA-1414 acceptance verification: position stays unchanged across status,
 # skip intent, pause, change, and design-talk routing; meta talk is annotated
 # and retained without filling answer slots; design talk pauses and never

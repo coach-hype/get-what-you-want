@@ -1,3 +1,10 @@
+/*
+ * What this is: the colors and type sizes of the optional web page.
+ * Why it exists: the look is set in one place.
+ * Benefits: one edit restyles the page.
+ * How to use it: the Space page loads it.
+ * One next step: read SPACE-SPEC.md.
+ */
 @import "tailwindcss";
 @import "tailwindcss-safe-area";
 

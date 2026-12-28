@@ -1,1 +1,6 @@
+# What this is: the Python packages the flow needs.
+# Why it exists: a fixed version behaves the same everywhere.
+# Benefits: one command installs them.
+# How to use it: run `pip install -r requirements.txt`.
+# One next step: read INSTALL.md.
 pydantic==2.14.4

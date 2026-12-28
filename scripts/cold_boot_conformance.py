@@ -39,11 +39,8 @@ from ssot import loader  # noqa: E402
 
 DATE = "2026-12-27"
 CONFORMANCE_VERSION = "1.0.0"
-ATTRIBUTION_LINKS = (
-    "https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1",
-    "https://x.com/thedankoe/status/2010751592346030461",
-    "https://www.instagram.com/share/BAgcXOvWs7",
-)
+_LAUNCH = loader.load_config(loader.ssot_paths()[loader.CONFIG_FILE]).launch
+ATTRIBUTION_LINKS = (_LAUNCH.letter_url, _LAUNCH.x_post_url, _LAUNCH.breakdown_url)
 
 
 def _sha_bytes(data):

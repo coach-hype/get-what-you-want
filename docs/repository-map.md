@@ -40,6 +40,7 @@ This repository was inspired by **Dan Koe**, "How to fix your entire life in 1 d
 - `space_mirror.py` — registry-derived Space mirror contract and read-only answer mirror planner (effective answer hash, zero key drift, never advances flow position).
 - `setup.html` — self-contained shareable setup page with byte-exact embedded copies of the core files.
 - `scripts/` — setup mirror, scheduler spec generator, worker isolation check, baseline acceptance check, and Space mirror acceptance check.
+- `docs/aim-and-principles.md` — why the project exists and what its owner wants it to feel like, with his words.
 - `docs/decisions.md` — every product decision and its reason, with the owner's words, and what was left out.
 - `docs/research/` — the research behind each feature and the tagline test results. Start at `docs/research/README.md`.
 - `docs/worker-isolation.md` — the worker isolation rule and how to verify it.

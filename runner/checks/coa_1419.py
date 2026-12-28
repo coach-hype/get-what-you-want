@@ -1,4 +1,11 @@
-"""COA-1419: the wait fits the turn, and a shorter wait is refused."""
+"""COA-1419: the wait fits the turn, and a shorter wait is refused.
+
+What this is: the acceptance check for COA-1419, the wait fits the turn.
+Why it exists: a shorter wait would cut the person off.
+Benefits: the worker that builds a ticket cannot edit its own exam.
+How to use it: the runner runs it; its command is in runner/settings.json.
+One next step: read runner/README.md.
+"""
 import unittest
 
 from common import Case, loader

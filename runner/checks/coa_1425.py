@@ -1,4 +1,11 @@
-"""COA-1425: the day off is quiet, and a sprint earns a break, not play."""
+"""COA-1425: the day off is quiet, and a sprint earns a break, not play.
+
+What this is: the acceptance check for COA-1425, Unschedule.
+Why it exists: the day off must be quiet.
+Benefits: the worker that builds a ticket cannot edit its own exam.
+How to use it: the runner runs it; its command is in runner/settings.json.
+One next step: read runner/README.md.
+"""
 import datetime
 import json
 import unittest

@@ -1,3 +1,8 @@
+# What this is: the listing details of the skill.
+# Why it exists: a skill host reads them to decide when to load it.
+# Benefits: the flow shows up by name.
+# How to use it: a skill host reads it with SKILL.md.
+# One next step: read SKILL.md.
 name: get-what-you-want-flow
 title: Get What You Want flow
 description: "Daily check-ins by voice or text: one exact question at a time, answers kept word for word, commitments filed on a yes. Adapted from Dan Koe via Ariana Pineda."
