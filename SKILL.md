@@ -49,6 +49,7 @@ Inspired by **Dan Koe**, "How to fix your entire life in 1 day" ([letter](https:
 2. Run `python3 playbook.py block --state STATE --text-file FILE`, with their words in the file. Offer only what it returns, one offer at a time. Their choice is always right, and no is a full answer.
 3. If they are worn out, run `python3 capacity.py offer --state STATE --confidence C`. On a yes, run its `set` command. Lower modes shorten your own talk. The questions stay the same.
 4. On their yes, save what helped with `python3 intervention_log.py record`.
+5. At each check-in run `python3 micro_sequence.py evaluate`. If it returns `say`, make that one offer. On a yes, agree a tiny plan, then give one step at a time with `next` and `done`.
 
 Read [the full playbook](references/low-dopamine-playbook.md) only to learn why something works, never during a live turn.
 

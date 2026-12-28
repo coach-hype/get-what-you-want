@@ -596,7 +596,10 @@
       "unschedule.movement_line",
       "unschedule.day_off.standby_line",
       "unschedule.reset_line",
-      "unschedule.parked_label"
+      "unschedule.parked_label",
+      "micro_sequence.offer_line",
+      "micro_sequence.phase_lines",
+      "micro_sequence.win_line"
     ],
     "crisis_phrases": [
       "kill myself",
@@ -774,5 +777,43 @@
       ],
       "day_off": "sun"
     }
+  },
+  "micro_sequence": {
+    "trigger_patterns": [
+      "\\bi['\\s]?m stuck\\b",
+      "\\bcan['\\s]?t start\\b",
+      "\\bcan['\\s]?t make myself\\b",
+      "\\bdon['\\s]?t know where to (begin|start)\\b",
+      "\\btoo (big|scary|much|overwhelming)\\b",
+      "\\bwall of awful\\b",
+      "\\bparalyzed\\b",
+      "\\bfrozen\\b",
+      "\\bprocrastinating\\b",
+      "\\bstaring at (my|the) (screen|laptop|desk)\\b"
+    ],
+    "latency_trigger_ms": 3000,
+    "stall_ratio_trigger": 3.0,
+    "low_capacity_modes": [
+      "LIGHT",
+      "MINIMUM"
+    ],
+    "high_demand_quadrants": [
+      "YELLOW_DRAIN_ADMIN",
+      "RED_HIGH_DEMAND"
+    ],
+    "no_quadrant": "none",
+    "min_steps": 3,
+    "max_steps": 5,
+    "min_step_minutes": 2,
+    "max_step_minutes": 5,
+    "intervention_id": "shrinking_task",
+    "offer_line": "Want to try a 2-minute start on this: {item}? That counts as a full win.",
+    "phase_lines": {
+      "intercept": "Starting feels heavy right now, and that makes sense.",
+      "shrink": "Let's shrink the step. What is one small physical move that begins this?",
+      "confirm": "Here is the first step: {step}. Want to go with it?",
+      "action_lock": "One step only: {step}. Everything else can wait."
+    },
+    "win_line": "You got started, and that counts as a full win."
   }
 }

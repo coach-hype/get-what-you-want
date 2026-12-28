@@ -919,6 +919,29 @@ def stalled(answers_dir, now=None):
     }
 
 
+def honest_start(answers_dir, item_id, now=None):
+    """Stamp an honest start on an item and turn a stalled item back to open."""
+    config = loader.load_config()
+    now_iso = _now_dt(config, now).isoformat()
+    with store.connect(answers_dir) as conn, store.transaction(conn):
+        item = _get_item(conn, item_id)
+        updates = {"last_moved_at": now_iso}
+        if item.state == "stalled":
+            updates["state"] = "open"
+            updates["stalled_at"] = None
+        updated = _update_item(
+            conn,
+            _validate_item(item.model_copy(update=updates).model_dump()),
+        )
+        _add_event(conn, item_id, "honest_start", now_iso, "micro_sequence")
+    return {
+        "ok": True,
+        "command": "honest_start",
+        "item": updated.model_dump(),
+        "next_step": "Run python3 commitment_ledger.py list to see the ledger.",
+    }
+
+
 def list_items(answers_dir):
     """List every ledger item, newest first."""
     config = loader.load_config()
