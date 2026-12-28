@@ -25,6 +25,7 @@ import meta_router as mr  # noqa: E402
 import registry as registry_mod  # noqa: E402
 import repair_amend as ra  # noqa: E402
 import reply_obligations as ro  # noqa: E402
+from ssot import loader  # noqa: E402
 
 DATE = "2026-12-27"
 
@@ -36,11 +37,11 @@ class MetaRouterTestBase(unittest.TestCase):
         self.tmp = Path(self._td.name)
         self.answers = self.tmp / "answers"
         self.answers.mkdir()
-        config = json.loads((ROOT / "config.example.json").read_text())
+        config = json.loads(loader.read_ssot_bytes(loader.CONFIG_FILE))
         config["timezone"] = "Europe/London"
         config["timezone_label"] = "GMT"
         config["paths"]["answers_dir"] = str(self.answers)
-        self.config_path = self.tmp / "config.json"
+        self.config_path = self.tmp / loader.LOCAL_CONFIG_NAME
         self.config_path.write_text(json.dumps(config))
         self.env = dict(
             os.environ,

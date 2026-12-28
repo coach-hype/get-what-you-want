@@ -8,7 +8,7 @@ JSON output from `flow_runner.py` (`--next`, `--status`, `--log`, `--partial`,
 `--skip`, `--nudge`) keeps all of its existing fields and adds two fields:
 
 - `dialogue_state` — the position derived from the append-only answers file
-  and `registry.json` (never stored separately): date, timezone, registry
+  and `ssot/registry.json` (never stored separately): date, timezone, registry
   version, completed/total/remaining counts, per-phase progress, completed and
   remaining keys, current question, warnings, and slot progress.
 - `turn_envelope` — one outcome wrapper with exactly:
@@ -49,7 +49,7 @@ format and are not turn envelopes.
 ## Exact question wording against the registry
 
 The composer never invents or paraphrases wording. It builds question actions
-from `registry.json` and calls `verify_exact_question(key, text, registry)`,
+from `ssot/registry.json` and calls `verify_exact_question(key, text, registry)`,
 which compares emitted `question` strings byte-for-byte against the canonical
 registry wording. A mismatch (or unknown key/id mismatch) raises
 `DialogueStateError` fail-closed. `dialogue_state.py --check` prints the

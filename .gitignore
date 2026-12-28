@@ -1,3 +1,6 @@
+# Per-task git worktrees
+.worktrees/
+
 # Private answers and local state — never commit
 answers/
 answers-*.md

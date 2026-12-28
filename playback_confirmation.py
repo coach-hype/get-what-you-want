@@ -27,7 +27,7 @@ How to use:
     --obligation-id ID --channel NAME --message-id ID --text-sha256 SHA
 Next step: run `owed` for the current date to see what still needs proof.
 State lives in <answers_dir>/.reply-obligations/confirmations.json. Answers
-files are only ever read. Portable: Python 3 stdlib only.
+files are only ever read. Portable: Python 3 + requirements.txt.
 """
 from __future__ import annotations
 

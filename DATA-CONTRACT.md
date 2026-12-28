@@ -185,7 +185,7 @@ above are what keep IDs stable.
 
 ## 7. Space mirror contract (COA-1407)
 
-`space_mirror.py` derives the Space mirror contract from `registry.json` and
+`space_mirror.py` derives the Space mirror contract from `ssot/registry.json` and
 checks key drift against `space-src/data.ts` and `space-src/analysis.ts`.
 Canonical keys are read from the registry (30); the Space page uses 27 fields
 (26 shared registry page keys + Space-only `eve_constraints`), the 4
@@ -198,7 +198,7 @@ position, and hashes every payload with the effective answer hash
 
 ## 8. Dialogue state and turn envelope (COA-1408)
 
-`dialogue_state.py` derives a read-only `dialogue_state` from `registry.json`
+`dialogue_state.py` derives a read-only `dialogue_state` from `ssot/registry.json`
 and the append-only answers-file position, then composes a `turn_envelope` for
 every runner JSON outcome. Each envelope carries an `acknowledgement`, a
 `progress` block (`completed_questions`, `total_questions`,
@@ -206,7 +206,7 @@ every runner JSON outcome. Each envelope carries an `acknowledgement`, a
 `day_complete`), and exactly one `next_action` (`ask`, `log`,
 `phase_complete`, or `complete`). Existing `flow_runner.py` output fields
 remain unchanged alongside `dialogue_state` and `turn_envelope`. Every emitted
-question string is compared byte-for-byte against `registry.json` and fails
+question string is compared byte-for-byte against `ssot/registry.json` and fails
 closed on drift. Verify with `python3 dialogue_state.py --check` and
 `bash scripts/check-dialogue-envelope.sh`; details in
 `docs/dialogue-turn-envelope.md`.

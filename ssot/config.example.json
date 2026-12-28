@@ -1,0 +1,109 @@
+{
+  "_about": {
+    "how_to_use": "cp ssot/config.example.json config.json (at the repo root), edit config.json, then run python3 registry.py to verify counts/config, scripts/install_scheduler.py (dry-run by default), and scripts/mirror_setup.py. The example values below are Oliver's; another Muse must replace them before use.",
+    "known_limit": "flow_runner.py, registry.py, baseline/measure.py, and the scripts read this configuration through ssot/loader.py (GET_WHAT_YOU_WANT_CONFIG, then root config.json, then ssot/config.example.json). Question wording, ids, keys, slots, and order live in ssot/registry.json (root questions.json is a compatibility symlink); schedule times, timezone, and timezone_label live here. Changing them retimes the runner and generated schedule. Legacy answer files with fixed-zone headers remain readable through dual-read parsing.",
+    "next_step": "Edit config.json, then run: python3 registry.py && python3 scripts/install_scheduler.py",
+    "what_this_is": "Example configuration for the Get What You Want flow bundle. Copy to config.json at the repo root and edit every value for the person who will use it.",
+    "why_it_exists": "Name, timezone, schedule, host, paths, and Space slug differ per person and per Muse. They live here, in one file, instead of being guessed from memory or scattered through prompts."
+  },
+  "bundle_version": "2.4.0",
+  "logging": {
+    "dropbox_state_patch": "not part of logging; never required",
+    "model": "one-leg",
+    "sole_source_of_truth": "answers file written by flow_runner.py, confirmed by its hash receipt",
+    "space_mirror": "optional, may lag, never blocks logging, never advances position"
+  },
+  "paths": {
+    "answers_dir": "~/workspace/daily-questions",
+    "python": "python3",
+    "skill_dir": "~/workspace/custom-skills/get-what-you-want-flow"
+  },
+  "person": {
+    "host": "Milo",
+    "name": "Oliver"
+  },
+  "schedule": {
+    "daytime_check_ins": [
+      "11:00",
+      "13:30",
+      "15:15",
+      "17:00",
+      "19:30",
+      "21:00"
+    ],
+    "evening_synthesis_after": "21:00",
+    "morning_excavation": "first_thing",
+    "night_before": "20:45"
+  },
+  "space": {
+    "mirror_optional_may_lag": true,
+    "slug": "fix-your-life-in-1-day"
+  },
+  "timezone": "America/New_York",
+  "timezone_label": "ET",
+  "endpointing": {
+    "base_ms": 2200,
+    "min_ms": 1200,
+    "max_ms": 3500,
+    "reflection_multiplier": 1.35,
+    "low_capacity_multiplier": 1.25,
+    "assent_multiplier": 0.8,
+    "dysfluency_extension_ms": 500,
+    "turn_type_by_phase": {
+      "morning_excavation": "reflection",
+      "daytime": "check_in",
+      "night_before": "reflection",
+      "evening_synthesis": "reflection"
+    }
+  },
+  "wording": {
+    "spoken_lead_in": "Get What You Want question.",
+    "place_unchanged": "your place is unchanged",
+    "provenance": "framework"
+  },
+  "commitments": {
+    "action_marker": "ACTION:",
+    "structured_fields": [
+      {
+        "key": "eve_lens_daily",
+        "slot": "action"
+      },
+      {
+        "key": "nb_nonnegotiables",
+        "slot": "nonnegotiable"
+      }
+    ],
+    "lanes": [
+      "do-now",
+      "calendar",
+      "decide",
+      "park"
+    ],
+    "commitment_stall_days": 3,
+    "assent_prompt": "Sounds like you're committing to {item}. Log it?"
+  },
+  "launch": {
+    "technical_statement": "Get What You Want is a voice-first, task-oriented dialogue system that runs a daily identity practice adapted from Dan Koe's framework, by way of Ariana Pineda. A deterministic state machine owns the dialogue policy, not the language model. It tracks dialogue state against a canonical question registry, picks the next action, and hands the model a turn envelope to say. Each question becomes a durable reply obligation held in an outbox until it's answered or repaired, so an open slot survives branching answers, meta-talk and interruptions. The voice layer handles endpointing and barge-in, confirms playback, and falls back to another channel, with watchdogs on delivery and response. Late additions are amendment records against the right slot, never silent edits. Each turn carries provenance marking that separates framework from conversation, and a conformance check verifies the session log against the registry. The runner's next step is injected into context by construction, so nothing relies on the model's memory. After each check-in, commitment-to-action closure pulls out action items, reconciles them against one outstanding-items ledger, and binds each one to do now, calendar, decide or park, with approval gating, and closes it only with a receipt. Idempotent operations and cold-boot portability let any fresh agent resume from saved state alone.",
+    "plain_statement": "You talk, and it listens. It asks the day's questions out loud and lets you wander, because the plan lives in a rulebook and a record, not in the AI's memory. It always comes back to the question you left open, catches what you add late, and never says something is saved until it is. When you finish, everything you said you'd do becomes a short list: do it now, put it on the calendar, decide it, or park it. Nothing lives only in the conversation, so neither you nor the AI has to remember it.",
+    "origin_hook": "I tried it. And here's what happened. And here's what I did about the parts that didn't work for me.",
+    "coach_hype_url": "https://coachhype.com",
+    "products": [
+      {
+        "name": "Flourishing Engine",
+        "url": "https://www.coachhype.com/#flourish-engine"
+      },
+      {
+        "name": "The Antidote",
+        "url": "https://sloppyxbaby.com"
+      },
+      {
+        "name": "Rel8r",
+        "url": "https://rel8r.me"
+      },
+      {
+        "name": "Continuity Bible",
+        "url": "https://github.com/enclave402/continuity-bible"
+      }
+    ]
+  }
+}

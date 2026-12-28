@@ -2,7 +2,7 @@
 
 All temporary answers live in fresh synthetic temp directories. Tests never
 read the live answers directory and prove:
-  - question/slot counts derive from registry.json and match approved totals;
+  - question/slot counts derive from ssot/registry.json and match approved totals;
   - schedule content is out of question content and driven by config;
   - new answer headers carry timezone-aware ISO timestamps in the configured
     timezone;
@@ -24,6 +24,7 @@ if str(ROOT) not in sys.path:
 
 import registry as registry_mod  # noqa: E402
 from baseline import measure  # noqa: E402
+from ssot import loader  # noqa: E402
 
 CORE_CODE_FILES = [
     ROOT / "flow_runner.py",
@@ -41,14 +42,14 @@ CORE_CODE_FILES = [
 
 def write_config(tmp, *, timezone="Europe/London", label="GMT", answers_dir=None,
                  daytime=None):
-    config = json.loads((ROOT / "config.example.json").read_text(encoding="utf-8"))
+    config = json.loads(loader.read_ssot_bytes(loader.CONFIG_FILE))
     config["timezone"] = timezone
     config["timezone_label"] = label
     if answers_dir is not None:
         config["paths"]["answers_dir"] = str(answers_dir)
     if daytime is not None:
         config["schedule"]["daytime_check_ins"] = daytime
-    path = Path(tmp) / "config.json"
+    path = Path(tmp) / loader.LOCAL_CONFIG_NAME
     path.write_text(json.dumps(config, indent=2), encoding="utf-8")
     return path
 
@@ -114,7 +115,7 @@ class RegistryCountTests(unittest.TestCase):
 class ConfigurationScheduleTests(unittest.TestCase):
     def test_schedule_labels_come_from_config_timezone_and_times(self):
         registry = registry_mod.load_registry(ROOT)
-        cfg = json.loads((ROOT / "config.example.json").read_text(encoding="utf-8"))
+        cfg = json.loads(loader.read_ssot_bytes(loader.CONFIG_FILE))
         cfg["timezone"] = "Europe/London"
         cfg["timezone_label"] = "GMT"
         cfg["schedule"]["daytime_check_ins"] = [
@@ -141,14 +142,14 @@ class ConfigurationScheduleTests(unittest.TestCase):
 
     def test_missing_timezone_fails_closed_not_defaulted(self):
         registry = registry_mod.load_registry(ROOT)
-        cfg = json.loads((ROOT / "config.example.json").read_text(encoding="utf-8"))
+        cfg = json.loads(loader.read_ssot_bytes(loader.CONFIG_FILE))
         cfg.pop("timezone")
         with self.assertRaises(registry_mod.RegistryError):
             registry_mod.schedule_config(cfg, registry)
 
     def test_daytime_count_mismatch_fails_closed(self):
         registry = registry_mod.load_registry(ROOT)
-        cfg = json.loads((ROOT / "config.example.json").read_text(encoding="utf-8"))
+        cfg = json.loads(loader.read_ssot_bytes(loader.CONFIG_FILE))
         cfg["schedule"]["daytime_check_ins"] = ["09:00", "10:00"]
         with self.assertRaises(registry_mod.RegistryError):
             registry_mod.schedule_config(cfg, registry)
@@ -317,7 +318,7 @@ synthetic legacy unchanged detail
 class NoHardcodedEasternAssumptionTests(unittest.TestCase):
     def test_core_code_has_no_hardcoded_eastern_time(self):
         forbidden = [
-            re.compile(r"America/New_York"),
+            re.compile(r"America/New_York"),  # ssot-ok: the literal this test bans
             re.compile(r"ZoneInfo\(\s*[\"']"),
             re.compile(r"\bET\b"),
         ]
@@ -332,7 +333,9 @@ class NoHardcodedEasternAssumptionTests(unittest.TestCase):
     def test_setup_html_has_valid_file_list_markup(self):
         page = (ROOT / "setup.html").read_text(encoding="utf-8")
         self.assertNotIn("&lt;/code&gt;", page)
-        self.assertIn("<code>SKILL.md</code>, <code>registry.json</code>", page)
+        self.assertIn(
+            f"<code>SKILL.md</code>, <code>{loader.REGISTRY_FILE}</code>", page
+        )
 
 
 if __name__ == "__main__":

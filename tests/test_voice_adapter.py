@@ -27,6 +27,7 @@ if str(ROOT) not in sys.path:
 import dialogue_state  # noqa: E402
 import registry as registry_mod  # noqa: E402
 import voice_adapter as va  # noqa: E402
+from ssot import loader  # noqa: E402
 
 
 def synthetic_envelope(registry, key, **kwargs):
@@ -34,11 +35,11 @@ def synthetic_envelope(registry, key, **kwargs):
 
 
 def write_config(tmp, answers_dir):
-    config = json.loads((ROOT / "config.example.json").read_text(encoding="utf-8"))
+    config = json.loads(loader.read_ssot_bytes(loader.CONFIG_FILE))
     config["timezone"] = "Europe/London"
     config["timezone_label"] = "GMT"
     config["paths"]["answers_dir"] = str(answers_dir)
-    path = Path(tmp) / "config.json"
+    path = Path(tmp) / loader.LOCAL_CONFIG_NAME
     path.write_text(json.dumps(config, indent=2), encoding="utf-8")
     return path
 

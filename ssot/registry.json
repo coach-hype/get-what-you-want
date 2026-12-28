@@ -3,12 +3,12 @@
     "attribution": "Adapted from Dan Koe, 'How to fix your entire life in 1 day' (https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1 and https://x.com/thedankoe/status/2010751592346030461), via Ariana Pineda's Instagram breakdown (https://www.instagram.com/share/BAgcXOvWs7). Wording here is our adaptation, not Dan Koe verbatim.",
     "how_to_use": "Never ask from memory. Run flow_runner.py --date YYYY-MM-DD --next, ask only the exact question it prints, log the verbatim answer with --log.",
     "next_step": "Read SKILL.md in this folder, then run the runner for today.",
-    "portable": "LLM-agnostic: plain JSON + one Python 3 stdlib runner. Copy this folder to any LLM/agent; only the answers directory path may need changing.",
+    "portable": "LLM-agnostic: plain JSON + one Python 3 runner with one pinned dependency (requirements.txt). Copy this whole folder to any LLM/agent; only the answers directory path may need changing.",
     "what_this_is": "The single source of truth for every Get What You Want question, in exact full-sentence wording and canonical order.",
     "why_it_exists": "LLM turns are stateless and context dilutes; shorthand topic lists cause the agent to improvise questions (Dec 24, 2026 drift: invented Q2). Exact strings here remove improvisation.",
     "version_note": "2.0.0 (2026-12-24): slot-filling layer added. Multi-part questions carry slots with min/max counts; --log refuses until every slot reaches min. Earlier answers files remain readable: position is still derived from completed ### headers, partials use #### headers and never count as complete. Registry v1.0.0 promotes question content into the canonical registry; schedule content moved to configuration.",
     "slots": "A slot is one required part of a multi-part question. Log each verbatim fragment with flow_runner.py --partial KEY --slot NAME --actual-et HH:MM --answer-file FILE. The question stays open across turns/processes until all slots reach min; then --log assembles the fragments verbatim (or takes --answer-file) and logs once.",
-    "schedule": "Schedule times and timezone live in config.json (or config.example.json), not in question content. question content here is canonical; questions.json is a compatibility symlink."
+    "schedule": "Schedule times and timezone live in config.json (or ssot/config.example.json), not in question content. question content here is canonical; root questions.json is a compatibility symlink."
   },
   "registry_version": "1.0.0",
   "approved_totals": {
