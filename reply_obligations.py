@@ -46,6 +46,7 @@ if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 import dialogue_state as dialogue_state_mod  # noqa: E402
 import registry as registry_mod  # noqa: E402
+from ssot import loader  # noqa: E402
 
 REPLY_OBLIGATION_VERSION = "1.0.0"
 STATE_DIR_NAME = ".reply-obligations"
@@ -715,6 +716,15 @@ class ObligationStore:
                 "durable state files map ids to records.",
                 "repair or remove the corrupt state file and re-run reconcile.",
             )
+        provenance = loader.load_config().wording.provenance
+        for record in data.values():
+            for holder in ("response", "reply"):
+                block = record.get(holder)
+                if not isinstance(block, dict):
+                    continue
+                envelope = block.get("turn_envelope")
+                if isinstance(envelope, dict) and "provenance" not in envelope:
+                    envelope["provenance"] = provenance
         return data
 
     def _write_json(self, path, data):

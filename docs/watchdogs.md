@@ -15,7 +15,7 @@ This repository was inspired by **Dan Koe**, "How to fix your entire life in 1 d
 | Timer | Runs when | Default wait | Default retries | After the last retry |
 |---|---|---|---|---|
 | delivery | There is no proof the turn arrived. | 60 seconds | 3 | Escalate: say the message could not be confirmed. |
-| response | The turn arrived and an answer is expected. | 300 seconds | 3 | Pause: say the place is saved. |
+| response | The turn arrived and an answer is expected. | 300 seconds | 3 | Pause: say the place is unchanged. |
 
 - A retry repeats the exact question. It never changes the wording, the place, or an answer.
 - With voice on and a fallback channel set, a delivery retry tries the fallback first.

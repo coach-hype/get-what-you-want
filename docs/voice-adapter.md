@@ -69,6 +69,14 @@ registry `question` string unchanged; close actions speak the envelope
 `next_action.message`. Question hashes match
 `dialogue_state.question_sha256(registry, key)`.
 
+The prompt record and the `start_generation` and `play` commands carry two
+separate fields from the SSOT: `provenance` (the envelope's mark, read from
+`wording.provenance`) and `spoken_lead_in` (read from
+`wording.spoken_lead_in` when `next_action.type` is `ask` or `log`, else
+`null`). A host speaks the lead-in and then the exact `text`. The lead-in is
+never joined to `text`, and `text` and `text_sha256` stay byte-exact to the
+envelope prompt.
+
 ## Echo check
 
 Text hosts call `check_spoken_echo(envelope, spoken_text)` and speak only the
@@ -97,8 +105,8 @@ Output commands:
 
 | Command | Meaning |
 |---|---|
-| `start_generation` | Generate audio for `prompt_id` / `generation_id` / `epoch` with exact `text`; carries `repaired` and `mismatch`. |
-| `play` | Play the exact `generation_id` audio; carries `text`, `text_sha256`, `repaired`, and `mismatch`. |
+| `start_generation` | Generate audio for `prompt_id` / `generation_id` / `epoch` with exact `text`; carries `provenance`, `spoken_lead_in`, `repaired`, and `mismatch`. |
+| `play` | Play the exact `generation_id` audio; carries `provenance`, `spoken_lead_in`, `text`, `text_sha256`, `repaired`, and `mismatch`. |
 | `cancel_playback` | Stop the named `prompt_id` / `generation_id` playback. |
 | `cancel_generation` | Drop the named in-flight generation so its late result cannot play. |
 | `requeue` | Requeue the named prompt with a fresh generation token. |

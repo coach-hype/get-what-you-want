@@ -31,6 +31,7 @@ HERE = Path(__file__).resolve().parent
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 import registry as registry_mod  # noqa: E402
+from ssot import loader  # noqa: E402
 
 DIALOGUE_STATE_VERSION = "1.0.0"
 TURN_ENVELOPE_VERSION = "1.0.0"
@@ -45,6 +46,7 @@ REQUIRED_ENVELOPE_FIELDS = (
     "progress",
     "next_action",
     "dialogue_state",
+    "provenance",
 )
 REQUIRED_PROGRESS_FIELDS = (
     "date",
@@ -381,6 +383,13 @@ def validate_turn_envelope(envelope, *, registry=None):
             "every turn outcome carries acknowledgement, progress, and one next action.",
             "compose the envelope with compose_turn_envelope().",
         )
+    expected_provenance = loader.load_config().wording.provenance
+    if envelope["provenance"] != expected_provenance:
+        raise DialogueStateError(
+            f"unknown provenance {envelope['provenance']!r}.",
+            "framework turns carry the configured provenance mark.",
+            "compose the envelope with compose_turn_envelope().",
+        )
     if envelope["turn"] not in TURN_TYPES:
         raise DialogueStateError(
             f"unknown turn type {envelope['turn']!r}.",
@@ -534,6 +543,7 @@ def compose_turn_envelope(
         "progress": progress,
         "next_action": action,
         "dialogue_state": dialogue_state,
+        "provenance": loader.load_config().wording.provenance,
     }
     validate_turn_envelope(envelope, registry=registry)
     return envelope

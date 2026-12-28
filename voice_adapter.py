@@ -461,6 +461,8 @@ class VoiceAdapter:
                 "prompt_id": prompt_id,
                 "generation_id": gid,
                 "epoch": self._epoch,
+                "provenance": rec["provenance"],
+                "spoken_lead_in": rec["spoken_lead_in"],
                 "text": echo["text"],
                 "text_sha256": rec["text_sha256"],
                 "dialogue_state_sha256": rec["dialogue_state_sha256"],
@@ -576,6 +578,11 @@ class VoiceAdapter:
         envelope_sha = sha256_json(copied)
         state_sha = sha256_json(copied["dialogue_state"])
         action = copied["next_action"]
+        spoken_lead_in = (
+            loader.load_config().wording.spoken_lead_in
+            if action.get("type") in ("ask", "log")
+            else None
+        )
         turn_type = event.get("turn_type")
         if turn_type is None:
             key = action.get("key")
@@ -619,6 +626,8 @@ class VoiceAdapter:
             "question_id": action.get("id"),
             "turn_type": turn_type,
             "endpoint_silence_ms": self.endpoint_silence_ms,
+            "provenance": copied["provenance"],
+            "spoken_lead_in": spoken_lead_in,
             "text": text,
             "text_sha256": sha256_text(text),
             "envelope": copied,
@@ -715,6 +724,8 @@ class VoiceAdapter:
                 "prompt_id": rec["prompt_id"],
                 "generation_id": generation_id,
                 "epoch": self._epoch,
+                "provenance": rec["provenance"],
+                "spoken_lead_in": rec["spoken_lead_in"],
                 "text": echo["text"],
                 "text_sha256": rec["text_sha256"],
                 "audio_id": event.get("audio_id"),
