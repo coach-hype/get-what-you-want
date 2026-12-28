@@ -8,6 +8,17 @@
 
 The first number goes up when something you use has moved or stopped working. The second goes up for something new, and the third for a fix.
 
+## 3.2.0 (2026-12-28)
+
+**If you already use it, do this once:** update your installed copy with `python3 scripts/install_skill.py`. Your own `config.json` still works.
+
+- **Spoken words and builder notes:** each line now has a `spoken` field and a `builder_note` field. Only `spoken` is read aloud.
+- **Guardrails:** the commit checks refuse builder notes, tool names, author names, banned words and lines typed into code. Each refusal links a short why card.
+- **New page:** [anatomy of this repo](docs/4-explanation/anatomy-of-this-repo.md).
+- **Small wording changes:** one night question now says "Pick up to three.", and a few offers no longer say "just".
+
+Security fixes: none in this version.
+
 ## 3.1.0 (2026-12-28)
 
 Seven fixes from the [simulated ADHD dry run](docs/4-explanation/evidence/adhd-dry-run/README.md).

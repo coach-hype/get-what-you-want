@@ -1,5 +1,6 @@
 {
   "_about": {
+    "anatomy": "Spoken words are what the assistant says out loud. A builder note is for people who build, and is never read aloud. Put words for the listener in \"spoken\" and everything else in \"builder_note\". Each part of this repo is explained in docs/4-explanation/anatomy-of-this-repo.md.",
     "attribution": "Adapted from Dan Koe, 'How to fix your entire life in 1 day' (https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1 and https://x.com/thedankoe/status/2010751592346030461), via Ariana Pineda's Instagram breakdown (https://www.instagram.com/share/BAgcXOvWs7). Wording here is our adaptation, not Dan Koe verbatim.",
     "how_to_use": "Never ask from memory. Run flow_runner.py --date YYYY-MM-DD --next, ask only the exact question it prints, log the verbatim answer with --log.",
     "next_step": "Read SKILL.md in this folder, then run the runner for today.",
@@ -28,22 +29,34 @@
     {
       "id": "ON1",
       "key": "onboard_self_care",
-      "question": "Before we talk about work or schedules, what times do you choose for sleep, meals, and daily self-care this season?"
+      "question": {
+        "spoken": "Before we talk about work or schedules, what times do you choose for sleep, meals, and daily self-care this season?",
+        "builder_note": ""
+      }
     },
     {
       "id": "ON2",
       "key": "onboard_hard_landscape",
-      "question": "What fixed commitments, work shifts, or commutes are locked into your schedule for the next 90 days?"
+      "question": {
+        "spoken": "What fixed commitments, work shifts, or commutes are locked into your schedule for the next 90 days?",
+        "builder_note": ""
+      }
     },
     {
       "id": "ON3",
       "key": "onboard_play",
-      "question": "What guilt-free play, exercise, or hobbies will you defend for at least one hour every day?"
+      "question": {
+        "spoken": "What guilt-free play, exercise, or hobbies will you defend for at least one hour every day?",
+        "builder_note": ""
+      }
     },
     {
       "id": "ON4",
       "key": "onboard_day_off",
-      "question": "Which day of the week do you claim as your full day off for complete rest and recovery?"
+      "question": {
+        "spoken": "Which day of the week do you claim as your full day off for complete rest and recovery?",
+        "builder_note": ""
+      }
     }
   ],
   "phases": [
@@ -54,22 +67,34 @@
         {
           "id": "M01",
           "key": "pain_tolerate",
-          "question": "What is the dull, persistent dissatisfaction you have learned to tolerate?"
+          "question": {
+            "spoken": "What is the dull, persistent dissatisfaction you have learned to tolerate?",
+            "builder_note": ""
+          }
         },
         {
           "id": "M02",
           "key": "pain_complaints",
-          "question": "What are the three complaints you have repeated most over the past year, and what has not changed about them?",
+          "question": {
+            "spoken": "What are the three complaints you have repeated most over the past year, and what has not changed about them?",
+            "builder_note": ""
+          },
           "slots": [
             {
               "name": "complaints",
-              "label": "complaints repeated most over the past year",
+              "label": {
+                "spoken": "complaints repeated most over the past year",
+                "builder_note": ""
+              },
               "min": 3,
               "max": 3
             },
             {
               "name": "unchanged",
-              "label": "what has not changed about them",
+              "label": {
+                "spoken": "what has not changed about them",
+                "builder_note": ""
+              },
               "min": 1,
               "max": 1
             }
@@ -78,11 +103,17 @@
         {
           "id": "M03",
           "key": "pain_behavior",
-          "question": "For each of those complaints, what would someone watching your behavior conclude you actually want?",
+          "question": {
+            "spoken": "For each of those complaints, what would someone watching your behavior conclude you actually want?",
+            "builder_note": ""
+          },
           "slots": [
             {
               "name": "behavior_conclusion",
-              "label": "what someone watching your behavior would conclude you actually want, one per complaint",
+              "label": {
+                "spoken": "what someone watching your behavior would conclude you actually want, one per complaint",
+                "builder_note": ""
+              },
               "min": 3,
               "max": 3
             }
@@ -91,46 +122,70 @@
         {
           "id": "M04",
           "key": "pain_truth",
-          "question": "What is the truth that would be unbearable to admit to someone you deeply respect?"
+          "question": {
+            "spoken": "What is the truth that would be unbearable to admit to someone you deeply respect?",
+            "builder_note": ""
+          }
         },
         {
           "id": "M05",
           "key": "anti_5y",
-          "question": "If nothing changes for five years, what does an average Tuesday look like in detail: where you wake up, your body, your first thought, the people around you, your day from nine to six, and how you feel at ten at night?",
+          "question": {
+            "spoken": "If nothing changes for five years, what does an average Tuesday look like in detail: where you wake up, your body, your first thought, the people around you, your day from nine to six, and how you feel at ten at night?",
+            "builder_note": ""
+          },
           "slots": [
             {
               "name": "wake_up",
-              "label": "where you wake up",
+              "label": {
+                "spoken": "where you wake up",
+                "builder_note": ""
+              },
               "min": 1,
               "max": 1
             },
             {
               "name": "body",
-              "label": "your body",
+              "label": {
+                "spoken": "your body",
+                "builder_note": ""
+              },
               "min": 1,
               "max": 1
             },
             {
               "name": "first_thought",
-              "label": "your first thought",
+              "label": {
+                "spoken": "your first thought",
+                "builder_note": ""
+              },
               "min": 1,
               "max": 1
             },
             {
               "name": "people",
-              "label": "the people around you",
+              "label": {
+                "spoken": "the people around you",
+                "builder_note": ""
+              },
               "min": 1,
               "max": 1
             },
             {
               "name": "day_nine_to_six",
-              "label": "your day from nine to six",
+              "label": {
+                "spoken": "your day from nine to six",
+                "builder_note": ""
+              },
               "min": 1,
               "max": 1
             },
             {
               "name": "feeling_ten_at_night",
-              "label": "how you feel at ten at night",
+              "label": {
+                "spoken": "how you feel at ten at night",
+                "builder_note": ""
+              },
               "min": 1,
               "max": 1
             }
@@ -139,29 +194,44 @@
         {
           "id": "M06",
           "key": "anti_10y",
-          "question": "If nothing changes for ten years, what have you missed, what doors have closed, who has given up on you, and what is said about you when you are not in the room?",
+          "question": {
+            "spoken": "If nothing changes for ten years, what have you missed, what doors have closed, who has given up on you, and what is said about you when you are not in the room?",
+            "builder_note": ""
+          },
           "slots": [
             {
               "name": "missed",
-              "label": "what you have missed",
+              "label": {
+                "spoken": "what you have missed",
+                "builder_note": ""
+              },
               "min": 1,
               "max": 1
             },
             {
               "name": "doors_closed",
-              "label": "what doors have closed",
+              "label": {
+                "spoken": "what doors have closed",
+                "builder_note": ""
+              },
               "min": 1,
               "max": 1
             },
             {
               "name": "given_up",
-              "label": "who has given up on you",
+              "label": {
+                "spoken": "who has given up on you",
+                "builder_note": ""
+              },
               "min": 1,
               "max": 1
             },
             {
               "name": "said_when_absent",
-              "label": "what is said about you when you are not in the room",
+              "label": {
+                "spoken": "what is said about you when you are not in the room",
+                "builder_note": ""
+              },
               "min": 1,
               "max": 1
             }
@@ -170,17 +240,26 @@
         {
           "id": "M07",
           "key": "anti_end",
-          "question": "At the end of your life, if you played the safe version and never broke the pattern, what did it cost you, and what did you never get to feel, try, or become?",
+          "question": {
+            "spoken": "At the end of your life, if you played the safe version and never broke the pattern, what did it cost you, and what did you never get to feel, try, or become?",
+            "builder_note": ""
+          },
           "slots": [
             {
               "name": "cost",
-              "label": "what it cost you",
+              "label": {
+                "spoken": "what it cost you",
+                "builder_note": ""
+              },
               "min": 1,
               "max": 1
             },
             {
               "name": "never_feel_try_become",
-              "label": "what you never got to feel, try, or become",
+              "label": {
+                "spoken": "what you never got to feel, try, or become",
+                "builder_note": ""
+              },
               "min": 1,
               "max": 1
             }
@@ -189,17 +268,26 @@
         {
           "id": "M08",
           "key": "anti_person",
-          "question": "Who is already living the future you want, five, ten, or twenty years ahead of you, and how do you feel about becoming them?",
+          "question": {
+            "spoken": "Who is already living the future you want, five, ten, or twenty years ahead of you, and how do you feel about becoming them?",
+            "builder_note": ""
+          },
           "slots": [
             {
               "name": "person",
-              "label": "who is already living the future you want",
+              "label": {
+                "spoken": "who is already living the future you want",
+                "builder_note": ""
+              },
               "min": 1,
               "max": 1
             },
             {
               "name": "feeling_about_becoming",
-              "label": "how you feel about becoming them",
+              "label": {
+                "spoken": "how you feel about becoming them",
+                "builder_note": ""
+              },
               "min": 1,
               "max": 1
             }
@@ -208,17 +296,26 @@
         {
           "id": "M09",
           "key": "anti_identity",
-          "question": "What identity would you have to give up to change, and what is the social cost of no longer being that person?",
+          "question": {
+            "spoken": "What identity would you have to give up to change, and what is the social cost of no longer being that person?",
+            "builder_note": ""
+          },
           "slots": [
             {
               "name": "identity_to_give_up",
-              "label": "identity you would have to give up to change",
+              "label": {
+                "spoken": "identity you would have to give up to change",
+                "builder_note": ""
+              },
               "min": 1,
               "max": 1
             },
             {
               "name": "social_cost",
-              "label": "social cost of no longer being that person",
+              "label": {
+                "spoken": "social cost of no longer being that person",
+                "builder_note": ""
+              },
               "min": 1,
               "max": 1
             }
@@ -227,22 +324,34 @@
         {
           "id": "M10",
           "key": "anti_embarrassing",
-          "question": "What is the most embarrassing reason you have not changed?"
+          "question": {
+            "spoken": "What is the most embarrassing reason you have not changed?",
+            "builder_note": ""
+          }
         },
         {
           "id": "M11",
           "key": "anti_protecting",
-          "question": "If your behavior is self-protection, what is being protected, and what does that protection cost you?",
+          "question": {
+            "spoken": "If your behavior is self-protection, what is being protected, and what does that protection cost you?",
+            "builder_note": ""
+          },
           "slots": [
             {
               "name": "protected",
-              "label": "what is being protected",
+              "label": {
+                "spoken": "what is being protected",
+                "builder_note": ""
+              },
               "min": 1,
               "max": 1
             },
             {
               "name": "protection_cost",
-              "label": "what that protection costs you",
+              "label": {
+                "spoken": "what that protection costs you",
+                "builder_note": ""
+              },
               "min": 1,
               "max": 1
             }
@@ -251,22 +360,34 @@
         {
           "id": "M12",
           "key": "vision_tuesday",
-          "question": "Practicality aside, three years from now, what does an average Tuesday look like in detail?"
+          "question": {
+            "spoken": "Practicality aside, three years from now, what does an average Tuesday look like in detail?",
+            "builder_note": ""
+          }
         },
         {
           "id": "M13",
           "key": "vision_week",
-          "question": "What belief about yourself would make that life feel natural, in the form 'I am the type of person who...', and what is one thing you would do this week if you were already that person?",
+          "question": {
+            "spoken": "What belief about yourself would make that life feel natural, in the form 'I am the type of person who...', and what is one thing you would do this week if you were already that person?",
+            "builder_note": ""
+          },
           "slots": [
             {
               "name": "belief",
-              "label": "belief, in the form 'I am the type of person who...'",
+              "label": {
+                "spoken": "belief, in the form 'I am the type of person who...'",
+                "builder_note": ""
+              },
               "min": 1,
               "max": 1
             },
             {
               "name": "one_action_this_week",
-              "label": "one thing you would do this week if you were already that person",
+              "label": {
+                "spoken": "one thing you would do this week if you were already that person",
+                "builder_note": ""
+              },
               "min": 1,
               "max": 1
             }
@@ -281,42 +402,66 @@
         {
           "id": "D1100",
           "key": "day_1100",
-          "question": "What am I avoiding right now by doing what I'm doing?"
+          "question": {
+            "spoken": "What am I avoiding right now by doing what I'm doing?",
+            "builder_note": ""
+          }
         },
         {
           "id": "D1330",
           "key": "day_1330",
-          "question": "If someone filmed the last two hours, what would they conclude I want from my life?"
+          "question": {
+            "spoken": "If someone filmed the last two hours, what would they conclude I want from my life?",
+            "builder_note": ""
+          }
         },
         {
           "id": "D1515",
           "key": "day_1515",
-          "question": "Am I moving toward the life I hate or the life I want?"
+          "question": {
+            "spoken": "Am I moving toward the life I hate or the life I want?",
+            "builder_note": ""
+          }
         },
         {
           "id": "D1700",
           "key": "day_1700",
-          "question": "What's the most important thing I'm pretending isn't important?"
+          "question": {
+            "spoken": "What's the most important thing I'm pretending isn't important?",
+            "builder_note": ""
+          }
         },
         {
           "id": "D1930",
           "key": "day_1930",
-          "question": "What did I do today out of identity protection rather than genuine desire?"
+          "question": {
+            "spoken": "What did I do today out of identity protection rather than genuine desire?",
+            "builder_note": ""
+          }
         },
         {
           "id": "D2100",
           "key": "day_2100",
-          "question": "When did I feel most alive today? When did I feel most dead?",
+          "question": {
+            "spoken": "When did I feel most alive today? When did I feel most dead?",
+            "builder_note": ""
+          },
           "slots": [
             {
               "name": "most_alive",
-              "label": "when you felt most alive today",
+              "label": {
+                "spoken": "when you felt most alive today",
+                "builder_note": ""
+              },
               "min": 1,
               "max": 1
             },
             {
               "name": "most_dead",
-              "label": "when you felt most dead today",
+              "label": {
+                "spoken": "when you felt most dead today",
+                "builder_note": ""
+              },
               "min": 1,
               "max": 1
             }
@@ -331,16 +476,25 @@
         {
           "id": "NB1",
           "key": "nb_fixed",
-          "question": "Look at tomorrow's calendar: what is already fixed?"
+          "question": {
+            "spoken": "Look at tomorrow's calendar: what is already fixed?",
+            "builder_note": ""
+          }
         },
         {
           "id": "NB2",
           "key": "nb_nonnegotiables",
-          "question": "What are tomorrow's non-negotiables? (max 3)",
+          "question": {
+            "spoken": "What are tomorrow's non-negotiables? Pick up to three.",
+            "builder_note": "Three is the most. The slot's max field enforces it."
+          },
           "slots": [
             {
               "name": "nonnegotiable",
-              "label": "tomorrow's non-negotiables (max 3)",
+              "label": {
+                "spoken": "tomorrow's non-negotiables, up to three",
+                "builder_note": "The max field enforces the count."
+              },
               "min": 1,
               "max": 3
             }
@@ -349,12 +503,18 @@
         {
           "id": "NB3",
           "key": "nb_blocks",
-          "question": "Where does each non-negotiable go in tomorrow's blocks?"
+          "question": {
+            "spoken": "Where does each non-negotiable go in tomorrow's blocks?",
+            "builder_note": "The assistant proposes where each one goes and the person confirms by voice."
+          }
         },
         {
           "id": "NB4",
           "key": "nb_rest_first",
-          "question": "What rest/play/walk blocks are locked first?"
+          "question": {
+            "spoken": "What rest/play/walk blocks are locked first?",
+            "builder_note": "From Neil Fiore's Unschedule: rest and play go on the calendar first."
+          }
         }
       ]
     },
@@ -365,41 +525,65 @@
         {
           "id": "EVE1",
           "key": "eve_stuck",
-          "question": "What feels most true about why you are stuck?"
+          "question": {
+            "spoken": "What feels most true about why you are stuck?",
+            "builder_note": ""
+          }
         },
         {
           "id": "EVE2",
           "key": "eve_enemy",
-          "question": "What is the enemy: the internal pattern or belief, not the circumstances or the people?"
+          "question": {
+            "spoken": "What is the enemy: the internal pattern or belief, not the circumstances or the people?",
+            "builder_note": ""
+          }
         },
         {
           "id": "EVE3",
           "key": "eve_anti_sentence",
-          "question": "What is your anti-vision in one sentence?"
+          "question": {
+            "spoken": "What is your anti-vision in one sentence?",
+            "builder_note": ""
+          }
         },
         {
           "id": "EVE4",
           "key": "eve_vision_sentence",
-          "question": "What is your vision in one sentence?"
+          "question": {
+            "spoken": "What is your vision in one sentence?",
+            "builder_note": ""
+          }
         },
         {
           "id": "EVE5",
           "key": "eve_lens_year",
-          "question": "What would have to be true in one year for you to know the pattern is broken?"
+          "question": {
+            "spoken": "What would have to be true in one year for you to know the pattern is broken?",
+            "builder_note": ""
+          }
         },
         {
           "id": "EVE6",
           "key": "eve_lens_month",
-          "question": "What would have to be true in thirty days for that year to stay possible?"
+          "question": {
+            "spoken": "What would have to be true in thirty days for that year to stay possible?",
+            "builder_note": ""
+          }
         },
         {
           "id": "EVE7",
           "key": "eve_lens_daily",
-          "question": "What are the two or three actions tomorrow that the emerging version of you would do?",
+          "question": {
+            "spoken": "What are the two or three actions tomorrow that the emerging version of you would do?",
+            "builder_note": ""
+          },
           "slots": [
             {
               "name": "action",
-              "label": "actions tomorrow that the emerging version of you would do (two or three)",
+              "label": {
+                "spoken": "actions tomorrow that the emerging version of you would do, two or three",
+                "builder_note": "The min and max fields enforce the count."
+              },
               "min": 2,
               "max": 3
             }

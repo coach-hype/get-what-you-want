@@ -669,7 +669,7 @@ def reset_season(answers_dir, confirmed, park=(), now=None):
             "ok": True,
             "command": "reset",
             "changed": False,
-            "say": "No season is open. Nothing changed.",
+            "say": config.replies.no_season,
             "parked": {"label": parked_label, "items": []},
             "next_step": "Run python3 flow/unschedule.py onboard to set up a season.",
         }

@@ -38,7 +38,7 @@ class RepairTestBase(unittest.TestCase):
         self.tmp = Path(self._td.name)
         self.answers = self.tmp / "answers"
         self.answers.mkdir()
-        config = json.loads(loader.read_ssot_bytes(loader.CONFIG_FILE))
+        config = loader.spoken_view(json.loads(loader.read_ssot_bytes(loader.CONFIG_FILE)))
         config["timezone"] = "Europe/London"
         config["timezone_label"] = "GMT"
         config["paths"]["answers_dir"] = str(self.answers)

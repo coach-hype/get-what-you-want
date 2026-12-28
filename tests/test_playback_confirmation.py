@@ -63,7 +63,7 @@ class DeliveryTestBase(unittest.TestCase):
         }
         self.store = ro.ObligationStore(self.answers)
         self.ledger = pc.ConfirmationLedger(self.store)
-        config = json.loads(loader.read_ssot_bytes(loader.CONFIG_FILE))
+        config = loader.spoken_view(json.loads(loader.read_ssot_bytes(loader.CONFIG_FILE)))
         config["paths"]["answers_dir"] = str(self.answers)
         config_path = self.tmp / loader.LOCAL_CONFIG_NAME
         config_path.write_text(json.dumps(config))

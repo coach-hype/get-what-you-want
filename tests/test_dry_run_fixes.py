@@ -126,7 +126,7 @@ class SpokenQuestionTests(unittest.TestCase):
     """Builder notes stay out of the words read aloud."""
 
     def test_night_questions_end_at_the_question(self):
-        raw = json.loads(loader.read_ssot_bytes(loader.REGISTRY_FILE))
+        raw = loader.spoken_view(json.loads(loader.read_ssot_bytes(loader.REGISTRY_FILE)))
         blocks = json.dumps(raw)
         self.assertNotIn("confirms by voice", blocks)
         self.assertNotIn("(Fiore", blocks)
@@ -136,7 +136,7 @@ class OlderSettingsTests(unittest.TestCase):
     """A person's own settings file from before these fixes still loads."""
 
     def test_settings_without_the_new_fields_load(self):
-        data = json.loads(loader.read_ssot_bytes(loader.CONFIG_FILE))
+        data = loader.spoken_view(json.loads(loader.read_ssot_bytes(loader.CONFIG_FILE)))
         for name, _ in meta_router.PATTERN_ROUTES:
             del data["router"][name]
         del data["unschedule"]["early_reset_line"]

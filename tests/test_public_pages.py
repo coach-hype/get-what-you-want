@@ -59,7 +59,7 @@ class PublicPagesTests(StoreCase):
     def test_a_changed_license_year_is_caught_and_rendered(self):
         root = self.copy_site()
         config_path = loader.ssot_paths(root)[loader.CONFIG_FILE]
-        data = json.loads(config_path.read_text("utf-8"))
+        data = loader.spoken_view(json.loads(config_path.read_text("utf-8")))
         old_year = data["launch"]["license_year"]
         new_year = old_year + 1
         data["launch"]["license_year"] = new_year
@@ -172,7 +172,7 @@ class PublicPagesTests(StoreCase):
     def test_changed_ssot_values_change_readme_and_walkthrough(self):
         root = self.copy_site()
         config_path = loader.ssot_paths(root)[loader.CONFIG_FILE]
-        data = json.loads(config_path.read_text("utf-8"))
+        data = loader.spoken_view(json.loads(config_path.read_text("utf-8")))
         old_url = data["launch"]["products"][0]["url"]
         new_url = "https://changed.example/item"
         old_plain = data["launch"]["plain_statement"]

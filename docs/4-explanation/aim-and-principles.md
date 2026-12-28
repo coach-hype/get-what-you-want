@@ -12,6 +12,12 @@ Source: the owner's design chat with Claude Duet, December 27 and 28, 2026 (time
 
 Dan Koe's article has a prompt for the daytime alarms. Pasting it into a model is not this project. This project adds a program that holds the questions, the order and the record, so nothing depends on the model's memory or yours. The source and the credit are in [the README](../../README.md), and the technical rules are in [the decisions](../arc42/decisions.md).
 
+## Spoken words and builder notes are kept apart
+
+What this is: each line the assistant reads aloud has a `spoken` field and a `builder_note` field. Why it exists: notes were read aloud, and a fork could break the way of talking without knowing. How to use it: read [the anatomy of this repo](anatomy-of-this-repo.md). One next step: run `python3 scripts/check_spoken_copy.py`.
+
+Oliver's goal, 2026-12-28: protect the product with good architecture up front, so that someone who forks it, even a non-developer, learns what each part is and what they can put there, and does not accidentally break the architecture or the ethos.
+
 ## The aim
 
 Oliver, 17:56: "this is like a New Year's resolution machine... a way of connecting your values with your goals", done "in a conversational way that would be ADA assistive... planners are never going to work for me unless they have some sort of assistive capacity."

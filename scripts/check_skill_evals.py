@@ -181,7 +181,7 @@ def _replay(session, mismatches):
         tmp = Path(td)
         answers = tmp / "answers"
         answers.mkdir()
-        config = json.loads(loader.read_ssot_bytes(loader.CONFIG_FILE))
+        config = loader.spoken_view(json.loads(loader.read_ssot_bytes(loader.CONFIG_FILE)))
         config["paths"]["answers_dir"] = str(answers)
         config_path = tmp / loader.LOCAL_CONFIG_NAME
         config_path.write_text(json.dumps(config), encoding="utf-8")

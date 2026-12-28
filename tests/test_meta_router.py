@@ -38,7 +38,7 @@ class MetaRouterTestBase(unittest.TestCase):
         self.tmp = Path(self._td.name)
         self.answers = self.tmp / "answers"
         self.answers.mkdir()
-        config = json.loads(loader.read_ssot_bytes(loader.CONFIG_FILE))
+        config = loader.spoken_view(json.loads(loader.read_ssot_bytes(loader.CONFIG_FILE)))
         config["timezone"] = "Europe/London"
         config["timezone_label"] = "GMT"
         config["paths"]["answers_dir"] = str(self.answers)
@@ -195,7 +195,8 @@ class PositionUnchangedTests(MetaRouterTestBase):
         self.assertFalse(result["executed"])
         self.assertEqual(self.answer_bytes(), before)
         self.assertEqual(self.position(), pos)
-        self.assertIn("flow/repair_amend.py amend", result["response"])
+        self.assertIn("python3 flow/repair_amend.py amend", result["commands"])
+        self.assertNotIn("repair_amend", result["response"])
 
 
 class MetaRetentionTests(MetaRouterTestBase):

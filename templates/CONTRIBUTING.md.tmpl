@@ -59,6 +59,7 @@ Open your pull request. The form has one box for each step above. Paste what eac
 ## A few house rules
 
 - Every word, number and list has one home, in `ssot/`. Code reads it from there. See [ssot/README.md](ssot/README.md).
+- Words read aloud go in `spoken`; notes go in `builder_note`. See [anatomy of this repo](docs/4-explanation/anatomy-of-this-repo.md).
 - Never add real answers, names, keys or home folder paths. Use made-up ones.
 - Let the rules check themselves: `bash scripts/install_hook.sh`, once. Then a commit that breaks the docs layout, the five opening lines or the one-home rule is refused, and it names the fix.
 - New behavior comes with a test that fails without it.
