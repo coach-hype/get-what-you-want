@@ -15,7 +15,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
 echo "[1/3] Meta/control router tests (synthetic only)"
-python3 -m unittest tests.test_meta_router -v
+[ -n "${SUITE_DONE:-}" ] || python3 -m unittest tests.test_meta_router -v
 
 echo "[2/3] CLI scenario: position unchanged and meta retained without slots"
 TMP="$(mktemp -d "${TMPDIR:-/tmp}/gwyw-meta.XXXXXX")"
@@ -101,6 +101,6 @@ print("PASS: position unchanged across status/skip/pause/change/design; meta ret
 PY
 
 echo "[3/3] Registry, full test suite, baseline, and setup mirror checks"
-bash "$ROOT/scripts/check-registry-config.sh"
+[ -n "${SUITE_DONE:-}" ] || bash "$ROOT/scripts/check-registry-config.sh"
 
 echo "PASS: COA-1414 meta and control router acceptance checks"

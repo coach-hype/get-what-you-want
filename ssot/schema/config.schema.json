@@ -447,6 +447,146 @@
       "title": "Docs",
       "type": "object"
     },
+    "EmotionIntercept": {
+      "additionalProperties": false,
+      "description": "The deterministic emotion interceptor states in precedence order.",
+      "properties": {
+        "states": {
+          "items": {
+            "$ref": "#/$defs/EmotionInterceptState"
+          },
+          "minItems": 1,
+          "title": "States",
+          "type": "array"
+        }
+      },
+      "required": [
+        "states"
+      ],
+      "title": "EmotionIntercept",
+      "type": "object"
+    },
+    "EmotionInterceptState": {
+      "additionalProperties": false,
+      "description": "One intercepted emotional state, its cues, and its response policy.",
+      "properties": {
+        "state_id": {
+          "minLength": 1,
+          "title": "State Id",
+          "type": "string"
+        },
+        "state_name": {
+          "minLength": 1,
+          "title": "State Name",
+          "type": "string"
+        },
+        "playbook_state_id": {
+          "minLength": 1,
+          "title": "Playbook State Id",
+          "type": "string"
+        },
+        "patterns": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Patterns",
+          "type": "array"
+        },
+        "capacity_modes": {
+          "default": [],
+          "items": {
+            "enum": [
+              "FULL",
+              "LIGHT",
+              "MINIMUM",
+              "REST"
+            ],
+            "type": "string"
+          },
+          "title": "Capacity Modes",
+          "type": "array"
+        },
+        "prompt_style": {
+          "enum": [
+            "single_sentence",
+            "suppressed",
+            "micro_step",
+            "none"
+          ],
+          "title": "Prompt Style",
+          "type": "string"
+        },
+        "suppress_prompts_hours": {
+          "minimum": 0,
+          "title": "Suppress Prompts Hours",
+          "type": "integer"
+        },
+        "zero_debt": {
+          "title": "Zero Debt",
+          "type": "boolean"
+        },
+        "optional_cyclic_sigh": {
+          "title": "Optional Cyclic Sigh",
+          "type": "boolean"
+        },
+        "vent_vault": {
+          "title": "Vent Vault",
+          "type": "boolean"
+        },
+        "clean_slate_hours": {
+          "minimum": 0,
+          "title": "Clean Slate Hours",
+          "type": "integer"
+        },
+        "productivity_coaching": {
+          "title": "Productivity Coaching",
+          "type": "boolean"
+        },
+        "intervention_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Intervention Id"
+        },
+        "first_move_minutes": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "First Move Minutes"
+        }
+      },
+      "required": [
+        "state_id",
+        "state_name",
+        "playbook_state_id",
+        "patterns",
+        "prompt_style",
+        "suppress_prompts_hours",
+        "zero_debt",
+        "optional_cyclic_sigh",
+        "vent_vault",
+        "clean_slate_hours",
+        "productivity_coaching"
+      ],
+      "title": "EmotionInterceptState",
+      "type": "object"
+    },
     "Endpointing": {
       "additionalProperties": false,
       "description": "The minimum speech before a spoken turn counts as real speech.\n\nThe voice app's own end-of-turn event ends the turn, so there is no\nadaptive silence wait here.",
@@ -2793,6 +2933,9 @@
     "micro_sequence": {
       "$ref": "#/$defs/MicroSequence"
     },
+    "emotion_intercept": {
+      "$ref": "#/$defs/EmotionIntercept"
+    },
     "task_types": {
       "$ref": "#/$defs/TaskTypes"
     },
@@ -2825,6 +2968,7 @@
     "onboarding",
     "unschedule",
     "micro_sequence",
+    "emotion_intercept",
     "task_types",
     "docs"
   ],

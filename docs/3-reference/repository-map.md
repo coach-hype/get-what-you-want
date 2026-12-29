@@ -68,6 +68,7 @@ This repository was inspired by **Dan Koe**, "How to fix your entire life in 1 d
 - `skills/template/SKILL.md` — a blank skill to copy.
 - `skills/dry-run/SKILL.md` — the read-only dry-run skill contributors run on their own model.
 - `skill.yaml` — skill metadata.
+- `scripts/check-all.sh` — runs every test and check at once. GitHub runs it on each change through `.github/workflows/checks.yml`.
 - `scripts/doctor.py` — checks the whole setup, from Python to the last check-in, and gives one fix for each problem.
 - `scripts/pointer_block.py` — adds or removes one marked block in a file your assistant reads. The words are in `templates/pointer-block.txt`.
 - `hosts/` — setup notes for each assistant, on top of `hosts/SETUP.md`.

@@ -14,7 +14,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
 echo "[1/3] Reopen, mirror effective hash, and integration tests (synthetic only)"
-python3 -m unittest tests.test_reopen_mirror tests.test_repair_amend tests.test_space_mirror -v
+[ -n "${SUITE_DONE:-}" ] || python3 -m unittest tests.test_reopen_mirror tests.test_repair_amend tests.test_space_mirror -v
 
 echo "[2/3] CLI scenario: reopen refusal/success, effective mirror hash, position integrity"
 TMP="$(mktemp -d "${TMPDIR:-/tmp}/gwyw-reopen.XXXXXX")"
@@ -127,6 +127,6 @@ print("PASS: reopen refusal/success, mirror effective hash equals effective stat
 PY
 
 echo "[3/3] Registry, full test suite, baseline, and setup mirror checks"
-bash "$ROOT/scripts/check-registry-config.sh"
+[ -n "${SUITE_DONE:-}" ] || bash "$ROOT/scripts/check-registry-config.sh"
 
 echo "PASS: COA-1415 reopen and effective mirror acceptance checks"

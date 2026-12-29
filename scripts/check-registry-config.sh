@@ -17,10 +17,10 @@ echo "[1/5] Canonical registry counts + config validation"
 python3 "$ROOT/flow/registry.py"
 
 echo "[2/5] Registry/config and dual-read unit tests (synthetic only)"
-python3 -m unittest discover -s "$ROOT/tests" -v
+[ -n "${SUITE_DONE:-}" ] || python3 -m unittest discover -s "$ROOT/tests" -v
 
 echo "[3/5] Legacy baseline snapshot + worker isolation"
-bash "$ROOT/scripts/check-baseline.sh"
+[ -n "${SUITE_DONE:-}" ] || bash "$ROOT/scripts/check-baseline.sh"
 
 echo "[4/5] No hardcoded Eastern Time assumption in core code"
 python3 - "$ROOT" <<'PY'

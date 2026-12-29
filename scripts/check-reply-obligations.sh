@@ -14,7 +14,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
 echo "[1/3] Reply obligation acceptance tests (synthetic only)"
-python3 -m unittest tests.test_reply_obligations -v
+[ -n "${SUITE_DONE:-}" ] || python3 -m unittest tests.test_reply_obligations -v
 
 echo "[2/3] Kill-after-commit recovery and duplicate-hook CLI check"
 TMP_ISO="$(mktemp -d "${TMPDIR:-/tmp}/gwyw-obligations-check.XXXXXX")"
@@ -94,6 +94,6 @@ print("PASS: no answer rollback during obligation recovery (sha256 unchanged)")
 PY
 
 echo "[3/3] Existing repository acceptance checks"
-bash "$ROOT/scripts/check-registry-config.sh"
+[ -n "${SUITE_DONE:-}" ] || bash "$ROOT/scripts/check-registry-config.sh"
 
 echo "PASS: COA-1409 reply obligations and reconciliation acceptance checks"

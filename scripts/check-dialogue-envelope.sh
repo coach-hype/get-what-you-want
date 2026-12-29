@@ -29,7 +29,7 @@ print("PASS: 30 question wording bindings match ssot/registry.json exactly")
 PY
 
 echo "[2/4] Turn envelope and composer acceptance tests (synthetic only)"
-python3 -m unittest tests.test_dialogue_turn -v
+[ -n "${SUITE_DONE:-}" ] || python3 -m unittest tests.test_dialogue_turn -v
 
 echo "[3/4] Every outcome carries acknowledgement, progress, one next action"
 TMP_ISO="$(mktemp -d "${TMPDIR:-/tmp}/gwyw-dialogue-check.XXXXXX")"
@@ -110,6 +110,6 @@ print("PASS: next/status/log/partial/skip/nudge outcomes carry ack, progress, on
 PY
 
 echo "[4/4] Existing repository acceptance checks"
-bash "$ROOT/scripts/check-registry-config.sh"
+[ -n "${SUITE_DONE:-}" ] || bash "$ROOT/scripts/check-registry-config.sh"
 
 echo "PASS: COA-1408 dialogue turn envelope and composer acceptance checks"

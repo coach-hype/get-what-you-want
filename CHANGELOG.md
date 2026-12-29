@@ -8,6 +8,16 @@
 
 The first number goes up when something you use has moved or stopped working. The second goes up for something new, and the third for a fix.
 
+## 3.7.0 (2026-12-29)
+
+**If you already use it:** nothing to do. An older `config.json` picks up the new words by itself.
+
+- **It hears more than shame:** it now also notices shutdown, brain fog and overwhelm. Crisis words still come first.
+- **Fewer wrong guesses:** "I ate too much" or "stuck in traffic" no longer counts as a feeling.
+- **One command for every check:** `bash scripts/check-all.sh`. GitHub runs it on each change, on Mac and Linux.
+
+Security fixes: none in this version.
+
 ## 3.6.0 (2026-12-29)
 
 **If you already use it, do this once:** run `python3 scripts/doctor.py`.

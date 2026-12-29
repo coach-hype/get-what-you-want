@@ -14,7 +14,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
 echo "[1/3] Repair, overflow, and amendment tests (synthetic only)"
-python3 -m unittest tests.test_repair_amend -v
+[ -n "${SUITE_DONE:-}" ] || python3 -m unittest tests.test_repair_amend -v
 
 echo "[2/3] CLI scenario: original bytes and position survive every path"
 TMP="$(mktemp -d "${TMPDIR:-/tmp}/gwyw-repair.XXXXXX")"
@@ -137,6 +137,6 @@ print("PASS: incomplete, stacked, late, and amendment paths preserved original b
 PY
 
 echo "[3/3] Registry, full test suite, baseline, and setup mirror checks"
-bash "$ROOT/scripts/check-registry-config.sh"
+[ -n "${SUITE_DONE:-}" ] || bash "$ROOT/scripts/check-registry-config.sh"
 
 echo "PASS: COA-1413 repair, overflow, and amendment acceptance checks"

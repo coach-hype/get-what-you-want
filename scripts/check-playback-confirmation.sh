@@ -14,7 +14,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
 echo "[1/3] Playback confirmation, fallback, and resume tests (synthetic only)"
-python3 -m unittest tests.test_playback_confirmation -v
+[ -n "${SUITE_DONE:-}" ] || python3 -m unittest tests.test_playback_confirmation -v
 
 echo "[2/3] Command line: owed, refused without proof, then satisfied"
 TMP="$(mktemp -d "${TMPDIR:-/tmp}/gwyw-playback.XXXXXX")"
@@ -40,6 +40,6 @@ fi
 echo "PASS: unproven send stayed owed; proven send satisfied the turn"
 
 echo "[3/3] Registry, full test suite, baseline, and setup mirror checks"
-bash "$ROOT/scripts/check-registry-config.sh"
+[ -n "${SUITE_DONE:-}" ] || bash "$ROOT/scripts/check-registry-config.sh"
 
 echo "PASS: COA-1411 playback confirmation and channel fallback acceptance checks"

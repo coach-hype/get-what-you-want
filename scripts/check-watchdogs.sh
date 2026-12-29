@@ -13,7 +13,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
 echo "[1/3] Silent, speaking, paused, and unavailable-channel tests (synthetic only)"
-python3 -m unittest tests.test_watchdog -v
+[ -n "${SUITE_DONE:-}" ] || python3 -m unittest tests.test_watchdog -v
 
 echo "[2/3] Command line: every watchdog action leaves the answers file and position alone"
 TMP="$(mktemp -d "${TMPDIR:-/tmp}/gwyw-watchdog.XXXXXX")"
@@ -38,6 +38,6 @@ done
 echo "PASS: $SEEN- answers file and position unchanged"
 
 echo "[3/3] Registry, full test suite, baseline, and setup mirror checks"
-bash "$ROOT/scripts/check-registry-config.sh"
+[ -n "${SUITE_DONE:-}" ] || bash "$ROOT/scripts/check-registry-config.sh"
 
 echo "PASS: COA-1412 delivery and response watchdog acceptance checks"

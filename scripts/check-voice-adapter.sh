@@ -40,7 +40,7 @@ print(
 PY
 
 echo "[2/4] Voice adapter acceptance tests (synthetic only)"
-python3 -m unittest tests.test_voice_adapter -v
+[ -n "${SUITE_DONE:-}" ] || python3 -m unittest tests.test_voice_adapter -v
 
 echo "[3/4] Route-disabled liveness is explicit and never silently off"
 python3 - "$ROOT" <<'PY'
@@ -70,6 +70,6 @@ print("PASS: route disabled -> alive=true, liveness_enabled=true, status=degrade
 PY
 
 echo "[4/4] Existing repository acceptance checks"
-bash "$ROOT/scripts/check-registry-config.sh"
+[ -n "${SUITE_DONE:-}" ] || bash "$ROOT/scripts/check-registry-config.sh"
 
 echo "PASS: COA-1410 voice endpointing and barge-in acceptance checks"
