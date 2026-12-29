@@ -1,0 +1,187 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Get What You Want: page data",
+  "description": "What this is: the shape the space page reads (space/sync.py builds it). Why it exists: any host can fill the page without guessing. How to use it: see sample.json. Next step: run python3 -m unittest tests.test_space_page.",
+  "type": "object",
+  "required": [
+    "today",
+    "name",
+    "thread",
+    "checkin_times",
+    "questions",
+    "days",
+    "followups",
+    "personal"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "today": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "thread": {
+      "type": "object",
+      "required": [
+        "name",
+        "url"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      }
+    },
+    "checkin_times": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "questions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "key",
+          "phase",
+          "phase_label",
+          "text",
+          "slots"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": [
+              "string",
+              "integer"
+            ]
+          },
+          "key": {
+            "type": "string"
+          },
+          "phase": {
+            "type": "string",
+            "enum": [
+              "morning_excavation",
+              "daytime",
+              "night_before",
+              "evening_synthesis"
+            ]
+          },
+          "phase_label": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "slots": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "name",
+                "label",
+                "min",
+                "max"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "min": {
+                  "type": "integer"
+                },
+                "max": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "days": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "date",
+          "answers",
+          "partials"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "date": {
+            "type": "string"
+          },
+          "answers": {
+            "type": "object"
+          },
+          "partials": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "followups": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "text",
+          "status",
+          "date",
+          "lane",
+          "note"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          },
+          "lane": {
+            "type": "string",
+            "enum": [
+              "do-now",
+              "calendar",
+              "decide",
+              "park"
+            ]
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "personal": {
+      "type": "object"
+    },
+    "inbox": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    }
+  }
+}
