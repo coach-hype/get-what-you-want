@@ -45,6 +45,7 @@ This repository was inspired by **Dan Koe**, "How to fix your entire life in 1 d
 - `flow/commitment_ledger.py` — one ledger for every commitment from a check-in: files each item once with provenance, binds a lane, and closes only with a receipt. See `docs/3-reference/commitment-ledger.md`.
 - `flow/micro_sequence.py` — one tiny step at a time from a stalled item or a stuck moment: one offer, a checked plan, one spoken step, and a full win for starting. See `docs/3-reference/micro-sequence.md`.
 - `flow/task_types.py` — one kind of task tagged after a yes, silent drop records, one curious question at a morning or evening check-in, and a matched intervention offer. See `docs/3-reference/task-types.md`.
+- `flow/checkin_proof.py` — whether each check-in ran, arrived and was answered. See `docs/3-reference/crisis-and-due.md`.
 - `flow/crisis.py` — the check every answer passes through, and the hold that keeps the next question back. See `docs/3-reference/crisis-and-due.md`.
 - `flow/due.py` — the question that fits the time of day. See `docs/3-reference/crisis-and-due.md`.
 - `flow/playbook.py` — one low-dopamine state block at a time from the SSOT, with the crisis reply first and a banned-word check. See `docs/3-reference/playbook-and-capacity.md`.

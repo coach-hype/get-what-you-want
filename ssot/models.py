@@ -250,11 +250,15 @@ class Logging(SsotModel):
 
 
 class Paths(SsotModel):
-    """Folders and the Python command on the person's machine."""
+    """Folders on the person's machine.
+
+    `python` and `skill_dir` are read from older settings and not used: the
+    scheduler finds its own folder and Python.
+    """
 
     answers_dir: Text
-    python: Text
-    skill_dir: Text
+    python: Text | None = None
+    skill_dir: Text | None = None
 
 
 class Person(SsotModel):
@@ -383,6 +387,7 @@ class Replies(SsotModel):
     skip_recognized: Spoken
     control_recognized: Spoken
     nothing_due: Spoken
+    checkin_failed: Spoken
     no_season: Spoken
     clean_slate: Spoken
 

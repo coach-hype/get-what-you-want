@@ -39,6 +39,18 @@ If the runner refuses the command, for example out of order, it still prints the
 
 A missed question closes with no debt, and nothing extra is saved about it. An unfinished morning waits: `--next` still offers it. An answer to a check-in that was asked is accepted later the same day.
 
+## Proof of delivery
+
+`python3 flow_runner.py --date DATE --proof` prints one row for each timed check-in whose time has come.
+
+| Fact | Where it comes from |
+|---|---|
+| `ran` | the mark a check-in leaves in the answers file when it asks |
+| `arrived` | a message id saved with `--arrived KEY --message-id ID`, or an answer |
+| `answered` | the answer itself |
+
+`problem` is `did_not_run`, `arrival_unproven` or empty. The program cannot check a message id with the channel, so the assistant must pass only an id it was given. A check-in held back by a crisis reply shows as `did_not_run`.
+
 ## Short output
 
 Add `--say` to any `flow_runner.py` mode. It prints only these fields: `kind`, `say`, `lead_in`, `key`, `parts_left`, `next` (the flags that save the reply) and `saved` (the receipt for what was just saved). Without `--say` the full output is unchanged.

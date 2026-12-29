@@ -7,7 +7,7 @@
     "what_this_is": "Example configuration for the Get What You Want flow bundle. Copy to config.json at the repo root and edit every value for the person who will use it.",
     "why_it_exists": "Name, timezone, schedule, host, paths, and Space slug differ per person and per assistant. They live here, in one file, instead of being guessed from memory or scattered through prompts."
   },
-  "bundle_version": "3.4.0",
+  "bundle_version": "3.5.0",
   "logging": {
     "dropbox_state_patch": "not part of logging; never required",
     "model": "one-leg",
@@ -15,9 +15,7 @@
     "space_mirror": "optional, may lag, never blocks logging, never advances position"
   },
   "paths": {
-    "answers_dir": "~/workspace/daily-questions",
-    "python": "python3",
-    "skill_dir": "~/workspace/custom-skills/get-what-you-want-flow"
+    "answers_dir": "~/workspace/daily-questions"
   },
   "person": {
     "host": "your assistant",
@@ -201,6 +199,10 @@
       "spoken": "That is all for now.",
       "builder_note": "Said when no check-in is open at this time of day."
     },
+    "checkin_failed": {
+      "spoken": "Your check-in did not work this time. You did nothing wrong. Say check in when you want to try it.",
+      "builder_note": "Said once a day by the scheduled job when the program fails."
+    },
     "no_season": {
       "spoken": "No season is open. Nothing changed.",
       "builder_note": ""
@@ -362,7 +364,7 @@
         "Gee whiz"
       ]
     },
-    "hosts": "Claude Duo, ChatGPT DOTS, Grok Bot and Muse Bot",
+    "hosts": "Claude Duet, ChatGPT Dots, Grok Bot and Muse Bot",
     "on_ramp": "Need help with something smaller first?",
     "walkthroughs": [
       {
