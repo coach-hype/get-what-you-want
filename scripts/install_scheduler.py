@@ -4,11 +4,11 @@
 What this is: the scheduler installer for the Get What You Want flow.
 Why it exists: the six daytime interrupts and the night-before plan only
 happen if something fires at the scheduled times, and a script must never
-silently install cron entries on a person's machine or in their Muse.
+silently install cron entries on a person's machine or in their assistant.
 So this script generates a complete, inspectable schedule spec (JSON)
 plus step-by-step instructions, and installs nothing itself. The agent
 or person reading the spec creates the entries with their own scheduler
-(Muse cron tools, crontab, launchd, systemd timers, ...).
+(the assistant's own scheduled jobs, crontab, launchd, systemd timers, ...).
 How to use:
   install_scheduler.py [--config PATH] [--write-spec PATH] [--apply]
   --config     config.json to read (default: ../config.json if it exists,
@@ -255,15 +255,16 @@ def main():
 
     instructions = [
         "Nothing was installed. This script never installs silently.",
-        "Muse: create one scheduled job per entry with trigger=cron, using "
+        "In your assistant (Claude Duet, ChatGPT Dots, Grok Bot, Muse Bot or another "
+        "that can schedule): create one scheduled job per entry with trigger=cron, using "
         "its name, cron expression, timezone, and prompt verbatim. "
         "first_chat_of_day and after_daytime_2100 entries are behavior rules "
         "for the agent, not cron jobs; record them in the skill/heartbeat "
         "instructions instead.",
         "Plain crontab alternative: review spec.crontab_block, then add it "
         "with `crontab -e` yourself. Note a bare crontab nudge only prints "
-        "the question to stdout; it does not message the person. The Muse "
-        "scheduled-job route is the one that actually asks. Mac cron ignores "
+        "the question to stdout; it does not message the person. The assistant's "
+        "own scheduled job is the one that actually asks. Mac cron ignores "
         "CRON_TZ and uses the Mac's own time zone.",
         "Keep one sender. Remove older check-in jobs once these work.",
         f"At the end of a day, run `{python} {runner} --date DATE --proof` to see "
