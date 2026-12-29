@@ -132,9 +132,9 @@ export function tokenize(text: string): string[] {
   return text
     // Drop logging metadata so the counts measure the person's words, not the
     // wrapper: bracketed markers ("[scheduled 11:00 ET, logged 15:43 ET]")
-    // and the synthesis prefix on evening answers ("Lyric synthesis, not
-    // the person verbatim: …"). The stored answer text itself is never altered.
-    .replace(/^\s*lyric synthesis, not oliver verbatim:\s*/i, " ")
+    // and the synthesis prefix on evening answers ("Summary, not
+    // the person's own words: …"). The stored answer text itself is never altered.
+    .replace(/^\s*[\w ]{0,30}synthesis, not [\w ]{1,30} verbatim:\s*/i, " ")
     .replace(/\[[^\]]*\]/g, " ")
     .toLowerCase()
     .replace(/[’']/g, "")
