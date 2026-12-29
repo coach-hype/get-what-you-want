@@ -29,7 +29,7 @@ The newest one on the `main` branch.
 
 ## What we do about it
 
-- The check-in program makes no network calls. It has [one dependency](requirements.txt), and its version is fixed.
+- The check-in program makes no network calls. It needs [two packages](requirements.txt), and their versions are fixed.
 - A check looks for keys, home folders and emails before anything is made public: `node scripts/check-private.mjs`.
 - Each skill is scanned: `python3 scripts/check_skill_safety.py`.
 - What we can't protect you from is in [limits and risks](docs/arc42/limits-and-risks.md).

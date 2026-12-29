@@ -10,12 +10,12 @@
 
 ## 1. Place the bundle and verify it
 
-Copy this whole folder to `~/get-what-you-want/` (or your assistant's skill folder), keeping `scripts/`. Then install the one dependency and verify the files before trusting them:
+Copy this whole folder to `~/get-what-you-want/` (or your assistant's skill folder), keeping `scripts/`. You need Python 3.11 or newer; `python3 --version` shows yours. Then install the two packages it needs and verify the files before trusting them:
 
 ```bash
 cd ~/get-what-you-want
 python3 -m venv .venv && . .venv/bin/activate   # a private Python for this folder
-pip install -r requirements.txt                # the one dependency: Pydantic, pinned
+pip install -r requirements.txt                # two packages, Pydantic and RapidFuzz, at fixed versions
 python3 flow/registry.py                            # derives question/slot counts from ssot/registry.json and verifies approved totals
 python3 scripts/mirror_setup.py --check-only   # verifies setup.html embeds the canonical SSOT files byte-exact; prints "ok": true
 ```
@@ -70,5 +70,13 @@ python3 space/sync.py offer
 ```
 
 Say what `ask` prints, then save the reply: `python3 space/sync.py offer --answer yes` (or `no`, `later`). On yes, follow [hosts](hosts/README.md). Credits: [CREDITS.md](CREDITS.md).
+
+## 7. Check the whole setup
+
+```bash
+python3 scripts/doctor.py
+```
+
+Each problem comes with one fix. Notes for your assistant are in [hosts](hosts/README.md).
 
 **Next step:** finish step 2, run the step 3 smoke test, and ask M01 exactly as printed.

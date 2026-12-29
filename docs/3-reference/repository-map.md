@@ -68,6 +68,9 @@ This repository was inspired by **Dan Koe**, "How to fix your entire life in 1 d
 - `skills/template/SKILL.md` — a blank skill to copy.
 - `skills/dry-run/SKILL.md` — the read-only dry-run skill contributors run on their own model.
 - `skill.yaml` — skill metadata.
+- `scripts/doctor.py` — checks the whole setup, from Python to the last check-in, and gives one fix for each problem.
+- `scripts/pointer_block.py` — adds or removes one marked block in a file your assistant reads. The words are in `templates/pointer-block.txt`.
+- `hosts/` — setup notes for each assistant, on top of `hosts/SETUP.md`.
 - `scripts/install_skill.py` — links each folder in `install.skill_dirs` to this one, moves an older copy to `install.backup_dir`, and checks the links with `--check`.
 - `evals/README.md` — how the skill evals work and how to run the prompt lists against a host model by hand.
 - `evals/skill-evals.json` — eight trigger prompts, eight near-miss prompts, and a three-turn sample session.

@@ -8,6 +8,17 @@
 
 The first number goes up when something you use has moved or stopped working. The second goes up for something new, and the third for a fix.
 
+## 3.6.0 (2026-12-29)
+
+**If you already use it, do this once:** run `python3 scripts/doctor.py`.
+
+- **Doctor:** one command checks the whole setup and gives one fix for each problem.
+- **Setup notes for each assistant:** [hosts](hosts/README.md) covers Claude Duet, ChatGPT Dots, Grok Bot, Muse Bot and any other, by voice or by typing. It says what has not been tested.
+- **Your own files stay yours:** `scripts/pointer_block.py` adds a marked block to a file your assistant reads, and can take it out again.
+- **Python 3.11 or newer** is now stated, and an older one gets a plain answer.
+
+Security fixes: none in this version.
+
 ## 3.5.1 (2026-12-29)
 
 **If you already use it:** nothing to do.

@@ -6,3 +6,5 @@ Benefits: change a value once and everything follows.
 How to use it: read values through ssot/loader.py only.
 One next step: read ssot/README.md.
 """
+
+LOWEST_PYTHON = (3, 11)  # RapidFuzz, pinned in requirements.txt, needs it
