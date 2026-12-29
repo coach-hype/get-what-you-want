@@ -29,7 +29,7 @@
   /* A preview file carries its pictures inside it; in the repo they are in visual/. */
   const asset = (path) => (window.GWYW_FILES || {})[path] || (TEST ? "../../visual/" : "") + path;
 
-  let data = null, view = "today", tab = "today", raw = false, word = "", host = null, started = false;
+  let data = null, view = "today", tab = "today", raw = false, word = "", host = null, started = false, helping = false;
   const drafts = {};
   const main = document.getElementById("main");
   const status = document.getElementById("status");
@@ -75,6 +75,7 @@
         if (!r.ok) throw new Error(out.error);
         return out;
       },
+      async resume() { await fetch("resume", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" }); },
     };
   }
   async function claudeHost() {
@@ -115,6 +116,21 @@
     return data.questions.find((q) => !isDone(day, q) && !slotsFull(day, q));
   }
 
+  /* ---- help first ---- */
+  const plain = (text) => text.replace(/[\u2018-\u201b]/g, "'").toLowerCase().replace(/\s+/g, " ");
+  const needsHelp = (text) => data.crisis.phrases.some((p) => plain(text).includes(plain(p)));
+  function helpCard() {
+    return el("section", { class: "card next", id: "help", tabindex: "-1" },
+      data.crisis.say.split("\n\n").map((part) => el("p", { class: "answer" }, part)),
+      data.crisis.contacts.map((c) => el("a", { class: "contact", href: c.href }, c.label)),
+      el("button", { onclick: async () => {
+        helping = false;
+        data.held = false;
+        if (host.resume) await host.resume();
+        render();
+      } }, "Go on with my questions"));
+  }
+
   /* ---- pieces ---- */
   function pillar(day) {
     const stones = data.days.filter((d) => Object.values(d.answers).some((a) => !a.skipped)).length;
@@ -152,15 +168,19 @@
       const text = box.value.trim();
       if (!text) { status.textContent = "Write a few words first."; box.focus(); return; }
       send.disabled = true;
+      /* Shown before anything is sent, so no network or refusal can hide it. */
+      const help = needsHelp(text);
+      if (help) { helping = true; render(); document.getElementById("help").focus(); }
       try {
         const saved = await host.send({ id: crypto.randomUUID(), date: day.date, key: q.key, slot: slot ? slot.name : null, text });
-        if (saved.status === "refused") { status.textContent = saved.reason; send.disabled = false; return; }
+        if (saved.status === "refused" && !help) { status.textContent = saved.reason; send.disabled = false; return; }
         delete drafts[id];
-        status.textContent = TEST ? "Test page: your words show here and nothing is saved."
+        status.textContent = help ? "" : TEST ? "Test page: your words show here and nothing is saved."
           : saved.status === "filed" ? "Saved to your record." : "Saved here. Your assistant files it at its next turn.";
         data = await host.load();
         if (saved.status === "waiting" && !data.inbox.some((e) => e.id === saved.id)) data.inbox.push(saved);
         render();
+        if (help) document.getElementById("help").focus();
       } catch (err) {
         status.textContent = "Not saved: " + err.message + " Your words are still in the box.";
         send.disabled = false;
@@ -242,7 +262,8 @@
     const at = Math.max(0, dates.indexOf(view));
     const day = dayFor(view);
     const isToday = view === data.today;
-    const next = isToday ? nextQuestion(day) : null;
+    const due = data.questions.find((q) => q.key === data.due_key && !isDone(day, q));
+    const next = isToday ? due || nextQuestion(day) : null;
     const greeting = (data.personal || {}).greeting;
     const go = (i) => { view = dates[i]; render(); };
     const notice = (data.personal || {}).notice;
@@ -254,7 +275,7 @@
         el("button", { "aria-label": "Later day", disabled: at >= dates.length - 1, onclick: () => go(at + 1) }, "›")),
       greeting && isToday ? el("p", { lang: greeting.lang || null }, greeting.text, greeting.translation ? el("span", { class: "muted" }, " " + greeting.translation) : null) : null,
       !isToday ? null : art(!started ? "welcome" : next ? next.phase : "evening_synthesis"),
-      !isToday ? null : next ? el("section", { class: "card next fresh" },
+      !isToday ? null : helping || data.held ? helpCard() : next ? el("section", { class: "card next fresh" },
         el("p", { class: "label" }, "Next · " + (PHASES.find(([id]) => id === next.phase) || [0, next.phase_label])[1]), el("h2", {}, next.text), progress(day), starter(day, next))
         : el("section", { class: "card next" }, el("h2", {}, "Everything for today is in. Time for guilt-free play."), progress(day)),
       isToday ? null : progress(day),

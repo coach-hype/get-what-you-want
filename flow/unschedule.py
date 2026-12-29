@@ -41,6 +41,7 @@ HERE = Path(__file__).resolve().parent.parent  # the repository root
 for _folder in (HERE / "flow", HERE):
     if str(_folder) not in sys.path:
         sys.path.insert(0, str(_folder))
+import crisis  # noqa: E402
 import reply_obligations as ro  # noqa: E402
 import store  # noqa: E402
 from ssot import loader  # noqa: E402
@@ -311,6 +312,10 @@ def save_onboarding_answer(answers_dir, key, answer, now=None):
             "answer = excluded.answer, answered_at = excluded.answered_at",
             (key, text, now_dt.isoformat()),
         )
+    if crisis.has_phrase(text):
+        crisis.hold(answers_dir, now_dt.date().isoformat())
+        return {"ok": True, "command": "onboard", "saved_key": key,
+                "say": crisis.help_text(), "next_action": crisis.action()}
     nxt = _first_unanswered(answers_dir)
     if nxt is None:
         out = _onboard_complete()

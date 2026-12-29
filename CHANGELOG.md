@@ -8,6 +8,16 @@
 
 The first number goes up when something you use has moved or stopped working. The second goes up for something new, and the third for a fix.
 
+## 3.4.0 (2026-12-29)
+
+**If you already use it, do this once:** run `python3 scripts/install_scheduler.py` and replace your old scheduled commands with the new ones. If you use the Claude page, publish it and fill it again. Your own `config.json` still works.
+
+- **Crisis words:** every answer is now checked by the program. Help comes first, with links to call or text, and your questions wait until you say so. It matches set phrases, so it can miss some.
+- **Check-ins follow the clock:** `flow_runner.py --due` asks the question for this time of day. An unfinished morning no longer blocks the rest of the day.
+- **Shorter turns:** `--say` prints only the words to speak and how to save the reply.
+
+Security fixes: none in this version.
+
 ## 3.3.0 (2026-12-28)
 
 **If you already use it, do this once:** run `python3 scripts/install_skill.py`. Your own `config.json` still works.

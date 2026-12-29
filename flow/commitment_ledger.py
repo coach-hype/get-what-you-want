@@ -42,6 +42,7 @@ HERE = Path(__file__).resolve().parent.parent  # the repository root
 for _folder in (HERE / "flow", HERE):
     if str(_folder) not in sys.path:
         sys.path.insert(0, str(_folder))
+import crisis  # noqa: E402
 import reply_obligations as ro  # noqa: E402
 import store  # noqa: E402
 from ssot import loader  # noqa: E402
@@ -429,6 +430,10 @@ def extract(answers_dir, date, key, now=None):
     do_now, calendar, decide, park = _lane_names(config)
     blocks, log_block = _last_log_block(answers_dir, date, key)
     sources = _sources_for(config, blocks, log_block, key)
+    # Words about ending or hurting a life are never a to-do.
+    if any(crisis.has_phrase(text) for text in
+           [log_block["fragment"], *(source["text"] for source in sources)]):
+        sources = []
     now_iso = _now_dt(config, now).isoformat()
     added = []
     duplicates = []
@@ -482,6 +487,12 @@ def propose(answers_dir, date, key, text, now=None):
             "the proposed text is empty.",
             "a candidate carries the words to ask about.",
             "pass --text with the proposed commitment.",
+        )
+    if crisis.has_phrase(cleaned):
+        raise LedgerError(
+            "these words are a crisis, not a commitment.",
+            "help comes before any to-do.",
+            "say the help text from python3 flow_runner.py --next.",
         )
     _blocks, log_block = _last_log_block(answers_dir, date, key)
     block_sha256 = ro.sha256_text(log_block["raw"])

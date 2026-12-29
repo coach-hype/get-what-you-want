@@ -44,6 +44,7 @@ HERE = Path(__file__).resolve().parent.parent  # the repository root
 for _folder in (HERE / "flow", HERE):
     if str(_folder) not in sys.path:
         sys.path.insert(0, str(_folder))
+import crisis  # noqa: E402
 import registry as registry_mod  # noqa: E402
 import repair_amend as ra  # noqa: E402
 import reply_obligations as ro  # noqa: E402
@@ -113,10 +114,29 @@ def _position(answers_dir, date):
     return state["position"]
 
 
+def _last_asked(answers_dir, date, state):
+    """The question last put to the person, while it is still unanswered.
+
+    A check-in follows the clock, so it can sit past an unfinished morning.
+    """
+    receipts = ro.ObligationStore(answers_dir)._read_map("receipts.json").values()
+    turns = [r for r in receipts if r.get("date") == date and r.get("reply_kind") != "refusal"]
+    if not turns:
+        return None
+    last = max(turns, key=lambda r: (r.get("position") or 0, r.get("sequence") or 0))
+    action = last["response"]["turn_envelope"]["next_action"]
+    key = action.get("key") if action["type"] in ("ask", "log") else None
+    if key in {a["key"] for a in state["answers"]} or any(a.get("open") for a in state["answers"]):
+        return None  # answered already, or a reopened question comes first
+    return key
+
+
 def _current_action(answers_dir, date, registry):
     state = ra.effective_state(answers_dir, date)
     pos = state["position"]
-    key = pos["next_key"]
+    if crisis.held(answers_dir, date):
+        return pos, crisis.action()
+    key = _last_asked(answers_dir, date, state) or pos["next_key"]
     if key is None:
         return pos, {
             "type": "complete",
@@ -216,6 +236,8 @@ class MetaJournal:
         }
 
     def write_state(self, *, paused, reason):
+        if paused and crisis.held(self.store.answers_dir, self.date):
+            reason = crisis.REASON  # only resume ends a crisis hold
         self.store.state_dir.mkdir(parents=True, exist_ok=True)
         data = {
             "paused": bool(paused),
@@ -425,6 +447,8 @@ class MetaRouter:
             )
         utt_sha = sha256_text(utterance)
         pos_before = _position(self.answers_dir, self.date)
+        if crisis.has_phrase(utterance):
+            return self._crisis(utt_sha, pos_before)
         intent, control, matched = classify(utterance)
         confidence = 1.0 if matched != "default_answer" else 0.5  # ssot-ok: a different ratio
         clarify = None
@@ -626,6 +650,38 @@ class MetaRouter:
             "runner_receipt": runner_receipt,
         }
         return result
+
+    def _crisis(self, utt_sha, position):
+        """Help is the whole reply. The words are not kept in the meta journal."""
+        crisis.hold(self.answers_dir, self.date)
+        return {
+            "ok": True,
+            "meta_router_version": META_ROUTER_VERSION,
+            "date": self.date,
+            "intent": crisis.REASON,
+            "control": None,
+            "matched": "crisis_phrase",
+            "confidence": 1.0,  # ssot-ok: a certain match
+            "utterance_sha256": utt_sha,
+            "annotated": False,
+            "meta_retained": False,
+            "answer_written": False,
+            "fills_answer_slot": False,
+            "position_before": position,
+            "position_after": position,
+            "position_unchanged": True,
+            "flow_paused": True,
+            "paused": True,
+            "design_talk": False,
+            "build_authorized": False,
+            "executed": False,
+            "response": crisis.help_text(),
+            "clarifying_question": None,
+            "commands": [],
+            "next_action": crisis.action(),
+            "target_key": None,
+            "runner_receipt": None,
+        }
 
     def status(self):
         pos, action = _current_action(self.answers_dir, self.date, self.registry)

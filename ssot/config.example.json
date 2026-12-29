@@ -7,7 +7,7 @@
     "what_this_is": "Example configuration for the Get What You Want flow bundle. Copy to config.json at the repo root and edit every value for the person who will use it.",
     "why_it_exists": "Name, timezone, schedule, host, paths, and Space slug differ per person and per assistant. They live here, in one file, instead of being guessed from memory or scattered through prompts."
   },
-  "bundle_version": "3.3.0",
+  "bundle_version": "3.4.0",
   "logging": {
     "dropbox_state_patch": "not part of logging; never required",
     "model": "one-leg",
@@ -196,6 +196,10 @@
     "control_recognized": {
       "spoken": "Control recognized. Nothing was logged and position is unchanged.",
       "builder_note": ""
+    },
+    "nothing_due": {
+      "spoken": "That is all for now.",
+      "builder_note": "Said when no check-in is open at this time of day."
     },
     "no_season": {
       "spoken": "No season is open. Nothing changed.",
@@ -1152,6 +1156,30 @@
       "spoken": "It sounds like you are carrying a deeply overwhelming load right now. While I am here to help with daily structure, I am an AI assistant, not a crisis counselor or medical professional.\n\nPlease connect with dedicated, confidential support right away:\n- 988 Suicide & Crisis Lifeline: Call or text 988. Free, confidential, 24/7.\n- Crisis Text Line: Text HOME to 741741\n- SAMHSA National Helpline: Call 1-800-662-4357\n\nYou don't have to carry this alone. Please reach out to one of these resources.",
       "builder_note": "Safety text. SKILL.md carries the same words, and a test keeps the two the same."
     }
+  },
+  "crisis": {
+    "contacts": [
+      {
+        "label": "Call 988",
+        "href": "tel:988"
+      },
+      {
+        "label": "Text 988",
+        "href": "sms:988"
+      },
+      {
+        "label": "Text HOME to 741741",
+        "href": "sms:741741"
+      },
+      {
+        "label": "Call 1-800-662-4357",
+        "href": "tel:+18006624357"
+      },
+      {
+        "label": "Outside the US: find a helpline",
+        "href": "https://findahelpline.com"
+      }
+    ]
   },
   "capacity": {
     "default_mode": "FULL",

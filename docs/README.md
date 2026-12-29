@@ -38,6 +38,7 @@ Each page has one right folder. [triADiC Governance](TRIADIC.md) says which.
 - [Cold-boot portability and final metrics (COA-1416)](3-reference/cold-boot-and-metrics.md)
 - [Commitment ledger](3-reference/commitment-ledger.md)
 - [Session conformance check](3-reference/conformance.md)
+- [Crisis check and check-in clock](3-reference/crisis-and-due.md)
 - [Space data contract](3-reference/data-contract.md)
 - [Dialogue state and turn envelope (COA-1408)](3-reference/dialogue-turn-envelope.md)
 - [Legacy skill notes](3-reference/legacy-skill-notes.md)

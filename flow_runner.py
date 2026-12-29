@@ -39,6 +39,8 @@ How to use:
   flow_runner.py --date YYYY-MM-DD --partial KEY --slot NAME [--actual-at TIMESTAMP] --answer-file FILE [--late]
   flow_runner.py --date YYYY-MM-DD --log KEY [--actual-at TIMESTAMP] [--answer-file FILE] [--late]
   flow_runner.py --date YYYY-MM-DD --skip KEY
+  flow_runner.py --due                       the check-in that fits the time now
+  add --say to any mode for the short output a voice turn needs
   flow_runner.py --date YYYY-MM-DD --nudge
   flow_runner.py --date YYYY-MM-DD --status
   (--answer-file is required for non-slot questions; for slot questions it
@@ -67,6 +69,8 @@ HERE = Path(__file__).resolve().parent
 for _folder in (HERE / "flow", HERE):
     if str(_folder) not in sys.path:
         sys.path.insert(0, str(_folder))
+import crisis  # noqa: E402
+import due  # noqa: E402
 import registry as registry_mod  # noqa: E402
 import dialogue_state as dialogue_state_mod  # noqa: E402
 import reply_obligations as reply_obligations_mod  # noqa: E402
@@ -116,6 +120,12 @@ ACTIVE_DATE = None
 # Answers position read before the reply is built, so a commit made by another
 # process in between outranks this reply instead of being hidden by it.
 INPUT_POSITION = None
+# --now replaces the clock for this run.
+NOW = None
+# Set when the words handed in hold a crisis phrase, so a refusal still helps.
+IN_CRISIS = False
+# --say prints only the words to speak and the command that saves the reply.
+SAY = False
 
 def _record_refusal_obligation(final_text):
     """Best-effort durable refusal; the refusal line itself still prints."""
@@ -132,10 +142,12 @@ def refuse(msg):
                f"Fix:{fix}" if fix else f"{msg} Why: the runner fails closed so answers stay verbatim and in order.")
     final = f"REFUSED: {msg}"
     _record_refusal_obligation(final)
+    if IN_CRISIS:
+        print(json.dumps({"say": crisis.help_text(), "next_action": crisis.action()}, indent=2))
     sys.exit(final)
 
 def now_local():
-    return datetime.now(TZ).replace(microsecond=0)
+    return NOW or datetime.now(TZ).replace(microsecond=0)
 
 def format_actual(dt):
     return f"{dt.isoformat(timespec='seconds')} {TZ_NAME}"
@@ -342,6 +354,34 @@ def slot_progress(date, q):
             "remaining_text": ("all slots full" if not remaining else
                                "need " + " + ".join(remaining))}
 
+def spoken_turn(payload):
+    """The few fields a voice turn needs, cut from the full output."""
+    action = payload["turn_envelope"]["next_action"]
+    out = {"saved": payload.get("logged") or payload.get("partial_logged") or payload.get("skipped"),
+           "kind": action["type"]}
+    if payload.get("nudge") == "day_off":
+        out.update(kind="day_off", say=payload["message"])
+    elif "nudge" in payload and payload["nudge"] != "sent" and action["type"] != "crisis":
+        out.update(kind="quiet", say=None)  # nothing due, or asked already
+    elif action["type"] == "log":
+        out.update(say=None, key=action["key"], next=f"--log {action['key']}")
+    elif action["type"] == "ask":
+        key = action["key"]
+        out.update(lead_in=loader.load_config().wording.spoken_lead_in, say=action["question"], key=key)
+        progress = action.get("slot_progress")
+        if progress:
+            slot = next(s for s in progress["slots"] if s["filled"] < s["min"])
+            out["parts_left"] = progress["remaining_text"]
+            out["next"] = f"--partial {key} --slot {slot['name']} --answer-file FILE"
+        else:
+            out["next"] = f"--log {key} --answer-file FILE"
+    else:
+        out["say"] = action["message"]
+    return {name: value for name, value in out.items() if value is not None or name == "say"}
+
+def emit(payload):
+    print(json.dumps(spoken_turn(payload) if SAY else payload, indent=2, ensure_ascii=not SAY))
+
 def build_turn_state(date, next_info, phase_scope=None, warnings=None):
     return dialogue_state_mod.build_dialogue_state(
         date=date,
@@ -376,6 +416,15 @@ def attach_turn(
         state = build_turn_state(
             date, next_info, phase_scope=phase_scope, warnings=warnings
         )
+    if crisis.held(ANSWERS_DIR, date):
+        # Help is the only thing to say, and no question goes with it.
+        state = {**state, "current": None}
+        outcome, next_action, slot_progress = crisis.OUTCOME, crisis.action(), None
+        acknowledgement = dialogue_state_mod.make_acknowledgement(
+            crisis.OUTCOME, crisis.help_text())
+        for field in ("next_in_phase", "next_step", "next"):
+            payload.pop(field, None)
+        payload["say"] = crisis.help_text()
     envelope = dialogue_state_mod.compose_turn_envelope(
         turn=turn,
         outcome=outcome,
@@ -463,20 +512,63 @@ def status(date):
     return payload
 
 
+def question_info(date, key):
+    ph, label, q = ALL[KEY_INDEX[key]]
+    sched = q.get("scheduled") or next(p["scheduled"] for p in PHASES if p["phase"] == ph)
+    out = {"date": date, "phase": ph, "phase_label": label,
+           "next_id": q["id"], "next_key": key,
+           "scheduled": sched, "next_question": q["question"]}
+    prog = slot_progress(date, q)
+    if prog:
+        out["slot_progress"] = prog
+    return out
+
+def nudged(date):
+    """Keys of the questions a check-in already asked on this date."""
+    return {m.group(1) for m in NUDGE_RE.finditer(read_answers(date))}
+
+def due_key(date):
+    """The question due now, or None. The clock only speaks for its own day."""
+    now = now_local()
+    if date != now.date().isoformat():
+        return None
+    return next(iter(due.open_keys(PHASES, SCHEDULE, logged(date), now)), None)
+
+def is_open_checkin(date, key):
+    """True for a daytime check-in that was asked, or is due, and has no answer.
+
+    A daytime question stands alone, so earlier missed ones never block it.
+    """
+    return (ALL[KEY_INDEX[key]][0] == due.DAYTIME and key not in logged(date)
+            and (key in nudged(date) or key == due_key(date)))
+
+def follow_on(date, phase):
+    """(question info, action) after an answer: finish the phase, then the clock.
+
+    On any day but today there is no clock, so the order of the questions holds.
+    """
+    overall = next_question(date)
+    if overall["next_key"] is None or date != now_local().date().isoformat():
+        return overall, None
+    if phase != due.DAYTIME:
+        same = next_question(date, phase)
+        if same["next_key"]:
+            return same, None
+    key = due_key(date)
+    if key:
+        return question_info(date, key), None
+    return overall, nothing_due()
+
+def nothing_due():
+    return {"type": "phase_complete", "message": REPLIES.nothing_due}
+
 def next_question(date, phase=None):
     done = logged(date)
     for ph, label, q in ALL:
         if phase and ph != phase:
             continue
         if q["key"] not in done:
-            sched = q.get("scheduled") or next(p["scheduled"] for p in PHASES if p["phase"] == ph)
-            out = {"date": date, "phase": ph, "phase_label": label,
-                   "next_id": q["id"], "next_key": q["key"],
-                   "scheduled": sched, "next_question": q["question"]}
-            prog = slot_progress(date, q)
-            if prog:
-                out["slot_progress"] = prog
-            return out
+            return question_info(date, q["key"])
     return {"date": date, "phase": phase, "next_id": None,
             "next_key": None, "next_question": None}
 
@@ -500,6 +592,8 @@ def require_next(date, key, verb, late=False):
         sched = q.get("scheduled") or next(p["scheduled"] for p in PHASES if p["phase"] == ph)
         return ph, label, q, {"scheduled": sched, "next_key": key,
                               "next_id": q["id"], "phase": ph}
+    if is_open_checkin(date, key):
+        return ph, label, q, question_info(date, key)
     nxt = next_question(date, ph)
     if nxt["next_key"] is None:
         refuse(f"phase {ph} already complete for {date}. Fix: run --status.")
@@ -597,7 +691,7 @@ def log_partial(date, key, slot, actual_dt, fragment, late=False):
         request={"mode": "partial", "date": date, "key": key, "slot": slot,
                  "late": bool(late)},
     )
-    print(json.dumps(receipt, indent=2))
+    emit(receipt)
 
 def assemble_from_partials(date, q):
     have = partials(date).get(q["key"], {})
@@ -726,7 +820,8 @@ def log_answer(date, key, actual_dt, answer, late=False):
         "next_in_phase": after,
         "warnings": validate_answers(date),
     }
-    state = build_turn_state(date, next_question(date), warnings=receipt["warnings"])
+    following, close = follow_on(date, ph)
+    state = build_turn_state(date, following, warnings=receipt["warnings"])
     ack = dialogue_state_mod.make_acknowledgement(
         "answer_logged",
         (REPLIES.answer_logged_late if late
@@ -734,7 +829,7 @@ def log_answer(date, key, actual_dt, answer, late=False):
         question_id=q["id"], question_key=key, late=bool(late),
     )
     attach_turn(
-        receipt, date, turn="log", outcome="answer_logged",
+        receipt, date, turn="log", outcome="answer_logged", next_action=close,
         acknowledgement=ack, warnings=receipt["warnings"], state=state,
     )
     record_reply_obligation(
@@ -744,13 +839,13 @@ def log_answer(date, key, actual_dt, answer, late=False):
     )
     index_ok = index_answer(p)
     file_commitments(date, key, index_ok=index_ok)
-    print(json.dumps(receipt, indent=2))
+    emit(receipt)
 
 def skip_answer(date, key):
     ph, label, q = find(key)
     if key in logged(date):
         refuse(f"{q['id']} {key} already logged/skipped. Fix: cannot skip twice.")
-    nxt = next_question(date, ph)
+    nxt = question_info(date, key) if is_open_checkin(date, key) else next_question(date, ph)
     if nxt["next_key"] is None or key != nxt["next_key"]:
         refuse(f"can only skip the current question in {ph}. "
                f"Next is {nxt.get('next_id')} {nxt.get('next_key')}, got {key}. "
@@ -765,23 +860,58 @@ def skip_answer(date, key):
         "next_in_phase": after,
         "warnings": warn + validate_answers(date),
     }
-    state = build_turn_state(date, next_question(date), warnings=receipt["warnings"])
+    following, close = follow_on(date, ph)
+    state = build_turn_state(date, following, warnings=receipt["warnings"])
     ack = dialogue_state_mod.make_acknowledgement(
         "question_skipped",
         REPLIES.question_skipped.format(id=q["id"], key=key),
         question_id=q["id"], question_key=key,
     )
     attach_turn(
-        receipt, date, turn="skip", outcome="question_skipped",
+        receipt, date, turn="skip", outcome="question_skipped", next_action=close,
         acknowledgement=ack, warnings=receipt["warnings"], state=state,
     )
     record_reply_obligation(
         receipt, date, "skip", commit_path=p,
         request={"mode": "skip", "date": date, "key": key},
     )
-    print(json.dumps(receipt, indent=2))
+    emit(receipt)
 
-def nudge(date):
+def help_first(date, turn):
+    """While a crisis hold is on, every ask is the help text and nothing else."""
+    payload = {"date": date}
+    attach_turn(payload, date, turn=turn, outcome=crisis.OUTCOME,
+                acknowledgement=dialogue_state_mod.make_acknowledgement(
+                    crisis.OUTCOME, crisis.help_text()),
+                state=build_turn_state(date, None))
+    record_reply_obligation(payload, date, turn, request={"mode": turn, "date": date})
+    emit(payload)
+
+def ask_due(date):
+    """Offer the check-in that fits the time, once for each slot."""
+    if date != now_local().date().isoformat():
+        refuse(f"--due reads the clock, and {date} is not today in {TZ_NAME}. "
+               "Fix: leave --date out, or use --next for another day.")
+    key = due_key(date)
+    if key or day_off_for(date) or next_question(date)["next_key"] is None:
+        return nudge(date, key)
+    # Nothing is owed at a quiet time, so nothing goes in the reply ledger.
+    payload = {"nudge": None, "date": date, "message": REPLIES.nothing_due,
+               "next_step": "Stay quiet unless the person is here and asks. Then run --next."}
+    attach_turn(payload, date, turn="due", outcome="nothing_due",
+                acknowledgement=dialogue_state_mod.make_acknowledgement(
+                    "nothing_due", REPLIES.nothing_due),
+                next_action=nothing_due(), state=build_turn_state(date, next_question(date)))
+    emit(payload)
+
+def already_asked(date, key, by_slot):
+    """A daytime slot is one question; any other slot is its whole phase."""
+    ph = ALL[KEY_INDEX[key]][0]
+    if not by_slot or ph == due.DAYTIME:
+        return key in nudged(date)
+    return any(ALL[KEY_INDEX[k]][0] == ph for k in nudged(date) if k in KEY_INDEX)
+
+def nudge(date, due_now=None):
     standby = day_off_for(date)
     if standby:
         payload = {
@@ -802,9 +932,9 @@ def nudge(date):
             payload, date, turn="nudge", outcome="day_off",
             acknowledgement=ack, state=state,
         )
-        print(json.dumps(payload, indent=2))
+        emit(payload)
         return
-    nxt = next_question(date)
+    nxt = question_info(date, due_now) if due_now else next_question(date)
     if nxt["next_key"] is None:
         payload = {"nudge": None, "message": REPLIES.day_complete_short,
                    "date": date}
@@ -821,11 +951,11 @@ def nudge(date):
             payload, date, "nudge",
             request={"mode": "nudge", "date": date},
         )
-        print(json.dumps(payload, indent=2))
+        emit(payload)
         return
     key = nxt["next_key"]
     state = build_turn_state(date, nxt)
-    if any(m.group(1) == key for m in NUDGE_RE.finditer(read_answers(date))):
+    if already_asked(date, key, by_slot=bool(due_now)):
         payload = {"nudge": "already_sent", "date": date,
                    "next_id": nxt["next_id"], "next_key": key}
         ack = dialogue_state_mod.make_acknowledgement(
@@ -841,7 +971,7 @@ def nudge(date):
             payload, date, "nudge",
             request={"mode": "nudge", "date": date},
         )
-        print(json.dumps(payload, indent=2))
+        emit(payload)
         return
     sent_at = now_local()
     block_path = append_block(
@@ -867,12 +997,12 @@ def nudge(date):
         payload, date, "nudge", commit_path=block_path,
         request={"mode": "nudge", "date": date, "key": key},
     )
-    print(json.dumps(payload, indent=2))
+    emit(payload)
 
 if __name__ == "__main__":
     ap = Parser(description=__doc__)
-    ap.add_argument("--date", required=True, type=valid_date,
-                    help=f"YYYY-MM-DD in configured timezone ({TZ_NAME})")
+    ap.add_argument("--date", type=valid_date,
+                    help=f"YYYY-MM-DD in configured timezone ({TZ_NAME}); --due uses today")
     ap.add_argument("--phase", choices=[p["phase"] for p in PHASES])
     ap.add_argument("--next", action="store_true")
     ap.add_argument("--choose-to-talk", action="store_true",
@@ -882,6 +1012,12 @@ if __name__ == "__main__":
     ap.add_argument("--partial", metavar="KEY")
     ap.add_argument("--skip", metavar="KEY")
     ap.add_argument("--nudge", action="store_true")
+    ap.add_argument("--due", action="store_true",
+                    help="ask the check-in that fits the time now, once")
+    ap.add_argument("--say", action="store_true",
+                    help="print only the words to speak and the command that saves the reply")
+    ap.add_argument("--now", type=valid_actual_arg,
+                    help="HH:MM or ISO-8601 time to use in place of the clock")
     ap.add_argument("--late", action="store_true",
                     help="allow out-of-order fill for a missed/skipped slot/question")
     ap.add_argument("--slot", help="slot name for --partial (see ssot/registry.json)")
@@ -891,23 +1027,37 @@ if __name__ == "__main__":
                     help="compatibility alias for --actual-at HH:MM in configured timezone")
     ap.add_argument("--answer-file", help="file containing the verbatim answer/fragment")
     a = ap.parse_args()
+    if not a.date:
+        if not a.due:
+            ap.error("the following arguments are required: --date")
+        a.date = now_local().date().isoformat()
     ACTIVE_DATE = a.date
+    SAY = a.say
+    if a.now:
+        NOW = resolve_actual(a.now, a.date)
     try:
         INPUT_POSITION = reply_obligations_mod.ObligationStore(
             ANSWERS_DIR
         ).answers_position(a.date)
     except reply_obligations_mod.ObligationError:
         pass  # the mode below reads the same file and refuses with one fix
-    modes = [x for x in (a.status, a.next, a.nudge, bool(a.skip), bool(a.partial), bool(a.log)) if x]
+    modes = [x for x in (a.status, a.next, a.nudge, a.due, bool(a.skip), bool(a.partial), bool(a.log)) if x]
     if len(modes) != 1:
-        refuse("pick exactly one of --status/--next/--nudge/--skip/--partial/--log. Fix: run one command.")
+        refuse("pick exactly one of --status/--next/--due/--nudge/--skip/--partial/--log. Fix: run one command.")
     if a.slot and not a.partial:
         refuse("--slot only applies to --partial. Fix: use --partial KEY --slot NAME --answer-file FILE.")
     if a.actual_at and a.actual_et:
         refuse("use one of --actual-at or --actual-et, not both. Fix: pass --actual-at TIMESTAMP.")
     actual_arg = a.actual_at if a.actual_at else a.actual_et
-    if a.status:
-        print(json.dumps(status(a.date), indent=2))
+    words = read_answer_file(a.answer_file) if a.answer_file and (a.log or a.partial) else None
+    if crisis.has_phrase(words):
+        # Before anything can refuse: help first, and the next question waits.
+        IN_CRISIS = True
+        crisis.hold(ANSWERS_DIR, a.date)
+    if (a.next or a.nudge or a.due) and crisis.held(ANSWERS_DIR, a.date):
+        help_first(a.date, "due" if a.due else "nudge" if a.nudge else "next")
+    elif a.status:
+        emit(status(a.date))
     elif a.next and not a.choose_to_talk and day_off_for(a.date):
         nudge(a.date)
     elif a.next:
@@ -949,7 +1099,11 @@ if __name__ == "__main__":
             payload, a.date, "next",
             request={"mode": "next", "date": a.date, "phase": a.phase},
         )
-        print(json.dumps(payload, indent=2))
+        emit(payload)
+    elif a.due:
+        warn_if_installed_skill_is_old()
+        refresh_capacity(a.date)
+        ask_due(a.date)
     elif a.nudge:
         refresh_capacity(a.date)
         nudge(a.date)
@@ -959,10 +1113,10 @@ if __name__ == "__main__":
         if not (a.slot and a.answer_file):
             refuse("--partial needs --slot and --answer-file. Fix: pass both.")
         log_partial(a.date, a.partial, a.slot, resolve_actual(actual_arg, a.date),
-                    read_answer_file(a.answer_file), a.late)
+                    words, a.late)
     elif a.log:
         log_answer(a.date, a.log, resolve_actual(actual_arg, a.date),
-                   read_answer_file(a.answer_file) if a.answer_file else None, a.late)
+                   words, a.late)
     else:
         ap.print_help()
         sys.exit(2)
