@@ -1,0 +1,544 @@
+{
+ "today": "2026-12-29",
+ "name": "Alex",
+ "thread": {
+  "name": "Get What You Want",
+  "url": ""
+ },
+ "checkin_times": [
+  "11:00",
+  "13:30",
+  "15:15",
+  "17:00",
+  "19:30",
+  "21:00"
+ ],
+ "questions": [
+  {
+   "id": "M01",
+   "key": "pain_tolerate",
+   "phase": "morning_excavation",
+   "phase_label": "Morning excavation",
+   "text": "What is the dull, persistent dissatisfaction you have learned to tolerate?",
+   "slots": []
+  },
+  {
+   "id": "M02",
+   "key": "pain_complaints",
+   "phase": "morning_excavation",
+   "phase_label": "Morning excavation",
+   "text": "What are the three complaints you have repeated most over the past year, and what has not changed about them?",
+   "slots": [
+    {
+     "name": "complaints",
+     "label": "complaints repeated most over the past year",
+     "min": 3,
+     "max": 3
+    },
+    {
+     "name": "unchanged",
+     "label": "what has not changed about them",
+     "min": 1,
+     "max": 1
+    }
+   ]
+  },
+  {
+   "id": "M03",
+   "key": "pain_behavior",
+   "phase": "morning_excavation",
+   "phase_label": "Morning excavation",
+   "text": "For each of those complaints, what would someone watching your behavior conclude you actually want?",
+   "slots": [
+    {
+     "name": "behavior_conclusion",
+     "label": "what someone watching your behavior would conclude you actually want, one per complaint",
+     "min": 3,
+     "max": 3
+    }
+   ]
+  },
+  {
+   "id": "M04",
+   "key": "pain_truth",
+   "phase": "morning_excavation",
+   "phase_label": "Morning excavation",
+   "text": "What is the truth that would be unbearable to admit to someone you deeply respect?",
+   "slots": []
+  },
+  {
+   "id": "M05",
+   "key": "anti_5y",
+   "phase": "morning_excavation",
+   "phase_label": "Morning excavation",
+   "text": "If nothing changes for five years, what does an average Tuesday look like in detail: where you wake up, your body, your first thought, the people around you, your day from nine to six, and how you feel at ten at night?",
+   "slots": [
+    {
+     "name": "wake_up",
+     "label": "where you wake up",
+     "min": 1,
+     "max": 1
+    },
+    {
+     "name": "body",
+     "label": "your body",
+     "min": 1,
+     "max": 1
+    },
+    {
+     "name": "first_thought",
+     "label": "your first thought",
+     "min": 1,
+     "max": 1
+    },
+    {
+     "name": "people",
+     "label": "the people around you",
+     "min": 1,
+     "max": 1
+    },
+    {
+     "name": "day_nine_to_six",
+     "label": "your day from nine to six",
+     "min": 1,
+     "max": 1
+    },
+    {
+     "name": "feeling_ten_at_night",
+     "label": "how you feel at ten at night",
+     "min": 1,
+     "max": 1
+    }
+   ]
+  },
+  {
+   "id": "M06",
+   "key": "anti_10y",
+   "phase": "morning_excavation",
+   "phase_label": "Morning excavation",
+   "text": "If nothing changes for ten years, what have you missed, what doors have closed, who has given up on you, and what is said about you when you are not in the room?",
+   "slots": [
+    {
+     "name": "missed",
+     "label": "what you have missed",
+     "min": 1,
+     "max": 1
+    },
+    {
+     "name": "doors_closed",
+     "label": "what doors have closed",
+     "min": 1,
+     "max": 1
+    },
+    {
+     "name": "given_up",
+     "label": "who has given up on you",
+     "min": 1,
+     "max": 1
+    },
+    {
+     "name": "said_when_absent",
+     "label": "what is said about you when you are not in the room",
+     "min": 1,
+     "max": 1
+    }
+   ]
+  },
+  {
+   "id": "M07",
+   "key": "anti_end",
+   "phase": "morning_excavation",
+   "phase_label": "Morning excavation",
+   "text": "At the end of your life, if you played the safe version and never broke the pattern, what did it cost you, and what did you never get to feel, try, or become?",
+   "slots": [
+    {
+     "name": "cost",
+     "label": "what it cost you",
+     "min": 1,
+     "max": 1
+    },
+    {
+     "name": "never_feel_try_become",
+     "label": "what you never got to feel, try, or become",
+     "min": 1,
+     "max": 1
+    }
+   ]
+  },
+  {
+   "id": "M08",
+   "key": "anti_person",
+   "phase": "morning_excavation",
+   "phase_label": "Morning excavation",
+   "text": "Who is already living the future you want, five, ten, or twenty years ahead of you, and how do you feel about becoming them?",
+   "slots": [
+    {
+     "name": "person",
+     "label": "who is already living the future you want",
+     "min": 1,
+     "max": 1
+    },
+    {
+     "name": "feeling_about_becoming",
+     "label": "how you feel about becoming them",
+     "min": 1,
+     "max": 1
+    }
+   ]
+  },
+  {
+   "id": "M09",
+   "key": "anti_identity",
+   "phase": "morning_excavation",
+   "phase_label": "Morning excavation",
+   "text": "What identity would you have to give up to change, and what is the social cost of no longer being that person?",
+   "slots": [
+    {
+     "name": "identity_to_give_up",
+     "label": "identity you would have to give up to change",
+     "min": 1,
+     "max": 1
+    },
+    {
+     "name": "social_cost",
+     "label": "social cost of no longer being that person",
+     "min": 1,
+     "max": 1
+    }
+   ]
+  },
+  {
+   "id": "M10",
+   "key": "anti_embarrassing",
+   "phase": "morning_excavation",
+   "phase_label": "Morning excavation",
+   "text": "What is the most embarrassing reason you have not changed?",
+   "slots": []
+  },
+  {
+   "id": "M11",
+   "key": "anti_protecting",
+   "phase": "morning_excavation",
+   "phase_label": "Morning excavation",
+   "text": "If your behavior is self-protection, what is being protected, and what does that protection cost you?",
+   "slots": [
+    {
+     "name": "protected",
+     "label": "what is being protected",
+     "min": 1,
+     "max": 1
+    },
+    {
+     "name": "protection_cost",
+     "label": "what that protection costs you",
+     "min": 1,
+     "max": 1
+    }
+   ]
+  },
+  {
+   "id": "M12",
+   "key": "vision_tuesday",
+   "phase": "morning_excavation",
+   "phase_label": "Morning excavation",
+   "text": "Practicality aside, three years from now, what does an average Tuesday look like in detail?",
+   "slots": []
+  },
+  {
+   "id": "M13",
+   "key": "vision_week",
+   "phase": "morning_excavation",
+   "phase_label": "Morning excavation",
+   "text": "What belief about yourself would make that life feel natural, in the form 'I am the type of person who...', and what is one thing you would do this week if you were already that person?",
+   "slots": [
+    {
+     "name": "belief",
+     "label": "belief, in the form 'I am the type of person who...'",
+     "min": 1,
+     "max": 1
+    },
+    {
+     "name": "one_action_this_week",
+     "label": "one thing you would do this week if you were already that person",
+     "min": 1,
+     "max": 1
+    }
+   ]
+  },
+  {
+   "id": "D1100",
+   "key": "day_1100",
+   "phase": "daytime",
+   "phase_label": "Daytime interrupts",
+   "text": "What am I avoiding right now by doing what I'm doing?",
+   "slots": []
+  },
+  {
+   "id": "D1330",
+   "key": "day_1330",
+   "phase": "daytime",
+   "phase_label": "Daytime interrupts",
+   "text": "If someone filmed the last two hours, what would they conclude I want from my life?",
+   "slots": []
+  },
+  {
+   "id": "D1515",
+   "key": "day_1515",
+   "phase": "daytime",
+   "phase_label": "Daytime interrupts",
+   "text": "Am I moving toward the life I hate or the life I want?",
+   "slots": []
+  },
+  {
+   "id": "D1700",
+   "key": "day_1700",
+   "phase": "daytime",
+   "phase_label": "Daytime interrupts",
+   "text": "What's the most important thing I'm pretending isn't important?",
+   "slots": []
+  },
+  {
+   "id": "D1930",
+   "key": "day_1930",
+   "phase": "daytime",
+   "phase_label": "Daytime interrupts",
+   "text": "What did I do today out of identity protection rather than genuine desire?",
+   "slots": []
+  },
+  {
+   "id": "D2100",
+   "key": "day_2100",
+   "phase": "daytime",
+   "phase_label": "Daytime interrupts",
+   "text": "When did I feel most alive today? When did I feel most dead?",
+   "slots": [
+    {
+     "name": "most_alive",
+     "label": "when you felt most alive today",
+     "min": 1,
+     "max": 1
+    },
+    {
+     "name": "most_dead",
+     "label": "when you felt most dead today",
+     "min": 1,
+     "max": 1
+    }
+   ]
+  },
+  {
+   "id": "NB1",
+   "key": "nb_fixed",
+   "phase": "night_before",
+   "phase_label": "Night-before plan",
+   "text": "Look at tomorrow's calendar: what is already fixed?",
+   "slots": []
+  },
+  {
+   "id": "NB2",
+   "key": "nb_nonnegotiables",
+   "phase": "night_before",
+   "phase_label": "Night-before plan",
+   "text": "What are tomorrow's non-negotiables? Pick up to three.",
+   "slots": [
+    {
+     "name": "nonnegotiable",
+     "label": "tomorrow's non-negotiables, up to three",
+     "min": 1,
+     "max": 3
+    }
+   ]
+  },
+  {
+   "id": "NB3",
+   "key": "nb_blocks",
+   "phase": "night_before",
+   "phase_label": "Night-before plan",
+   "text": "Where does each non-negotiable go in tomorrow's blocks?",
+   "slots": []
+  },
+  {
+   "id": "NB4",
+   "key": "nb_rest_first",
+   "phase": "night_before",
+   "phase_label": "Night-before plan",
+   "text": "What rest/play/walk blocks are locked first?",
+   "slots": []
+  },
+  {
+   "id": "EVE1",
+   "key": "eve_stuck",
+   "phase": "evening_synthesis",
+   "phase_label": "Evening synthesis",
+   "text": "What feels most true about why you are stuck?",
+   "slots": []
+  },
+  {
+   "id": "EVE2",
+   "key": "eve_enemy",
+   "phase": "evening_synthesis",
+   "phase_label": "Evening synthesis",
+   "text": "What is the enemy: the internal pattern or belief, not the circumstances or the people?",
+   "slots": []
+  },
+  {
+   "id": "EVE3",
+   "key": "eve_anti_sentence",
+   "phase": "evening_synthesis",
+   "phase_label": "Evening synthesis",
+   "text": "What is your anti-vision in one sentence?",
+   "slots": []
+  },
+  {
+   "id": "EVE4",
+   "key": "eve_vision_sentence",
+   "phase": "evening_synthesis",
+   "phase_label": "Evening synthesis",
+   "text": "What is your vision in one sentence?",
+   "slots": []
+  },
+  {
+   "id": "EVE5",
+   "key": "eve_lens_year",
+   "phase": "evening_synthesis",
+   "phase_label": "Evening synthesis",
+   "text": "What would have to be true in one year for you to know the pattern is broken?",
+   "slots": []
+  },
+  {
+   "id": "EVE6",
+   "key": "eve_lens_month",
+   "phase": "evening_synthesis",
+   "phase_label": "Evening synthesis",
+   "text": "What would have to be true in thirty days for that year to stay possible?",
+   "slots": []
+  },
+  {
+   "id": "EVE7",
+   "key": "eve_lens_daily",
+   "phase": "evening_synthesis",
+   "phase_label": "Evening synthesis",
+   "text": "What are the two or three actions tomorrow that the emerging version of you would do?",
+   "slots": [
+    {
+     "name": "action",
+     "label": "actions tomorrow that the emerging version of you would do, two or three",
+     "min": 2,
+     "max": 3
+    }
+   ]
+  }
+ ],
+ "days": [
+  {
+   "date": "2026-12-29",
+   "partials": {},
+   "answers": {
+    "pain_tolerate": {
+     "text": "made up: my desk is always covered",
+     "skipped": false,
+     "at": "09:00"
+    },
+    "pain_complaints": {
+     "text": "made up: a calm kitchen to cook in",
+     "skipped": false,
+     "at": "09:00"
+    },
+    "pain_behavior": {
+     "text": "made up: a walk after lunch",
+     "skipped": false,
+     "at": "09:00"
+    },
+    "pain_truth": {
+     "text": "made up: one finished drawing",
+     "skipped": false,
+     "at": "09:00"
+    },
+    "anti_5y": {
+     "text": "made up: my desk is always covered",
+     "skipped": false,
+     "at": "09:00"
+    },
+    "anti_10y": {
+     "text": "made up: a calm kitchen to cook in",
+     "skipped": false,
+     "at": "09:00"
+    },
+    "anti_end": {
+     "text": "made up: a walk after lunch",
+     "skipped": false,
+     "at": "09:00"
+    },
+    "anti_person": {
+     "text": "made up: one finished drawing",
+     "skipped": false,
+     "at": "09:00"
+    },
+    "anti_identity": {
+     "text": "made up: my desk is always covered",
+     "skipped": false,
+     "at": "09:00"
+    },
+    "anti_embarrassing": {
+     "text": "made up: a calm kitchen to cook in",
+     "skipped": false,
+     "at": "09:00"
+    },
+    "anti_protecting": {
+     "text": "made up: a walk after lunch",
+     "skipped": false,
+     "at": "09:00"
+    },
+    "vision_tuesday": {
+     "text": "made up: one finished drawing",
+     "skipped": false,
+     "at": "09:00"
+    },
+    "vision_week": {
+     "text": "made up: my desk is always covered",
+     "skipped": false,
+     "at": "09:00"
+    },
+    "day_1100": {
+     "text": "made up: a calm kitchen to cook in",
+     "skipped": false,
+     "at": "09:00"
+    }
+   }
+  }
+ ],
+ "followups": [
+  {
+   "text": "Put the water glass by the desk",
+   "status": "open",
+   "date": "2026-12-29",
+   "lane": "do-now",
+   "note": ""
+  },
+  {
+   "text": "Walk after lunch on Thursday",
+   "status": "open",
+   "date": "2026-12-29",
+   "lane": "calendar",
+   "note": "Thursday, 1 pm"
+  },
+  {
+   "text": "Keep or drop the second job app",
+   "status": "open",
+   "date": "2026-12-29",
+   "lane": "decide",
+   "note": ""
+  },
+  {
+   "text": "Repaint the hallway",
+   "status": "open",
+   "date": "2026-12-29",
+   "lane": "park",
+   "note": "After the move"
+  }
+ ],
+ "personal": {
+  "extras": []
+ },
+ "inbox": []
+}
