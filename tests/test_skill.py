@@ -86,89 +86,78 @@ class SkillTextTests(StoreCase):
 
 class InstallerTests(StoreCase):
     def set_dirs(self, *folders):
+        self.backups = self.tmp / "backups"
         self.config["install"]["skill_dirs"] = [str(folder) for folder in folders]
+        self.config["install"]["backup_dir"] = str(self.backups)
         self.save_config()
 
     def install(self, *args):
         return self.run_tool("scripts/install_skill.py", *args)
 
-    def test_install_twice_then_check_and_detect_a_change(self):
-        first = self.tmp / "first-skill-folder"
-        second = self.tmp / "second-skill-folder"
-        first.mkdir()
-        unrelated = first / "notes.txt"
-        unrelated.write_text("keep this file", encoding="utf-8")
-        self.set_dirs(first, second)
+    def test_an_old_copy_is_backed_up_and_linked(self):
+        old, new = self.tmp / "old-copy", self.tmp / "parent" / "new"
+        old.mkdir()
+        (old / "SKILL.md").write_text("old skill", encoding="utf-8")
+        (old / "notes.txt").write_text("keep this file", encoding="utf-8")
+        self.set_dirs(old, new)
+        before = (ROOT / "SKILL.md").read_bytes()
+
+        failed = self.install("--check")
+        self.assertEqual(failed.returncode, 1)
+        self.assertEqual(failed.stderr.count("Fix:"), 1, failed.stderr)
+        self.assertIn(str(old), failed.stderr)
+        self.assertFalse(new.parent.exists())
+        self.assertFalse(old.is_symlink())
 
         installed = self.install()
         self.assertEqual(installed.returncode, 0, installed.stderr)
         report = json.loads(installed.stdout)
-        self.assertTrue(report["ok"])
         self.assertTrue(report["changed"])
-        self.assertEqual(report["bundle"], str(ROOT))
-
-        for folder in (first, second):
-            self.assertEqual(
-                (folder / "SKILL.md").read_bytes(),
-                (ROOT / "SKILL.md").read_bytes(),
-            )
-            self.assertEqual(
-                (folder / "skill.yaml").read_bytes(),
-                (ROOT / "skill.yaml").read_bytes(),
-            )
-            self.assertEqual(
-                (folder / "references" / "low-dopamine-playbook.md").read_bytes(),
-                (ROOT / "references" / "low-dopamine-playbook.md").read_bytes(),
-            )
-            self.assertEqual(
-                (folder / "BUNDLE_DIR").read_text(encoding="utf-8"),
-                str(ROOT) + "\n",
-            )
-        self.assertEqual(unrelated.read_text(encoding="utf-8"), "keep this file")
-        self.assertEqual(
-            {path.relative_to(first).as_posix()
-             for path in first.rglob("*") if path.is_file()},
-            {
-                "SKILL.md",
-                "skill.yaml",
-                "references/low-dopamine-playbook.md",
-                "BUNDLE_DIR",
-                "notes.txt",
-            },
-        )
+        for folder in (old, new):
+            self.assertTrue(folder.is_symlink())
+            self.assertTrue(folder.samefile(ROOT))
+        backup = Path(report["folders"][0]["backup"])
+        self.assertTrue(backup.is_relative_to(self.backups))
+        self.assertEqual((backup / "SKILL.md").read_text("utf-8"), "old skill")
+        self.assertEqual((backup / "notes.txt").read_text("utf-8"), "keep this file")
+        self.assertIsNone(report["folders"][1]["backup"])
+        self.assertEqual((ROOT / "SKILL.md").read_bytes(), before)
 
         again = self.install()
         self.assertEqual(again.returncode, 0, again.stderr)
-        again_report = json.loads(again.stdout)
-        self.assertTrue(again_report["ok"])
-        self.assertFalse(again_report["changed"])
-        self.assertIn("nothing changed", again_report["message"])
-
+        self.assertFalse(json.loads(again.stdout)["changed"])
         checked = self.install("--check")
         self.assertEqual(checked.returncode, 0, checked.stderr)
-        self.assertTrue(json.loads(checked.stdout)["ok"])
+        self.assertEqual(len(list(self.backups.iterdir())), 1)
 
-        stale = second / "SKILL.md"
-        stale.write_text("stale copy", encoding="utf-8")
-        failed = self.install("--check")
-        self.assertEqual(failed.returncode, 1)
-        self.assertEqual(failed.stderr.count("Fix:"), 1, failed.stderr)
-        self.assertIn(str(second), failed.stderr)
-        self.assertNotIn(str(first), failed.stderr)
-        failed_report = json.loads(failed.stdout)
-        self.assertFalse(failed_report["ok"])
-        bad = [item for item in failed_report["folders"] if not item["ok"]]
-        self.assertEqual([item["folder"] for item in bad], [str(second)])
-        self.assertEqual(stale.read_text(encoding="utf-8"), "stale copy")
+    def test_a_link_to_somewhere_else_is_moved_here(self):
+        other, broken = self.tmp / "other", self.tmp / "broken"
+        elsewhere = self.tmp / "elsewhere"
+        elsewhere.mkdir()
+        (elsewhere / "notes.txt").write_text("untouched", encoding="utf-8")
+        other.symlink_to(elsewhere)
+        broken.symlink_to(self.tmp / "gone")
+        self.set_dirs(other, broken)
+        self.assertEqual(self.install("--check").returncode, 1)
+        self.assertEqual(self.install().returncode, 0)
+        self.assertTrue(other.samefile(ROOT) and broken.samefile(ROOT))
+        self.assertEqual((elsewhere / "notes.txt").read_text("utf-8"), "untouched")
 
-    def test_check_names_a_missing_folder_and_writes_nothing(self):
-        missing = self.tmp / "not-created-yet"
-        self.set_dirs(missing)
-        checked = self.install("--check")
-        self.assertEqual(checked.returncode, 1)
-        self.assertEqual(checked.stderr.count("Fix:"), 1, checked.stderr)
-        self.assertIn(str(missing), checked.stderr)
-        self.assertFalse(missing.exists())
+    def test_a_folder_that_overlaps_the_bundle_is_refused(self):
+        for folder in (ROOT.parent, ROOT / "skills"):
+            with self.subTest(folder=folder):
+                self.set_dirs(folder)
+                refused = self.install()
+                self.assertEqual(refused.returncode, 1)
+                self.assertIn("overlaps this bundle", refused.stderr)
+                self.assertFalse(folder.is_symlink())
+                self.assertFalse(self.backups.exists())
+
+    def test_a_config_without_a_backup_folder_still_loads(self):
+        self.set_dirs()
+        del self.config["install"]["backup_dir"]
+        self.save_config()
+        self.assertEqual(self.install().returncode, 0)
 
     def test_empty_list_reports_nothing_to_install(self):
         self.set_dirs()

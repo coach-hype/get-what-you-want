@@ -625,9 +625,10 @@ class Skill(SsotModel):
 
 
 class Install(SsotModel):
-    """The folders the skill installer copies the skill into."""
+    """The skill folders the installer links here, and where old copies go."""
 
     skill_dirs: tuple[Text, ...] = ()
+    backup_dir: Text = "~/.local/state/get-what-you-want/skill-backups"
 
 
 Weekday = Literal["mon", "tue", "wed", "thu", "fri", "sat", "sun"]

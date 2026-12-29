@@ -23,40 +23,40 @@
      Newsreader serif carries headlines and metric numerals; IBM Plex
      Mono carries labels/ticker/captions in spaced caps; Nunito Sans
      stays for answer text and forms, where the person reads and types. */
-  --font-display: "Newsreader", "Iowan Old Style", Palatino, Georgia, serif;
-  --font-headline: "Nunito Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-body: "Nunito Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-serifline: "Newsreader", "Iowan Old Style", Palatino, Georgia, serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
-  --font-accent: "Newsreader", Georgia, serif;
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-headline: "Playfair Display", Georgia, serif;
+  --font-body: "Source Sans 3", system-ui, sans-serif;
+  --font-serifline: "Playfair Display", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --font-accent: "Playfair Display", Georgia, serif;
 }
 
 :root {
   /* Cream paper in both appearances — the reference is a printed page. */
   color-scheme: light;
-  --bg: #f1e9d7;
-  --surface: #f7f1e2;
-  --surface-alt: #e9dec7;
-  --text: #1e1a14;
-  --dim: #6d604e;
-  --border: #cfc0a2;
-  --hairline: #ddd0b4;
-  --accent: #c2185b;
-  --on-accent: #fff8ee;
-  --chip: #e9dec7;
-  /* Rel8r pink deepened to print on paper; the single restrained accent. */
-  --pink-hot: #c2185b;
-  --pink-bubble: #d6336c;
-  --pink-magenta: #a4133c;
-  --pink-soft: #c2185b;
-  --gold: #8a5a12;
-  --gold-edge: #b57526;
-  --gold-specular: #b57526;
-  --gold-deep: #6d3e0e;
-  --cream-paper: #fffaf0;
-  --ink-paper: #1e1a14;
-  --green: #2e6b34;
-  --red: #b03a22;
+  --bg: #07090E;
+  --surface: #141416;
+  --surface-alt: #1A1A1E;
+  --text: #F5F0EB;
+  --dim: #8A8580;
+  --border: #2A2A2A;
+  --hairline: #222226;
+  --accent: #C4A882;
+  --on-accent: #07090E;
+  --chip: #1A1A1E;
+  /* Coach Hype gold, the single restrained accent. */
+  --pink-hot: #C4A882;
+  --pink-bubble: #D4BCA0;
+  --pink-magenta: #DFC8A5;
+  --pink-soft: #C4A882;
+  --gold: #C4A882;
+  --gold-edge: #C4A882;
+  --gold-specular: #D4BCA0;
+  --gold-deep: #C9A227;
+  --cream-paper: #141416;
+  --ink-paper: #F5F0EB;
+  --green: #8FBF8F;
+  --red: #E08A74;
   --gold-rule: linear-gradient(90deg, var(--border), var(--border));
   --gold-chassis: var(--surface);
   --shadow: none;
@@ -66,8 +66,8 @@
   --daytime: hsl(36 85% 32%); --daytime-bg: hsl(42 80% 88%);
   --evening: hsl(252 55% 42%); --evening-bg: hsl(252 60% 91%);
   --radius: 3px;
-  --rel8r-pink: #c2185b;
-  --rel8r-pink-soft: #c2185b;
+  --rel8r-pink: #C4A882;
+  --rel8r-pink-soft: #C4A882;
   --space-surface: var(--surface);
   --space-surface-alt: var(--surface-alt);
   --space-muted: var(--dim);

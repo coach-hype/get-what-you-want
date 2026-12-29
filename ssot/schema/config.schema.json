@@ -445,7 +445,7 @@
     },
     "Install": {
       "additionalProperties": false,
-      "description": "The folders the skill installer copies the skill into.",
+      "description": "The skill folders the installer links here, and where old copies go.",
       "properties": {
         "skill_dirs": {
           "default": [],
@@ -455,6 +455,12 @@
           },
           "title": "Skill Dirs",
           "type": "array"
+        },
+        "backup_dir": {
+          "default": "~/.local/state/get-what-you-want/skill-backups",
+          "minLength": 1,
+          "title": "Backup Dir",
+          "type": "string"
         }
       },
       "title": "Install",

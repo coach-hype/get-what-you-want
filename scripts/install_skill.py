@@ -1,20 +1,20 @@
 #!/usr/bin/env python3
 """NAME
-  install_skill.py: copy this bundle's skill into each listed skill folder.
+  install_skill.py: link each listed skill folder to this bundle.
 
 PURPOSE
-  What this is: the one installer that refreshes every installed copy of
-  SKILL.md, skill.yaml and references/ from this bundle.
-  Why it exists: hosts load installed copies, and copies go stale when the
-  bundle changes.
-  Benefits: one command refreshes every listed folder, a second run changes
-  nothing, and --check names every stale or missing copy.
+  What this is: the one installer that points every listed skill folder at
+  this bundle.
+  Why it exists: hosts load the skill from their own folders, and a copy there
+  goes stale each time the bundle changes. A link cannot.
+  Benefits: update this folder and every host has the update. An older copied
+  folder is moved to a backup, never deleted.
 
 USAGE
   python3 scripts/install_skill.py [--config FILE] [--check]
-  Every command prints JSON. Listed folders come from install.skill_dirs in
-  the loaded configuration, expanded from ~.
-  --check writes nothing and exits 1 when a copy differs or is missing.
+  Every command prints JSON. Listed folders come from install.skill_dirs and
+  backups go to install.backup_dir, both expanded from ~.
+  --check writes nothing and exits 1 when a folder is not a link to this bundle.
 
 RECOMMENDED NEXT STEP
   Run: python3 scripts/install_skill.py --check
@@ -22,8 +22,9 @@ RECOMMENDED NEXT STEP
 import argparse
 import json
 import os
+import shutil
 import sys
-import tempfile
+from datetime import datetime
 from pathlib import Path
 
 BUNDLE_DIR = Path(__file__).resolve().parent.parent
@@ -35,112 +36,88 @@ from ssot import loader  # noqa: E402
 
 BUNDLE_FILES = ("SKILL.md", "skill.yaml")
 REFERENCE_DIR = "references"
-BUNDLE_MARKER = "BUNDLE_DIR"
 
 
 class InstallSkillError(store.StoreError):
     """Fail-closed installer error naming what failed, why, and the one fix."""
 
 
-def _bundle_contents(bundle):
-    """Return {relative path: exact bytes} for the files this bundle installs."""
-    contents = {}
-    for name in BUNDLE_FILES:
-        path = bundle / name
-        if not path.is_file():
+def _require_bundle(bundle):
+    """Refuse to link to a folder that is missing part of the skill."""
+    for name in (*BUNDLE_FILES, REFERENCE_DIR):
+        if not (bundle / name).exists():
             raise InstallSkillError(
                 f"the bundle is missing {name}.",
-                "the installer copies the live skill files from this folder.",
+                "every linked skill folder would be missing it too.",
                 f"restore {name} in {bundle} and re-run.",
             )
-        contents[name] = path.read_bytes()
-    refs = bundle / REFERENCE_DIR
-    if not refs.is_dir():
-        raise InstallSkillError(
-            f"the bundle is missing {REFERENCE_DIR}/.",
-            "the installed skill carries its reference files.",
-            f"restore {REFERENCE_DIR}/ in {bundle} and re-run.",
-        )
-    for path in sorted(refs.rglob("*")):
-        if path.is_file():
-            rel = path.relative_to(bundle).as_posix()
-            contents[rel] = path.read_bytes()
-    contents[BUNDLE_MARKER] = (str(bundle) + "\n").encode("utf-8")
-    return contents
 
 
-def _write_in_one_step(path, data):
-    """Write beside the target, then replace it in one step."""
-    path.parent.mkdir(parents=True, exist_ok=True)
-    handle = tempfile.NamedTemporaryFile(
-        mode="wb", prefix=f".{path.name}.", suffix=".tmp",
-        dir=str(path.parent), delete=False,
-    )
-    temp_name = handle.name
-    try:
-        with handle:
-            handle.write(data)
-            handle.flush()
-            os.fsync(handle.fileno())
-        os.replace(temp_name, path)
-    except BaseException:
-        try:
-            os.unlink(temp_name)
-        except OSError:
-            pass
-        raise
+def _is_linked(folder, bundle):
+    """True when the folder leads to this bundle."""
+    return folder.exists() and folder.samefile(bundle)
 
 
-def _check_folder(folder, contents):
-    """Report what differs or is missing in one folder without writing."""
-    if not folder.exists():
-        return {
-            "folder": str(folder),
-            "exists": False,
-            "missing": sorted(contents),
-            "differs": [],
-            "ok": False,
-            "problems": ["missing folder"],
-        }
-    missing, differs = [], []
-    for rel, data in contents.items():
-        dest = folder / rel
-        if not dest.is_file():
-            missing.append(rel)
-        elif dest.read_bytes() != data:
-            differs.append(rel)
-    problems = []
-    if missing:
-        problems.append("missing: " + ", ".join(sorted(missing)))
-    if differs:
-        problems.append("differs: " + ", ".join(sorted(differs)))
+def _check_folder(folder, bundle):
+    """Say whether one folder leads to this bundle, without writing."""
+    if _is_linked(folder, bundle):
+        problem = None
+    elif folder.is_symlink():
+        problem = f"links to {os.readlink(folder)}"
+    elif folder.exists():
+        problem = "is a copy, not a link"
+    else:
+        problem = "missing"
     return {
         "folder": str(folder),
-        "exists": True,
-        "missing": sorted(missing),
-        "differs": sorted(differs),
-        "ok": not problems,
-        "problems": problems,
+        "ok": problem is None,
+        "problems": [problem] if problem else [],
     }
 
 
-def _install_folder(folder, contents):
-    """Copy changed files into one folder; leave unrelated files alone."""
-    folder.mkdir(parents=True, exist_ok=True)
-    changed = []
-    for rel, data in contents.items():
-        dest = folder / rel
-        if dest.exists() and not dest.is_file():
-            raise InstallSkillError(
-                f"{dest} is not a regular file.",
-                "the installer replaces files, not folders.",
-                f"move {dest} out of the way and re-run.",
-            )
-        if dest.is_file() and dest.read_bytes() == data:
-            continue
-        _write_in_one_step(dest, data)
-        changed.append(rel)
-    return sorted(changed)
+def _backup_path(folder, backup_root):
+    """Return an unused backup path that names where the folder came from."""
+    stamp = datetime.now().strftime("%Y%m%dT%H%M%S%f")
+    origin = "-".join(part for part in folder.parts if part != folder.anchor)
+    return backup_root / stamp / origin
+
+
+def _link_folder(folder, bundle, backup_root):
+    """Link one folder to the bundle, moving anything real to the backup."""
+    if _is_linked(folder, bundle):
+        return {"folder": str(folder), "status": "up_to_date", "backup": None}
+    place = folder.parent.resolve() / folder.name
+    if bundle.is_relative_to(place) or place.is_relative_to(bundle):
+        raise InstallSkillError(
+            f"{folder} overlaps this bundle.",
+            "a link there would hide the bundle or loop back into it.",
+            "list a folder outside the bundle in install.skill_dirs and re-run.",
+        )
+    if backup_root.resolve().is_relative_to(place):
+        raise InstallSkillError(
+            f"the backup folder {backup_root} is inside {folder}.",
+            "a folder cannot be moved into itself.",
+            "set install.backup_dir to a folder outside it and re-run.",
+        )
+    folder.parent.mkdir(parents=True, exist_ok=True)
+    backup = None
+    if folder.is_symlink():
+        folder.unlink()
+    elif folder.exists():
+        backup = _backup_path(folder, backup_root)
+        backup.parent.mkdir(parents=True, exist_ok=True)
+        shutil.move(str(folder), str(backup))
+    try:
+        folder.symlink_to(bundle, target_is_directory=True)
+    except OSError:
+        if backup:
+            shutil.move(str(backup), str(folder))
+        raise
+    return {
+        "folder": str(folder),
+        "status": "linked",
+        "backup": str(backup) if backup else None,
+    }
 
 
 def _skill_folders(config):
@@ -164,12 +141,12 @@ def _empty_output(command):
 
 
 def main(argv=None) -> int:
-    """Run the installer or check installed copies, then print JSON."""
+    """Link the listed folders or check them, then print JSON."""
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--config", help="config file holding install.skill_dirs")
     parser.add_argument("--check", action="store_true",
-                        help="verify copied folders without writing")
+                        help="verify the links without writing")
     args = parser.parse_args(argv)
     command = "check" if args.check else "install"
     try:
@@ -178,9 +155,9 @@ def main(argv=None) -> int:
         if not folders:
             print(json.dumps(_empty_output(command), indent=2, ensure_ascii=False))
             return 0
-        contents = _bundle_contents(BUNDLE_DIR)
+        _require_bundle(BUNDLE_DIR)
         if args.check:
-            reports = [_check_folder(folder, contents) for folder in folders]
+            reports = [_check_folder(folder, BUNDLE_DIR) for folder in folders]
             bad = [report for report in reports if not report["ok"]]
             if bad:
                 out = {
@@ -189,9 +166,9 @@ def main(argv=None) -> int:
                     "bundle": str(BUNDLE_DIR),
                     "folders": reports,
                     "changed": False,
-                    "message": "one or more installed copies differ or are missing",
+                    "message": "one or more skill folders are not linked to this bundle",
                     "next_step": (
-                        "Run python3 scripts/install_skill.py to refresh every "
+                        "Run python3 scripts/install_skill.py to link every "
                         "folder named in the Fix line."
                     ),
                 }
@@ -201,9 +178,9 @@ def main(argv=None) -> int:
                     for report in bad
                 )
                 print(
-                    "REFUSED: one or more installed skill copies differ or are "
-                    "missing. Why: stale skill copies teach the wrong flow. "
-                    f"Fix: run python3 scripts/install_skill.py to refresh: {names}.",
+                    "REFUSED: one or more skill folders are not linked to this "
+                    "bundle. Why: a copy goes stale and teaches the wrong flow. "
+                    f"Fix: run python3 scripts/install_skill.py to link: {names}.",
                     file=sys.stderr,
                 )
                 return 1
@@ -213,7 +190,7 @@ def main(argv=None) -> int:
                 "bundle": str(BUNDLE_DIR),
                 "folders": reports,
                 "changed": False,
-                "message": "every listed folder matches this bundle",
+                "message": "every listed folder is linked to this bundle",
                 "next_step": (
                     "Run python3 flow_runner.py --date DATE --next to use the "
                     "installed skill."
@@ -221,16 +198,10 @@ def main(argv=None) -> int:
             }
             print(json.dumps(out, indent=2, ensure_ascii=False))
             return 0
-        reports = []
-        changed_any = False
-        for folder in folders:
-            changed = _install_folder(folder, contents)
-            changed_any = changed_any or bool(changed)
-            reports.append({
-                "folder": str(folder),
-                "changed": changed,
-                "status": "updated" if changed else "up_to_date",
-            })
+        backup_root = Path(config.install.backup_dir).expanduser()
+        reports = [_link_folder(folder, BUNDLE_DIR, backup_root)
+                   for folder in folders]
+        changed_any = any(report["status"] == "linked" for report in reports)
         out = {
             "ok": True,
             "command": "install",
@@ -238,13 +209,13 @@ def main(argv=None) -> int:
             "folders": reports,
             "changed": changed_any,
             "message": (
-                "installed the skill into each listed folder"
+                "linked each listed folder to this bundle"
                 if changed_any else
-                "nothing changed; every listed folder already matches this bundle"
+                "nothing changed; every listed folder is already linked to this bundle"
             ),
             "next_step": (
                 "Run python3 scripts/install_skill.py --check to confirm every "
-                "copy matches."
+                "link."
             ),
         }
         print(json.dumps(out, indent=2, ensure_ascii=False))

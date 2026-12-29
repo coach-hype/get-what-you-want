@@ -1,6 +1,6 @@
-# Install Get What You Want (for another Muse)
+# Install Get What You Want
 
-**What this is:** the steps to set up the daily check-ins on your own computer.
+**What this is:** the steps to set up the daily check-ins with any assistant, or on your own computer.
 **Why it exists:** a fresh reader, or a fresh assistant, needs each step written out.
 **Benefits:** you go from an empty folder to a first question, and test runs never touch real answers.
 **How to use it:** do the sections in order and run each command as written.
@@ -10,17 +10,17 @@
 
 ## 1. Place the bundle and verify it
 
-Copy this whole folder to `~/workspace/custom-skills/get-what-you-want-flow/` (or your skill folder of choice), keeping `scripts/`. Then install the one dependency and verify the files before trusting them:
+Copy this whole folder to `~/get-what-you-want/` (or your assistant's skill folder), keeping `scripts/`. Then install the one dependency and verify the files before trusting them:
 
 ```bash
-cd ~/workspace/custom-skills/get-what-you-want-flow
+cd ~/get-what-you-want
 python3 -m venv .venv && . .venv/bin/activate   # a private Python for this folder
 pip install -r requirements.txt                # the one dependency: Pydantic, pinned
 python3 flow/registry.py                            # derives question/slot counts from ssot/registry.json and verifies approved totals
 python3 scripts/mirror_setup.py --check-only   # verifies setup.html embeds the canonical SSOT files byte-exact; prints "ok": true
 ```
 
-`setup.html` carries the SHA-256 of every embedded file, so the last command is the hash check. Any mismatch: stop, re-copy from the source bundle, never hand-edit an SSOT file to make it match. `setup.html` alone is the shareable empty system; it embeds the canonical SSOT files, so share the folder when the recipient also needs the scheduler/mirror scripts. To build the Space itself, follow `docs/2-how-to/build-your-space.md` — it describes the parts not shipped as code (app UI, host images) completely enough for your Muse to rebuild them, with a paste-ready prompt and verification checklist.
+`setup.html` carries the SHA-256 of every embedded file, so the last command is the hash check. Any mismatch: stop, re-copy from the source bundle, never hand-edit an SSOT file to make it match. `setup.html` alone is the shareable empty system; it embeds the canonical SSOT files, so share the folder when the recipient also needs the scheduler/mirror scripts. For the space page, see section 6.
 
 ## 2. Configure for your person
 
@@ -32,14 +32,14 @@ Edit **every** value in `config.json`: `person.name`, `person.host`, `timezone` 
 
 ## Install the skill
 
-List your skill folders under `install.skill_dirs` in your own `config.json`. Then run the installer and check the copies:
+List your skill folders under `install.skill_dirs` in your own `config.json`. Then run the installer and check the links:
 
 ```bash
 python3 scripts/install_skill.py
 python3 scripts/install_skill.py --check
 ```
 
-The installer copies `SKILL.md`, `skill.yaml` and `references/` into each listed folder, writes a `BUNDLE_DIR` file with this bundle's path, creates a missing folder, and touches nothing else there. With an empty list it writes nothing and reports `no install folders are listed`. `--check` writes nothing and exits 1 with one `Fix:` naming each folder whose copy differs or is missing.
+The installer links each listed folder to this one, so updating this folder updates the skill everywhere. An older copied folder is moved to `install.backup_dir` first, never deleted. It creates a missing link and changes nothing on a second run. Keep this folder where it is: if you move it, run the installer again. With an empty list it writes nothing and reports `no install folders are listed`. `--check` writes nothing and exits 1 with one `Fix:` naming each folder that is not a link to this one.
 
 ## 3. Smoke-test the runner (writes nothing to real answers)
 
@@ -62,5 +62,13 @@ Then create the entries yourself from the spec: one Muse scheduled job per `trig
 Read `SKILL.md` in full; it is canonical for wording, slots, skips, and failures. The rules that must not drift: ask only the exact question `--next` prints, one at a time; log answers verbatim (`--partial` per slot for multi-part questions until all slots fill, then `--log`); the answers file plus the runner's hash receipt is the **sole source of truth**; a Space mirror is optional, may lag, and never blocks logging or advances position; no Dropbox `state_patch` is part of logging. Missed question: `--nudge` once, `--skip` to move on, `--late` to backfill. Answers are private — share only the empty system, never someone's answers.
 
 After any change to `SKILL.md`, `requirements.txt`, a file in `ssot/`, or a runner module, run `python3 scripts/mirror_setup.py` to regenerate `setup.html` and re-verify byte-exact before sharing.
+
+## 6. Offer the space (asked once)
+
+```bash
+python3 space/sync.py offer
+```
+
+Say what `ask` prints, then save the reply: `python3 space/sync.py offer --answer yes` (or `no`, `later`). On yes, follow [hosts](hosts/README.md). Credits: [CREDITS.md](CREDITS.md).
 
 **Next step:** finish step 2, run the step 3 smoke test, and ask M01 exactly as printed.
