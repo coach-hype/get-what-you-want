@@ -1,0 +1,34 @@
+# License for the pictures in `visual/art/`
+
+**What this is:** the terms for the seven pictures.
+**Why it exists:** the code in this repo is MIT. These pictures are not.
+**Benefits:** you can use them in your own copy, and nobody can sell them.
+**How to use it:** read the terms before you copy a picture anywhere else.
+**One next step:** keep this file next to the pictures.
+
+Copyright (c) 2026 Coach Hype LLC. All rights reserved, except as given below.
+
+## You may
+
+- Use the pictures inside your own copy of Get What You Want, at no cost,
+  including on your own page or Space that runs it.
+- Keep them in a fork of this repository, together with this file.
+- Resize or crop them for that use.
+
+## You may not
+
+- Sell or resell the pictures, alone or inside something you sell.
+- Use them outside Get What You Want.
+- Offer them under the MIT license or any other license.
+
+## The pictures
+
+| File | Where it goes |
+|---|---|
+| `art/L01-s03.webp` | welcome |
+| `art/L06-s01.webp` | morning |
+| `art/L18-s01.webp` | daytime |
+| `art/L20-s01.webp` | night before |
+| `art/L17-s02.webp` | evening |
+| `art/L19-s01.webp` | your list |
+| `art/L04-s01.webp` | patterns (later) |
