@@ -47,6 +47,7 @@ for _folder in (HERE / "flow", HERE):
     if str(_folder) not in sys.path:
         sys.path.insert(0, str(_folder))
 import dialogue_state as dialogue_state_mod  # noqa: E402
+import private_files  # noqa: E402
 import registry as registry_mod  # noqa: E402
 from ssot import loader  # noqa: E402
 
@@ -759,6 +760,7 @@ class ObligationStore:
         finally:
             if tmp.exists():
                 tmp.unlink()
+        private_files.lock(self.answers_dir)
 
     def _save_map(self, name, data):
         self._write_json(self._path(name), data)
@@ -815,6 +817,7 @@ class ObligationStore:
         finally:
             if tmp.exists():
                 tmp.unlink()
+            private_files.lock(self.answers_dir)
 
     def _write_fallback(self, obligation_id, payload):
         self.fallback_dir.mkdir(parents=True, exist_ok=True)

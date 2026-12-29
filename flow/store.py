@@ -36,6 +36,7 @@ HERE = Path(__file__).resolve().parent.parent  # the repository root
 for _folder in (HERE / "flow", HERE):
     if str(_folder) not in sys.path:
         sys.path.insert(0, str(_folder))
+import private_files  # noqa: E402
 import reply_obligations as ro  # noqa: E402
 from ssot import loader  # noqa: E402
 from ssot.models import CheckinAnswerRow  # noqa: E402
@@ -286,7 +287,10 @@ def connect(answers_dir):
         conn.execute("PRAGMA journal_mode = WAL")
         conn.execute("PRAGMA foreign_keys = ON")
         migrate(conn)
-        yield conn
+        try:
+            yield conn
+        finally:
+            private_files.lock(answers_dir)
 
 
 @contextlib.contextmanager

@@ -74,6 +74,7 @@ for _folder in (HERE / "flow", HERE):
 import checkin_proof  # noqa: E402
 import crisis  # noqa: E402
 import due  # noqa: E402
+import private_files  # noqa: E402
 import registry as registry_mod  # noqa: E402
 import dialogue_state as dialogue_state_mod  # noqa: E402
 import reply_obligations as reply_obligations_mod  # noqa: E402
@@ -628,6 +629,7 @@ def append_block(date, block):
         header = "" if p.exists() else f"# Answers {date}\n"
         with p.open("a") as f:
             f.write(header + block)
+        private_files.lock(ANSWERS_DIR)
     except OSError as e:
         refuse(f"cannot write answers file in {ANSWERS_DIR} (error: {e}). "
                f"Why: position and receipts cannot be recorded without a writable answers file. "
