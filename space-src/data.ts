@@ -11,13 +11,12 @@
 // interrupts, and evening synthesis with lenses. Concept summaries are
 // paraphrased in plain language; the article itself is linked, not copied.
 
-// The chat thread this Space is parked with (supplied in the 2026-12-16 edit
-// brief). Shown as a visible link at the top of the page so the Space and its
-// conversation stay paired.
+// The chat thread paired with this page. Each person's own thread link lives in
+// their private settings (config.json, space.thread_url); none ships here.
 export const CHAT_THREAD = {
-  name: "Version You Best",
-  id: "7822d2e3-2e85-4fb8-8096-7642a40ed674",
-  url: "hatch://chat/7822d2e3-2e85-4fb8-8096-7642a40ed674",
+  name: "Get What You Want",
+  id: "",
+  url: "",
 };
 
 // Point of reference for the system we're building — Ariana Pineda's
@@ -329,7 +328,7 @@ export const SECTIONS: { id: Section; title: string; when: string; blurb: string
     id: "daytime",
     title: "Daytime — interrupt autopilot",
     when: "Six alarms · one line each",
-    blurb: "Short, friendly interrupts that break unconscious patterns while the day is still happening. Allez, une ligne — one line each, no essays, no judgment. Host's orders, gorgeous.",
+    blurb: "Short, friendly interrupts that break unconscious patterns while the day is still happening. One line each, no essays, no judgment. Host's orders, gorgeous.",
   },
   {
     id: "evening",
