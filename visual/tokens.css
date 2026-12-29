@@ -5,9 +5,9 @@
 @font-face { font-family: "Source Sans 3"; src: url("fonts/Source-Sans-3-400-normal.woff2") format("woff2"); font-weight: 400 600; font-display: swap; }
 @font-face { font-family: "JetBrains Mono"; src: url("fonts/JetBrains-Mono-500-normal.woff2") format("woff2"); font-weight: 500 600; font-display: swap; }
 :root {
-  --void: #07090E; --navy: #0B0F19; --card: #141416; --raised: #1A1A1E;
-  --line: #222226; --line-strong: #333338; --gold: #C4A882; --gold-hi: #D4BCA0;
-  --white: #F5F0EB; --body: #D4CECA; --muted: #8A8580;
+  --void: #060A16; --navy: #0B0F19; --card: #141416; --raised: #1A1A1E;
+  --line: #222226; --line-strong: #333338; --gold: #D9A352; --gold-hi: #D4BCA0;
+  --white: #F5F0EB; --body: #D4CECA; --muted: #A39C96;
   --display: "Montserrat", system-ui, sans-serif;
   --text: "Source Sans 3", system-ui, sans-serif;
   --label: "JetBrains Mono", ui-monospace, Menlo, monospace;

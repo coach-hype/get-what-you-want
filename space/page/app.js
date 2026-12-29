@@ -139,12 +139,12 @@
     const height = 90 + shown * 6;
     const svg = el("svg", { class: "pillar", width: 240, height, viewBox: `0 0 240 ${height}`, role: "img",
       "aria-label": `${stones} days on your pillar. ${lamps.filter((q) => isDone(day, q)).length} of ${lamps.length} lamps lit.` });
-    svg.append(el("path", { d: "M95 34 L95 10 L108 22 L120 6 L132 22 L145 10 L145 34 Z", fill: "#C9A227" }),
-      el("rect", { x: 92, y: 40, width: 56, height: 6, fill: "#C9A227" }));
-    svg.prepend(el("rect", { x: 98, y: 46, width: 44, height: height - 46, fill: "#1A1A1E", stroke: "#2A2A2A" }));
-    for (let i = 0; i < shown; i++) svg.append(el("rect", { x: 100, y: height - 14 - i * 6, width: 40, height: 5, fill: "#C4A882" }));
+    svg.append(el("path", { d: "M95 34 L95 10 L108 22 L120 6 L132 22 L145 10 L145 34 Z", fill: "var(--gold)" }),
+      el("rect", { x: 92, y: 40, width: 56, height: 6, fill: "var(--gold)" }));
+    svg.prepend(el("rect", { x: 98, y: 46, width: 44, height: height - 46, fill: "var(--raised)", stroke: "var(--line)" }));
+    for (let i = 0; i < shown; i++) svg.append(el("rect", { x: 100, y: height - 14 - i * 6, width: 40, height: 5, fill: "var(--gold)" }));
     lamps.forEach((q, i) => svg.append(el("circle", { cx: i < 3 ? 22 + i * 26 : 166 + (i - 3) * 26, cy: height - 20, r: 8,
-      fill: isDone(day, q) && !(day.answers[q.key] || {}).skipped ? "#D4BCA0" : "none", stroke: "#C4A882" })));
+      fill: isDone(day, q) && !(day.answers[q.key] || {}).skipped ? "var(--gold-hi)" : "none", stroke: "var(--gold)" })));
     return el("figure", { style: "margin:0;text-align:center" }, svg,
       el("figcaption", { class: "muted" }, stones ? `${stones} ${stones === 1 ? "stone" : "stones"} laid. A stone is never taken away.` : "Your first answer lays the first stone."));
   }
