@@ -122,11 +122,6 @@ def timezone_label(config):
     return (model.timezone_label or "").strip() or model.timezone
 
 
-def endpoint_silence_ms(config):
-    """Return the base silence, in milliseconds, that ends a spoken turn."""
-    return _config_model(config).endpointing.base_ms
-
-
 def schedule_config(config, registry):
     """Validate config schedule content and derive schedule labels.
 

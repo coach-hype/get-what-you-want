@@ -287,36 +287,14 @@ class Space(SsotModel):
     slug: Text
 
 
-TurnType = Literal["reflection", "check_in", "assent", "repair"]
-
-
-class TurnTypeByPhase(SsotModel):
-    """The kind of turn each registry phase asks for."""
-
-    morning_excavation: TurnType
-    daytime: TurnType
-    night_before: TurnType
-    evening_synthesis: TurnType
-
-
 class Endpointing(SsotModel):
-    """How long a silence lasts before a spoken turn counts as finished."""
+    """The minimum speech before a spoken turn counts as real speech.
 
-    base_ms: PositiveInt
-    min_ms: PositiveInt
-    max_ms: PositiveInt
-    reflection_multiplier: PositiveNumber
-    low_capacity_multiplier: PositiveNumber
-    assent_multiplier: PositiveNumber
-    dysfluency_extension_ms: PositiveInt
+    The voice app's own end-of-turn event ends the turn, so there is no
+    adaptive silence wait here.
+    """
+
     min_speech_ms: PositiveInt
-    turn_type_by_phase: TurnTypeByPhase
-
-    @model_validator(mode="after")
-    def _base_inside_bounds(self) -> "Endpointing":
-        if not self.min_ms <= self.base_ms <= self.max_ms:
-            raise ValueError("needs min_ms <= base_ms <= max_ms")
-        return self
 
 
 class Watchdog(SsotModel):
@@ -354,6 +332,8 @@ class Router(SsotModel):
     explain_patterns: Patterns | None = None
     repeat_patterns: Patterns | None = None
     change_patterns: Patterns | None = None
+    leading_fillers: tuple[Text, ...] = ()
+    late_addition_patterns: Patterns | None = None
 
 
 class Wording(SsotModel):
@@ -421,6 +401,9 @@ class Commitments(SsotModel):
     lanes: Annotated[tuple[Text, ...], Field(min_length=1)]
     commitment_stall_days: PositiveInt
     assent_prompt: _spoken_with(r"\{item\}")
+    vague_markers: tuple[Text, ...] = ()
+    outward_action_words: tuple[Text, ...] = ()
+    dedupe_threshold: Annotated[int, Field(ge=0, le=100)] = 80
 
 
 class Companion(SsotModel):
@@ -927,11 +910,6 @@ class ConfigModel(SsotModel):
                 raise ValueError(
                     f"task type {kind.id!r} intervention_id "
                     f"{kind.intervention_id!r} is not a playbook intervention")
-        phases = type(self.endpointing.turn_type_by_phase).model_fields
-        for word in self.task_types.ask_in:
-            if not any(name.startswith(word) for name in phases):
-                raise ValueError(
-                    f"task_types ask_in word {word!r} starts no phase name")
         return self
 
     @model_validator(mode="after")

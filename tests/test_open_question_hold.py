@@ -1,11 +1,11 @@
-"""Acceptance tests for COA-1419 open-question hold and adaptive endpointing.
+"""Acceptance tests for COA-1419 open-question hold and voice turn end.
 
 Every answer here is synthetic and lives in a fresh temporary directory under a
 fake HOME; tests never read live answers. They prove:
-  - the turn-end silence threshold comes from the SSOT endpointing rules and a
-    host may lengthen it but never shorten it;
-  - a pause under the computed threshold closes nothing, and an interrupted
-    question comes back through resume and a watchdog tick;
+  - a turn ends only when the voice app's speech_stop event arrives, and
+    silence frames never end a turn;
+  - a pause closes nothing, and an interrupted question comes back through
+    resume and a watchdog tick;
   - meta, control and design talk leave the open question, its position and its
     remaining slots unchanged;
   - the owed reply names the exact open question and cannot be satisfied by a
@@ -15,13 +15,11 @@ fake HOME; tests never read live answers. They prove:
 """
 import copy
 import json
-import math
 import os
 import sys
 import unittest
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import get_args
 from unittest import mock
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -36,7 +34,6 @@ import reply_obligations as ro  # noqa: E402
 import voice_adapter as va  # noqa: E402
 import watchdog as wd  # noqa: E402
 from ssot import loader  # noqa: E402
-from ssot.models import TurnType  # noqa: E402
 from tests.test_store import StoreCase, DAY  # noqa: E402
 
 FAST = wd.Policy(
@@ -134,8 +131,8 @@ class HoldCase(StoreCase):
         return json.loads(self.runner(*args).stdout)
 
 
-class ThresholdTests(StoreCase):
-    """The silence wait is worked out from the SSOT endpointing rules."""
+class TurnEndTests(StoreCase):
+    """A turn ends only on speech_stop; there is no adaptive silence wait."""
 
     def setUp(self):
         super().setUp()
@@ -143,128 +140,40 @@ class ThresholdTests(StoreCase):
         self.rules = loader.load_config().endpointing
         self.adapter = va.VoiceAdapter(registry=self.registry)
 
-    def expected(self, rules, turn_type, capacity_mode="FULL",
-                 dysfluency=False):
-        if capacity_mode == "REST":
-            return rules.max_ms
-        wait = rules.base_ms
-        if turn_type == "reflection":
-            wait *= rules.reflection_multiplier
-        elif turn_type == "assent":
-            wait *= rules.assent_multiplier
-        if capacity_mode in ("LIGHT", "MINIMUM"):
-            wait *= rules.low_capacity_multiplier
-        if dysfluency:
-            wait += rules.dysfluency_extension_ms
-        return min(max(round(wait), rules.min_ms), rules.max_ms)
+    def test_endpointing_config_has_only_min_speech_ms(self):
+        self.assertEqual(set(type(self.rules).model_fields), {"min_speech_ms"})
+        self.assertFalse(hasattr(self.adapter, "endpoint_threshold_ms"))
+        self.assertFalse(hasattr(self.adapter, "endpoint_silence_ms"))
 
-    def test_table_cases_derive_from_config(self):
-        rules = self.rules
-        self.assertEqual(
-            self.adapter.endpoint_threshold_ms("check_in"), rules.base_ms
-        )
-        self.assertEqual(
-            self.adapter.endpoint_threshold_ms("check_in", dysfluency=True),
-            self.expected(rules, "check_in", dysfluency=True),
-        )
-        self.assertEqual(
-            self.adapter.endpoint_threshold_ms("reflection"),
-            self.expected(rules, "reflection"),
-        )
-        reflection_light_raw = round(
-            rules.base_ms
-            * rules.reflection_multiplier
-            * rules.low_capacity_multiplier
-        )
-        if reflection_light_raw > rules.max_ms:
-            self.assertEqual(
-                self.adapter.endpoint_threshold_ms("reflection", "LIGHT"),
-                rules.max_ms,
+    def test_silence_frames_never_end_turn_but_speech_stop_does(self):
+        envelope = va._synthetic_envelope(self.registry, "pain_tolerate")
+        self.adapter.handle_event({"type": "turn", "envelope": envelope})
+        self.adapter.handle_event({
+            "type": "speech_start",
+            "duration_ms": self.adapter.min_speech_ms,
+        })
+        for _ in range(200):
+            result = self.adapter.handle_event({
+                "type": "audio_frame",
+                "speech": False,
+                "duration_ms": 20,
+            })
+            self.assertNotIn(
+                "endpoint", [c["type"] for c in result["commands"]]
             )
-        reflection_min_dys_raw = round(
-            rules.base_ms
-            * rules.reflection_multiplier
-            * rules.low_capacity_multiplier
-            + rules.dysfluency_extension_ms
-        )
-        if reflection_min_dys_raw > rules.max_ms:
-            self.assertEqual(
-                self.adapter.endpoint_threshold_ms(
-                    "reflection", "MINIMUM", True
-                ),
-                rules.max_ms,
-            )
-        self.assertEqual(
-            self.adapter.endpoint_threshold_ms("assent"),
-            self.expected(rules, "assent"),
-        )
-        for turn_type in get_args(TurnType):
-            self.assertEqual(
-                self.adapter.endpoint_threshold_ms(turn_type, "REST"),
-                rules.max_ms,
-            )
+        stopped = self.adapter.handle_event({"type": "speech_stop"})
+        self.assertIn("endpoint", [c["type"] for c in stopped["commands"]])
+        self.assertTrue(stopped["payload"]["endpoint_emitted"])
 
-    def test_night_before_turn_uses_reflection_wait(self):
-        phase = next(
-            p for p in self.registry["phases"] if p["phase"] == "night_before"
-        )
-        key = phase["questions"][0]["key"]
-        adapter = va.VoiceAdapter(registry=self.registry)
-        envelope = va._synthetic_envelope(self.registry, key)
-        result = adapter.handle_event({"type": "turn", "envelope": envelope})
-        turn_type = self.rules.turn_type_by_phase.night_before
-        self.assertEqual(turn_type, "reflection")
-        self.assertEqual(result["payload"]["turn_type"], turn_type)
-        expected = adapter.endpoint_threshold_ms(turn_type)
-        self.assertEqual(
-            result["payload"]["endpoint_silence_ms"], expected
-        )
-        self.assertEqual(adapter.endpoint_silence_ms, expected)
-        rec = adapter.prompt(result["payload"]["prompt_id"])
-        self.assertEqual(rec["turn_type"], turn_type)
-        self.assertEqual(rec["endpoint_silence_ms"], expected)
-
-    def test_shorter_host_value_refused_and_longer_kept(self):
-        shortest = self.adapter.endpoint_threshold_ms("check_in")
-        for bad in (shortest - 1, True, "long"):
-            with self.subTest(bad=bad), self.assertRaises(
-                va.VoiceAdapterError
-            ):
-                va.VoiceAdapter(
-                    registry=self.registry, endpoint_silence_ms=bad
-                )
-        with self.assertRaises(va.VoiceAdapterError) as caught:
-            va.VoiceAdapter(
-                registry=self.registry, endpoint_silence_ms=shortest - 1
-            )
-        self.assertIn("a shorter wait would cut the person off",
-                      str(caught.exception))
-        longer = shortest + 1
-        adapter = va.VoiceAdapter(
-            registry=self.registry, endpoint_silence_ms=longer
-        )
-        self.assertEqual(adapter.endpoint_silence_ms, longer)
-        daytime = next(
-            p for p in self.registry["phases"] if p["phase"] == "daytime"
-        )
-        envelope = va._synthetic_envelope(
-            self.registry, daytime["questions"][0]["key"]
-        )
-        result = adapter.handle_event({"type": "turn", "envelope": envelope})
-        self.assertEqual(result["payload"]["endpoint_silence_ms"], longer)
-
-    def test_changed_base_ms_in_config_copy_changes_result(self):
-        old_base = self.rules.base_ms
-        new_base = old_base + 100
-        self.assertLessEqual(new_base, self.rules.max_ms)
-        self.config["endpointing"]["base_ms"] = new_base
+    def test_changed_min_speech_ms_in_config_copy_changes_result(self):
+        old_min = self.rules.min_speech_ms
+        new_min = old_min + 20
+        self.config["endpointing"]["min_speech_ms"] = new_min
         self.save_config()
         loader.clear_cache()
         changed = va.VoiceAdapter(registry=self.registry)
-        self.assertEqual(changed.endpoint_threshold_ms("check_in"), new_base)
-        self.assertNotEqual(
-            changed.endpoint_threshold_ms("check_in"), old_base
-        )
+        self.assertEqual(changed.min_speech_ms, new_min)
+        self.assertNotEqual(changed.min_speech_ms, old_min)
 
 
 class PauseTests(HoldCase):
@@ -294,37 +203,28 @@ class PauseTests(HoldCase):
                     record[field] = ro.utc_now()
             self.store._save_map(name, records)
 
-    def test_silence_one_frame_short_emits_no_endpoint(self):
+    def test_silence_frames_never_end_turn_until_speech_stop(self):
         adapter = va.VoiceAdapter(registry=self.registry)
         envelope = va._synthetic_envelope(self.registry, "pain_tolerate")
         adapter.handle_event({"type": "turn", "envelope": envelope})
-        threshold = adapter.endpoint_silence_ms
-        frame_ms = 20
-        frames = math.ceil(threshold / frame_ms)
         adapter.handle_event(
             {
                 "type": "speech_start",
                 "duration_ms": adapter.min_speech_ms,
             }
         )
-        for _ in range(frames - 1):
+        for _ in range(200):
             result = adapter.handle_event(
                 {
                     "type": "audio_frame",
                     "speech": False,
-                    "duration_ms": frame_ms,
+                    "duration_ms": 20,
                 }
             )
-        self.assertNotIn(
-            "endpoint", [c["type"] for c in result["commands"]]
-        )
-        final = adapter.handle_event(
-            {
-                "type": "audio_frame",
-                "speech": False,
-                "duration_ms": frame_ms,
-            }
-        )
+            self.assertNotIn(
+                "endpoint", [c["type"] for c in result["commands"]]
+            )
+        final = adapter.handle_event({"type": "speech_stop"})
         self.assertIn("endpoint", [c["type"] for c in final["commands"]])
 
     def test_barge_in_then_resume_brings_back_exact_question(self):
@@ -349,9 +249,7 @@ class PauseTests(HoldCase):
                 "duration_ms": delivery.adapter.min_speech_ms,
             }
         )
-        frames = math.ceil(delivery.adapter.endpoint_silence_ms / 20)
-        result = None
-        for _ in range(frames):
+        for _ in range(20):
             result = delivery.handle_event(
                 {
                     "type": "audio_frame",
@@ -359,6 +257,10 @@ class PauseTests(HoldCase):
                     "duration_ms": 20,
                 }
             )
+            self.assertNotIn(
+                "endpoint", [c["type"] for c in result["commands"]]
+            )
+        result = delivery.handle_event({"type": "speech_stop"})
         self.assertIn("endpoint", [c["type"] for c in result["commands"]])
         self.assertEqual(len(self.ledger.owed(DAY)), 1)
         again = delivery.resume()

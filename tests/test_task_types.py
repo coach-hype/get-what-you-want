@@ -111,7 +111,9 @@ class TaskTypesCase(StoreCase):
         kind = kind or self.types[0]
         count = self.rules["drop_threshold"] if count is None else count
         word = self.type_keyword(kind)
-        items = self.make_items([f"{word} item {index}"
+        labels = ("zebra", "quartz", "violet", "harbor", "maple",
+                  "cobalt", "thunder", "meadow", "copper", "lagoon")
+        items = self.make_items([f"{word} {labels[index]}"
                                  for index in range(count)])
         when = when or self.now - timedelta(days=1)
         for index, item in enumerate(items):

@@ -30,7 +30,7 @@ python3 flow/repair_amend.py --answers-dir DIR --date YYYY-MM-DD position
 python3 flow/repair_amend.py --answers-dir DIR --date YYYY-MM-DD repair-report
 python3 flow/repair_amend.py --answers-dir DIR --date YYYY-MM-DD amend \
   --key KEY --answer-file FILE --reason TEXT --actor NAME [--slot SLOT] \
-  [--target-block N] [--target-sha256 SHA]
+  [--target-block N] [--target-sha256 SHA] [--append]
 python3 flow/repair_amend.py --answers-dir DIR --date YYYY-MM-DD reopen \
   --key KEY --reason TEXT --actor NAME
 python3 flow/repair_amend.py --answers-dir DIR --date YYYY-MM-DD capture \
@@ -40,7 +40,7 @@ python3 flow/repair_amend.py --answers-dir DIR --date YYYY-MM-DD apply-capture \
   --capture-id ID --key KEY --confirm
 ```
 
-`effective` replays the latest logged block for each key plus its appended amendments into one effective answer and hash. A whole-answer amendment replaces effective text while keeping `original_sha256` proof. A partial-slot amendment replaces one verbatim fragment in the effective slot list. An amendment on an invalid key, empty text, empty reason, wrong target hash, wrong block, or wrong field refuses with one fix and writes nothing.
+`effective` replays the latest logged block for each key plus its appended amendments into one effective answer and hash. A whole-answer amendment replaces effective text while keeping `original_sha256` proof; `--append` adds the amendment words after the existing text instead of replacing it. A partial-slot amendment replaces one verbatim fragment in the effective slot list. An amendment on an invalid key, empty text, empty reason, wrong target hash, wrong block, or wrong field refuses with one fix and writes nothing.
 
 ## Known limits
 

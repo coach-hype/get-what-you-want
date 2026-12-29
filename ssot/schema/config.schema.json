@@ -251,6 +251,31 @@
             }
           ],
           "title": "Assent Prompt"
+        },
+        "vague_markers": {
+          "default": [],
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Vague Markers",
+          "type": "array"
+        },
+        "outward_action_words": {
+          "default": [],
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Outward Action Words",
+          "type": "array"
+        },
+        "dedupe_threshold": {
+          "default": 80,
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Dedupe Threshold",
+          "type": "integer"
         }
       },
       "required": [
@@ -383,62 +408,16 @@
     },
     "Endpointing": {
       "additionalProperties": false,
-      "description": "How long a silence lasts before a spoken turn counts as finished.",
+      "description": "The minimum speech before a spoken turn counts as real speech.\n\nThe voice app's own end-of-turn event ends the turn, so there is no\nadaptive silence wait here.",
       "properties": {
-        "base_ms": {
-          "exclusiveMinimum": 0,
-          "title": "Base Ms",
-          "type": "integer"
-        },
-        "min_ms": {
-          "exclusiveMinimum": 0,
-          "title": "Min Ms",
-          "type": "integer"
-        },
-        "max_ms": {
-          "exclusiveMinimum": 0,
-          "title": "Max Ms",
-          "type": "integer"
-        },
-        "reflection_multiplier": {
-          "exclusiveMinimum": 0,
-          "title": "Reflection Multiplier",
-          "type": "number"
-        },
-        "low_capacity_multiplier": {
-          "exclusiveMinimum": 0,
-          "title": "Low Capacity Multiplier",
-          "type": "number"
-        },
-        "assent_multiplier": {
-          "exclusiveMinimum": 0,
-          "title": "Assent Multiplier",
-          "type": "number"
-        },
-        "dysfluency_extension_ms": {
-          "exclusiveMinimum": 0,
-          "title": "Dysfluency Extension Ms",
-          "type": "integer"
-        },
         "min_speech_ms": {
           "exclusiveMinimum": 0,
           "title": "Min Speech Ms",
           "type": "integer"
-        },
-        "turn_type_by_phase": {
-          "$ref": "#/$defs/TurnTypeByPhase"
         }
       },
       "required": [
-        "base_ms",
-        "min_ms",
-        "max_ms",
-        "reflection_multiplier",
-        "low_capacity_multiplier",
-        "assent_multiplier",
-        "dysfluency_extension_ms",
-        "min_speech_ms",
-        "turn_type_by_phase"
+        "min_speech_ms"
       ],
       "title": "Endpointing",
       "type": "object"
@@ -1761,6 +1740,32 @@
           ],
           "default": null,
           "title": "Change Patterns"
+        },
+        "leading_fillers": {
+          "default": [],
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Leading Fillers",
+          "type": "array"
+        },
+        "late_addition_patterns": {
+          "anyOf": [
+            {
+              "items": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Late Addition Patterns"
         }
       },
       "required": [
@@ -2230,60 +2235,6 @@
         "ask_in"
       ],
       "title": "TaskTypes",
-      "type": "object"
-    },
-    "TurnTypeByPhase": {
-      "additionalProperties": false,
-      "description": "The kind of turn each registry phase asks for.",
-      "properties": {
-        "morning_excavation": {
-          "enum": [
-            "reflection",
-            "check_in",
-            "assent",
-            "repair"
-          ],
-          "title": "Morning Excavation",
-          "type": "string"
-        },
-        "daytime": {
-          "enum": [
-            "reflection",
-            "check_in",
-            "assent",
-            "repair"
-          ],
-          "title": "Daytime",
-          "type": "string"
-        },
-        "night_before": {
-          "enum": [
-            "reflection",
-            "check_in",
-            "assent",
-            "repair"
-          ],
-          "title": "Night Before",
-          "type": "string"
-        },
-        "evening_synthesis": {
-          "enum": [
-            "reflection",
-            "check_in",
-            "assent",
-            "repair"
-          ],
-          "title": "Evening Synthesis",
-          "type": "string"
-        }
-      },
-      "required": [
-        "morning_excavation",
-        "daytime",
-        "night_before",
-        "evening_synthesis"
-      ],
-      "title": "TurnTypeByPhase",
       "type": "object"
     },
     "Unschedule": {

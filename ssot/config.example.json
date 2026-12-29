@@ -43,19 +43,6 @@
   "timezone": "America/New_York",
   "timezone_label": "ET",
   "endpointing": {
-    "base_ms": 2200,
-    "min_ms": 1200,
-    "max_ms": 3500,
-    "reflection_multiplier": 1.35,
-    "low_capacity_multiplier": 1.25,
-    "assent_multiplier": 0.8,
-    "dysfluency_extension_ms": 500,
-    "turn_type_by_phase": {
-      "morning_excavation": "reflection",
-      "daytime": "check_in",
-      "night_before": "reflection",
-      "evening_synthesis": "reflection"
-    },
     "min_speech_ms": 120
   },
   "wording": {
@@ -247,6 +234,33 @@
     ],
     "change_patterns": [
       "(actually[ .,]*)?(wait[ .,]*)?(change|fix) (that|my answer|my last answer)"
+    ],
+    "leading_fillers": [
+      "um",
+      "uh",
+      "hmm",
+      "erm",
+      "ah",
+      "so",
+      "well",
+      "okay",
+      "ok",
+      "like",
+      "hey",
+      "wait",
+      "sorry",
+      "excuse me",
+      "actually",
+      "basically"
+    ],
+    "late_addition_patterns": [
+      "(also |and )?add (that|this|it)? ?(to|onto) (my|the) (last|earlier|previous|first) (answer|question)",
+      "(i )?(forgot|want|need) to (add|mention) (something )?(to|about|on) (my |the )?(last|earlier|previous) (answer|question)",
+      "(one more|another) thing (for|about|on) (my |the )?(last|earlier|previous) (answer|question)",
+      "(can i|could i|let me) add (something |that |this )?to (my |the )?(last|earlier|previous) (answer|question)",
+      "(going back to|back to) (my |the )?(last|earlier|previous) (answer|question)",
+      "(actually|also|and) (for|about|on) (my |the )?(last|earlier|previous) (answer|question)",
+      "i forgot to say something about (my |the )?(last|earlier|previous) (answer|question)"
     ]
   },
   "commitments": {
@@ -271,7 +285,36 @@
     "assent_prompt": {
       "spoken": "Sounds like you're committing to {item}. Log it?",
       "builder_note": ""
-    }
+    },
+    "vague_markers": [
+      "maybe",
+      "someday",
+      "sometime",
+      "somehow",
+      "probably",
+      "eventually",
+      "later",
+      "something",
+      "stuff",
+      "things",
+      "figure out",
+      "think about",
+      "look into",
+      "decide",
+      "consider",
+      "not sure"
+    ],
+    "outward_action_words": [
+      "send",
+      "email",
+      "text",
+      "call",
+      "post",
+      "pay",
+      "buy",
+      "book"
+    ],
+    "dedupe_threshold": 80
   },
   "launch": {
     "technical_statement": "Get What You Want is a voice-first, task-oriented dialogue system that runs a daily identity practice adapted from Dan Koe's framework, by way of Ariana Pineda. A deterministic state machine owns the dialogue policy, not the language model. It tracks dialogue state against a canonical question registry, picks the next action, and hands the model a turn envelope to say. Each question becomes a durable reply obligation held in an outbox until it's answered or repaired, so an open slot survives branching answers, meta-talk and interruptions. The voice layer handles endpointing and barge-in, confirms playback, and falls back to another channel, with watchdogs on delivery and response. Late additions are amendment records against the right slot, never silent edits. Each turn carries provenance marking that separates framework from conversation, and a conformance check verifies the session log against the registry. The runner's next step is injected into context by construction, so nothing relies on the model's memory. After each check-in, commitment-to-action closure pulls out action items, reconciles them against one outstanding-items ledger, and binds each one to do now, calendar, decide or park, with approval gating, and closes it only with a receipt. Idempotent operations and cold-boot portability let any fresh agent resume from saved state alone.",

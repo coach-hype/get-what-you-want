@@ -4,3 +4,4 @@
 # How to use it: run `pip install -r requirements.txt`.
 # One next step: read INSTALL.md.
 pydantic==2.14.4
+rapidfuzz==3.14.7

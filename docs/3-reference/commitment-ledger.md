@@ -32,7 +32,7 @@ Every command prints JSON with `ok`, `command`, its data, and `next_step`. Put `
 
 The runner calls `extract` after every accepted `--log`, so a logged answer files its own commitments. `extract`, `propose`, `candidates`, and `assent` help with proposed commitments: only a `yes` files an item; a `no` or an unanswered candidate files nothing.
 
-Lane names, action marker text, structured fields, the assent prompt, and `commitment_stall_days` live under `commitments` in the SSOT config. `calendar` only marks an item as a stopgap; no live calendar or Decide call is made. An item bound with `--outside` moves to `waiting` and opens with `approve --confirmed yes`.
+Lane names, action marker text, structured fields, the assent prompt, `commitment_stall_days`, `vague_markers`, `outward_action_words`, and `dedupe_threshold` live under `commitments` in the SSOT config. A new item goes to the `decide` lane when a vague marker matches, otherwise to do-now; an outward action word sets approval to `waiting`. Open and stalled items are compared with `rapidfuzz` `token_set_ratio`, and a reworded repeat at or above `dedupe_threshold` merges into the existing item. `calendar` only marks an item as a stopgap; no live calendar or Decide call is made. An item bound with `--outside` moves to `waiting` and opens with `approve --confirmed yes`.
 
 An item closes only with a receipt file holding one of two JSON objects:
 

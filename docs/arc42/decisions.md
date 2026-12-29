@@ -83,7 +83,7 @@ COA-1418, 2026-12-27:
 
 ## Silence threshold and holding the current question
 
-Where it lives: `ssot/config.example.json` `endpointing`, `flow/voice_adapter.py`. An earlier 800 ms default and a fixed 1600 ms decision were both replaced by the adaptive threshold below.
+Where it lives: `ssot/config.example.json` `endpointing`, `flow/voice_adapter.py`. An earlier 800 ms default, a fixed 1600 ms decision, and the 2026-12-27 adaptive threshold below were replaced by the 2026-12-29 entry under "Turn end comes from the voice app".
 
 COA-1419, 2026-12-27:
 
@@ -96,6 +96,16 @@ COA-1419, 2026-12-27:
 > Late-addition decision (Oliver, 2026-12-27): late additions take an explicit `--key` and `--slot` that the host or router reads from `ssot/registry.json`. No auto-classification, and nothing comes from the human's memory.
 >
 > Scope decision (Oliver, 2026-12-27): 1419 covers the open-question hold and late additions only; COA-1387 stays open for the missed-trigger seam and is not absorbed or closed by this ticket.
+
+## Turn end comes from the voice app (Oliver, 2026-12-29)
+
+Where it lives: `ssot/config.example.json` `endpointing.min_speech_ms`, `flow/voice_adapter.py`.
+
+The 2026-12-29 entry below replaces the 2026-12-27 adaptive endpoint-threshold decision above:
+
+> Oliver, 2026-12-29: remove the custom adaptive 2200-3500 ms wait and use the voice app's own end-of-turn. A turn ends only when the voice app's `speech_stop` event arrives; silence frames never end a turn. Keep `min_speech_ms`.
+
+`endpointing` now holds only `min_speech_ms`. The voice adapter has no adaptive threshold or silence threshold; `speech_stop` ends a real turn, and `speech_ms < min_speech_ms` still counts as a short noise burst that requeues the interrupted prompt. The silence counter no longer emits endpoints. `registry.endpoint_silence_ms()` and the onboarding payload's `endpoint_silence_ms` are removed, and capacity mode no longer changes the turn-end wait.
 
 ## Marking framework turns, skips and honest wording
 

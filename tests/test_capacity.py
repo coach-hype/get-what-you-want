@@ -152,7 +152,7 @@ class ModeTests(CapacityCase):
 
 
 class DownstreamTests(CapacityCase):
-    def test_voice_wait_for_same_turn_is_longer_in_light(self):
+    def test_voice_turn_end_does_not_depend_on_capacity_mode(self):
         proc = self.run_tool(
             "flow_runner.py", "--date", self.today, "--next", "--phase",
             "daytime")
@@ -160,13 +160,13 @@ class DownstreamTests(CapacityCase):
         obligation_store = ro.ObligationStore(self.answers)
         full = pc.TurnDelivery(obligation_store, date=self.today)
         full.present()
-        wait_full = full.adapter.endpoint_silence_ms
         capacity.set_mode(
             self.answers, "LIGHT", "yes", capacity.DEFAULT_REASON, now=self.now)
         light = pc.TurnDelivery(obligation_store, date=self.today)
         light.present()
-        wait_light = light.adapter.endpoint_silence_ms
-        self.assertGreater(wait_light, wait_full)
+        self.assertFalse(hasattr(full.adapter, "endpoint_silence_ms"))
+        self.assertFalse(hasattr(light.adapter, "endpoint_silence_ms"))
+        self.assertEqual(full.adapter.min_speech_ms, light.adapter.min_speech_ms)
 
     def test_six_daytime_questions_are_same_in_every_mode(self):
         cfg = self.mode_cfg()

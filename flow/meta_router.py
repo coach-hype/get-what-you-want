@@ -63,6 +63,7 @@ PATTERN_ROUTES = (
     ("skip_patterns", ("control", "skip", "control_pattern")),
     ("repeat_patterns", ("control", "repeat", "control_pattern")),
     ("change_patterns", ("control", "change", "control_pattern")),
+    ("late_addition_patterns", ("control", "change", "late_addition")),
     ("explain_patterns", ("meta", "explain", "meta_explain")),
 )
 ATTRIBUTION_LINKS = {
@@ -230,11 +231,37 @@ class MetaJournal:
         return data
 
 
+def _without_leading_filler(text, filler):
+    """Return text with one leading filler phrase removed, or None."""
+    phrase = _normalize(filler) if isinstance(filler, str) else ""
+    if not phrase or not text.startswith(phrase):
+        return None
+    end = len(phrase)
+    if end < len(text) and text[end] not in " \t,.;:!?-'":
+        return None
+    rest = re.sub(r"\s+", " ", text[end:]).strip(" \t\n.!?,;:\"'")
+    return rest or None
+
+
 def classify(utterance):
     """Deterministic allowlist classifier. Returns (intent, control, matched)."""
     if not isinstance(utterance, str) or not utterance.strip():
         return "unclear", None, "empty"
     text = _normalize(utterance)
+    result = _classify_normalized(text)
+    if result[2] != "default_answer":
+        return result
+    for filler in _CONFIG.router.leading_fillers or ():
+        stripped = _without_leading_filler(text, filler)
+        if stripped is None:
+            continue
+        result = _classify_normalized(stripped)
+        if result[2] != "default_answer":
+            return result
+    return result
+
+
+def _classify_normalized(text):
     # Design talk is checked before generic meta so it always pauses the flow.
     design_patterns = (
         r"^design talk\b",
@@ -374,6 +401,20 @@ class MetaRouter:
         self.journal.append(record)
         return record
 
+    def _last_logged_key(self):
+        path = self.answers_dir / f"answers-{self.date}.md"
+        if not path.exists():
+            return None
+        try:
+            text = path.read_text(encoding="utf-8")
+        except OSError:
+            return None
+        logged = [
+            block for block in ro.parse_answer_blocks(text)
+            if block.get("kind") == "log" and block.get("key")
+        ]
+        return logged[-1]["key"] if logged else None
+
     def route(self, utterance, *, classifier=None, execute=False, key=None):
         """Classify and annotate one utterance. Never writes an answer."""
         if not isinstance(utterance, str) or not utterance.strip():
@@ -414,6 +455,7 @@ class MetaRouter:
         runner_receipt = None
         status_after = None
         next_action = None
+        target_key = None
         commands = []
         build_authorized = False
         if intent == "answer":
@@ -476,8 +518,16 @@ class MetaRouter:
                     executed = True
                 response = RESUME_TEXT
             elif control == "change":
-                response = _REPLIES.change_needs_target
-                commands = ["python3 flow/repair_amend.py amend"]
+                if matched == "late_addition":
+                    target_key = key or self._last_logged_key()
+                    response = _REPLIES.change_needs_target
+                    commands = [
+                        f"python3 flow/repair_amend.py amend --key {target_key} --append"
+                        if target_key else "python3 flow/repair_amend.py amend"
+                    ]
+                else:
+                    response = _REPLIES.change_needs_target
+                    commands = ["python3 flow/repair_amend.py amend"]
             elif control == "skip":
                 target_key = key
                 if target_key is None:
@@ -572,6 +622,7 @@ class MetaRouter:
             "clarifying_question": clarify,
             "commands": commands,
             "next_action": next_action,
+            "target_key": target_key,
             "runner_receipt": runner_receipt,
         }
         return result

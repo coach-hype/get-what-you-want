@@ -200,11 +200,7 @@ class OnboardingCommandTests(UnscheduleCase):
         self.assertEqual(first["id"], question.id)
         self.assertEqual(first["key"], question.key)
         self.assertEqual(first["question"], question.question)
-        import capacity
-        import voice_adapter
-        expected_ms = voice_adapter.VoiceAdapter().endpoint_threshold_ms(
-            "reflection", capacity.current(self.answers))
-        self.assertEqual(first["endpoint_silence_ms"], expected_ms)
+        self.assertNotIn("endpoint_silence_ms", first)
         out = first
         for item in registry.onboarding:
             self.assertIn("key", out)

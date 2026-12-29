@@ -194,6 +194,7 @@ def _parse_amendments(text):
             "reason": meta["reason"],
             "actor": meta["actor"],
             "at": meta["at"],
+            "append": bool(meta.get("append", False)),
             "text": body.rstrip("\n").strip(),
             "header": first_line.rstrip("\r"),
         })
@@ -370,7 +371,13 @@ def _effective_for_key(text, key):
                 "unless the question is reopened for a missing slot.",
                 "amend the whole answer, or reopen and refill a missing slot.",
             )
-        effective = amendment["text"]
+        if amendment.get("append"):
+            effective = (
+                f"{effective} {amendment['text']}".strip()
+                if effective else amendment["text"]
+            )
+        else:
+            effective = amendment["text"]
         applied.append(amendment["amendment_id"])
     return {
         "id": questions[key]["id"],
@@ -416,7 +423,13 @@ def _effective_partials(text, key):
                     "an amendment must bind to the exact original fragment bytes.",
                     "re-read effective state and use the current block sha256.",
                 )
-            fragment = amendment["text"]
+            if amendment.get("append"):
+                fragment = (
+                    f"{fragment} {amendment['text']}".strip()
+                    if fragment else amendment["text"]
+                )
+            else:
+                fragment = amendment["text"]
         out.setdefault(slot, []).append(fragment)
     return {
         "question_id": q["id"],
@@ -511,6 +524,7 @@ def append_amendment(
     slot=None,
     target_block=None,
     target_sha256=None,
+    append=False,
 ):
     """Append one amendment record. Refuses anything invalid without writing."""
     require_date(date)
@@ -635,7 +649,17 @@ def append_amendment(
         slot_warning = None
         question_for_slot = _require_question(key)
         if slot is None and question_for_slot.get("slots"):
-            coverage = _slot_coverage(question_for_slot, new_text)
+            coverage_text = new_text
+            if append:
+                existing = _effective_for_key(text, key)
+                base_text = existing["text"] if existing else (
+                    target.get("fragment") or ""
+                )
+                coverage_text = (
+                    f"{base_text} {new_text}".strip()
+                    if base_text else new_text
+                )
+            coverage = _slot_coverage(question_for_slot, coverage_text)
             if not coverage["complete"]:
                 already_open = key in _open_reopened_keys(text)
                 if not already_open:
@@ -649,6 +673,7 @@ def append_amendment(
                 slot_warning = coverage
         meta = {
             "actor": actor.strip(),
+            "append": bool(append),
             "at": utc_now(),
             "field": field,
             "reason": reason.strip(),
@@ -690,6 +715,7 @@ def append_amendment(
         return {
             "ok": True,
             "amended": f"{qid} {key}" + (f" slot={slot}" if slot else ""),
+            "append": bool(append),
             "amendment_id": amendment["amendment_id"],
             "target_block": target["block_index"],
             "target_sha256": actual_sha,
@@ -1162,6 +1188,8 @@ def main(argv=None):
     parser.add_argument("--slot", help="slot name for a partial-fragment amendment")
     parser.add_argument("--target-block", type=int)
     parser.add_argument("--target-sha256")
+    parser.add_argument("--append", action="store_true",
+                        help="add the words after the existing answer instead of replacing it")
     parser.add_argument("--source-key", help="question the overflow came after")
     parser.add_argument("--target-hint", help="question the overflow looked like")
     parser.add_argument("--capture-id")
@@ -1230,6 +1258,7 @@ def main(argv=None):
                 slot=args.slot,
                 target_block=args.target_block,
                 target_sha256=args.target_sha256,
+                append=args.append,
             )
         elif args.command == "reopen":
             if not args.key:

@@ -36,6 +36,8 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from rapidfuzz import fuzz
+
 HERE = Path(__file__).resolve().parent.parent  # the repository root
 for _folder in (HERE / "flow", HERE):
     if str(_folder) not in sys.path:
@@ -308,15 +310,43 @@ def _sources_for(config, blocks, log_block, key):
     return sources
 
 
-def _source_id(date, key, block_sha256, slot, item_index):
-    return ro.sha256_text(
-        f"{date}|{key}|{block_sha256}|{slot}|{item_index}"
-    )
+def _source_id(date, key, block_sha256, slot, item_index, candidate_id=None):
+    parts = [date, key, block_sha256, slot, str(item_index)]
+    if candidate_id is not None:
+        parts.append(str(candidate_id))
+    return ro.sha256_text("|".join(parts))
+
+
+def _matches_any(text, markers):
+    low = str(text).lower()
+    for marker in markers or ():
+        phrase = str(marker).strip().lower()
+        if not phrase:
+            continue
+        if re.search(rf"(?<!\w){re.escape(phrase)}(?!\w)", low):
+            return True
+    return False
+
+
+def _matches_outward(text, words):
+    low = str(text).lower()
+    for word in words or ():
+        phrase = str(word).strip().lower()
+        if not phrase:
+            continue
+        if re.search(
+            rf"(?<!\w){re.escape(phrase)}(?:s|es|ed|ing)?(?!\w)", low
+        ):
+            return True
+    return False
 
 
 def _file_one(conn, config, *, date, question_id, key, block_index,
-              block_sha256, slot, item_index, text, now_iso, do_now_lane):
-    source_id = _source_id(date, key, block_sha256, slot, item_index)
+              block_sha256, slot, item_index, text, now_iso, do_now_lane,
+              candidate_id=None):
+    source_id = _source_id(
+        date, key, block_sha256, slot, item_index, candidate_id=candidate_id
+    )
     known = conn.execute(
         "SELECT item_id FROM commitment_sources WHERE source_id = ?",
         (source_id,),
@@ -328,18 +358,37 @@ def _file_one(conn, config, *, date, question_id, key, block_index,
         existing = _validate_item(dict(item_row)) if item_row else None
         return "known", existing, source_id
     normalized = normalize(text)
-    duplicate = conn.execute(
-        "SELECT * FROM commitments WHERE normalized_text = ? "
-        "AND state IN ('open', 'stalled') ORDER BY date, id LIMIT 1",
-        (normalized,),
-    ).fetchone()
+    threshold = config.commitments.dedupe_threshold
+    duplicate = None
+    best_score = -1
+    rows = conn.execute(
+        "SELECT * FROM commitments WHERE state IN ('open', 'stalled') "
+        "ORDER BY date, id"
+    ).fetchall()
+    for row in rows:
+        existing = _validate_item(dict(row))
+        score = fuzz.token_set_ratio(normalized, existing.normalized_text)
+        if score >= threshold and score > best_score:
+            best_score = score
+            duplicate = existing
     if duplicate:
-        existing = _validate_item(dict(duplicate))
+        existing = duplicate
         conn.execute(
             "INSERT INTO commitment_sources (source_id, item_id) VALUES (?, ?)",
             (source_id, existing.id),
         )
         return "duplicate", existing, source_id
+    _do_now, _calendar, decide_lane, _park = _lane_names(config)
+    lane = (
+        decide_lane
+        if _matches_any(normalized, config.commitments.vague_markers)
+        else do_now_lane
+    )
+    approval = (
+        "waiting"
+        if _matches_outward(normalized, config.commitments.outward_action_words)
+        else "not_needed"
+    )
     row = CommitmentRow(
         id="item-" + source_id[:16],
         date=date,
@@ -354,10 +403,10 @@ def _file_one(conn, config, *, date, question_id, key, block_index,
         owner=config.person.name,
         next_step=text,
         state="open",
-        lane=do_now_lane,
+        lane=lane,
         park_reason="",
         calendar_stopgap=False,
-        approval="not_needed",
+        approval=approval,
         due_at=None,
         last_moved_at=now_iso,
         stalled_at=None,
@@ -514,7 +563,8 @@ def candidates(answers_dir, date):
 
 def _candidate_source_id(candidate):
     return _source_id(
-        candidate.date, candidate.key, candidate.block_sha256, "assent", 0
+        candidate.date, candidate.key, candidate.block_sha256, "assent", 0,
+        candidate_id=candidate.id,
     )
 
 
@@ -608,6 +658,7 @@ def assent(answers_dir, candidate_id, decision, now=None):
                 text=candidate.text,
                 now_iso=now_iso,
                 do_now_lane=do_now,
+                candidate_id=candidate.id,
             )
             item = filed
             duplicate = outcome == "duplicate"

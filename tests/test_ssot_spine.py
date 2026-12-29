@@ -197,17 +197,20 @@ class ModelTests(unittest.TestCase):
         with self.assertRaises(ValidationError):
             config.timezone = "UTC"
         with self.assertRaises(ValidationError):
-            config.endpointing.base_ms = 1
+            config.endpointing.min_speech_ms = 1
         with self.assertRaises(AttributeError):
             config.commitments.lanes.append("later")
         with self.assertRaises(AttributeError):
             loader.load_registry().phases.append(None)
 
-    def test_every_registry_phase_has_a_turn_type(self):
-        phases = {phase.phase for phase in loader.load_registry().phases}
+    def test_endpointing_only_keeps_min_speech_ms(self):
         config = loader.parse_config(loader.read_ssot_bytes(loader.CONFIG_FILE))
-        mapped = set(type(config.endpointing.turn_type_by_phase).model_fields)
-        self.assertEqual(mapped, phases)
+        self.assertEqual(
+            set(type(config.endpointing).model_fields), {"min_speech_ms"})
+        self.assertTrue(config.router.leading_fillers)
+        self.assertTrue(config.router.late_addition_patterns)
+        self.assertTrue(config.commitments.vague_markers)
+        self.assertTrue(config.commitments.outward_action_words)
 
     def test_structured_commitment_fields_exist_in_the_registry(self):
         slots = {(q.key, slot.name) for phase in loader.load_registry().phases
@@ -292,11 +295,11 @@ class LoaderTests(unittest.TestCase):
             path = loader.ssot_paths(root)[loader.CONFIG_FILE]
             self.assertEqual(loader.load_config(path, root).endpointing, before)
             edit_json(root, loader.CONFIG_FILE, lambda d: d["endpointing"].update(
-                base_ms=before.base_ms + 1))
+                min_speech_ms=before.min_speech_ms + 1))
             config, used = registry_mod.load_config(root, path)
             self.assertEqual(used, path)
-            self.assertEqual(registry_mod.endpoint_silence_ms(config),
-                             before.base_ms + 1)
+            self.assertEqual(config["endpointing"]["min_speech_ms"],
+                             before.min_speech_ms + 1)
             edit_json(root, loader.REGISTRY_FILE, lambda d: d["phases"][0][
                 "questions"][0].update(question="Edited?"))
             self.assertEqual(
