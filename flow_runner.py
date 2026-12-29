@@ -43,6 +43,8 @@ How to use:
   add --say to any mode for the short output a voice turn needs
   flow_runner.py --date YYYY-MM-DD --nudge
   flow_runner.py --date YYYY-MM-DD --status
+  flow_runner.py --date YYYY-MM-DD --proof   which check-ins ran, arrived and were answered
+  flow_runner.py --date YYYY-MM-DD --arrived KEY --message-id ID [--channel text]
   (--answer-file is required for non-slot questions; for slot questions it
   is optional — without it, --log assembles the verbatim partial fragments.
    --actual-at accepts HH:MM or an ISO-8601 timestamp and defaults to now in
@@ -69,6 +71,7 @@ HERE = Path(__file__).resolve().parent
 for _folder in (HERE / "flow", HERE):
     if str(_folder) not in sys.path:
         sys.path.insert(0, str(_folder))
+import checkin_proof  # noqa: E402
 import crisis  # noqa: E402
 import due  # noqa: E402
 import registry as registry_mod  # noqa: E402
@@ -526,6 +529,22 @@ def question_info(date, key):
 def nudged(date):
     """Keys of the questions a check-in already asked on this date."""
     return {m.group(1) for m in NUDGE_RE.finditer(read_answers(date))}
+
+def show_proof(date):
+    """Print whether each timed check-in ran, arrived and was answered."""
+    asked = {m.group(1): m.group(0).split(" — ")[-1] for m in NUDGE_RE.finditer(read_answers(date))}
+    store = reply_obligations_mod.ObligationStore(ANSWERS_DIR)
+    off = bool(day_off_for(date))
+    rows = [] if off else checkin_proof.report(
+        store, PHASES, SCHEDULE, date, now_local(), asked, logged(date))
+    print(json.dumps({"date": date, "day_off": off, "check_ins": rows,
+                      "ok": not any(row["problem"] for row in rows)}, indent=2, ensure_ascii=False))
+
+def save_arrival(date, key, channel, message_id):
+    find(key)
+    store = reply_obligations_mod.ObligationStore(ANSWERS_DIR)
+    print(json.dumps({"key": key, **checkin_proof.confirm(store, date, key, channel, message_id)},
+                     indent=2))
 
 def due_key(date):
     """The question due now, or None. The clock only speaks for its own day."""
@@ -1014,6 +1033,12 @@ if __name__ == "__main__":
     ap.add_argument("--nudge", action="store_true")
     ap.add_argument("--due", action="store_true",
                     help="ask the check-in that fits the time now, once")
+    ap.add_argument("--proof", action="store_true",
+                    help="show which check-ins ran, arrived and were answered")
+    ap.add_argument("--arrived", metavar="KEY",
+                    help="save proof that a check-in reached the person; needs --message-id")
+    ap.add_argument("--message-id", help="the id the channel returned for the message")
+    ap.add_argument("--channel", default="text", help="where the message went (default: text)")
     ap.add_argument("--say", action="store_true",
                     help="print only the words to speak and the command that saves the reply")
     ap.add_argument("--now", type=valid_actual_arg,
@@ -1041,9 +1066,9 @@ if __name__ == "__main__":
         ).answers_position(a.date)
     except reply_obligations_mod.ObligationError:
         pass  # the mode below reads the same file and refuses with one fix
-    modes = [x for x in (a.status, a.next, a.nudge, a.due, bool(a.skip), bool(a.partial), bool(a.log)) if x]
+    modes = [x for x in (a.status, a.next, a.nudge, a.due, a.proof, bool(a.arrived), bool(a.skip), bool(a.partial), bool(a.log)) if x]
     if len(modes) != 1:
-        refuse("pick exactly one of --status/--next/--due/--nudge/--skip/--partial/--log. Fix: run one command.")
+        refuse("pick exactly one of --status/--next/--due/--nudge/--skip/--partial/--log/--proof/--arrived. Fix: run one command.")
     if a.slot and not a.partial:
         refuse("--slot only applies to --partial. Fix: use --partial KEY --slot NAME --answer-file FILE.")
     if a.actual_at and a.actual_et:
@@ -1056,6 +1081,14 @@ if __name__ == "__main__":
         crisis.hold(ANSWERS_DIR, a.date)
     if (a.next or a.nudge or a.due) and crisis.held(ANSWERS_DIR, a.date):
         help_first(a.date, "due" if a.due else "nudge" if a.nudge else "next")
+    elif a.proof or a.arrived:
+        try:
+            if a.proof:
+                show_proof(a.date)
+            else:
+                save_arrival(a.date, a.arrived, a.channel, a.message_id)
+        except reply_obligations_mod.ObligationError as error:
+            refuse(str(error))
     elif a.status:
         emit(status(a.date))
     elif a.next and not a.choose_to_talk and day_off_for(a.date):

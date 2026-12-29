@@ -939,7 +939,7 @@
     },
     "Paths": {
       "additionalProperties": false,
-      "description": "Folders and the Python command on the person's machine.",
+      "description": "Folders on the person's machine.\n\n`python` and `skill_dir` are read from older settings and not used: the\nscheduler finds its own folder and Python.",
       "properties": {
         "answers_dir": {
           "minLength": 1,
@@ -947,20 +947,34 @@
           "type": "string"
         },
         "python": {
-          "minLength": 1,
-          "title": "Python",
-          "type": "string"
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Python"
         },
         "skill_dir": {
-          "minLength": 1,
-          "title": "Skill Dir",
-          "type": "string"
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Skill Dir"
         }
       },
       "required": [
-        "answers_dir",
-        "python",
-        "skill_dir"
+        "answers_dir"
       ],
       "title": "Paths",
       "type": "object"
@@ -1643,6 +1657,17 @@
           ],
           "title": "Nothing Due"
         },
+        "checkin_failed": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SpokenLine"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Checkin Failed"
+        },
         "no_season": {
           "anyOf": [
             {
@@ -1693,6 +1718,7 @@
         "skip_recognized",
         "control_recognized",
         "nothing_due",
+        "checkin_failed",
         "no_season",
         "clean_slate"
       ],

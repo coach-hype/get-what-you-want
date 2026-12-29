@@ -27,6 +27,9 @@ Portable: Python 3 + requirements.txt, LLM-agnostic.
 """
 import argparse
 import json
+import os
+import shlex
+import subprocess
 import sys
 from pathlib import Path
 
@@ -35,10 +38,24 @@ for _folder in (BUNDLE_DIR / "flow", BUNDLE_DIR):
     if str(_folder) not in sys.path:
         sys.path.insert(0, str(_folder))
 import registry as registry_mod  # noqa: E402
+from ssot import loader  # noqa: E402
 
 
 def refuse(msg):
     sys.exit(f"REFUSED: {msg}")
+
+
+def find_python():
+    """This folder's own Python, else the one running now. Proved to work."""
+    own = BUNDLE_DIR / ".venv" / "bin" / "python3"
+    python = own if own.exists() else Path(sys.executable)
+    check = subprocess.run([str(python), "-c", "import pydantic, rapidfuzz"],
+                           capture_output=True, text=True)
+    if check.returncode:
+        refuse(f"{python} is missing a package the check-ins need. Why: every scheduled "
+               f"check-in would fail. Fix: {shlex.quote(str(python))} -m pip install -r "
+               f"{shlex.quote(str(BUNDLE_DIR / 'requirements.txt'))}")
+    return python
 
 
 def cron_expr(hhmm, day_field="*"):
@@ -80,10 +97,11 @@ def main():
     morning = sched["morning_excavation"]
 
     paths = config["paths"]
-    skill_dir = Path(paths["skill_dir"]).expanduser()
+    skill_dir = BUNDLE_DIR  # where this script sits, so it is never a guess
     answers_dir = Path(paths["answers_dir"]).expanduser()
-    python = paths["python"]
-    runner = skill_dir / "flow_runner.py"
+    python = shlex.quote(str(find_python()))
+    runner = shlex.quote(str(skill_dir / "flow_runner.py"))
+    failed = config["replies"]["checkin_failed"]
     space_slug = config["space"]["slug"]
 
     cron_days = {"sun": 0, "mon": 1, "tue": 2, "wed": 3,
@@ -114,8 +132,13 @@ def main():
     def prompt_for(kind, hhmm=None, key=None):
         base = (f"Get What You Want {kind} for {name} (host: {host}). "
                 f"Read SKILL.md in {skill_dir}. Run: {python} {runner} "
-                f"--due. It reads the clock and picks the check-in for now. "
-                f"If it says already_sent, or that nothing is due, stay quiet. "
+                f"--due --say. It reads the clock and picks the check-in for now. "
+                f"If kind is quiet, stay quiet. If kind is crisis, say its words "
+                f"and nothing else. If the command fails, say this once today and "
+                f"nothing technical: {failed} "
+                f"When the host returns a message id for the question you sent, run "
+                f"{python} {runner} --date DATE --arrived KEY --message-id ID. Never "
+                f"make up an id. "
                 f"Ask only the exact question it prints, one at a time, full "
                 f"sentence, never shorthand and never invented. Log the "
                 f"verbatim answer with the runner (--partial per slot for "
@@ -204,14 +227,16 @@ def main():
             "prompt": prompt_for("day off"),
         })
 
+    settings = f"GET_WHAT_YOU_WANT_ANSWERS_DIR={shlex.quote(str(answers_dir))} "
+    if a.config or os.environ.get(loader.CONFIG_ENV):
+        settings += f"{loader.CONFIG_ENV}={shlex.quote(str(Path(config_path).resolve()))} "
     crontab_lines = [f"CRON_TZ={tz_name}",
                      "# Get What You Want nudges (generated spec; review before installing)"]
     for e in entries:
         if e["cron"]:
-            crontab_lines.append(
-                f"{e['cron']} GET_WHAT_YOU_WANT_ANSWERS_DIR={answers_dir} "
-                f"{python} {runner} --due "
-                f"# {e['name']}")
+            # Cron reads a bare % as the end of the command.
+            command = (f"{settings}{python} {runner} --due").replace("%", r"\%")
+            crontab_lines.append(f"{e['cron']} {command} # {e['name']}")
 
     spec = {
         "bundle_version": config["bundle_version"],
@@ -238,7 +263,11 @@ def main():
         "Plain crontab alternative: review spec.crontab_block, then add it "
         "with `crontab -e` yourself. Note a bare crontab nudge only prints "
         "the question to stdout; it does not message the person. The Muse "
-        "scheduled-job route is the one that actually asks.",
+        "scheduled-job route is the one that actually asks. Mac cron ignores "
+        "CRON_TZ and uses the Mac's own time zone.",
+        "Keep one sender. Remove older check-in jobs once these work.",
+        f"At the end of a day, run `{python} {runner} --date DATE --proof` to see "
+        "which check-ins ran, arrived and were answered.",
         "Safe to re-run: generating the spec is idempotent. Before creating "
         "entries, check for existing jobs with the same names and update "
         "them instead of duplicating.",

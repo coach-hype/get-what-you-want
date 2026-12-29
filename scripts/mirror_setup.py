@@ -50,6 +50,7 @@ SETUP_EMBED_FILES = [
     "ssot/export_schema.py",
     "requirements.txt",
     "flow/registry.py",
+    "flow/checkin_proof.py",
     "flow/crisis.py",
     "flow/due.py",
     "flow_runner.py",

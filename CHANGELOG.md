@@ -8,6 +8,16 @@
 
 The first number goes up when something you use has moved or stopped working. The second goes up for something new, and the third for a fix.
 
+## 3.5.0 (2026-12-29)
+
+**If you already use it, do this once:** run `python3 scripts/install_scheduler.py` and replace your old scheduled commands with the new ones.
+
+- **Scheduled check-ins find their own way:** the commands now use this folder and its own Python. `paths.python` and `paths.skill_dir` are no longer needed; an old `config.json` that has them still works.
+- **Proof of delivery:** `flow_runner.py --proof` shows which check-ins ran, arrived and were answered.
+- **Failures get said:** if a scheduled check-in breaks, the assistant tells you once, in plain words.
+
+Security fixes: none in this version.
+
 ## 3.4.0 (2026-12-29)
 
 **If you already use it, do this once:** run `python3 scripts/install_scheduler.py` and replace your old scheduled commands with the new ones. If you use the Claude page, publish it and fill it again. Your own `config.json` still works.
