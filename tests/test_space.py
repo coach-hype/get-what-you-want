@@ -5,6 +5,10 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import re
+import threading
+import urllib.request
+from http.server import HTTPServer
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -68,6 +72,23 @@ class SpaceTests(unittest.TestCase):
         personal = self.sync("data")["personal"]
         self.assertEqual(len(personal["extras"]), 1)
         self.assertNotIn("notice", personal)
+
+    def test_the_page_shows_all_seven_pictures_and_the_local_server_sends_them(self):
+        sys.path.insert(0, str(ROOT / "space"))
+        self.addCleanup(sys.path.remove, str(ROOT / "space"))
+        import serve
+        shown = set(re.findall(r"L\d\d-s\d\d", (ROOT / "space" / "page" / "app.js").read_text()))
+        self.assertEqual(shown, {p.stem for p in (ROOT / "visual" / "art").glob("*.webp")})
+        self.assertEqual(len(shown), 7)
+        server = HTTPServer(("127.0.0.1", 0), None)
+        server.RequestHandlerClass = serve.handler(None, server.server_port)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        self.addCleanup(server.server_close)
+        self.addCleanup(server.shutdown)
+        for name in shown:
+            with urllib.request.urlopen(f"http://127.0.0.1:{server.server_port}/art/{name}.webp") as got:
+                self.assertEqual(got.headers["Content-Type"], "image/webp")
+                self.assertEqual(got.read(), (ROOT / "visual" / "art" / f"{name}.webp").read_bytes())
 
 
 if __name__ == "__main__":

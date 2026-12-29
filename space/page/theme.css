@@ -32,6 +32,8 @@ nav button[aria-selected="true"] { border-color: var(--gold); color: var(--gold)
 textarea { width: 100%; min-height: 6rem; background: var(--raised); color: var(--text); border: 1px solid var(--line);
   border-radius: 0; padding: .75rem; font: 1rem/1.5 var(--sans); margin: .5rem 0; }
 .answer { white-space: pre-wrap; overflow-wrap: anywhere; color: var(--text); margin: .25rem 0 0; }
+.art { display: block; width: 100%; height: auto; max-height: 10rem; object-fit: cover; margin: .75rem 0; border: 1px solid var(--line); }
+.card .art { margin-top: 0; }
 .pillar { display: block; margin: 1rem auto; max-width: 100%; }
 .loop { display: grid; grid-template-columns: repeat(4, 1fr); gap: .25rem; margin: 1rem 0 .25rem; }
 .loop span { border-top: 3px solid var(--line); font-size: .85rem; padding-top: .35rem; color: var(--muted); }

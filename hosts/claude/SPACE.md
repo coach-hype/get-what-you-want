@@ -8,7 +8,7 @@
 
 ## Set up, once
 
-1. Publish `space/page/index.html`, `app.js` and `theme.css` as one private artifact titled "Get What You Want". Do not share it.
+1. Publish `space/page/index.html`, `app.js` and `theme.css` as one private artifact titled "Get What You Want". Add each picture in `visual/art/` to it as `art/<file name>`. Do not share it.
 2. Declare the database, owner only: `{"db": {"rules": [{"path": "", "read": "owner", "write": "owner"}]}}`.
 3. Fill it (step 1 of "Each turn").
 4. Make a thread or Duet channel named "Get What You Want". Put its link in `config.json` under `space.thread_url`. If you cannot make one, ask the person to.
