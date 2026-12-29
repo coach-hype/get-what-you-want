@@ -18,9 +18,8 @@ canonical `turn_envelope` emitted by `flow_runner.py` / `flow/dialogue_state.py`
 and owns four voice concerns:
 
 - **Endpointing** — accumulates speech and silence frames; an utterance
-  endpoint is emitted only after at least `min_speech_ms` of speech followed by
-  at least the turn's adaptive `endpoint_silence_ms` of silence. The wait comes
-  from `endpointing` in the SSOT, and a host may only lengthen it.
+  endpoint is emitted only when the voice app's `speech_stop` event arrives
+  after at least `min_speech_ms` of speech. Silence frames never end a turn.
 - **Playback-finished handling** — a prompt reaches `played` only when a
   `playback_finished` event carries the exact `generation_id` of the currently
   playing generation. Stale or wrong-prompt completions are ignored.
@@ -37,24 +36,17 @@ and owns four voice concerns:
   or wrong-epoch generation is dropped with no `play` command. A prompt that
   was cancelled by real speech can never be played again without a new turn.
 
-## Adaptive wait from the SSOT
+## Turn end comes from the voice app
 
-The turn-end silence wait is not fixed. It is read from `endpointing` in the
-SSOT (`ssot/config.example.json`). For each turn the adapter starts at
-`base_ms`: a `reflection` turn multiplies by `reflection_multiplier`, an
-`assent` turn multiplies by `assent_multiplier`, capacity `LIGHT` or `MINIMUM`
-multiplies by `low_capacity_multiplier`, and dysfluency adds
-`dysfluency_extension_ms`. Capacity `REST` returns `max_ms`. The result is
-rounded and clamped between `min_ms` and `max_ms`.
+A turn ends only when a `speech_stop` event arrives from the voice app.
+Silence `audio_frame`s never end a turn; they only accumulate the reported
+silence time. `endpointing` in the SSOT holds only `min_speech_ms`: speech
+shorter than that is still a short noise burst that requeues the interrupted
+prompt at `speech_stop`.
 
-When a turn event carries no `turn_type`, the adapter selects one from
-`turn_type_by_phase` for the registry phase that holds `next_action.key`, and an
-action with no question uses `check_in`. The chosen `turn_type` and
-`endpoint_silence_ms` appear in the prompt record and the returned payload.
-
-A host may pass `endpoint_silence_ms` to lengthen the wait. A value shorter than
-the check-in threshold is refused with `VoiceAdapterError` saying a shorter wait
-would cut the person off.
+The adapter has no adaptive silence wait, no threshold method, and no host
+override for a silence threshold. `speech_stop` ends the turn for every phase
+and capacity mode.
 
 ## Core dialogue state is read-only
 
@@ -92,11 +84,11 @@ Input events:
 
 | Event | Fields | Effect |
 |---|---|---|
-| `turn` | `envelope` (validated turn envelope), optional `spoken_text`, `turn_type`, `capacity_mode`, `dysfluency` | Supersedes older active work; sets this turn's adaptive silence wait; starts generation when route enabled and user not speaking, otherwise queues until endpoint. |
+| `turn` | `envelope` (validated turn envelope), optional `spoken_text`, `turn_type` | Supersedes older active work; starts generation when route enabled and user not speaking, otherwise queues until the voice app's `speech_stop` endpoint. |
 | `generation_complete` | `generation_id`, optional `audio_id`, `prompt_id`, `spoken_text` | Plays only the current active generation; stale tokens are dropped. |
 | `playback_finished` | `generation_id`, optional `prompt_id` | Marks the current playing prompt played; stale tokens are ignored. |
-| `audio_frame` | `speech` (bool), `duration_ms` | Endpointing frame; speech onset triggers barge-in, silence threshold triggers endpoint or noise requeue. |
-| `speech_start` / `speech_stop` | optional `duration_ms` / `silence_ms` | Convenience aliases for one speech or silence frame (defaults `min_speech_ms` / `endpoint_silence_ms`). |
+| `audio_frame` | `speech` (bool), `duration_ms` | Speech onset triggers barge-in; speech frames count toward `min_speech_ms`; silence frames never end a turn. |
+| `speech_start` / `speech_stop` | optional `duration_ms` / `silence_ms` | `speech_start` is one speech frame (default `min_speech_ms`); `speech_stop` is the voice app's end-of-turn and emits the endpoint or noise requeue. |
 | `cancel` | `reason`, optional `requeue` | Cancels current playback/generation; optionally requeues with a fresh generation token. |
 | `set_route` | `enabled`, optional `reason` | Enables/disables the voice route; route disable never disables liveness. |
 | `heartbeat` | optional `timestamp_ms` | Updates liveness heartbeat even when the route is disabled. |
@@ -110,7 +102,7 @@ Output commands:
 | `cancel_playback` | Stop the named `prompt_id` / `generation_id` playback. |
 | `cancel_generation` | Drop the named in-flight generation so its late result cannot play. |
 | `requeue` | Requeue the named prompt with a fresh generation token. |
-| `endpoint` | Real user utterance endpoint (`utterance_id`, `speech_ms`, `endpoint_silence_ms`, `cancelled_prompt_id`). |
+| `endpoint` | Real user utterance endpoint (`utterance_id`, `speech_ms`, `silence_ms`, `cancelled_prompt_id`). |
 | `route_disabled` / `route_enabled` | Explicit route transition notice with liveness state. |
 
 Prompt lifecycle: `queued` -> `generating` -> `playing` -> `played`, or

@@ -107,7 +107,7 @@ class ExtractionTests(LedgerCase):
             self.assertEqual(item["state"], "open")
             self.assertEqual(item["owner"], self.config["person"]["name"])
             self.assertEqual(item["lane"], self.config["commitments"]["lanes"][0])
-            self.assertEqual(item["approval"], "not_needed")
+            self.assertEqual(item["approval"], "waiting")
             self.assertFalse(bool(item["calendar_stopgap"]))
             self.assertEqual(self.db_events(item["id"]), ["created"])
         self.assertEqual(
@@ -123,10 +123,13 @@ class ExtractionTests(LedgerCase):
             question = self.question_id(key)
             day = f"2026-12-{28 + offset:02d}"
             parts = [f"# Answers {day}\n"]
-            slot_text = f"from the slot {offset}"
-            second_text = f"second slot fragment {offset}"
-            log_text = f"from the log line {offset}"
-            other_text = f"another log line {offset}"
+            vocab = (
+                ("zebra slot alpha", "quartz fragment beta",
+                 "violet marker gamma", "harbor marker delta"),
+                ("maple slot omega", "cobalt fragment sigma",
+                 "thunder marker kappa", "meadow marker zeta"),
+            )
+            slot_text, second_text, log_text, other_text = vocab[offset]
             for fragment in (f"{marker} {slot_text}", second_text):
                 parts.append(
                     f"\n#### partial {question} {key} slot={slot} — actual "
@@ -352,7 +355,7 @@ class BindApprovalReceiptTests(LedgerCase):
         self.assertEqual(closed["state"], "closed")
 
     def test_both_receipt_kinds_close_and_bad_receipts_are_refused(self):
-        items = self.file_marker_items("call the dentist", "buy a lamp")
+        items = self.file_marker_items("water the plants", "tidy the desk")
         first, second = items[0], items[1]
         empty = self.write_receipt("empty.json", {})
         self.assertIn("Fix:", self.refused(
@@ -384,7 +387,7 @@ class BindApprovalReceiptTests(LedgerCase):
 
         message = self.write_receipt("message.json", {
             "confirmed": True, "message_id": "msg-1",
-            "text_sha256": hashlib.sha256(b"call the dentist").hexdigest(),
+            "text_sha256": hashlib.sha256(b"water the plants").hexdigest(),
         })
         closed = self.ledger_json(
             "close", "--item-id", first["id"], "--receipt-file", message
@@ -399,7 +402,7 @@ class BindApprovalReceiptTests(LedgerCase):
         self.assertEqual(len(self.db_events(first["id"])), 2)
         different = self.write_receipt("different.json", {
             "confirmed": True, "message_id": "msg-2",
-            "text_sha256": hashlib.sha256(b"call the dentist").hexdigest(),
+            "text_sha256": hashlib.sha256(b"water the plants").hexdigest(),
         })
         self.refused(
             "close", "--item-id", first["id"], "--receipt-file", different

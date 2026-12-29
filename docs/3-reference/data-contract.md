@@ -239,9 +239,8 @@ with `python3 -m unittest tests.test_reply_obligations -v` and
 
 `flow/voice_adapter.py` is a deterministic voice I/O state machine for canonical
 `turn_envelope` prompts. It performs endpointing (`min_speech_ms` speech then
-the turn's adaptive `endpoint_silence_ms` silence, computed from the SSOT
-`endpointing` rules by turn type, capacity mode, and dysfluency; a host may
-only lengthen that wait), cancels playback and in-flight generation on
+the voice app's own `speech_stop` end-of-turn event; silence frames never end a
+turn), cancels playback and in-flight generation on
 speech onset via unique `generation_id` tokens and epochs, requeues the
 interrupted prompt with a fresh token only for sub-threshold noise, ignores
 stale `playback_finished`/`generation_complete` tokens, and reports explicit

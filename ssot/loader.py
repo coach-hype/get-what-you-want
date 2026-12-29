@@ -7,7 +7,7 @@ Benefits: every value is checked, frozen, and read from one place, and every
 failure says what broke and the one fix.
 How to use:
   from ssot import loader
-  loader.load_config().endpointing.base_ms
+  loader.load_config().endpointing.min_speech_ms
   loader.load_registry(root=some_copy)   # a folder that holds ssot/
 Next step: to add a value, edit ssot/models.py and the JSON file, then run
 python3 -m ssot.export_schema.

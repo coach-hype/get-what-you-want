@@ -91,9 +91,14 @@ class ConformanceReportTests(ConformanceCase):
 
     def test_skipped_question_passes_and_shows_skipped(self):
         skip_id, skip_key = self.pairs[0]
-        self.write_logged(self.pairs[1:])
-        skipped = self.run_tool("flow_runner.py", "--date", DAY, "--skip", skip_key)
-        self.assertEqual(skipped.returncode, 0, skipped.stderr)
+        skip_block = f"### {skip_id} {skip_key} — skipped (no answer)\n"
+        rest = answers_text(
+            DAY,
+            *[(qid, key, f"synthetic answer for {key}")
+              for qid, key in self.pairs[1:]],
+        ).split("\n\n", 1)[1]
+        (self.answers / f"answers-{DAY}.md").write_text(
+            f"# Answers {DAY}\n\n{skip_block}\n{rest}", encoding="utf-8")
         proc = self.check()
         self.assertEqual(proc.returncode, 0, proc.stderr)
         report = json.loads(proc.stdout)

@@ -131,10 +131,10 @@ def _asked_from_receipts(receipts, date, registry_ids):
     return asked
 
 
-def _filed_from_answers(folder, date, registry_ids):
+def _filed_from_answers(folder, date, registry_ids, *, with_order=False):
     path = folder / f"answers-{date}.md"
     if not path.exists():
-        return []
+        return ([], []) if with_order else []
     try:
         text = path.read_text(encoding="utf-8")
     except (OSError, UnicodeDecodeError) as exc:
@@ -144,6 +144,7 @@ def _filed_from_answers(folder, date, registry_ids):
             "check the answers file and its permissions, then rerun.",
         )
     entries = {}
+    file_order = []
     for block in ro.parse_answer_blocks(text):
         kind = block.get("kind")
         if kind not in ("log", "skip"):
@@ -151,6 +152,8 @@ def _filed_from_answers(folder, date, registry_ids):
         key = block.get("key")
         if not isinstance(key, str) or not key:
             continue
+        if not block.get("late") and key not in file_order:
+            file_order.append(key)
         status = "logged" if kind == "log" else "skipped"
         qid = block.get("question_id") or registry_ids.get(key)
         if key in entries:
@@ -158,7 +161,8 @@ def _filed_from_answers(folder, date, registry_ids):
                 entries[key]["status"] = status
         else:
             entries[key] = {"id": qid, "key": key, "status": status}
-    return list(entries.values())
+    filed = list(entries.values())
+    return (filed, file_order) if with_order else filed
 
 
 def _day_off_status(folder, date):
@@ -179,22 +183,36 @@ def check_day(answers_dir, date):
     registry_order, registry_ids = _registry_keys_and_ids()
     receipts = _read_receipts(folder)
     asked = _asked_from_receipts(receipts, date, registry_ids)
-    filed = _filed_from_answers(folder, date, registry_ids)
+    filed, file_order = _filed_from_answers(
+        folder, date, registry_ids, with_order=True)
     filed_keys = {entry["key"] for entry in filed}
+    known_order = [key for key in file_order if key in registry_order]
+    expected_order = [key for key in registry_order if key in set(known_order)]
+    out_of_order = [
+        key for index, key in enumerate(known_order)
+        if index >= len(expected_order) or expected_order[index] != key
+    ]
     day_off = _day_off_status(folder, date) is not None
     if day_off:
         missing = []
+        out_of_order = []
         ok = True
         next_step = (
             f"Today is the day off for {date}; no question is missing."
         )
     else:
         missing = [key for key in registry_order if key not in filed_keys]
-        ok = not missing
+        ok = not missing and not out_of_order
         if ok:
             next_step = (
                 f"Nothing is missing for {date}; every registry question has an "
                 "answer or a skip."
+            )
+        elif out_of_order:
+            next_step = (
+                f"Questions were filed out of registry order: "
+                f"{', '.join(out_of_order)}. Continue the day in order with "
+                f"python3 flow_runner.py --date {date} --next."
             )
         else:
             next_step = (
@@ -208,6 +226,8 @@ def check_day(answers_dir, date):
         "asked": asked,
         "registry_order": registry_order,
         "filed": filed,
+        "file_order": file_order,
+        "out_of_order": out_of_order,
         "missing": missing,
         "next_step": next_step,
     }
@@ -232,6 +252,19 @@ def main(argv=None) -> int:
         return 1
     print(json.dumps(report, indent=2, ensure_ascii=False))
     if not report["ok"]:
+        if report["out_of_order"]:
+            out = ", ".join(report["out_of_order"])
+            missing = ", ".join(report["missing"])
+            detail = f"out of registry order: {out}."
+            if missing:
+                detail += f" Missing: {missing}."
+            print(
+                f"REFUSED: questions filed {detail} "
+                "Why: answers must be filed in canonical registry order. "
+                f"Fix: python3 flow_runner.py --date {report['date']} --next",
+                file=sys.stderr,
+            )
+            return 1
         missing = ", ".join(report["missing"])
         print(
             f"REFUSED: no answer and no skip for {missing}. "
