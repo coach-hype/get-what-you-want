@@ -7,6 +7,7 @@ import tempfile
 import unittest
 from datetime import datetime
 from pathlib import Path
+from unittest import mock
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -93,6 +94,19 @@ class DoctorTests(Case):
         found = self.checks()["Delivery"]
         self.assertIn(found["state"], ("CHECK", "FIX"))
         self.assertIn("did not run" if found["state"] == "FIX" else "nothing proves", found["found"])
+
+
+class PackageTests(unittest.TestCase):
+    def test_without_its_own_python_it_points_to_setup(self):
+        sys.path.insert(0, str(ROOT / "scripts"))
+        self.addCleanup(sys.path.remove, str(ROOT / "scripts"))
+        import doctor
+        with tempfile.TemporaryDirectory() as tmp:
+            Path(tmp, "requirements.txt").write_text("no-such-package==1.0\n")
+            with mock.patch.object(doctor, "ROOT", Path(tmp)):
+                self.assertIn("INSTALL.md", doctor.check_packages(sys.executable)["fix"])
+                Path(tmp, ".venv").mkdir()
+                self.assertIn("pip install", doctor.check_packages(sys.executable)["fix"])
 
 
 class PointerBlockTests(Case):
