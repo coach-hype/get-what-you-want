@@ -63,7 +63,7 @@ CONFIRMATION_OUTCOMES = frozenset(
         "nudge_already_sent",
     }
 )
-CLOSE_ACTION_TYPES = frozenset({"complete", "phase_complete"})
+CLOSE_ACTION_TYPES = frozenset({"complete", "phase_complete", "crisis"})
 QUESTION_ACTION_TYPES = frozenset({"ask", "log"})
 
 ANSWER_FILE_RE = re.compile(r"^answers-(\d{4}-\d{2}-\d{2})\.md$")
@@ -554,6 +554,19 @@ class RecoveryBuilder:
             )
         phase_id, phase_label, question = self.by_key[key]
         qid = qid or question["id"]
+        if kind in ("log", "partial"):
+            import crisis  # imported here because crisis imports this module
+            if crisis.has_phrase(target["fragment"]):
+                return dialogue_state_mod.compose_turn_envelope(
+                    turn=kind,
+                    outcome=crisis.OUTCOME,
+                    dialogue_state=state,
+                    acknowledgement=dialogue_state_mod.make_acknowledgement(
+                        crisis.OUTCOME, crisis.help_text(),
+                        question_id=qid, question_key=key),
+                    next_action=crisis.action(),
+                    registry=self.registry,
+                )
         if kind == "log":
             ack = dialogue_state_mod.make_acknowledgement(
                 "answer_logged",

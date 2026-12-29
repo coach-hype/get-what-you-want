@@ -382,6 +382,7 @@ class Replies(SsotModel):
     change_needs_target: Spoken
     skip_recognized: Spoken
     control_recognized: Spoken
+    nothing_due: Spoken
     no_season: Spoken
     clean_slate: Spoken
 
@@ -531,6 +532,19 @@ class BannedGroup(SsotModel):
 
     phrases: tuple[Text, ...]
     replacements: tuple[Text, ...]
+
+
+class CrisisContact(SsotModel):
+    """One way to reach help, as a link the page can open."""
+
+    label: Text
+    href: Annotated[str, StringConstraints(pattern=r"^(tel:|sms:|https://)")]
+
+
+class Crisis(SsotModel):
+    """The help links shown with the crisis reply. Set these for your country."""
+
+    contacts: Annotated[tuple[CrisisContact, ...], Field(min_length=1)]
 
 
 class Playbook(SsotModel):
@@ -883,6 +897,7 @@ class ConfigModel(SsotModel):
     launch: Launch
     store: Store
     playbook: Playbook
+    crisis: Crisis
     capacity: Capacity
     skill: Skill
     install: Install

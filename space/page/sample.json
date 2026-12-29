@@ -540,5 +540,51 @@
  "personal": {
   "extras": []
  },
- "inbox": []
+ "inbox": [],
+ "due_key": null,
+ "held": false,
+ "crisis": {
+  "phrases": [
+   "kill myself",
+   "killing myself",
+   "end my life",
+   "take my own life",
+   "want to die",
+   "wish i was dead",
+   "wish i were dead",
+   "better off dead",
+   "suicide",
+   "suicidal",
+   "hurt myself",
+   "harm myself",
+   "self-harm",
+   "self harm",
+   "don't want to be alive",
+   "don't want to live",
+   "no reason to live"
+  ],
+  "say": "It sounds like you are carrying a deeply overwhelming load right now. While I am here to help with daily structure, I am an AI assistant, not a crisis counselor or medical professional.\n\nPlease connect with dedicated, confidential support right away:\n- 988 Suicide & Crisis Lifeline: Call or text 988. Free, confidential, 24/7.\n- Crisis Text Line: Text HOME to 741741\n- SAMHSA National Helpline: Call 1-800-662-4357\n\nYou don't have to carry this alone. Please reach out to one of these resources.",
+  "contacts": [
+   {
+    "label": "Call 988",
+    "href": "tel:988"
+   },
+   {
+    "label": "Text 988",
+    "href": "sms:988"
+   },
+   {
+    "label": "Text HOME to 741741",
+    "href": "sms:741741"
+   },
+   {
+    "label": "Call 1-800-662-4357",
+    "href": "tel:+18006624357"
+   },
+   {
+    "label": "Outside the US: find a helpline",
+    "href": "https://findahelpline.com"
+   }
+  ]
+ }
 }

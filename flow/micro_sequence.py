@@ -84,7 +84,7 @@ def _now_dt(now=None):
 
 def _plain(text):
     """Lower-case text with straight quotes and one space between words."""
-    return " ".join(str(text).translate(playbook.CURLY_QUOTES).lower().split())
+    return playbook.crisis.plain(str(text))
 
 
 def _phase_say(micro):

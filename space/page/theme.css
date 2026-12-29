@@ -52,3 +52,6 @@ h2.label { font: 600 .75rem var(--label); letter-spacing: .2em; margin: 1.25rem 
 .item p { margin: 0; }
 .loop span { font-size: .8rem; line-height: 1.25; }
 #start { margin-top: .75rem; }
+.contact { display: flex; align-items: center; min-height: 2.75rem; margin: .5rem 0; padding: 0 1rem; border: 1px solid var(--gold);
+  color: var(--white); font-weight: 600; text-decoration: none; }
+#help:focus { outline: none; }

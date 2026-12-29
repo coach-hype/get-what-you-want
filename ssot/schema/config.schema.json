@@ -358,6 +358,47 @@
       "title": "ConfigAbout",
       "type": "object"
     },
+    "Crisis": {
+      "additionalProperties": false,
+      "description": "The help links shown with the crisis reply. Set these for your country.",
+      "properties": {
+        "contacts": {
+          "items": {
+            "$ref": "#/$defs/CrisisContact"
+          },
+          "minItems": 1,
+          "title": "Contacts",
+          "type": "array"
+        }
+      },
+      "required": [
+        "contacts"
+      ],
+      "title": "Crisis",
+      "type": "object"
+    },
+    "CrisisContact": {
+      "additionalProperties": false,
+      "description": "One way to reach help, as a link the page can open.",
+      "properties": {
+        "label": {
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "href": {
+          "pattern": "^(tel:|sms:|https://)",
+          "title": "Href",
+          "type": "string"
+        }
+      },
+      "required": [
+        "label",
+        "href"
+      ],
+      "title": "CrisisContact",
+      "type": "object"
+    },
     "DayOff": {
       "additionalProperties": false,
       "description": "The weekly day off status line.",
@@ -1591,6 +1632,17 @@
           ],
           "title": "Control Recognized"
         },
+        "nothing_due": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SpokenLine"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Nothing Due"
+        },
         "no_season": {
           "anyOf": [
             {
@@ -1640,6 +1692,7 @@
         "change_needs_target",
         "skip_recognized",
         "control_recognized",
+        "nothing_due",
         "no_season",
         "clean_slate"
       ],
@@ -2693,6 +2746,9 @@
     "playbook": {
       "$ref": "#/$defs/Playbook"
     },
+    "crisis": {
+      "$ref": "#/$defs/Crisis"
+    },
     "capacity": {
       "$ref": "#/$defs/Capacity"
     },
@@ -2736,6 +2792,7 @@
     "launch",
     "store",
     "playbook",
+    "crisis",
     "capacity",
     "skill",
     "install",

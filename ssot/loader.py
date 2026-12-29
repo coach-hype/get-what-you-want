@@ -37,9 +37,9 @@ REGISTRY_FILE = "ssot/registry.json"
 CONFIG_FILE = "ssot/config.example.json"
 SSOT_FILES = (REGISTRY_FILE, CONFIG_FILE)
 RULES_FILE = "ssot/language_rules.json"
-# A section added after people made their own config.json. When their file has
-# none, the shipped one is used.
-SHIPPED_SECTIONS = ("replies",)
+# Sections that grew after people made their own config.json. A line their file
+# does not have yet comes from the shipped one.
+SHIPPED_SECTIONS = ("replies", "crisis")
 LOCAL_CONFIG_NAME = "config.json"
 CONFIG_ENV = "GET_WHAT_YOU_WANT_CONFIG"
 
@@ -164,11 +164,13 @@ def _with_shipped_sections(raw, root):
         own = json.loads(raw)
     except ValueError:
         return raw
-    if not isinstance(own, dict) or all(key in own for key in SHIPPED_SECTIONS):
+    if not isinstance(own, dict):
         return raw
     shipped = json.loads(read_ssot_bytes(CONFIG_FILE, root))
     for key in SHIPPED_SECTIONS:
-        own.setdefault(key, shipped[key])
+        mine = own.get(key, {})
+        if isinstance(mine, dict):
+            own[key] = {**shipped[key], **mine}
     return json.dumps(own).encode("utf-8")
 
 

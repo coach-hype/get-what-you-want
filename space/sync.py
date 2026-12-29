@@ -118,6 +118,10 @@ def build(fr) -> dict:
     return {
         "today": today,
         "name": (config.get("person") or {}).get("name", ""),
+        "due_key": fr.due_key(today),
+        "held": fr.crisis.held(fr.ANSWERS_DIR, today),
+        "crisis": {"phrases": list(fr.CONFIG["playbook"]["crisis_phrases"]),
+                   "say": fr.crisis.help_text(), "contacts": fr.CONFIG["crisis"]["contacts"]},
         "thread": {"name": space.get("thread_name") or "Get What You Want", "url": space.get("thread_url") or ""},
         "checkin_times": (config.get("schedule") or {}).get("daytime_check_ins") or [],
         "questions": questions,
@@ -158,6 +162,10 @@ def add(fr, date: str, key: str, text: str, slot: str | None = None, entry_id: s
             return old
     entry = {"id": entry_id, "date": date, "key": key, "slot": slot, "text": text,
              "at": fr.now_local().isoformat(timespec="seconds"), "status": "waiting"}
+    if fr.crisis.has_phrase(text):
+        # Help is on the entry itself, whatever the runner says about the order.
+        entry["say"] = fr.crisis.help_text()
+        fr.crisis.hold(fr.ANSWERS_DIR, date)
     write_json(path, inbox + [entry])
     return entry
 

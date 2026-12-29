@@ -30,15 +30,12 @@ HERE = Path(__file__).resolve().parent.parent  # the repository root
 for _folder in (HERE / "flow", HERE):
     if str(_folder) not in sys.path:
         sys.path.insert(0, str(_folder))
+import crisis  # noqa: E402
 import reply_obligations as ro  # noqa: E402
 import store  # noqa: E402
 from ssot import loader  # noqa: E402
 from ssot.models import CapacityMode  # noqa: E402
 
-CURLY_QUOTES = str.maketrans({
-    "\u2018": "'", "\u2019": "'", "\u201a": "'", "\u201b": "'",
-    "\u201c": '"', "\u201d": '"', "\u201e": '"', "\u201f": '"',
-})
 LOW_CAPACITY_MODES = ("LIGHT", "MINIMUM")
 
 
@@ -46,18 +43,8 @@ class PlaybookError(store.StoreError):
     """Fail-closed playbook error naming what failed, why, and the one fix."""
 
 
-def _plain(text):
-    """Lower-case text with straight quotes and one space between words."""
-    return " ".join(text.translate(CURLY_QUOTES).lower().split())
-
-
-def has_crisis_phrase(text):
-    """True when any crisis phrase appears in the text, ignoring quotes and case."""
-    if not text:
-        return False
-    plain = _plain(text)
-    return any(_plain(phrase) in plain
-               for phrase in loader.load_config().playbook.crisis_phrases)
+_plain = crisis.plain
+has_crisis_phrase = crisis.has_phrase
 
 
 def _reference_value(value, key):

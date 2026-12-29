@@ -51,6 +51,7 @@ HERE = Path(__file__).resolve().parent.parent  # the repository root
 for _folder in (HERE / "flow", HERE):
     if str(_folder) not in sys.path:
         sys.path.insert(0, str(_folder))
+import crisis  # noqa: E402
 import registry as registry_mod  # noqa: E402
 import reply_obligations as ro  # noqa: E402
 
@@ -1309,6 +1310,10 @@ def main(argv=None):
     except (ro.ObligationError, registry_mod.RegistryError) as exc:
         print(f"REFUSED: {exc}", file=sys.stderr)
         return 1
+    if args.answer_file and crisis.has_phrase(
+            Path(args.answer_file).read_text(encoding="utf-8")):
+        crisis.hold(answers_dir, args.date)
+        result.update(say=crisis.help_text(), next_action=crisis.action())
     print(json.dumps(result, indent=2, ensure_ascii=False))
     return 0 if result.get("ok", False) else 1
 

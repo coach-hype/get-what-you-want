@@ -11,7 +11,10 @@
     "questions",
     "days",
     "followups",
-    "personal"
+    "personal",
+    "due_key",
+    "held",
+    "crisis"
   ],
   "additionalProperties": false,
   "properties": {
@@ -181,6 +184,54 @@
       "type": "array",
       "items": {
         "type": "object"
+      }
+    },
+    "due_key": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "held": {
+      "type": "boolean"
+    },
+    "crisis": {
+      "type": "object",
+      "required": [
+        "phrases",
+        "say",
+        "contacts"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "phrases": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "say": {
+          "type": "string"
+        },
+        "contacts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "label",
+              "href"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "href": {
+                "type": "string"
+              }
+            }
+          }
+        }
       }
     }
   }

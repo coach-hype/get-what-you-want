@@ -54,6 +54,9 @@ etc.) remain present and unchanged during transition. Only `--partial` emits
 | `--nudge` first time | `nudge` | `nudge_sent` | `ask` the current exact question |
 | `--nudge` repeated | `nudge` | `nudge_already_sent` | `ask` the current exact question |
 | `--nudge` day done | `nudge` | `day_complete` | `complete` |
+| `--due` with a check-in open | `nudge` | `nudge_sent` or `nudge_already_sent` | `ask` the question for this time of day |
+| `--due` at a quiet time | `due` | `nothing_due` | `phase_complete` |
+| any mode after a crisis phrase | the mode | `crisis_help` | `crisis` (the help text is the only thing to say) |
 
 Refusals keep their existing single-line `REFUSED: ... Fix: ...` exit-1
 format and are not turn envelopes.

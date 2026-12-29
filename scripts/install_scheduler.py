@@ -112,10 +112,10 @@ def main():
     warnings = []
 
     def prompt_for(kind, hhmm=None, key=None):
-        verb = "--nudge" if kind == "day off" else "--next"
         base = (f"Get What You Want {kind} for {name} (host: {host}). "
                 f"Read SKILL.md in {skill_dir}. Run: {python} {runner} "
-                f"--date <today in {tz_name}, YYYY-MM-DD> {verb}. "
+                f"--due. It reads the clock and picks the check-in for now. "
+                f"If it says already_sent, or that nothing is due, stay quiet. "
                 f"Ask only the exact question it prints, one at a time, full "
                 f"sentence, never shorthand and never invented. Log the "
                 f"verbatim answer with the runner (--partial per slot for "
@@ -126,16 +126,16 @@ def main():
                 + " is optional and may lag; never block logging on it. "
                   "No Dropbox state_patch is part of logging.")
         if kind == "daytime interrupt":
-            base += (f" This is the {hhmm} interrupt ({key}); if the current "
-                     f"question was already nudged or answered, do not repeat it.")
+            base += (f" This is the {hhmm} interrupt ({key}). An unfinished "
+                     f"morning waits quietly.")
         elif kind == "night-before plan":
-            base += (" Ask NB1-NB4 in order (--phase night_before); "
+            base += (" Ask NB1-NB4 in order; each receipt names the next one; "
                      "plan_date is tomorrow in " + tz_name + ".")
         elif kind == "evening synthesis":
-            base += (" Ask EVE1-EVE7 in order (--phase evening_synthesis), "
+            base += (" Ask EVE1-EVE7 in order; each receipt names the next one, "
                      f"after the {evening_after} daytime interrupt.")
         elif kind == "morning excavation":
-            base += (" Ask M01-M13 in order (--phase morning_excavation), "
+            base += (" Ask M01-M13 in order; each receipt names the next one, "
                      "first thing, before other agenda.")
         elif kind == "day off":
             base += (" This is the day off; say the standby line it prints "
@@ -210,7 +210,7 @@ def main():
         if e["cron"]:
             crontab_lines.append(
                 f"{e['cron']} GET_WHAT_YOU_WANT_ANSWERS_DIR={answers_dir} "
-                f"{python} {runner} --date $(TZ={tz_name} date +%F) --nudge "
+                f"{python} {runner} --due "
                 f"# {e['name']}")
 
     spec = {
@@ -244,7 +244,7 @@ def main():
         "them instead of duplicating.",
         f"Verify after applying: list the created jobs, confirm "
         f"{sum(1 for e in entries if e['cron'])} cron entries in {tz_name}, "
-        f"and run `{python} {runner} --date <today> --next` once by hand.",
+        f"and run `{python} {runner} --due` once by hand.",
     ]
     if day_off_info is not None:
         instructions.append(

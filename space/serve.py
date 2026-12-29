@@ -57,8 +57,12 @@ def handler(fr, port: int):
                 self.json(404, {"error": "not found"})
 
         def do_POST(self) -> None:
-            if not self.local() or self.headers.get("Content-Type") != "application/json" or self.path != "/answer":
+            if not self.local() or self.headers.get("Content-Type") != "application/json" \
+                    or self.path not in ("/answer", "/resume"):
                 return self.json(403, {"error": "refused"})
+            if self.path == "/resume":  # the person chose to go on
+                fr.crisis.release(fr.ANSWERS_DIR, fr.now_local().date().isoformat())
+                return self.json(200, {"ok": True})
             try:
                 size = int(self.headers.get("Content-Length", "0"))
                 if not 0 < size <= 100_000:
