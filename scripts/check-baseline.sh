@@ -14,7 +14,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
 echo "[1/3] Baseline unit tests (synthetic fixtures only)"
-python3 -m unittest discover -s "$ROOT/tests" -v
+[ -n "${SUITE_DONE:-}" ] || python3 -m unittest discover -s "$ROOT/tests" -v
 
 echo "[2/3] Baseline snapshot reproduction"
 python3 "$ROOT/baseline/measure.py" \
@@ -22,6 +22,6 @@ python3 "$ROOT/baseline/measure.py" \
   --check "$ROOT/baseline/expected/baseline-metrics.json"
 
 echo "[3/3] Worker isolation check"
-bash "$ROOT/scripts/check-worker-isolation.sh"
+[ -n "${SUITE_DONE:-}" ] || bash "$ROOT/scripts/check-worker-isolation.sh"
 
 echo "PASS: COA-1405 baseline acceptance checks"

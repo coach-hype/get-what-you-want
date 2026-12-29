@@ -45,7 +45,7 @@ echo "[2/3] Fresh-agent conformance from the temporary bundle alone"
 python3 "$BUNDLE/scripts/cold_boot_conformance.py" --bundle-dir "$BUNDLE" --bundle-only
 
 echo "[3/3] Repository acceptance checks: registry, full suite, baseline, setup mirror"
-bash "$ROOT/scripts/check-registry-config.sh"
+[ -n "${SUITE_DONE:-}" ] || bash "$ROOT/scripts/check-registry-config.sh"
 
 echo "[+] Public pages match their templates"
 python3 "$ROOT/scripts/render_public.py" --check

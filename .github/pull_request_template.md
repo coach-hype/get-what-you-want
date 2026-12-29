@@ -26,7 +26,7 @@ paste the score here, or write: no skill changed
 
 ## 3. Tests
 
-- [ ] `python3 -m unittest discover -s tests -v` and `bash scripts/check-lint.sh` pass.
+- [ ] `bash scripts/check-all.sh` passes.
 
 ```text
 paste the last five lines here
@@ -34,7 +34,7 @@ paste the last five lines here
 
 ## 4. Cold boot
 
-- [ ] `bash scripts/check-cold-boot.sh` passes.
+- [ ] `check-all.sh` says PASS next to `bash scripts/check-cold-boot.sh`.
 
 ```text
 paste the last five lines here

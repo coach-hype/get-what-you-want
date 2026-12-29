@@ -1,7 +1,9 @@
-"""COA-1419: the wait fits the turn, and a shorter wait is refused.
+"""COA-1419: the open question holds and native host settings end a turn.
 
-What this is: the acceptance check for COA-1419, the wait fits the turn.
-Why it exists: a shorter wait would cut the person off.
+What this is: the acceptance check for COA-1419 after custom voice endpointing
+was removed.
+Why it exists: a custom pause value must not return, and silence frames must
+not cut a person off.
 Benefits: the worker that builds a ticket cannot edit its own exam.
 How to use it: the runner runs it; its command is in runner/settings.json.
 One next step: read runner/README.md.
@@ -13,34 +15,37 @@ import registry
 import voice_adapter as va
 
 
-class Waits(Case):
-    """Expected waits are worked out here from the SSOT."""
+class NativeTurnEnd(Case):
+    """No custom pause is computed or enforced; speech_stop ends the turn."""
 
-    def test_table(self):
-        """Every kind of turn, on a full day and on a low one."""
-        rules = loader.load_config().endpointing
+    def test_no_custom_endpointing_config_or_api(self):
+        """Endpointing config and wait APIs stay gone."""
+        self.assertEqual(set(loader.load_config().model_dump()["endpointing"]), {"min_speech_ms"})
         adapter = va.VoiceAdapter(registry=registry.load_registry())
-        factor = {"check_in": 1, "repair": 1, "assent": rules.assent_multiplier,
-                  "reflection": rules.reflection_multiplier}
-        for kind, times in factor.items():
-            for mode in ("FULL", "LIGHT", "MINIMUM"):
-                for extra in (False, True):
-                    want = rules.base_ms * times
-                    if mode != "FULL":
-                        want *= rules.low_capacity_multiplier
-                    want += rules.dysfluency_extension_ms if extra else 0
-                    want = min(max(round(want), rules.min_ms), rules.max_ms)
-                    self.assertEqual(
-                        adapter.endpoint_threshold_ms(kind, mode, extra), want,
-                        (kind, mode, extra))
-            self.assertEqual(adapter.endpoint_threshold_ms(kind, "REST"), rules.max_ms)
+        self.assertFalse(hasattr(adapter, "endpoint_threshold_ms"))
+        self.assertFalse(hasattr(adapter, "endpoint_silence_ms"))
+        with self.assertRaises(TypeError):
+            va.VoiceAdapter(
+                registry=registry.load_registry(), endpoint_silence_ms=1000
+            )
 
-    def test_shorter_host_value_is_refused(self):
-        """A host may lengthen the wait, never shorten it."""
-        reg, base = registry.load_registry(), loader.load_config().endpointing.base_ms
-        with self.assertRaises(va.VoiceAdapterError):
-            va.VoiceAdapter(registry=reg, endpoint_silence_ms=base - 1)
-        va.VoiceAdapter(registry=reg, endpoint_silence_ms=base + 1)
+    def test_host_speech_stop_ends_turn(self):
+        """Silence frames never close a turn; explicit speech_stop does."""
+        reg = registry.load_registry()
+        adapter = va.VoiceAdapter(registry=reg)
+        envelope = va._synthetic_envelope(reg, "pain_tolerate")
+        adapter.handle_event({"type": "turn", "envelope": envelope})
+        adapter.handle_event(
+            {"type": "speech_start", "duration_ms": adapter.min_speech_ms}
+        )
+        for _ in range(500):
+            result = adapter.handle_event(
+                {"type": "audio_frame", "speech": False, "duration_ms": 20}
+            )
+            self.assertEqual(result["commands"], [])
+        stopped = adapter.handle_event({"type": "speech_stop"})
+        self.assertEqual([c["type"] for c in stopped["commands"]], ["endpoint"])
+        self.assertNotIn("endpoint_silence_ms", stopped["commands"][0])
 
 
 if __name__ == "__main__":

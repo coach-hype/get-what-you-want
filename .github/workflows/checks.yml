@@ -1,0 +1,34 @@
+# What this is: the job that runs every check on each change.
+# Why it exists: anyone can see whether the program works, on Mac and on Linux.
+# Benefits: a break is caught before it reaches people.
+# How to use it: open a pull request; GitHub runs this by itself.
+# One next step: run bash scripts/check-all.sh on your own computer first.
+name: Checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  checks:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        python: ["3.11", "3.14"]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python3 -m pip install -r requirements.txt uv==0.14.0
+      - run: bash scripts/check-all.sh

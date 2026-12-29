@@ -31,6 +31,12 @@ Every command prints JSON with `ok`, `command`, its data, and `next_step`. Put `
 
 `plan` reads a JSON list of `{"action", "minutes"}` made by the host model, refuses a plan without a yes, outside the step count or minute limits, or with an empty action, and saves it. It returns only step 1. `next` returns the first step not done with the action-lock line, never the steps after it. `done` marks that step done; on step 1 it calls `commitment_ledger.honest_start` for the plan's item, adds an `honest_start` event, moves the item back to open, and returns the win line with `honest_start_win: true`. No points or tokens are awarded.
 
+## Four feelings it listens for
+
+`emotion_intercept` in the SSOT lists the words for shutdown, shame, brain fog and overwhelm, checked in that order after crisis words. Everyday sentences such as "I ate too much" do not count.
+
+The scheduled check-ins still run after a shutdown. The assistant asks nothing else in that chat, and never promises silence.
+
 Triggers, limits, and every spoken line live under `micro_sequence` in the SSOT config and are read through `ssot/loader.py`.
 
 ## Attribution

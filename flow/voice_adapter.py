@@ -4,7 +4,7 @@
 What this is: a deterministic voice I/O adapter state machine that
 takes the canonical turn envelopes emitted by flow_runner.py / flow/dialogue_state.py
 and decides when a prompt may be generated, played, cancelled, or requeued. It
-also owns endpointing (speech onset -> silence threshold) and a liveness report.
+also owns barge-in and a liveness report. The voice app decides when a turn ends.
 
 Why it exists: voice playback can outlive the user's turn. Without endpoint
 tracking and barge-in generation guards, a prompt that was already playing (or

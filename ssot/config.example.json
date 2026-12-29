@@ -7,7 +7,7 @@
     "what_this_is": "Example configuration for the Get What You Want flow bundle. Copy to config.json at the repo root and edit every value for the person who will use it.",
     "why_it_exists": "Name, timezone, schedule, host, paths, and Space slug differ per person and per assistant. They live here, in one file, instead of being guessed from memory or scattered through prompts."
   },
-  "bundle_version": "3.6.0",
+  "bundle_version": "3.7.0",
   "logging": {
     "dropbox_state_patch": "not part of logging; never required",
     "model": "one-leg",
@@ -1373,11 +1373,11 @@
   },
   "micro_sequence": {
     "trigger_patterns": [
-      "\\bi['\\s]?m stuck\\b",
-      "\\bcan['\\s]?t start\\b",
+      "\\bi['\\s]?m stuck\\b(?! (in (traffic|a meeting|line)|at work|behind|on (a|the) (train|bus|plane|phone|call)))",
+      "\\bcan['\\s]?t start\\b(?! (the|my) (car|engine|computer|laptop))",
       "\\bcan['\\s]?t make myself\\b",
       "\\bdon['\\s]?t know where to (begin|start)\\b",
-      "\\btoo (big|scary|much|overwhelming)\\b",
+      "\\btoo (big|scary|overwhelming)\\b",
       "\\bwall of awful\\b",
       "\\bparalyzed\\b",
       "\\bfrozen\\b",
@@ -1431,10 +1431,106 @@
       {
         "state_id": "ashamed_after_lapse",
         "patterns": [
-          "\\bi (completely |totally |just )?(ruined|wrecked|blew) (it|this|today|my day|this week|everything)\\b",
+          "\\bi (completely |totally |just )?(ruined|wrecked|blew) (it|this|today|my day|this week|everything)\\b(?! (up|out|off)\\b)",
           "\\bi (failed|messed up) again\\b",
           "\\bi['\\s]?m (such )?a failure\\b"
         ]
+      }
+    ]
+  },
+  "emotion_intercept": {
+    "states": [
+      {
+        "state_id": "dorsal_shutdown",
+        "state_name": "Dorsal Shutdown",
+        "playbook_state_id": "shutdown_numb",
+        "patterns": [
+          "(^|\\b(this|it|everything|life|today)(['\\s]?s| is| feels)( all| just| way)* )too much\\b(?=\\s*([.,!?;]|and\\b|right now|today|for me|to (handle|take|cope|deal)|$))",
+          "(^|[.!?,;]\\s*)(please |just )*stop asking\\b(?=\\s*([.,!?;]|me\\b|and\\b|$))",
+          "\\bi( just| still| really)?( feel| feel like i['\\s]?m|['\\s]?m| am)( just| so| really| completely| totally| kind of)* numb\\b",
+          "(^|[.!?,;]\\s*)numb\\b(?=\\s*([.,!?;]|and\\b|but\\b|right now|today|again|$))",
+          "(^|[.!?,;]\\s*|\\bi( just| still| really)?( feel| feel like i['\\s]?m|['\\s]?m| am)( just| so| really| completely| totally| kind of)* )shut(ting)? down\\b(?=\\s*([.,!?;]|and\\b|but\\b|right now|today|again|$))"
+        ],
+        "capacity_modes": [
+          "REST"
+        ],
+        "prompt_style": "suppressed",
+        "suppress_prompts_hours": 24,
+        "zero_debt": true,
+        "optional_cyclic_sigh": true,
+        "vent_vault": false,
+        "clean_slate_hours": 0,
+        "productivity_coaching": false,
+        "intervention_id": "rest_valid_choice",
+        "first_move_minutes": null
+      },
+      {
+        "state_id": "ashamed_after_lapse",
+        "state_name": "Acute RSD / Shame",
+        "playbook_state_id": "ashamed_after_lapse",
+        "patterns": [
+          "\\bi (completely |totally |just )?(ruined|wrecked|blew) (it|this|today|my day|this week|everything)\\b(?! (up|out|off)\\b)",
+          "(^|[.!?,;]\\s*)ruined everything\\b",
+          "\\bi (failed|messed up) again\\b",
+          "\\bi['\\s]?m (such )?a failure\\b",
+          "(^|[.!?,;]\\s*|\\bi( just| still| really)?( feel| feel like i['\\s]?m|['\\s]?m| am)( just| so| really| completely| totally| kind of)* |\\bfeel like )(such )?(an? )?(total |complete )?fraud\\b(?=\\s*([.,!?;]|and\\b|$))"
+        ],
+        "capacity_modes": [],
+        "prompt_style": "none",
+        "suppress_prompts_hours": 0,
+        "zero_debt": true,
+        "optional_cyclic_sigh": false,
+        "vent_vault": true,
+        "clean_slate_hours": 24,
+        "productivity_coaching": false,
+        "intervention_id": "vent_vault_intercept",
+        "first_move_minutes": null
+      },
+      {
+        "state_id": "brain_fog",
+        "state_name": "Brain Fog",
+        "playbook_state_id": "tired_depleted",
+        "patterns": [
+          "\\bbrain (just )?(won['\\s]?t|will not|can['\\s]?t) (move|work|start|go)\\b",
+          "\\bi( just| still| really)?( feel| feel like i['\\s]?m|['\\s]?m| am)( just| so| really| completely| totally| kind of)* blank\\b(?=\\s*([.,!?;]|and\\b|but\\b|right now|today|again|$))",
+          "\\bmy (mind|head|brain)(['\\s]?s| is| feels| goes| went)( just| completely| totally)* blank\\b",
+          "(^|[.!?,;]\\s*)blank\\b\\s*([.!?]|$)",
+          "(^|[.!?,;]\\s*|\\b(head|brain|mind)(['\\s]?s| is| feels)( just| like| full of| made of)* )cotton wool\\b",
+          "(^|[.!?,;]\\s*|\\bi(['\\s]?m| am)( just| still| so| really| completely| totally)* )running on empty\\b"
+        ],
+        "capacity_modes": [
+          "LIGHT",
+          "MINIMUM"
+        ],
+        "prompt_style": "single_sentence",
+        "suppress_prompts_hours": 0,
+        "zero_debt": true,
+        "optional_cyclic_sigh": false,
+        "vent_vault": false,
+        "clean_slate_hours": 0,
+        "productivity_coaching": false,
+        "intervention_id": null,
+        "first_move_minutes": null
+      },
+      {
+        "state_id": "overwhelm_paralysis",
+        "state_name": "Overwhelm / Paralysis",
+        "playbook_state_id": "cant_start",
+        "patterns": [
+          "\\bi( just| still| really)?( feel| feel like i['\\s]?m|['\\s]?m| am)( just| so| really| completely| totally| kind of)* (stuck|overwhelmed)\\b(?! (in (traffic|a meeting|line)|at work|behind|on (a|the) (train|bus|plane|phone|call)))",
+          "\\bi( just| still)? can['\\s]?t (start|get started)\\b(?! (the|my) (car|engine|computer|laptop))",
+          "(^|[.!?,;]\\s*)(stuck|overwhelmed|can['\\s]?t start)\\b(?=\\s*([.,!?;]|and\\b|but\\b|right now|today|again|$))"
+        ],
+        "capacity_modes": [],
+        "prompt_style": "micro_step",
+        "suppress_prompts_hours": 0,
+        "zero_debt": true,
+        "optional_cyclic_sigh": false,
+        "vent_vault": false,
+        "clean_slate_hours": 0,
+        "productivity_coaching": true,
+        "intervention_id": "shrinking_task",
+        "first_move_minutes": 2
       }
     ]
   },

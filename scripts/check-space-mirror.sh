@@ -32,9 +32,9 @@ print("PASS: key drift = 0 between registry",
 PY
 
 echo "[2/3] Space mirror acceptance tests (synthetic only)"
-python3 -m unittest tests.test_space_mirror -v
+[ -n "${SUITE_DONE:-}" ] || python3 -m unittest tests.test_space_mirror -v
 
 echo "[3/3] Existing repository acceptance checks"
-bash "$ROOT/scripts/check-registry-config.sh"
+[ -n "${SUITE_DONE:-}" ] || bash "$ROOT/scripts/check-registry-config.sh"
 
 echo "PASS: COA-1407 Space mirror contract acceptance checks"
