@@ -1,4 +1,4 @@
-# Durable reply obligations and reconciliation (COA-1409)
+# Durable reply obligations and reconciliation
 
 **What this is:** how the system keeps track of each reply it still owes you.
 **Why it exists:** a crash or a dropped message used to leave a person waiting in silence.

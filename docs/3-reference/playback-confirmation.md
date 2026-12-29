@@ -1,4 +1,4 @@
-# Playback confirmation and channel fallback (COA-1411)
+# Playback confirmation and channel fallback
 
 **What this is:** what counts as proof that you heard a reply.
 **Why it exists:** a message that was sent is not yet a message that arrived.

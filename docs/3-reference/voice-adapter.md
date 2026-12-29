@@ -1,4 +1,4 @@
-# Voice endpointing and barge-in handling (COA-1410)
+# Voice endpointing and barge-in handling
 
 **What this is:** how the voice part knows when you are done talking, and what it does when you cut in.
 **Why it exists:** people pause to think, and a voice that jumps in too soon breaks the thought.

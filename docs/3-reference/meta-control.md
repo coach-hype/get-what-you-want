@@ -1,4 +1,4 @@
-# Meta-talk and control router (COA-1414)
+# Meta-talk and control router
 
 **What this is:** how the system tells talk about the flow apart from an answer.
 **Why it exists:** "wait, why this question?" is not an answer and should never be saved as one.

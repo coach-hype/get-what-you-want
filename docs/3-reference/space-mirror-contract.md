@@ -1,4 +1,4 @@
-# Space mirror contract (COA-1407)
+# Space mirror contract
 
 **What this is:** the agreement between the question list and the optional Space page.
 **Why it exists:** the Space shows a copy, and a copy can fall behind or use old names.

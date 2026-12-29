@@ -1,4 +1,4 @@
-# Canonical registry and configuration (COA-1406)
+# Canonical registry and configuration
 
 **What this is:** a map of which value lives in which file.
 **Why it exists:** each question and each setting has one home, so copies cannot disagree.

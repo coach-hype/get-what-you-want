@@ -1,4 +1,4 @@
-# Cold-boot portability and final metrics (COA-1416)
+# Cold-boot portability and final metrics
 
 **What this is:** the proof that an empty copy of this folder runs a whole day by itself.
 **Why it exists:** a system that needs an old chat to work is not one you can share.
