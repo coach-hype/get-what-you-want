@@ -8,6 +8,14 @@
 
 The first number goes up when something you use has moved or stopped working. The second goes up for something new, and the third for a fix.
 
+## 3.9.0 (2026-12-29)
+
+**If you already use it:** nothing to do.
+
+- **Take your answers with you:** `python3 scripts/my_answers.py export --to FILE` writes every day's answers, oldest first and word for word, into one new file only you can read. It never overwrites.
+
+Security fixes: none in this version.
+
 ## 3.8.0 (2026-12-29)
 
 **If you already use it:** nothing to do. The next save fixes the modes for you.
