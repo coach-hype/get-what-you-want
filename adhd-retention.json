@@ -16,12 +16,15 @@
   ],
   "surfaces": [
     {
-      "name": "gwyw-today",
+      "name": "gwyw-space",
       "dir": ".",
-      "path": "/hosts/claude/page/today.html",
-      "choices": "#start, #next",
+      "path": "/space/page/index.html?test=1",
+      "choices": "#start, nav button[data-tab]:not([data-tab=today])",
       "files": [
-        "hosts/claude/page/today.html",
+        "space/page/index.html",
+        "space/page/app.js",
+        "space/page/theme.css",
+        "space/serve.py",
         "hosts/claude/SPACE.md"
       ],
       "new_assets": [
