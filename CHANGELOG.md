@@ -8,6 +8,14 @@
 
 The first number goes up when something you use has moved or stopped working. The second goes up for something new, and the third for a fix.
 
+## 3.8.0 (2026-12-29)
+
+**If you already use it:** nothing to do. The next save fixes the modes for you.
+
+- **Your answers folder is private:** after each save the answers folder is set to owner-only (`0700`) and the program's own files to `0600`. Other files are left alone.
+
+Security fixes: the answers folder and the program's own files in it are readable only by you after each save.
+
 ## 3.7.0 (2026-12-29)
 
 **If you already use it:** nothing to do. An older `config.json` picks up the new words by itself.

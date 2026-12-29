@@ -53,6 +53,7 @@ SETUP_EMBED_FILES = [
     "flow/checkin_proof.py",
     "flow/crisis.py",
     "flow/due.py",
+    "flow/private_files.py",
     "flow_runner.py",
     "flow/dialogue_state.py",
     "flow/reply_obligations.py",

@@ -18,6 +18,11 @@ import uuid
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+for _folder in (ROOT / "flow", ROOT):
+    if str(_folder) not in sys.path:
+        sys.path.insert(0, str(_folder))
+import private_files  # noqa: E402
+
 OFFER = ("Would you like a space for this? One page with today's questions, your progress and your own "
          "words, next to a thread just for this. Your answers would be stored on {where}. Yes, no, or later.")
 HEADER_RE = re.compile(r"^(?:###|####) .*$", re.M)
@@ -167,6 +172,7 @@ def add(fr, date: str, key: str, text: str, slot: str | None = None, entry_id: s
         entry["say"] = fr.crisis.help_text()
         fr.crisis.hold(fr.ANSWERS_DIR, date)
     write_json(path, inbox + [entry])
+    private_files.lock(fr.ANSWERS_DIR)
     return entry
 
 
@@ -214,6 +220,7 @@ def file_inbox(fr) -> list:
             file_one(fr, entry)
             touched.append(entry)
             write_json(path, inbox)
+            private_files.lock(fr.ANSWERS_DIR)
     return touched
 
 
@@ -224,6 +231,7 @@ def offer(fr, answer: str | None, where: str) -> dict:
     if answer:
         saved = {"answer": answer, "at": fr.now_local().isoformat(timespec="seconds")}
         write_json(path, saved)
+        private_files.lock(fr.ANSWERS_DIR)
     if saved:
         return {"ask": None, "answer": saved["answer"]}
     return {"ask": OFFER.format(where=where), "answer": None}

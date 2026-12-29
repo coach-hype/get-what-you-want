@@ -75,7 +75,7 @@ We chose the checks ourselves on 2026-12-28, after reading each source. The five
 | Each kind has its own folder | no | yes | [TRIADIC.md](../TRIADIC.md) |
 | The list of docs is sorted by what you need | no | yes | [docs/README.md](../README.md) |
 | A check stops a page landing outside the folders | no | yes | [triadic.py](../../scripts/triadic.py) |
-| No page does two jobs | no | no | [Voice adapter](voice-adapter.md) mix facts and reasons |
+| No page does two jobs | no | no | [Voice adapter](voice-adapter.md) mixes facts and reasons |
 
 ## OpenSSF Best Practices
 
