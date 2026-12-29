@@ -34,6 +34,7 @@ paste the last five lines here
 
 ## 4. Cold boot
 
+- [ ] `check-all.sh` says PASS next to `bash scripts/check-cold-boot.sh`.
 
 ```text
 paste the last five lines here
