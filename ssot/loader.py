@@ -37,9 +37,13 @@ REGISTRY_FILE = "ssot/registry.json"
 CONFIG_FILE = "ssot/config.example.json"
 SSOT_FILES = (REGISTRY_FILE, CONFIG_FILE)
 RULES_FILE = "ssot/language_rules.json"
-# Sections that grew after people made their own config.json. A line their file
-# does not have yet comes from the shipped one.
-SHIPPED_SECTIONS = ("replies", "crisis")
+# Settings only the person can answer. They are never filled from the example.
+PERSONAL = ("paths", "person", "schedule", "space", "timezone", "timezone_label")
+# Settings an earlier version had. An own config.json that still has them works.
+# Add a name here when you remove a setting from ssot/models.py.
+RETIRED = {"endpointing": (
+    "base_ms", "min_ms", "max_ms", "reflection_multiplier", "low_capacity_multiplier",
+    "assent_multiplier", "dysfluency_extension_ms", "turn_type_by_phase")}
 LOCAL_CONFIG_NAME = "config.json"
 CONFIG_ENV = "GET_WHAT_YOU_WANT_CONFIG"
 
@@ -154,23 +158,34 @@ def load_config(path: Path | None = None, root: Path | None = None) -> ConfigMod
     name = CONFIG_FILE if chosen == shipped else str(chosen)
     raw = _read(chosen, name)
     if chosen != shipped:
-        raw = _with_shipped_sections(raw, root)
+        raw = _brought_up_to_date(raw, root)
     return _load(parse_config, chosen, raw, name)
 
 
-def _with_shipped_sections(raw, root):
-    """Fill a section an older own config.json does not have yet."""
+def _brought_up_to_date(raw, root):
+    """Make an own config.json from an earlier version fit this one.
+
+    Its own values always win. A setting it does not have yet comes from the
+    shipped file, and a retired one is dropped. A personal setting is never
+    guessed, and an unknown name still refuses, so a typo is not hidden.
+    """
     try:
         own = json.loads(raw)
     except ValueError:
         return raw
     if not isinstance(own, dict):
         return raw
+    for section, names in RETIRED.items():
+        if isinstance(own.get(section), dict):
+            own[section] = {k: v for k, v in own[section].items() if k not in names}
     shipped = json.loads(read_ssot_bytes(CONFIG_FILE, root))
-    for key in SHIPPED_SECTIONS:
-        mine = own.get(key, {})
-        if isinstance(mine, dict):
-            own[key] = {**shipped[key], **mine}
+    for key, value in shipped.items():
+        if key in PERSONAL:
+            continue
+        mine = own.setdefault(key, value)
+        if isinstance(mine, dict) and isinstance(value, dict):
+            own[key] = {**value, **mine}
+    own["bundle_version"] = shipped["bundle_version"]  # the program's, not the person's
     return json.dumps(own).encode("utf-8")
 
 
