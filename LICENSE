@@ -24,3 +24,5 @@ SOFTWARE.
 
 Exception: the pictures in `visual/art/` are not covered by the license above.
 Their terms are in `visual/LICENSE-ART.md`.
+
+The fonts in `visual/fonts/` are under the SIL Open Font License; each has its license file there.

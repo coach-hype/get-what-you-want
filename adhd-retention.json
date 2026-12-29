@@ -11,9 +11,26 @@
     "setup.html",
     "README.md",
     "space",
-    "hosts"
+    "hosts",
+    "visual"
   ],
-  "surfaces": [],
+  "surfaces": [
+    {
+      "name": "gwyw-today",
+      "dir": ".",
+      "path": "/hosts/claude/page/today.html",
+      "choices": "#start, #next",
+      "files": [
+        "hosts/claude/page/today.html",
+        "hosts/claude/SPACE.md"
+      ],
+      "new_assets": [
+        "visual/mark.svg"
+      ],
+      "hook": "the next question and one gold button",
+      "teaches": "where you are in the day and what is on your list"
+    }
+  ],
   "baseline": {
     "space-src/wordCloud.ts": 1
   }

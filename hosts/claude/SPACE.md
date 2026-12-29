@@ -27,3 +27,10 @@ Dictation into the page works in the desktop app or a Chrome-type browser, not t
 Make one scheduled task for each daytime time in `config.json`, and one for the night plan. The prompt for each: "Run the Get What You Want check-in that is due, following SKILL.md, then update the space." Morning dig starts at the first chat of the day. Evening starts after the last daytime question. `python3 scripts/install_scheduler.py` prints the times.
 
 Not yet tested: whether a Duet cloud computer keeps the folder between sessions. Check that before trusting it with real answers.
+
+## Preview page (version 1, view only)
+
+`page/today.html` shows two screens: Today and Your list. It reads one object shaped like `page/page-data.schema.json` and ships with test data.
+
+- To publish it, put `page/today.html`, `visual/tokens.css`, `visual/mark.svg`, `visual/fonts/` and `visual/art/` side by side in one private page.
+- To make one file for a phone: `python3 scripts/build_preview.py preview.html`
