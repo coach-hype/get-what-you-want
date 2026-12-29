@@ -22,7 +22,14 @@
     patterns: ["L04-s01", "A great house with every room lit, above dark cellars"],
   };
 
-  let data = null, view = "today", tab = "today", raw = false, word = "", host = null;
+  const LANES = [["do-now", "Do now"], ["calendar", "Calendar"], ["decide", "Decide"], ["park", "Park"]];
+  /* Test mode (?test=1, or a preview file) reads sample data and saves nothing. */
+  const TEST = Boolean(window.GWYW_PREVIEW) || new URLSearchParams(location.search).has("test");
+
+  /* A preview file carries its pictures inside it; in the repo they are in visual/. */
+  const asset = (path) => (window.GWYW_FILES || {})[path] || (TEST ? "../../visual/" : "") + path;
+
+  let data = null, view = "today", tab = "today", raw = false, word = "", host = null, started = false;
   const drafts = {};
   const main = document.getElementById("main");
   const status = document.getElementById("status");
@@ -42,12 +49,23 @@
   /* A host that did not copy the pictures shows the page without them. */
   function art(spot) {
     const [name, alt] = ART[spot];
-    const img = el("img", { class: "art", src: `art/${name}.webp`, alt, width: 1200, height: 800, decoding: "async" });
+    const img = el("img", { class: "art", src: asset(`art/${name}.webp`), alt, width: 1200, height: 800, decoding: "async" });
     img.addEventListener("error", () => img.remove());
     return img;
   }
 
   /* ---- where the data lives ---- */
+  async function testHost() {
+    const sample = window.GWYW_PREVIEW || await (await fetch("sample.json")).json();
+    return {
+      async load() { return JSON.parse(JSON.stringify(sample)); },
+      async send(entry) {
+        const saved = Object.assign({ status: "waiting" }, entry);
+        sample.inbox.push(saved);
+        return saved;
+      },
+    };
+  }
   async function localHost() {
     return {
       async load() { const r = await fetch("data.json"); if (!r.ok) throw new Error("no data"); return r.json(); },
@@ -138,7 +156,8 @@
         const saved = await host.send({ id: crypto.randomUUID(), date: day.date, key: q.key, slot: slot ? slot.name : null, text });
         if (saved.status === "refused") { status.textContent = saved.reason; send.disabled = false; return; }
         delete drafts[id];
-        status.textContent = saved.status === "filed" ? "Saved to your record." : "Saved here. Your assistant files it at its next turn.";
+        status.textContent = TEST ? "Test page: your words show here and nothing is saved."
+          : saved.status === "filed" ? "Saved to your record." : "Saved here. Your assistant files it at its next turn.";
         data = await host.load();
         if (saved.status === "waiting" && !data.inbox.some((e) => e.id === saved.id)) data.inbox.push(saved);
         render();
@@ -148,6 +167,32 @@
       }
     } }, "Save my words");
     return el("div", {}, slot ? el("p", { class: "label" }, slot.label) : null, box, send);
+  }
+
+  /* One small start first: the box opens after "I choose to start". */
+  function starter(day, q) {
+    if (started) return [el("p", { class: "muted" }, "Type it here, or say to your assistant: “Run my check-in.” One small step is enough."), answerForm(day, q)];
+    return el("button", { id: "start", class: "primary", "aria-expanded": "false", onclick: () => {
+      started = true;
+      render();
+      document.getElementById("answer")?.focus();
+    } }, "I choose to start");
+  }
+
+  function progress(day) {
+    const done = data.questions.filter((q) => isDone(day, q) || slotsFull(day, q)).length;
+    return [el("p", { class: "muted" }, `${done} of ${data.questions.length} answered`), loop(day)];
+  }
+
+  function list() {
+    const open = data.followups.filter((f) => !["done", "closed"].includes(f.status));
+    return [art("list"), el("h1", {}, "Your list"), el("p", { class: "muted" }, "Start with one. Guilt-free play counts too."),
+      LANES.map(([lane, name]) => {
+        const items = open.filter((f) => (f.lane || "do-now") === lane);
+        return [el("h2", { class: "label" }, name), items.length
+          ? items.map((f) => el("div", { class: "card item" }, f.text, f.note ? el("p", { class: "muted" }, f.note) : null))
+          : el("p", { class: "muted" }, "Nothing here.")];
+      })];
   }
 
   function answerCard(day, q) {
@@ -200,7 +245,6 @@
     const next = isToday ? nextQuestion(day) : null;
     const greeting = (data.personal || {}).greeting;
     const go = (i) => { view = dates[i]; render(); };
-    const open = data.followups.filter((f) => !["done", "closed"].includes(f.status));
     const notice = (data.personal || {}).notice;
     const started = data.days.some((d) => Object.keys(d.answers).length);
     return [
@@ -211,16 +255,14 @@
       greeting && isToday ? el("p", { lang: greeting.lang || null }, greeting.text, greeting.translation ? el("span", { class: "muted" }, " " + greeting.translation) : null) : null,
       !isToday ? null : art(!started ? "welcome" : next ? next.phase : "evening_synthesis"),
       !isToday ? null : next ? el("section", { class: "card next fresh" },
-        el("p", { class: "label" }, "Next · " + next.phase_label), el("h2", {}, next.text), answerForm(day, next))
-        : el("section", { class: "card next" }, el("h2", {}, "Everything for today is in.")),
-      loop(day),
+        el("p", { class: "label" }, "Next · " + (PHASES.find(([id]) => id === next.phase) || [0, next.phase_label])[1]), el("h2", {}, next.text), progress(day), starter(day, next))
+        : el("section", { class: "card next" }, el("h2", {}, "Everything for today is in. Time for guilt-free play."), progress(day)),
+      isToday ? null : progress(day),
       el("p", { class: "muted" }, "Dig in the morning, check in six times, plan tonight, look back this evening."),
       data.questions.map((q) => answerCard(day, q)),
       pillar(day),
       isToday ? personalBits() : null,
       el("h2", {}, "Your words"), art("patterns"), cloud(),
-      el("h2", {}, "Follow-ups"), art("list"),
-      open.length ? open.map((f) => el("div", { class: "card" }, f.text, el("p", { class: "muted" }, f.status))) : el("p", { class: "muted" }, "Nothing open."),
       notice ? [el("h2", {}, "One thing noticed"), el("div", { class: "card" }, el("p", { class: "answer" }, notice.text),
         el("details", {}, el("summary", {}, "Where this came from"), notice.evidence.map((e) => {
           const a = dayFor(e.date).answers[e.key];
@@ -264,7 +306,7 @@
 
   function render() {
     const focused = document.activeElement && document.activeElement.id === "answer";
-    main.replaceChildren(...[{ today, journey, why, hood }[tab]()].flat(3).filter(Boolean));
+    main.replaceChildren(...[{ today, list, journey, why, hood }[tab]()].flat(Infinity).filter(Boolean));
     if (focused) document.getElementById("answer")?.focus();
   }
 
@@ -279,7 +321,9 @@
 
   (async function start() {
     try {
-      host = await (window.claude ? claudeHost() : localHost());
+      document.getElementById("mark").src = asset("mark.svg");
+      document.getElementById("sample").hidden = !TEST;
+      host = await (TEST ? testHost() : window.claude ? claudeHost() : localHost());
       data = await host.load();
       view = data.today;
       render();

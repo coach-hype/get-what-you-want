@@ -84,7 +84,8 @@ def followups(fr) -> list:
     except (json.JSONDecodeError, AttributeError):
         return []
     return [{"text": i.get("text") or i.get("title") or "", "status": i.get("status") or i.get("state") or "open",
-             "date": i.get("date") or ""} for i in items]
+             "date": i.get("date") or "", "lane": i.get("lane") or "do-now",
+             "note": i.get("park_reason") or i.get("due_at") or ""} for i in items]
 
 
 def personal(fr) -> dict:
