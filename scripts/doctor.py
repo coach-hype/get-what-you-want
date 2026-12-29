@@ -79,7 +79,10 @@ def check_packages(python):
     wrong = [name + " is " + (have if have == "missing" else have + ", not " + want)
              for (name, want), have in zip(pins, got) if have != want]
     if wrong or len(got) != len(pins):
-        return row("Packages", FIX, "; ".join(wrong) or "they could not be read",
+        found = "; ".join(wrong) or "they could not be read"
+        if not (ROOT / ".venv").exists():
+            return row("Packages", FIX, found, "do step 1 of INSTALL.md, which makes a private Python for this folder")
+        return row("Packages", FIX, found,
                    shlex.quote(str(python)) + " -m pip install -r " + shlex.quote(str(ROOT / "requirements.txt")))
     return row("Packages", OK, ", ".join(name + " " + version for name, version in pins))
 
