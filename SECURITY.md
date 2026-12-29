@@ -30,6 +30,7 @@ The newest one on the `main` branch.
 ## What we do about it
 
 - The check-in program makes no network calls. It needs [two packages](requirements.txt), and their versions are fixed.
+- To keep your own copy, run `python3 scripts/my_answers.py export --to FILE`; it writes every day's answers, oldest first and word for word, to one new file only you can read.
 - A check looks for keys, home folders and emails before anything is made public: `node scripts/check-private.mjs`.
 - Each skill is scanned: `python3 scripts/check_skill_safety.py`.
 - What we can't protect you from is in [limits and risks](docs/arc42/limits-and-risks.md).
