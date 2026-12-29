@@ -1,4 +1,4 @@
-# Dialogue state and turn envelope (COA-1408)
+# Dialogue state and turn envelope
 
 **What this is:** the shape of the small packet the runner hands to the assistant on each turn.
 **Why it exists:** the assistant forgets, so each turn carries the place in the day and the one next action.

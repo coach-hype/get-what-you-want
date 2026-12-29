@@ -1,4 +1,4 @@
-# Delivery and response watchdogs (COA-1412)
+# Delivery and response watchdogs
 
 **What this is:** the two timers that notice when a question did not arrive or got no answer.
 **Why it exists:** silence can mean a lost message, and nobody should have to notice that alone.

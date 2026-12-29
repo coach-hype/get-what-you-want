@@ -1,4 +1,4 @@
-# Reopen path and effective-answer mirror (COA-1415)
+# Reopen path and effective-answer mirror
 
 **What this is:** how to open an answered question again, and what the copy on the Space does then.
 **Why it exists:** people change their minds, and the old words have to stay readable.
