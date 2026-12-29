@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Get What You Want: page data, version 1",
+  "description": "What this is: the shape today.html reads. Why it exists: an assistant can fill the page without guessing. How to use it: write an object like this into the page-data block. Next step: run python3 -m unittest tests.test_preview_page.",
+  "type": "object",
+  "required": ["version", "sample", "date", "question", "phases", "list"],
+  "additionalProperties": false,
+  "properties": {
+    "version": { "type": "integer", "enum": [1] },
+    "sample": { "type": "boolean", "description": "true shows the Test data label" },
+    "date": { "type": "string" },
+    "question": {
+      "type": ["object", "null"],
+      "description": "The next question, word for word from the runner. null when the day is done.",
+      "required": ["key", "phase", "text"],
+      "additionalProperties": false,
+      "properties": {
+        "key": { "type": "string" },
+        "phase": { "type": "string", "enum": ["morning_excavation", "daytime", "night_before", "evening_synthesis"] },
+        "text": { "type": "string" }
+      }
+    },
+    "phases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "answered", "total"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "enum": ["morning_excavation", "daytime", "night_before", "evening_synthesis"] },
+          "label": { "type": "string" },
+          "answered": { "type": "integer" },
+          "total": { "type": "integer" }
+        }
+      }
+    },
+    "list": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["text", "lane"],
+        "additionalProperties": false,
+        "properties": {
+          "text": { "type": "string" },
+          "lane": { "type": "string", "enum": ["do-now", "calendar", "decide", "park"] },
+          "note": { "type": "string" }
+        }
+      }
+    }
+  }
+}
