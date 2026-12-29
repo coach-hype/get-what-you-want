@@ -15,8 +15,17 @@ python3 -m ssot.export_schema.
 import hashlib
 import json
 import os
+import sys
 from functools import partial
 from pathlib import Path
+
+from ssot import LOWEST_PYTHON
+
+if sys.version_info < LOWEST_PYTHON:
+    raise SystemExit(
+        "REFUSED: this is Python %d.%d." % sys.version_info[:2]
+        + " Why: the packages this needs do not run on it. Fix: install Python "
+        "%d.%d or newer, then follow step 1 of INSTALL.md with it." % LOWEST_PYTHON)
 
 try:
     from pydantic import ValidationError

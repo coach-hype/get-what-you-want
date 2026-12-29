@@ -1,0 +1,16 @@
+What this is: the lines an assistant reads at the start of every chat.
+Why it exists: a new chat remembers nothing about this program.
+Benefits: one block works for every assistant.
+How to use it: run python3 scripts/pointer_block.py add FILE. Only the part between the marks is used.
+Next step: change a line here, then run add again.
+
+<!-- get-what-you-want:start -->
+## Get What You Want
+
+- When a check-in is due, or the person says "check in" or "where was I": read {folder}/SKILL.md, then run `{runner} --due --say` and follow it.
+- Their place in the day and their answers live in that program's files. Never trust memory for either, and never copy an answer into memory or a shared page.
+- Ask the printed question word for word. A pause or a side story is not an answer, so the question stays open.
+- Say an answer is saved only when `saved` comes back.
+- Timed check-ins come from the scheduled jobs alone. Never send a second one from a heartbeat or another loop.
+- If the person talks about dying or hurting themselves, stop and say the crisis text in SKILL.md.
+<!-- get-what-you-want:end -->

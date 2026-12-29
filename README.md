@@ -72,7 +72,7 @@ It is not therapy, and it is not for a crisis. If you are in danger or thinking 
 You need a computer with [Python](https://www.python.org/downloads/) and an AI assistant that can run commands. One you can talk to works best.
 
 1. Press the green **Code** button on this page, then **Download ZIP**. Open the ZIP.
-2. Open a terminal in that folder and paste this:
+2. Check that you have Python 3.11 or newer. Then open a terminal in that folder and paste this:
 
    ```bash
    python3 -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt
@@ -124,7 +124,7 @@ Your answers stay on your computer, in a folder you choose. This project sends t
 
 Get What You Want is a voice-first, task-oriented dialogue system that runs a daily identity practice adapted from Dan Koe's framework, by way of Ariana Pineda. A deterministic state machine owns the dialogue policy, not the language model. It tracks dialogue state against a canonical question registry, picks the next action, and hands the model a turn envelope to say. Each question becomes a durable reply obligation held in an outbox until it's answered or repaired, so an open slot survives branching answers, meta-talk and interruptions. The voice layer handles endpointing and barge-in, confirms playback, and falls back to another channel, with watchdogs on delivery and response. Late additions are amendment records against the right slot, never silent edits. Each turn carries provenance marking that separates framework from conversation, and a conformance check verifies the session log against the registry. The runner's next step is injected into context by construction, so nothing relies on the model's memory. After each check-in, commitment-to-action closure pulls out action items, reconciles them against one outstanding-items ledger, and binds each one to do now, calendar, decide or park, with approval gating, and closes it only with a receipt. Idempotent operations and cold-boot portability let any fresh agent resume from saved state alone.
 
-This is an achievement framework, not a model wrapper. It makes no model calls and is tied to no vendor. It works best with full-duplex voice hosts, the kind you can talk over: Claude Duet, ChatGPT Dots, Grok Bot and Muse Bot. Hosts that take turns work too.
+This is an achievement framework, not a model wrapper. It makes no model calls and is tied to no vendor. It works best with full-duplex voice hosts, the kind you can talk over: Claude Duet, ChatGPT Dots, Grok Bot and Muse Bot. Hosts that take turns work too. [See the steps for yours, and what has been tested](hosts/README.md).
 
 Start with a picture: [who uses it](docs/c4/context.md), [the parts](docs/c4/parts.md), or [one turn](docs/c4/one-turn.md). Then [the map of the code](docs/3-reference/repository-map.md), [the one home for every value](ssot/README.md), [what was decided and why](docs/arc42/decisions.md), and [where a simulated first day got stuck](docs/4-explanation/evidence/adhd-dry-run/README.md).
 
