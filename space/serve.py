@@ -14,6 +14,7 @@ from pathlib import Path
 import sync
 
 PAGE = Path(__file__).resolve().parent / "page"
+ART = Path(__file__).resolve().parents[1] / "visual" / "art"
 FILES = {"/": ("index.html", "text/html"), "/app.js": ("app.js", "text/javascript"),
          "/theme.css": ("theme.css", "text/css")}
 
@@ -24,9 +25,10 @@ def handler(fr, port: int):
     class Handler(BaseHTTPRequestHandler):
         def reply(self, code: int, body: bytes, kind: str) -> None:
             self.send_response(code)
-            self.send_header("Content-Type", kind + "; charset=utf-8")
+            self.send_header("Content-Type", kind if kind.startswith("image/") else kind + "; charset=utf-8")
             self.send_header("Content-Length", str(len(body)))
-            self.send_header("Cache-Control", "no-store")
+            # Pictures may be kept, so a redraw does not flash; answers never are.
+            self.send_header("Cache-Control", "max-age=86400" if kind.startswith("image/") else "no-store")
             self.end_headers()
             self.wfile.write(body)
 
@@ -46,6 +48,8 @@ def handler(fr, port: int):
             elif self.path in FILES:
                 name, kind = FILES[self.path]
                 self.reply(200, (PAGE / name).read_bytes(), kind)
+            elif self.path in {f"/art/{p.name}" for p in ART.glob("*.webp")}:
+                self.reply(200, (ART / self.path[len("/art/"):]).read_bytes(), "image/webp")
             else:
                 self.json(404, {"error": "not found"})
 

@@ -11,6 +11,17 @@
     "them then there these they thing things think this those through to today tomorrow too under up us very want " +
     "was way we well were what when where which while who why will with would you your").split(" "));
 
+  /* The seven pictures, each where visual/LICENSE-ART.md says it goes. */
+  const ART = {
+    welcome: ["L01-s03", "A sword and a crown resting on stone"],
+    morning_excavation: ["L06-s01", "A garden at sunrise with paths meeting at a pillar"],
+    daytime: ["L18-s01", "A hand on a ship's tiller beside an open compass"],
+    night_before: ["L20-s01", "An open planner on a table at dusk"],
+    evening_synthesis: ["L17-s02", "An empty throne inside a pyramid of light"],
+    list: ["L19-s01", "A crown, shield, scroll, compass and lantern set out on a floor"],
+    patterns: ["L04-s01", "A great house with every room lit, above dark cellars"],
+  };
+
   let data = null, view = "today", tab = "today", raw = false, word = "", host = null;
   const drafts = {};
   const main = document.getElementById("main");
@@ -26,6 +37,14 @@
     }
     for (const kid of kids.flat()) if (kid != null && kid !== false) node.append(kid.nodeType ? kid : String(kid));
     return node;
+  }
+
+  /* A host that did not copy the pictures shows the page without them. */
+  function art(spot) {
+    const [name, alt] = ART[spot];
+    const img = el("img", { class: "art", src: `art/${name}.webp`, alt, width: 1200, height: 800, decoding: "async" });
+    img.addEventListener("error", () => img.remove());
+    return img;
   }
 
   /* ---- where the data lives ---- */
@@ -183,12 +202,14 @@
     const go = (i) => { view = dates[i]; render(); };
     const open = data.followups.filter((f) => !["done", "closed"].includes(f.status));
     const notice = (data.personal || {}).notice;
+    const started = data.days.some((d) => Object.keys(d.answers).length);
     return [
       el("div", { class: "dates" },
         el("button", { "aria-label": "Earlier day", disabled: at === 0, onclick: () => go(at - 1) }, "‹"),
         el("h1", {}, isToday ? "Today" : view),
         el("button", { "aria-label": "Later day", disabled: at >= dates.length - 1, onclick: () => go(at + 1) }, "›")),
       greeting && isToday ? el("p", { lang: greeting.lang || null }, greeting.text, greeting.translation ? el("span", { class: "muted" }, " " + greeting.translation) : null) : null,
+      !isToday ? null : art(!started ? "welcome" : next ? next.phase : "evening_synthesis"),
       !isToday ? null : next ? el("section", { class: "card next fresh" },
         el("p", { class: "label" }, "Next · " + next.phase_label), el("h2", {}, next.text), answerForm(day, next))
         : el("section", { class: "card next" }, el("h2", {}, "Everything for today is in.")),
@@ -197,8 +218,8 @@
       data.questions.map((q) => answerCard(day, q)),
       pillar(day),
       isToday ? personalBits() : null,
-      el("h2", {}, "Your words"), cloud(),
-      el("h2", {}, "Follow-ups"),
+      el("h2", {}, "Your words"), art("patterns"), cloud(),
+      el("h2", {}, "Follow-ups"), art("list"),
       open.length ? open.map((f) => el("div", { class: "card" }, f.text, el("p", { class: "muted" }, f.status))) : el("p", { class: "muted" }, "Nothing open."),
       notice ? [el("h2", {}, "One thing noticed"), el("div", { class: "card" }, el("p", { class: "answer" }, notice.text),
         el("details", {}, el("summary", {}, "Where this came from"), notice.evidence.map((e) => {
@@ -221,13 +242,13 @@
   }
 
   function why() {
-    const card = (title, text) => el("div", { class: "card" }, el("h3", {}, title), el("p", {}, text));
-    return [el("h1", {}, "Why it works"),
+    const card = (spot, title, text) => el("div", { class: "card" }, art(spot), el("h3", {}, title), el("p", {}, text));
+    return [el("h1", {}, "Why it works"), art("welcome"),
       el("p", {}, "The questions adapt Dan Koe's one-day reset: change who you are being, and the actions follow."),
-      card("Morning dig", "You name what you have been putting up with, where it leads, and what you want instead."),
-      card("Six check-ins", "Short interrupts while the day is still happening, so you can catch a habit as it runs."),
-      card("Night plan", "Tomorrow is decided while you are calm: what is fixed, what matters, what to start with."),
-      card("Evening", "You turn the day into one lens to look through next."),
+      card("morning_excavation", "Morning dig", "You name what you have been putting up with, where it leads, and what you want instead."),
+      card("daytime", "Six check-ins", "Short interrupts while the day is still happening, so you can catch a habit as it runs."),
+      card("night_before", "Night plan", "Tomorrow is decided while you are calm: what is fixed, what matters, what to start with."),
+      card("evening_synthesis", "Evening", "You turn the day into one lens to look through next."),
       el("p", {}, "King and queen language comes from Jungian ideas (Moore and Gillette, The King Within). It is a way of seeing, not tested science. The play-first planning rules come from Neil Fiore, The Now Habit.")];
   }
 
