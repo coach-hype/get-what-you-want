@@ -8,6 +8,14 @@
 
 The first number goes up when something you use has moved or stopped working. The second goes up for something new, and the third for a fix.
 
+## 3.5.1 (2026-12-29)
+
+**If you already use it:** nothing to do.
+
+- **Old settings keep working:** a `config.json` from an earlier version stopped every command after a setting was added or removed. New settings now come from the shipped file, and retired ones are ignored. Your own values always win.
+
+Security fixes: none in this version.
+
 ## 3.5.0 (2026-12-29)
 
 **If you already use it, do this once:** run `python3 scripts/install_scheduler.py` and replace your old scheduled commands with the new ones.
