@@ -292,6 +292,8 @@ def build_report(bundle_dir, bundle_only=False):
             ["--answers-dir", str(answers), "--date", DATE, "amend",
              "--key", "pain_tolerate", "--answer-file",
              _write_answer(work, "amend.txt", amend_text),
+             "--said-file",
+             _write_answer(work, "amend-said.txt", amend_text),
              "--reason", "fresh-agent amendment", "--actor", "fresh-agent"],
             module="flow/repair_amend.py",
         ))

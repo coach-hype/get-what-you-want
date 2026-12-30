@@ -172,6 +172,7 @@ class ChangedAnswerTests(StoreCase):
         path.write_text(text, encoding="utf-8")
         done = self.run_tool("flow/repair_amend.py", "--date", DAY, "amend", "--key",
                              "pain_tolerate", "--answer-file", str(path),
+                             "--said-file", str(path),
                              "--reason", "test", "--actor", "test", *extra)
         self.assertEqual((done.returncode, done.stderr), (0, ""))
 
@@ -222,6 +223,7 @@ class ChangedAnswerTests(StoreCase):
         path.write_text("the crimson garden", encoding="utf-8")
         done = self.run_tool("flow/repair_amend.py", "--date", DAY, "amend", "--key",
                              "pain_tolerate", "--answer-file", str(path),
+                             "--said-file", str(path),
                              "--reason", "test", "--actor", "test")
         self.assertEqual(done.returncode, 0)
         self.assertIn("store.py reindex", done.stderr)

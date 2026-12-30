@@ -39,8 +39,8 @@ OUTCOME = "crisis_help"
 
 
 def plain(text):
-    """Lower-case text with straight quotes and one space between words."""
-    return " ".join(text.translate(CURLY_QUOTES).lower().split())
+    """Casefolded text with straight quotes and one space between words."""
+    return " ".join(text.translate(CURLY_QUOTES).casefold().split())
 
 
 def has_phrase(text):

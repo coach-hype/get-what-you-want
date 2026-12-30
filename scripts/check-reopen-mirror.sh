@@ -98,11 +98,12 @@ runner("--log", "pain_complaints", "--late")
 before2 = data()
 short = write("short.txt", "[complaints]\nsynthetic complaint one\n\n[unchanged]\nsynthetic unchanged")
 refused = ra("amend", "--key", "pain_complaints", "--answer-file", short,
-             "--reason", "shorten", ok=False)
+             "--said-file", short, "--reason", "shorten", ok=False)
 assert "drop required slots below minimum" in refused.stderr
 assert data() == before2
 ra("reopen", "--key", "pain_complaints", "--reason", "refill complaint", "--actor", "user")
 amended = json.loads(ra("amend", "--key", "pain_complaints", "--answer-file", short,
+                        "--said-file", short,
                         "--reason", "shorten after reopen", "--actor", "user").stdout)
 assert amended["question_open"] and "need 2 more complaints" in amended["slot_progress"]["remaining_text"]
 assert data().startswith(before2)

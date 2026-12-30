@@ -195,7 +195,8 @@ class PositionUnchangedTests(MetaRouterTestBase):
         self.assertFalse(result["executed"])
         self.assertEqual(self.answer_bytes(), before)
         self.assertEqual(self.position(), pos)
-        self.assertIn("python3 flow/repair_amend.py amend", result["commands"])
+        self.assertIn("python3 flow/repair_amend.py amend", result["commands"][0])
+        self.assertIn("--said-file", result["commands"][0])
         self.assertNotIn("repair_amend", result["response"])
 
 

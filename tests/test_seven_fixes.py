@@ -96,8 +96,8 @@ class LateAdditionTests(SevenFixesCase):
         proc = self.run_tool(
             "flow/repair_amend.py", "--answers-dir", str(self.answers),
             "--date", DAY, "amend", "--key", "pain_tolerate",
-            "--answer-file", addition, "--reason", "late addition",
-            "--actor", "user", "--append",
+            "--answer-file", addition, "--said-file", addition,
+            "--reason", "late addition", "--actor", "user", "--append",
         )
         self.assertEqual(proc.returncode, 0, proc.stderr)
         output = json.loads(proc.stdout)

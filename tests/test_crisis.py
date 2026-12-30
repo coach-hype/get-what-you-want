@@ -143,9 +143,10 @@ class RealCommands(CrisisCase):
 
     def test_changing_an_answer(self):
         self.runner("--log", "pain_tolerate", "--answer-file", self.words("made up"))
+        words = self.words(self.TEXT)
         out = self.run_tool("flow/repair_amend.py", "amend", "--date", DAY, "--key", "pain_tolerate",
-                            "--answer-file", self.words(self.TEXT), "--reason", "made up",
-                            "--actor", "user")
+                            "--answer-file", words, "--said-file", words,
+                            "--reason", "made up", "--actor", "user")
         self.assert_help_only(out)
 
     def test_words_never_become_a_to_do(self):

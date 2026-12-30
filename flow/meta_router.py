@@ -547,12 +547,18 @@ class MetaRouter:
                     target_key = key or self._last_logged_key()
                     response = _REPLIES.change_needs_target
                     commands = [
-                        f"python3 flow/repair_amend.py amend --key {target_key} --append"
-                        if target_key else "python3 flow/repair_amend.py amend"
+                        f"python3 flow/repair_amend.py amend --key {target_key} "
+                        "--append --answer-file FILE --said-file SAID_FILE"
+                        if target_key else
+                        "python3 flow/repair_amend.py amend --answer-file FILE "
+                        "--said-file SAID_FILE"
                     ]
                 else:
                     response = _REPLIES.change_needs_target
-                    commands = ["python3 flow/repair_amend.py amend"]
+                    commands = [
+                        "python3 flow/repair_amend.py amend --answer-file FILE "
+                        "--said-file SAID_FILE"
+                    ]
             elif control == "skip":
                 target_key = key
                 if target_key is None:
