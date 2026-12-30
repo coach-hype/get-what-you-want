@@ -14,6 +14,7 @@ The first number goes up when something you use has moved or stopped working. Th
 
 - **Search finds what you changed:** if you change an answer, search now finds the new words. It used to find only the old ones. Your first words are still kept in your answers file.
 - **Changed answers keep every word:** if your assistant cuts your new answer short, the program now refuses it and shows the missing words. `repair_amend.py amend` needs `--said-file`, the message you said it in.
+- **Your answer is saved first:** an assistant could ask the same question again and lose the answer you had just given. The instructions now say to save it before anything else.
 - **Stop means stop:** when you ask to pause, no question comes until you say resume, or until the next day. It used to say "Flow paused" and could still ask.
 
 Security fixes: none in this version.
