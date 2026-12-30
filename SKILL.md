@@ -85,5 +85,5 @@ The commands check the person's words for this. When `kind` or `next_action` is 
 - The answers file and everything in `ssot/` are changed only by the commands above, never by hand.
 - Position comes from the runner, never from memory. After any break, run `--status`.
 - Talk about how the flow is designed is not an answer and not a request to build.
-- Answers are private. Share only the empty system.
+- Never share the person's answers. Share only the empty system. Never promise that answers are private or stay private. If asked, say: the answers file stays in the folder they chose, and the company behind this assistant can hear or read what they say.
 - The six daytime questions are the only pressure. Everything else is an offer.

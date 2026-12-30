@@ -7,7 +7,7 @@
     "what_this_is": "Example configuration for the Get What You Want flow bundle. Copy to config.json at the repo root and edit every value for the person who will use it.",
     "why_it_exists": "Name, timezone, schedule, host, paths, and Space slug differ per person and per assistant. They live here, in one file, instead of being guessed from memory or scattered through prompts."
   },
-  "bundle_version": "3.13.0",
+  "bundle_version": "3.13.1",
   "logging": {
     "dropbox_state_patch": "not part of logging; never required",
     "model": "one-leg",

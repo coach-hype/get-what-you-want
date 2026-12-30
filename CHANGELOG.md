@@ -8,6 +8,14 @@
 
 The first number goes up when something you use has moved or stopped working. The second goes up for something new, and the third for a fix.
 
+## 3.13.1 (2026-12-30)
+
+**If you already use it:** update SKILL.md, or your assistant may still promise too much.
+
+- **Honest about privacy:** your assistant used to say your answers were private. Now, if you ask, it tells you that the file stays in your folder and that the company behind the assistant can hear or read what you say.
+
+Security fixes: none in this version.
+
 ## 3.13.0 (2026-12-30)
 
 **If you already use it:** nothing to do.
