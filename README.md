@@ -13,7 +13,7 @@
 
 **How to use it:** paste one message into an AI assistant you can talk to. It sets this up and asks the first question.
 
-**One next step:** copy the message in [Start here](#start-here). On your phone? This runs on a computer. Send yourself the link.
+**One next step:** copy the message in [Start here](#start-here). It takes about ten minutes.
 
 **Credit:** inspired by Dan Koe's "How to fix your entire life in 1 day" ([letter](https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1), [X post](https://x.com/thedankoe/status/2010751592346030461)), via Ariana Pineda ([breakdown](https://www.instagram.com/share/BAgcXOvWs7)). This is an adaptation, not his product.
 
@@ -105,6 +105,8 @@ It is not therapy, and it is not for a crisis. If you are in danger or thinking 
 ## Start here
 
 Pick your assistant. Copy its message. Paste it in. That's your whole first step.
+
+On your phone? This runs on a computer. Send yourself the link.
 
 **Claude Duet**
 
