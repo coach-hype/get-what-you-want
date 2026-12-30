@@ -3404,6 +3404,22 @@
           ],
           "title": "Paused"
         },
+        "paused_hold": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SpokenLine"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Paused Hold"
+        },
+        "paused_next": {
+          "minLength": 1,
+          "title": "Paused Next",
+          "type": "string"
+        },
         "resumed": {
           "anyOf": [
             {
@@ -3479,6 +3495,8 @@
         "help",
         "design_paused",
         "paused",
+        "paused_hold",
+        "paused_next",
         "resumed",
         "unsure",
         "watchdog_safe",

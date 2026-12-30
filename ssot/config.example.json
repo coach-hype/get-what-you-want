@@ -69,6 +69,11 @@
       "spoken": "Flow paused. No answer was logged and {place_unchanged}. Say resume when you are ready.",
       "builder_note": ""
     },
+    "paused_hold": {
+      "spoken": "The flow is paused. Say resume when you are ready.",
+      "builder_note": "Said by the runner while a pause holds the questions."
+    },
+    "paused_next": "run flow/meta_router.py route --date {date} --utterance-file FILE with the person's words when they say resume",
     "resumed": {
       "spoken": "Flow resumed. Your place is unchanged; the current exact question stands.",
       "builder_note": ""

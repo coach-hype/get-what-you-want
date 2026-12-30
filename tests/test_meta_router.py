@@ -353,3 +353,198 @@ class CliTests(MetaRouterTestBase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PauseExecutionTests(MetaRouterTestBase):
+    """COA-1499: a pause really holds the questions."""
+
+    def test_pause_and_resume_always_write_state_without_execute(self):
+        stopped = self.router.route("Can we stop for a minute.")
+        self.assertEqual(stopped["intent"], "control")
+        self.assertEqual(stopped["control"], "pause")
+        self.assertTrue(stopped["executed"])
+        self.assertTrue(stopped["flow_paused"])
+        status = self.router.status()
+        self.assertTrue(status["paused"])
+        self.assertEqual(status["pause_reason"], "user_pause")
+        resumed = self.router.route("resume")
+        self.assertEqual(resumed["control"], "resume")
+        self.assertTrue(resumed["executed"])
+        self.assertFalse(resumed["flow_paused"])
+        self.assertFalse(self.router.status()["paused"])
+
+    def test_cli_route_saves_pause_without_execute(self):
+        file = self.text("stop.txt", "Can we stop for a minute.")
+        routed = json.loads(self.cli("route", "--utterance-file", file).stdout)
+        self.assertEqual(routed["control"], "pause")
+        self.assertTrue(routed["executed"])
+        self.assertTrue(routed["flow_paused"])
+        self.assertTrue(self.router.status()["paused"])
+        self.assertEqual(self.router.status()["pause_reason"], "user_pause")
+
+    def test_other_controls_still_need_execute(self):
+        self.log("pain_tolerate", "synthetic answer one")
+        skipped = self.router.route("skip this")
+        self.assertEqual(skipped["control"], "skip")
+        self.assertFalse(skipped["executed"])
+        self.assertEqual(self.position()["next_key"], "pain_complaints")
+        changed = self.router.route("change that")
+        self.assertEqual(changed["control"], "change")
+        self.assertFalse(changed["executed"])
+
+    def test_crisis_hold_still_wins_and_only_resume_ends_it(self):
+        import crisis
+        crisis.hold(self.answers, DATE)
+        stopped = self.router.route("Can we stop for a minute.")
+        self.assertTrue(stopped["executed"])
+        self.assertTrue(crisis.held(self.answers, DATE))
+        status = self.router.status()
+        self.assertTrue(status["paused"])
+        self.assertEqual(status["pause_reason"], crisis.REASON)
+        self.router.route("resume")
+        self.assertFalse(crisis.held(self.answers, DATE))
+        self.assertFalse(self.router.status()["paused"])
+
+
+class PauseReaderTests(MetaRouterTestBase):
+    def test_missing_or_damaged_router_file_reads_as_not_paused(self):
+        import pause
+        self.assertFalse(pause.held(self.answers, DATE))
+        state_dir = self.answers / ro.STATE_DIR_NAME
+        state_dir.mkdir(parents=True, exist_ok=True)
+        (state_dir / f"router-{DATE}.json").write_text("{damaged", encoding="utf-8")
+        self.assertFalse(pause.held(self.answers, DATE))
+
+    def test_same_router_file_reads_user_pause_and_design_talk_only(self):
+        import crisis
+        import pause
+        self.router.route("Can we stop for a minute.")
+        self.assertTrue(pause.held(self.answers, DATE))
+        self.assertFalse(crisis.held(self.answers, DATE))
+        self.router.route("resume")
+        self.assertFalse(pause.held(self.answers, DATE))
+        self.router.route("design talk")
+        self.assertTrue(pause.held(self.answers, DATE))
+        crisis.hold(self.answers, DATE)
+        self.assertTrue(crisis.held(self.answers, DATE))
+        self.assertFalse(pause.held(self.answers, DATE))
+        state_files = sorted(p.name for p in (self.answers / ro.STATE_DIR_NAME).glob("router-*.json"))
+        self.assertEqual(state_files, [f"router-{DATE}.json"])
+
+
+class RunnerPausedTests(MetaRouterTestBase):
+    def test_next_due_and_nudge_hold_quietly_and_record_nothing(self):
+        self.router.route("Can we stop for a minute.")
+        state_dir = self.answers / ro.STATE_DIR_NAME
+        for mode in ("--next", "--nudge", "--due"):
+            env_now = "2026-12-27T08:00:00+00:00"
+            self.env["GET_WHAT_YOU_WANT_NOW"] = env_now
+            full = json.loads(self.runner(mode).stdout)
+            action = full["turn_envelope"]["next_action"]
+            self.assertEqual(action["type"], "paused", mode)
+            said = json.loads(self.runner(mode, "--say").stdout)
+            self.assertEqual(said["kind"], "paused", mode)
+            self.assertIsNone(said["say"], mode)
+            self.assertIn("flow/meta_router.py route", said["next"], mode)
+            self.assertIn("resume", said["next"], mode)
+        self.assertNotIn(b"#### nudge", self.answer_bytes())
+        self.assertFalse((state_dir / "receipts.json").exists())
+        self.assertTrue(self.router.status()["paused"])
+
+    def test_design_talk_pause_holds_questions_too(self):
+        self.router.route("design talk")
+        full = json.loads(self.runner("--next").stdout)
+        self.assertEqual(full["turn_envelope"]["next_action"]["type"], "paused")
+        said = json.loads(self.runner("--next", "--say").stdout)
+        self.assertEqual(said["kind"], "paused")
+        self.assertIsNone(said["say"])
+
+    def test_choose_to_talk_does_not_end_a_pause(self):
+        self.router.route("Can we stop for a minute.")
+        said = json.loads(self.runner("--next", "--choose-to-talk", "--say").stdout)
+        self.assertEqual(said["kind"], "paused")
+        self.assertTrue(self.router.status()["paused"])
+
+    def test_crisis_is_checked_before_pause(self):
+        import crisis
+        crisis.hold(self.answers, DATE)
+        full = json.loads(self.runner("--next").stdout)
+        self.assertEqual(full["turn_envelope"]["next_action"]["type"], "crisis")
+        self.assertEqual(full["say"], crisis.help_text())
+
+    def test_answer_during_pause_is_saved_with_no_next_question(self):
+        self.router.route("Can we stop for a minute.")
+        receipt = self.log("pain_tolerate", "synthetic saved during pause")
+        self.assertEqual(receipt["logged"], "M01 pain_tolerate")
+        self.assertIn("synthetic saved during pause", self.answers.joinpath(
+            f"answers-{DATE}.md").read_text())
+        envelope = receipt["turn_envelope"]
+        self.assertEqual(envelope["outcome"], "answer_logged")
+        self.assertEqual(envelope["acknowledgement"]["code"], "answer_logged")
+        self.assertIn("Logged", envelope["acknowledgement"]["message"])
+        self.assertEqual(envelope["next_action"]["type"], "paused")
+        self.assertNotIn("next_in_phase", receipt)
+        # partial and skip follow the same honest pattern
+        partial_path = self.text("frag.txt", "synthetic complaint during pause")
+        partial = json.loads(self.runner(
+            "--partial", "pain_complaints", "--slot", "complaints",
+            "--answer-file", partial_path, "--say",
+        ).stdout)
+        self.assertEqual(partial["kind"], "paused")
+        self.assertEqual(partial["saved"], "M02 pain_complaints slot=complaints")
+        self.assertIsNone(partial["say"])
+        skip = json.loads(self.runner("--skip", "pain_complaints", "--say").stdout)
+        self.assertEqual(skip["kind"], "paused")
+        self.assertEqual(skip["saved"], "M02 pain_complaints")
+        self.assertIsNone(skip["say"])
+        self.assertIn("pain_complaints — skipped", self.answers.joinpath(
+            f"answers-{DATE}.md").read_text())
+
+    def test_log_say_during_pause_reports_saved_receipt_and_paused_kind(self):
+        self.router.route("Can we stop for a minute.")
+        said = json.loads(self.runner(
+            "--log", "pain_tolerate", "--answer-file",
+            self.text("logged.txt", "synthetic logged during pause"), "--say",
+        ).stdout)
+        self.assertEqual(said["kind"], "paused")
+        self.assertEqual(said["saved"], "M01 pain_tolerate")
+        self.assertIsNone(said["say"])
+        self.assertIn("flow/meta_router.py route", said["next"])
+        self.assertIn("resume", said["next"])
+        self.assertIn("synthetic logged during pause", self.answers.joinpath(
+            f"answers-{DATE}.md").read_text())
+
+    def test_status_proof_and_arrived_keep_working_and_show_pause(self):
+        self.env["GET_WHAT_YOU_WANT_NOW"] = "2026-12-27T08:00:00+00:00"
+        asked = json.loads(self.runner("--due").stdout)
+        self.assertEqual(asked["nudge"], "sent")
+        self.router.route("Can we stop for a minute.")
+        status = json.loads(self.runner("--status").stdout)
+        self.assertEqual(status["turn_envelope"]["outcome"], "status_reported")
+        self.assertTrue(status["paused"])
+        self.assertEqual(status["pause_reason"], "user_pause")
+        said = json.loads(self.runner("--status", "--say").stdout)
+        self.assertIn("kind", said)
+        proof = json.loads(self.runner("--proof").stdout)
+        self.assertIn("ok", proof)
+        arrived = json.loads(self.runner(
+            "--arrived", "pain_tolerate", "--message-id", "made-up-id").stdout)
+        self.assertEqual(arrived["key"], "pain_tolerate")
+
+    def test_resume_restores_the_same_question_and_next_day_is_not_paused(self):
+        before = json.loads(self.runner("--next").stdout)
+        self.router.route("Can we stop for a minute.")
+        during = json.loads(self.runner("--next", "--say").stdout)
+        self.assertEqual(during["kind"], "paused")
+        self.router.route("resume")
+        after = json.loads(self.runner("--next").stdout)
+        self.assertEqual(after["next_key"], before["next_key"])
+        self.assertEqual(after["next_question"], before["next_question"])
+        self.assertEqual(after["turn_envelope"]["next_action"]["type"], "ask")
+        next_day = subprocess.run(
+            [sys.executable, str(ROOT / "flow_runner.py"),
+             "--date", "2026-12-28", "--next", "--say"],
+            env=self.env, capture_output=True, text=True,
+        )
+        self.assertEqual(next_day.returncode, 0, next_day.stderr)
+        self.assertEqual(json.loads(next_day.stdout)["kind"], "ask")

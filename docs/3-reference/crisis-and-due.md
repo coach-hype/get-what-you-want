@@ -53,6 +53,6 @@ A missed question closes with no debt, and nothing extra is saved about it. An u
 
 ## Short output
 
-Add `--say` to any `flow_runner.py` mode. It prints only these fields: `kind`, `say`, `lead_in`, `key`, `parts_left`, `next` (the flags that save the reply) and `saved` (the receipt for what was just saved). Without `--say` the full output is unchanged.
+Add `--say` to any `flow_runner.py` mode. It prints only these fields: `kind`, `say`, `lead_in`, `key`, `parts_left`, `next` (the flags that save the reply) and `saved` (the receipt for what was just saved). Without `--say` the full output is unchanged. While a pause holds the day, `--next`, `--nudge` and `--due` with `--say` return `kind: paused`, `say: null` and a `next` that routes the person's resume words through `flow/meta_router.py route`.
 
 `--now HH:MM` replaces the clock, for tests and trial runs.

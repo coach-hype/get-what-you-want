@@ -75,6 +75,7 @@ import checkin_proof  # noqa: E402
 import clock  # noqa: E402
 import crisis  # noqa: E402
 import due  # noqa: E402
+import pause as pause_mod  # noqa: E402
 import private_files  # noqa: E402
 import registry as registry_mod  # noqa: E402
 import dialogue_state as dialogue_state_mod  # noqa: E402
@@ -101,6 +102,7 @@ def _answers_dir():
 
 ANSWERS_DIR = _answers_dir()
 REPLIES = loader.load_config().replies
+WORDING = loader.load_config().wording
 ALL = [(p["phase"], p["label"], q) for p in PHASES for q in p["questions"]]
 KEY_INDEX = {q["key"]: i for i, (_, _, q) in enumerate(ALL)}
 KEY_BY_KEY = {q["key"]: q for _, _, q in ALL}
@@ -364,7 +366,12 @@ def spoken_turn(payload):
     action = payload["turn_envelope"]["next_action"]
     out = {"saved": payload.get("logged") or payload.get("partial_logged") or payload.get("skipped"),
            "kind": action["type"]}
-    if payload.get("nudge") == "day_off":
+    if action["type"] == pause_mod.OUTCOME:
+        out.update(
+            kind=pause_mod.OUTCOME, say=None,
+            next=WORDING.paused_next.format(date=payload.get("date") or ""),
+        )
+    elif payload.get("nudge") == "day_off":
         out.update(kind="day_off", say=payload["message"])
     elif "nudge" in payload and payload["nudge"] != "sent" and action["type"] != "crisis":
         out.update(kind="quiet", say=None)  # nothing due, or asked already
@@ -430,6 +437,21 @@ def attach_turn(
         for field in ("next_in_phase", "next_step", "next"):
             payload.pop(field, None)
         payload["say"] = crisis.help_text()
+    elif turn in ("next", "due", "nudge", "log", "partial", "skip") and pause_mod.held(ANSWERS_DIR, date):
+        # A pause holds the question. A saved answer keeps its honest outcome
+        # and acknowledgement, and no next question follows.
+        state = {**state, "current": None}
+        next_action, slot_progress = pause_mod.action(), None
+        if turn in ("next", "due", "nudge"):
+            outcome = pause_mod.OUTCOME
+            acknowledgement = dialogue_state_mod.make_acknowledgement(
+                pause_mod.OUTCOME, pause_mod.message())
+        for field in ("next_in_phase", "next_step", "next"):
+            payload.pop(field, None)
+        if turn != "next":
+            for field in ("next_question", "next_key", "next_id"):
+                payload.pop(field, None)
+        payload["say"] = None
     envelope = dialogue_state_mod.compose_turn_envelope(
         turn=turn,
         outcome=outcome,
@@ -495,6 +517,8 @@ def status(date):
                "counts": REGISTRY_COUNTS,
                "phases": phases, "partials": part,
                "warnings": validate_answers(date),
+               "paused": pause_mod.held(ANSWERS_DIR, date),
+               "pause_reason": pause_mod.reason(ANSWERS_DIR, date),
                "next": next_question(date)}
     state = build_turn_state(
         date, payload["next"], warnings=payload["warnings"]
@@ -894,6 +918,16 @@ def help_first(date, turn):
     record_reply_obligation(payload, date, turn, request={"mode": turn, "date": date})
     emit(payload)
 
+def paused_turn(date, turn):
+    """While an ordinary pause is on, ask nothing and record no obligation."""
+    nxt = next_question(date)
+    payload = dict(nxt) if turn == "next" else {"date": date}
+    attach_turn(payload, date, turn=turn, outcome=pause_mod.OUTCOME,
+                acknowledgement=dialogue_state_mod.make_acknowledgement(
+                    pause_mod.OUTCOME, pause_mod.message()),
+                state=build_turn_state(date, nxt))
+    emit(payload)
+
 def ask_due(date):
     """Offer the check-in that fits the time, once for each slot."""
     if date != now_local().date().isoformat():
@@ -1069,6 +1103,8 @@ if __name__ == "__main__":
         crisis.hold(ANSWERS_DIR, a.date)
     if (a.next or a.nudge or a.due) and crisis.held(ANSWERS_DIR, a.date):
         help_first(a.date, "due" if a.due else "nudge" if a.nudge else "next")
+    elif (a.next or a.nudge or a.due) and pause_mod.held(ANSWERS_DIR, a.date):
+        paused_turn(a.date, "due" if a.due else "nudge" if a.nudge else "next")
     elif a.proof or a.arrived:
         try:
             if a.proof:
