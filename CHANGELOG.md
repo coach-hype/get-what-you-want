@@ -13,7 +13,8 @@ The first number goes up when something you use has moved or stopped working. Th
 **If you already use it:** run `python3 flow/store.py reindex` once, so search finds answers you changed before this update.
 
 - **Search finds what you changed:** if you change an answer, search now finds the new words. It used to find only the old ones. Your first words are still kept in your answers file.
-- **Changed answers keep every word:** the instructions now tell your assistant to save the whole new answer, not a short version.
+- **Changed answers keep every word:** if your assistant cuts your new answer short, the program now refuses it and shows the missing words. `repair_amend.py amend` needs `--said-file`, the message you said it in.
+- **Stop means stop:** when you ask to pause, no question comes until you say resume, or until the next day. It used to say "Flow paused" and could still ask.
 
 Security fixes: none in this version.
 
