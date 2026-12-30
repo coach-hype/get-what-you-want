@@ -61,10 +61,10 @@ class MyAnswersTests(unittest.TestCase):
         self.out = self.tmp / "exported.md"
         self.env = dict(os.environ, GET_WHAT_YOU_WANT_ANSWERS_DIR=str(self.answers))
 
-    def run_export(self, to):
+    def run_export(self, to, env=None):
         return subprocess.run(
             [sys.executable, str(SCRIPT), "export", "--to", str(to)],
-            capture_output=True, text=True, env=self.env)
+            capture_output=True, text=True, env=env or self.env)
 
     def test_export_keeps_both_days_in_order_and_leaves_folder_alone(self):
         before = snapshot(self.answers)
@@ -80,6 +80,17 @@ class MyAnswersTests(unittest.TestCase):
         self.assertNotIn("a stranger's note", text)
         self.assertEqual(mode(self.out), 0o600)
         self.assertEqual(snapshot(self.answers), before)
+
+    def test_no_answers_refuses_and_makes_no_file(self):
+        empty = self.tmp / "empty-answers"
+        empty.mkdir()
+        env = dict(self.env, GET_WHAT_YOU_WANT_ANSWERS_DIR=str(empty))
+        out = self.tmp / "empty-export.md"
+        done = self.run_export(out, env)
+        self.assertNotEqual(done.returncode, 0)
+        self.assertIn("no answers to export", done.stderr)
+        self.assertFalse(out.exists())
+        self.assertEqual(list(empty.iterdir()), [])
 
     def test_existing_file_is_refused_and_left_as_it_was(self):
         self.out.write_text("keep this file as it was\n", encoding="utf-8")

@@ -6,7 +6,8 @@ own files in it to 0600, and its own subfolders to 0700.
 Why it exists: answers are personal, and another account on the computer must
 not be able to read them.
 Benefits: one call after each save fixes the modes, leaves every other file
-alone, and never follows a link out of the folder.
+alone, and never follows a link inside the folder out of it. If the answers
+folder path itself is a shortcut, its real folder is locked.
 How to use:
   import private_files
   private_files.lock(answers_dir)
@@ -96,9 +97,15 @@ def _obligations_dir(folder):
 
 def lock(answers_dir):
     """Set 0700 on the answers folder and its own subfolders and 0600 on its
-    own files. Never raises, never follows a link, and leaves other files alone."""
+    own files. Never raises, never follows a link inside the folder, and leaves
+    other files alone. A shortcut for the answers folder is resolved first."""
     try:
         folder = Path(answers_dir)
+        if _is_link(folder):
+            try:
+                folder = folder.resolve(strict=True)
+            except OSError:
+                return
         if _is_link(folder) or not folder.is_dir():
             return
         _set_mode(folder, FOLDER_MODE)

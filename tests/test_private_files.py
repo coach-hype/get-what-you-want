@@ -107,6 +107,19 @@ class PrivateFilesTests(unittest.TestCase):
         self.assertEqual(mode(outside), 0o755)
         self.assertEqual(mode(outside / "obligations.json"), 0o644)
 
+    def test_helper_locks_the_real_folder_when_answers_is_a_link(self):
+        real = self.tmp / "real-answers"
+        real.mkdir()
+        real.chmod(0o755)
+        answer = real / f"answers-{DATE}.md"
+        answer.write_text("# made up\n", encoding="utf-8")
+        answer.chmod(0o644)
+        linked = self.tmp / "linked-answers"
+        linked.symlink_to(real, target_is_directory=True)
+        private_files.lock(linked)
+        self.assertEqual(mode(real), 0o700)
+        self.assertEqual(mode(answer), 0o600)
+
     def test_helper_never_follows_a_link_out_of_the_folder(self):
         outside_dir = self.tmp / "outside"
         outside_dir.mkdir()
