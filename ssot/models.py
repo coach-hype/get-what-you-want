@@ -445,6 +445,18 @@ class Walkthrough(SsotModel):
     steps: Annotated[tuple[Text, ...], Field(min_length=1)]
 
 
+class EvidenceCard(SsotModel):
+    """One evidence card shown on public pages, with its limit and source."""
+
+    title: Text
+    claim: Text
+    numbers: Text
+    caveat: Text
+    mapsTo: Text
+    url: Url
+    source: Text
+
+
 class Launch(SsotModel):
     """Approved public copy and links."""
 
@@ -461,6 +473,13 @@ class Launch(SsotModel):
     letter_url: Text
     x_post_url: Text
     breakdown_url: Text
+    repo_url: Url
+    python_url: Url
+    four_rules_url: Url
+    skillspector_url: Url
+    setup_minutes: Text
+    crisis_line: Text
+    evidence: Annotated[tuple[EvidenceCard, ...], Field(min_length=1)]
     hosts: Text
     companion: Companion
     on_ramp: Text

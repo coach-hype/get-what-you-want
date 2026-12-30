@@ -443,6 +443,58 @@
       "title": "Endpointing",
       "type": "object"
     },
+    "EvidenceCard": {
+      "additionalProperties": false,
+      "description": "One evidence card shown on public pages, with its limit and source.",
+      "properties": {
+        "title": {
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "claim": {
+          "minLength": 1,
+          "title": "Claim",
+          "type": "string"
+        },
+        "numbers": {
+          "minLength": 1,
+          "title": "Numbers",
+          "type": "string"
+        },
+        "caveat": {
+          "minLength": 1,
+          "title": "Caveat",
+          "type": "string"
+        },
+        "mapsTo": {
+          "minLength": 1,
+          "title": "Mapsto",
+          "type": "string"
+        },
+        "url": {
+          "pattern": "^https://\\S+$",
+          "title": "Url",
+          "type": "string"
+        },
+        "source": {
+          "minLength": 1,
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "claim",
+        "numbers",
+        "caveat",
+        "mapsTo",
+        "url",
+        "source"
+      ],
+      "title": "EvidenceCard",
+      "type": "object"
+    },
     "Install": {
       "additionalProperties": false,
       "description": "The skill folders the installer links here, and where old copies go.",
@@ -626,6 +678,44 @@
           "title": "Breakdown Url",
           "type": "string"
         },
+        "repo_url": {
+          "pattern": "^https://\\S+$",
+          "title": "Repo Url",
+          "type": "string"
+        },
+        "python_url": {
+          "pattern": "^https://\\S+$",
+          "title": "Python Url",
+          "type": "string"
+        },
+        "four_rules_url": {
+          "pattern": "^https://\\S+$",
+          "title": "Four Rules Url",
+          "type": "string"
+        },
+        "skillspector_url": {
+          "pattern": "^https://\\S+$",
+          "title": "Skillspector Url",
+          "type": "string"
+        },
+        "setup_minutes": {
+          "minLength": 1,
+          "title": "Setup Minutes",
+          "type": "string"
+        },
+        "crisis_line": {
+          "minLength": 1,
+          "title": "Crisis Line",
+          "type": "string"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/EvidenceCard"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        },
         "hosts": {
           "minLength": 1,
           "title": "Hosts",
@@ -688,6 +778,13 @@
         "letter_url",
         "x_post_url",
         "breakdown_url",
+        "repo_url",
+        "python_url",
+        "four_rules_url",
+        "skillspector_url",
+        "setup_minutes",
+        "crisis_line",
+        "evidence",
         "hosts",
         "companion",
         "on_ramp",

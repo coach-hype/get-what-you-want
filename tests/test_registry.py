@@ -12,6 +12,7 @@ read the live answers directory and prove:
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -337,6 +338,89 @@ class NoHardcodedEasternAssumptionTests(unittest.TestCase):
         self.assertIn(
             f"<code>SKILL.md</code>, <code>{loader.REGISTRY_FILE}</code>", page
         )
+
+
+class PublicValueSingleSourceTests(unittest.TestCase):
+    def test_changed_attribution_url_changes_readme_setup_page_and_space_data(self):
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td)
+            shutil.copytree(ROOT / "ssot", tmp / "ssot",
+                            ignore=shutil.ignore_patterns("__pycache__"))
+            shutil.copytree(ROOT / "templates", tmp / "templates")
+            config_path = loader.ssot_paths(tmp)[loader.CONFIG_FILE]
+            data = json.loads(config_path.read_text(encoding="utf-8"))
+            launch = data["launch"]
+            old_urls = [launch["letter_url"], launch["x_post_url"],
+                        launch["breakdown_url"]]
+            new_urls = ["https://example.test/letter",
+                        "https://example.test/x-post",
+                        "https://example.test/breakdown"]
+            launch["letter_url"], launch["x_post_url"], launch["breakdown_url"] = new_urls
+            config_path.write_text(json.dumps(data), encoding="utf-8")
+
+            rendered = subprocess.run(
+                [sys.executable, str(ROOT / "scripts" / "render_public.py"),
+                 "--root", str(tmp)],
+                capture_output=True, text=True,
+            )
+            self.assertEqual(rendered.returncode, 0, rendered.stderr)
+            readme = (tmp / "README.md").read_text(encoding="utf-8")
+            for url in new_urls:
+                self.assertIn(url, readme)
+            for url in old_urls:
+                self.assertNotIn(url, readme)
+
+            setup_out = tmp / "setup.html"
+            setup = subprocess.run(
+                [sys.executable, str(ROOT / "scripts" / "mirror_setup.py"),
+                 "--config", str(config_path), "--out", str(setup_out)],
+                capture_output=True, text=True, cwd=ROOT,
+            )
+            self.assertEqual(setup.returncode, 0, setup.stderr)
+            page = setup_out.read_text(encoding="utf-8")
+            for url in new_urls:
+                self.assertIn(url, page)
+
+            answers = tmp / "answers"
+            answers.mkdir()
+            env = dict(os.environ,
+                       GET_WHAT_YOU_WANT_CONFIG=str(config_path),
+                       GET_WHAT_YOU_WANT_ANSWERS_DIR=str(answers),
+                       HOME=str(tmp / "fake-home"))
+            space = subprocess.run(
+                [sys.executable, str(ROOT / "space" / "sync.py"), "data"],
+                capture_output=True, text=True, env=env, cwd=ROOT,
+            )
+            self.assertEqual(space.returncode, 0, space.stderr)
+            payload = json.loads(space.stdout)
+            for url in new_urls:
+                self.assertIn(url, space.stdout)
+            self.assertEqual(payload["credit"]["letter_url"], new_urls[0])
+            self.assertEqual(payload["credit"]["x_post_url"], new_urls[1])
+            self.assertEqual(payload["credit"]["breakdown_url"], new_urls[2])
+
+    def test_evidence_cards_and_credit_urls_live_only_in_ssot(self):
+        launch = loader.load_config().launch
+        self.assertEqual(len(launch.evidence), 4)
+        self.assertIn("call or text 988", launch.crisis_line)
+        self.assertNotIn("988", (ROOT / "templates" / "README.md.tmpl").read_text(encoding="utf-8"))
+        urls = [launch.letter_url, launch.x_post_url, launch.breakdown_url,
+                launch.repo_url, launch.python_url, launch.four_rules_url,
+                launch.skillspector_url] + [card.url for card in launch.evidence]
+        sources = [
+            ROOT / "scripts" / "mirror_setup.py",
+            ROOT / "space-src" / "data.ts",
+            ROOT / "space" / "sync.py",
+            ROOT / "space" / "page" / "app.js",
+            ROOT / "space" / "page" / "index.html",
+            ROOT / "templates" / "README.md.tmpl",
+            ROOT / "templates" / "INSTALL.md.tmpl",
+            ROOT / "templates" / "CONTRIBUTING.md.tmpl",
+        ]
+        for url in urls:
+            for path in sources:
+                self.assertNotIn(url, path.read_text(encoding="utf-8"),
+                                 f"{url} is typed in {path.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":

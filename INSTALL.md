@@ -6,7 +6,7 @@
 **How to use it:** do the sections in order and run each command as written.
 **One next step:** start with section 1 and check the files.
 
-> **Attribution (keep everywhere):** this repository was inspired by Dan Koe's framework via Ariana Pineda's Instagram breakdown; adapted from Dan Koe, "How to fix your entire life in 1 day" (https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1 · https://x.com/thedankoe/status/2010751592346030461), via Ariana Pineda's Instagram breakdown (https://www.instagram.com/share/BAgcXOvWs7). Wording is an adaptation, not Dan Koe verbatim.
+> **Attribution (keep everywhere):** this repository was inspired by Dan Koe's framework via Ariana Pineda's Instagram breakdown; adapted from Dan Koe, "How to fix your entire life in 1 day" ([letter](https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1) · [X](https://x.com/thedankoe/status/2010751592346030461)), via Ariana Pineda's Instagram breakdown ([Instagram](https://www.instagram.com/share/BAgcXOvWs7)). Wording is an adaptation, not Dan Koe verbatim.
 
 ## 1. Place the bundle and verify it
 
