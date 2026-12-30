@@ -160,9 +160,11 @@ class IncompleteTests(RepairTestBase):
         before = self.answer_bytes()
         pos = self.position()
         fixed = self.text("amended-fragment.txt", "synthetic complaint 2 corrected")
+        said = self.text("said.txt", "synthetic complaint 2 corrected")
         out = json.loads(self.cli(
             "amend", "--key", "pain_complaints", "--slot", "complaints",
-            "--answer-file", fixed, "--reason", "fix a misheard word",
+            "--answer-file", fixed, "--said-file", said,
+            "--reason", "fix a misheard word",
             "--actor", "user", "--target-block", "3",
         ).stdout)
         self.assertTrue(out["original_bytes_preserved"])
@@ -281,8 +283,10 @@ class AmendmentTests(RepairTestBase):
         orig_answer = orig_state["answers"][0]
         pos = orig_state["position"]
         new_text = self.text("amend.txt", "synthetic corrected words")
+        said = self.text("said.txt", "synthetic corrected words")
         out = json.loads(self.cli(
             "amend", "--key", "pain_tolerate", "--answer-file", new_text,
+            "--said-file", said,
             "--reason", "correct one word", "--actor", "user",
         ).stdout)
         self.assertTrue(out["original_bytes_preserved"])
@@ -303,8 +307,10 @@ class AmendmentTests(RepairTestBase):
         self.assertIn(b"synthetic original words meandering", after)
         # Second amendment chains from the effective answer; original still intact.
         second = self.text("amend2.txt", "synthetic corrected words again")
+        said2 = self.text("said2.txt", "synthetic corrected words again")
         out2 = json.loads(self.cli(
             "amend", "--key", "pain_tolerate", "--answer-file", second,
+            "--said-file", said2,
             "--reason", "second correction", "--actor", "user",
         ).stdout)
         self.assertTrue(out2["original_bytes_preserved"])
@@ -318,8 +324,9 @@ class AmendmentTests(RepairTestBase):
     def test_amendment_does_not_absorb_later_answer_blocks(self):
         self.log("pain_tolerate", "synthetic original")
         good = self.text("good.txt", "synthetic replaced")
+        said = self.text("said.txt", "synthetic replaced")
         self.cli("amend", "--key", "pain_tolerate", "--answer-file", good,
-                 "--reason", "correction")
+                 "--said-file", said, "--reason", "correction")
         for part in ("synthetic complaint one", "synthetic complaint two",
                      "synthetic complaint three"):
             self.partial("pain_complaints", "complaints", part)
@@ -336,26 +343,30 @@ class AmendmentTests(RepairTestBase):
         before = self.answer_bytes()
         pos = self.position()
         good = self.text("good.txt", "synthetic replacement")
+        said = self.text("said.txt", "synthetic replacement")
         empty = self.text("empty.txt", "   \n")
         blocks = ro.parse_answer_blocks(self.answer_bytes().decode())
         sha = hashlib.sha256(blocks[0]["raw"].encode()).hexdigest()
         cases = [
             (["amend", "--key", "not_a_key", "--answer-file", good,
-              "--reason", "x"], "unknown question key"),
+              "--said-file", said, "--reason", "x"], "unknown question key"),
             (["amend", "--key", "pain_tolerate", "--answer-file", empty,
-              "--reason", "x"], "empty amendment text"),
+              "--said-file", said, "--reason", "x"], "empty amendment text"),
             (["amend", "--key", "pain_tolerate", "--answer-file", good,
-              "--reason", ""], "--amend needs --reason"),
+              "--said-file", said, "--reason", ""], "--amend needs --reason"),
             (["amend", "--key", "pain_tolerate", "--answer-file", good,
-              "--reason", "x", "--target-sha256", "0" * 64], "target sha256"),
+              "--said-file", said, "--reason", "x", "--target-sha256", "0" * 64],
+             "target sha256"),
             (["amend", "--key", "pain_complaints", "--answer-file", good,
-              "--reason", "x"], "no logged answer"),
+              "--said-file", said, "--reason", "x"], "no logged answer"),
             (["amend", "--key", "pain_tolerate", "--answer-file", good,
-              "--reason", "x", "--slot", "complaints"], "unknown slot"),
+              "--said-file", said, "--reason", "x", "--slot", "complaints"],
+             "unknown slot"),
             (["amend", "--key", "pain_tolerate", "--answer-file", good,
-              "--reason", "x", "--target-block", "99"], "not a logged answer"),
+              "--said-file", said, "--reason", "x", "--target-block", "99"],
+             "not a logged answer"),
             (["amend", "--key", "pain_tolerate", "--answer-file", str(self.tmp / "missing.txt"),
-              "--reason", "x"], "answer file not found"),
+              "--said-file", said, "--reason", "x"], "answer file not found"),
         ]
         for args, expected in cases:
             proc = self.cli(*args, ok=False)
@@ -365,6 +376,7 @@ class AmendmentTests(RepairTestBase):
         # Valid target hash is accepted and keeps original bytes.
         ok = json.loads(self.cli(
             "amend", "--key", "pain_tolerate", "--answer-file", good,
+            "--said-file", said,
             "--reason", "valid", "--target-sha256", sha,
         ).stdout)
         self.assertTrue(ok["original_bytes_preserved"])
@@ -373,8 +385,9 @@ class AmendmentTests(RepairTestBase):
     def test_amendments_do_not_create_new_obligations(self):
         self.log("pain_tolerate", "synthetic original")
         good = self.text("good.txt", "synthetic replaced")
+        said = self.text("said.txt", "synthetic replaced")
         self.cli("amend", "--key", "pain_tolerate", "--answer-file", good,
-                 "--reason", "correction")
+                 "--said-file", said, "--reason", "correction")
         store = ro.ObligationStore(self.answers)
         # Reconcile after an amendment keeps the same commit count and bytes.
         proc = subprocess.run(
@@ -392,6 +405,147 @@ class AmendmentTests(RepairTestBase):
             "synthetic replaced" in answer["text"]
             for answer in ra.effective_state(self.answers, DATE)["answers"]
         ))
+
+
+class SaidCheckTests(RepairTestBase):
+    """A changed answer must be the person's whole words, never cut short."""
+
+    def amend_with(self, answer_text, said_text, *, ok=True):
+        answer_file = self.text("changed-answer.txt", answer_text)
+        said_file = self.text("said-words.txt", said_text)
+        return self.cli(
+            "amend", "--key", "pain_tolerate", "--answer-file", answer_file,
+            "--said-file", said_file, "--reason", "the person changed it",
+            "--actor", "user", ok=ok,
+        )
+
+    def test_every_example_about_a_changed_answer(self):
+        self.log("pain_tolerate", "my kitchen")
+        cases = [
+            ("Actually, change my first answer to: The garden, not my kitchen.",
+             "The garden, not my kitchen.", True),
+            ("Actually, change my first answer to: The garden, not my kitchen.",
+             "The garden, not my kitchen", True),
+            ("Actually, change my first answer to: The garden, not my kitchen.",
+             "The garden", False),
+            ("Actually, change my first answer to: The garden, not my kitchen.",
+             "The garden.", False),
+            ("Actually, change my first answer to: The garden, not my kitchen.",
+             "the garden, not the kitchen.", False),
+            ("Change it to the garden. Thanks!", "the garden.", True),
+            ("Change it to the garden. Thanks!", "the garden", True),
+            ("Make it 3.5 miles.", "3", False),
+            ("Make it 3.5 miles.", "3.5 miles.", True),
+        ]
+        for said, words, allowed in cases:
+            with self.subTest(said=said, words=words):
+                before = self.answer_bytes()
+                self.amend_with(words, said, ok=allowed)
+                if allowed:
+                    answer = next(
+                        a for a in ra.effective_state(self.answers, DATE)["answers"]
+                        if a["key"] == "pain_tolerate"
+                    )
+                    self.assertEqual(answer["text"], words)
+                    self.assertTrue(self.answer_bytes().startswith(before))
+                else:
+                    self.assertEqual(self.answer_bytes(), before)
+
+    def test_refusals_name_the_problem_show_left_out_words_and_give_one_fix(self):
+        self.log("pain_tolerate", "my kitchen")
+        fix = "put every word of the new answer in --answer-file, exactly as said"
+        before = self.answer_bytes()
+        not_theirs = self.amend_with(
+            "the garden, not the kitchen.",
+            "Actually, change my first answer to: The garden, not my kitchen.",
+            ok=False,
+        )
+        self.assertIn("not theirs", not_theirs.stderr)
+        self.assertIn(fix, not_theirs.stderr)
+        self.assertEqual(self.answer_bytes(), before)
+        cut_short = self.amend_with(
+            "The garden",
+            "Actually, change my first answer to: The garden, not my kitchen.",
+            ok=False,
+        )
+        self.assertIn("cut short", cut_short.stderr)
+        self.assertIn("not my kitchen", cut_short.stderr)
+        self.assertIn(fix, cut_short.stderr)
+        self.assertEqual(self.answer_bytes(), before)
+        number = self.amend_with("3", "Make it 3.5 miles.", ok=False)
+        self.assertIn("cut short", number.stderr)
+        self.assertIn("5 miles", number.stderr)
+        self.assertIn(fix, number.stderr)
+        self.assertEqual(self.answer_bytes(), before)
+
+    def test_amend_requires_said_file_on_the_command_line(self):
+        self.log("pain_tolerate", "my kitchen")
+        before = self.answer_bytes()
+        answer_file = self.text("changed-answer.txt", "The garden.")
+        proc = self.cli(
+            "amend", "--key", "pain_tolerate", "--answer-file", answer_file,
+            "--reason", "the person changed it", "--actor", "user", ok=False,
+        )
+        self.assertIn("--amend needs --said-file", proc.stderr)
+        self.assertEqual(self.answer_bytes(), before)
+
+    def test_said_check_applies_to_slot_and_append_amendments(self):
+        self.log("pain_tolerate", "my kitchen")
+        self.partial("pain_complaints", "complaints", "synthetic complaint one")
+        before = self.answer_bytes()
+        slot_file = self.text("changed-slot.txt", "synthetic complaint")
+        good_slot = self.text("good-slot.txt", "synthetic complaint one fixed")
+        bad_said = self.text("bad-said.txt",
+                             "Actually make it synthetic complaint one fixed. Thanks.")
+        short_said = self.text("short-said.txt", "Change it to synthetic complaint one fixed.")
+        refused_slot = self.cli(
+            "amend", "--key", "pain_complaints", "--slot", "complaints",
+            "--answer-file", slot_file, "--said-file", short_said,
+            "--reason", "fix it", "--actor", "user", ok=False,
+        )
+        self.assertIn("cut short", refused_slot.stderr)
+        self.assertEqual(self.answer_bytes(), before)
+        accepted_slot = json.loads(self.cli(
+            "amend", "--key", "pain_complaints", "--slot", "complaints",
+            "--answer-file", good_slot, "--said-file", bad_said,
+            "--reason", "fix it", "--actor", "user",
+        ).stdout)
+        self.assertTrue(accepted_slot["original_bytes_preserved"])
+        self.assertTrue(self.answer_bytes().startswith(before))
+        before = self.answer_bytes()
+        addition = self.text("addition.txt", "and the garden.")
+        refused_append = self.cli(
+            "amend", "--key", "pain_tolerate", "--append",
+            "--answer-file", addition, "--said-file", short_said,
+            "--reason", "late addition", "--actor", "user", ok=False,
+        )
+        self.assertIn("not theirs", refused_append.stderr)
+        self.assertEqual(self.answer_bytes(), before)
+        addition_said = self.text("addition-said.txt", "Also add that and the garden. Thanks!")
+        accepted_append = json.loads(self.cli(
+            "amend", "--key", "pain_tolerate", "--append",
+            "--answer-file", addition, "--said-file", addition_said,
+            "--reason", "late addition", "--actor", "user",
+        ).stdout)
+        self.assertTrue(accepted_append["original_bytes_preserved"])
+        answer = next(
+            a for a in ra.effective_state(self.answers, DATE)["answers"]
+            if a["key"] == "pain_tolerate"
+        )
+        self.assertEqual(answer["text"], "my kitchen and the garden.")
+
+    def test_append_amendment_without_said_keeps_in_process_callers_working(self):
+        self.log("pain_tolerate", "my kitchen")
+        out = ra.append_amendment(
+            self.answers, DATE, key="pain_tolerate",
+            new_text="in process words", reason="test", actor="user",
+        )
+        self.assertTrue(out["ok"])
+        answer = next(
+            a for a in ra.effective_state(self.answers, DATE)["answers"]
+            if a["key"] == "pain_tolerate"
+        )
+        self.assertEqual(answer["text"], "in process words")
 
 
 if __name__ == "__main__":

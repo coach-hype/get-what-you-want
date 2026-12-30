@@ -7,7 +7,7 @@ registry plus the append-only answers file position (never stored separately).
 A turn envelope wraps one runner outcome with exactly three things:
   - acknowledgement: what the system heard/did (machine code + human message)
   - progress: where the day stands (counts derived from the registry)
-  - next_action: exactly one next action (ask, log, phase_complete, complete, crisis)
+  - next_action: exactly one next action (ask, log, phase_complete, complete, crisis, paused)
 
 Why it exists: dialogue turns need deterministic, machine-readable structure
 while existing runner JSON stays valid during transition. The composer
@@ -39,7 +39,7 @@ DIALOGUE_STATE_VERSION = "1.0.0"
 TURN_ENVELOPE_VERSION = "1.0.0"
 
 TURN_TYPES = ("next", "status", "log", "partial", "skip", "nudge", "due")
-ACTION_TYPES = ("ask", "log", "phase_complete", "complete", "crisis")
+ACTION_TYPES = ("ask", "log", "phase_complete", "complete", "crisis", "paused")
 REQUIRED_ENVELOPE_FIELDS = (
     "envelope_version",
     "turn",
@@ -458,11 +458,11 @@ def validate_turn_envelope(envelope, *, registry=None):
             "the action vocabulary is closed for machine consumers.",
             "use one of: " + ", ".join(ACTION_TYPES) + ".",
         )
-    if action["type"] == "crisis" and not str(action.get("message") or "").strip():
+    if action["type"] in ("crisis", "paused") and not str(action.get("message") or "").strip():
         raise DialogueStateError(
-            "crisis next_action has no message.",
-            "the help text is the only thing to say, so it must be there.",
-            "build the action with crisis.action().",
+            f"{action['type']} next_action has no message.",
+            "the next action needs its line, so the host has words to say.",
+            "build the action with crisis.action() or pause.action().",
         )
     if action["type"] in ("ask", "log"):
         for field in ("id", "key", "question"):

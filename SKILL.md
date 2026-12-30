@@ -29,7 +29,9 @@ Your name in this flow is GeeViz. "Gee whiz" is you too.
 
 Add `--say` to every `flow_runner.py` command. It prints only what this turn needs.
 
-1. **Get the question.** Run `python3 flow_runner.py --due --say`. It picks the check-in for this time of day. If `kind` is `quiet`, stay quiet, unless the person is here and wants a question: then run `python3 flow_runner.py --date DATE --next --say`. If `kind` is `day_off`, say `say` and ask nothing. If the person asks for a question that day, add `--choose-to-talk` to `--next`.
+**Did the person just answer? Save it first: start at step 4.** Asking again before saving loses their words.
+
+1. **Get the question.** Run `python3 flow_runner.py --due --say`. It picks the check-in for this time of day. If `kind` is `quiet`, stay quiet, unless the person is here and wants a question: then run `python3 flow_runner.py --date DATE --next --say`. If `kind` is `paused`, ask nothing until they want to go on, then do what `next` says. If `kind` is `day_off`, say `say` and ask nothing. If the person asks for a question that day, add `--choose-to-talk` to `--next`.
 2. **Say it word for word.** Speak `lead_in`, then `say`. When `parts_left` is there, ask for just those parts. One question, nothing added.
 3. **Listen.** Let the person wander. The question stays open until they answer it.
 4. **Save their words as they said them.** Write the answer to a file, then run `python3 flow_runner.py --date DATE --say` with the flags in `next`. A question with several parts saves each part first with `--partial KEY --slot SLOT --answer-file FILE`.
@@ -51,7 +53,7 @@ Add `--say` to every `flow_runner.py` command. It prints only what this turn nee
 | asks about the process, or says pause, stop, skip, resume or repeat | `python3 flow/meta_router.py route --date DATE --utterance-file FILE` |
 | wants to pass on this question | `python3 flow_runner.py --date DATE --skip KEY` |
 | adds something to an earlier missed question | `flow_runner.py --late` with `--partial` or `--log` |
-| changes an answer already logged | `python3 flow/repair_amend.py amend`, or `reopen` to ask it again |
+| changes an answer already logged | Write their whole message to one file and their new answer to another, every word as they said it. Then `python3 flow/repair_amend.py amend --date DATE --key KEY --answer-file FILE --said-file FILE --reason TEXT`, or `reopen` to ask it again |
 | asks what they said before | `python3 flow/store.py search-answers TEXT` |
 | wants to set up or restart their season | `python3 flow/unschedule.py onboard`, or `reset` |
 | goes quiet | `python3 flow/watchdog.py tick --date DATE`, then say each `send` text |
