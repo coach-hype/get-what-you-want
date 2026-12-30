@@ -38,7 +38,7 @@ Use the path of the skill you changed. The score we want is 0. If it is higher, 
 
 ### 3. Run the checks
 
-This runs all of them at once. GitHub runs the same command on your pull request, on Mac and Linux. It needs [Node](https://nodejs.org) and [uv](https://docs.astral.sh/uv/).
+This runs all of them at once on your own computer. Run it locally before you open a pull request; do not wait for GitHub checks. It needs [Node](https://nodejs.org) and [uv](https://docs.astral.sh/uv/).
 
 ```bash
 bash scripts/check-all.sh

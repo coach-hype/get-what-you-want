@@ -26,6 +26,8 @@ paste the score here, or write: no skill changed
 
 ## 3. Tests
 
+Run the checks locally; do not wait for GitHub checks.
+
 - [ ] `bash scripts/check-all.sh` passes.
 
 ```text
