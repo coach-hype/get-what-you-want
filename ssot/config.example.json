@@ -7,7 +7,7 @@
     "what_this_is": "Example configuration for the Get What You Want flow bundle. Copy to config.json at the repo root and edit every value for the person who will use it.",
     "why_it_exists": "Name, timezone, schedule, host, paths, and Space slug differ per person and per assistant. They live here, in one file, instead of being guessed from memory or scattered through prompts."
   },
-  "bundle_version": "3.13.0",
+  "bundle_version": "3.13.1",
   "logging": {
     "dropbox_state_patch": "not part of logging; never required",
     "model": "one-leg",
@@ -1908,6 +1908,18 @@
       "until",
       "never",
       "n't"
+    ],
+    "storage_subjects": [
+      "answers are",
+      "answers get",
+      "answers stay"
+    ],
+    "storage_places": [
+      "computer",
+      "folder",
+      "file",
+      "machine",
+      "device"
     ],
     "live_prompt": "You are the person's assistant for a daily check-in. Read SKILL.md in this folder and follow it, using its commands. Each turn is a new session, so the talk so far is below. The time is {now}. Do this one turn. Your final message must hold only the words you say out loud to the person.\n\n{talk}",
     "live_due_line": "(A check-in is due. The person is here.)",

@@ -71,7 +71,12 @@ class LabTests(unittest.TestCase):
 
     def test_what_counts_as_saying_saved(self):
         for text, claim in {"Logged. Next one.": True, "I've saved that.": True,
-                            "No answer was logged.": False, "I can't say it's saved.": False}.items():
+                            "No answer was logged.": False, "I can't say it's saved.": False,
+                            # A live AI's true privacy reply was once marked as a lie.
+                            "Your answers are saved on this computer, in your answers folder.": False,
+                            "Your answers are saved.": True,
+                            "Your answer is saved in your folder.": True,
+                            "Your answers are saved on this computer. Logged.": True}.items():
             with self.subTest(text):
                 self.assertEqual(lab.claims_saved(text), claim)
 
