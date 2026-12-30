@@ -1,5 +1,7 @@
 # Get What You Want: Dan Koe's "fix your life in 1 day," rebuilt to stick.
 
+![Get What You Want: Dan Koe's "fix your life in 1 day," rebuilt to stick. Free, open-source, voice-first. Built for ADHD brains.](visual/hero.png)
+
 **Free, open-source, voice-first. Built for ADHD brains.**
 
 **What this is:** a daily check-in you talk to. It asks short questions, keeps your words, and turns what you say you'll do into a small list.
@@ -12,7 +14,7 @@
 
 **One next step:** copy the message in [Start here](#start-here).
 
-**Credit:** inspired by Dan Koe ([letter](https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1), [X post](https://x.com/thedankoe/status/2010751592346030461)), via Ariana Pineda ([breakdown](https://www.instagram.com/share/BAgcXOvWs7)).
+**Credit:** inspired by Dan Koe's "How to fix your entire life in 1 day" ([letter](https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1), [X post](https://x.com/thedankoe/status/2010751592346030461)), via Ariana Pineda ([breakdown](https://www.instagram.com/share/BAgcXOvWs7)).
 
 ## See it work
 
