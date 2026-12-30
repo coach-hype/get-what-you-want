@@ -13,6 +13,7 @@ The first number goes up when something you use has moved or stopped working. Th
 **If you already use it:** run `python3 flow/store.py reindex` once, so search finds answers you changed before this update.
 
 - **Search finds what you changed:** if you change an answer, search now finds the new words. It used to find only the old ones. Your first words are still kept in your answers file.
+- **Changed answers keep every word:** the instructions now tell your assistant to save the whole new answer, not a short version.
 
 Security fixes: none in this version.
 

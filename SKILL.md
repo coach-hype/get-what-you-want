@@ -51,7 +51,7 @@ Add `--say` to every `flow_runner.py` command. It prints only what this turn nee
 | asks about the process, or says pause, stop, skip, resume or repeat | `python3 flow/meta_router.py route --date DATE --utterance-file FILE` |
 | wants to pass on this question | `python3 flow_runner.py --date DATE --skip KEY` |
 | adds something to an earlier missed question | `flow_runner.py --late` with `--partial` or `--log` |
-| changes an answer already logged | `python3 flow/repair_amend.py amend`, or `reopen` to ask it again |
+| changes an answer already logged | Write their whole new answer to a file, every word as they said it. Then `python3 flow/repair_amend.py amend`, or `reopen` to ask it again |
 | asks what they said before | `python3 flow/store.py search-answers TEXT` |
 | wants to set up or restart their season | `python3 flow/unschedule.py onboard`, or `reset` |
 | goes quiet | `python3 flow/watchdog.py tick --date DATE`, then say each `send` text |
