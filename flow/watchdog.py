@@ -47,6 +47,8 @@ HERE = Path(__file__).resolve().parent.parent  # the repository root
 for _folder in (HERE / "flow", HERE):
     if str(_folder) not in sys.path:
         sys.path.insert(0, str(_folder))
+import crisis  # noqa: E402
+import pause as pause_mod  # noqa: E402
 import playback_confirmation as pc  # noqa: E402
 import registry as registry_mod  # noqa: E402
 import reply_obligations as ro  # noqa: E402
@@ -410,12 +412,19 @@ class Watchdog:
             with self.journal.locked():
                 view = self._view(now)
                 status = self._status(view, now)
+                if status == "due" and self._questions_held():
+                    status = "waiting"  # they asked to stop, or help came first
                 if status == "due":
                     status = self._claim(view, now)
                     view = self._view(now)
             return self._act(status, view, now)
         except STATE_ERRORS as exc:
             return self._refused(exc)
+
+    def _questions_held(self):
+        """True while a pause or a crisis hold keeps this day's questions back."""
+        return any(hold.held(self.store.answers_dir, self.date)
+                   for hold in (crisis, pause_mod))
 
     def _claim(self, view, now):
         """Record the action before taking it, so a crash still counts it."""

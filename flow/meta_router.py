@@ -46,6 +46,7 @@ for _folder in (HERE / "flow", HERE):
         sys.path.insert(0, str(_folder))
 import clock  # noqa: E402
 import crisis  # noqa: E402
+import pause as pause_mod  # noqa: E402
 import registry as registry_mod  # noqa: E402
 import repair_amend as ra  # noqa: E402
 import reply_obligations as ro  # noqa: E402
@@ -490,7 +491,7 @@ class MetaRouter:
         elif intent == "design_talk":
             with self.store._locked():
                 status_after = self.journal.write_state(
-                    paused=True, reason="design_talk"
+                    paused=True, reason=pause_mod.REASON_DESIGN
                 )
             response = DESIGN_PAUSE_TEXT
             commands = []
@@ -527,32 +528,36 @@ class MetaRouter:
                     response = action.get(
                         "message", _REPLIES.day_complete_short)
             elif control == "pause":
-                if execute:
-                    with self.store._locked():
-                        status_after = self.journal.write_state(
-                            paused=True, reason="user_pause"
-                        )
-                    executed = True
+                with self.store._locked():
+                    status_after = self.journal.write_state(
+                        paused=True, reason=pause_mod.REASON_USER
+                    )
+                executed = True
                 response = PAUSE_TEXT
             elif control == "resume":
-                if execute:
-                    with self.store._locked():
-                        status_after = self.journal.write_state(
-                            paused=False, reason=None
-                        )
-                    executed = True
+                with self.store._locked():
+                    status_after = self.journal.write_state(
+                        paused=False, reason=None
+                    )
+                executed = True
                 response = RESUME_TEXT
             elif control == "change":
                 if matched == "late_addition":
                     target_key = key or self._last_logged_key()
                     response = _REPLIES.change_needs_target
                     commands = [
-                        f"python3 flow/repair_amend.py amend --key {target_key} --append"
-                        if target_key else "python3 flow/repair_amend.py amend"
+                        f"python3 flow/repair_amend.py amend --key {target_key} "
+                        "--append --answer-file FILE --said-file SAID_FILE"
+                        if target_key else
+                        "python3 flow/repair_amend.py amend --answer-file FILE "
+                        "--said-file SAID_FILE"
                     ]
                 else:
                     response = _REPLIES.change_needs_target
-                    commands = ["python3 flow/repair_amend.py amend"]
+                    commands = [
+                        "python3 flow/repair_amend.py amend --answer-file FILE "
+                        "--said-file SAID_FILE"
+                    ]
             elif control == "skip":
                 target_key = key
                 if target_key is None:
@@ -564,7 +569,7 @@ class MetaRouter:
                         raise MetaRouterError(
                             f"cannot skip on {self.date}: the flow is paused.",
                             "design talk or an explicit pause holds the flow.",
-                            "say resume and run resume --execute first, then skip.",
+                            "say resume first, then skip.",
                         )
                     pos, action = _current_action(
                         self.answers_dir, self.date, self.registry

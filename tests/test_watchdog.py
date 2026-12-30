@@ -223,6 +223,21 @@ class SpeakingUserTests(WatchdogTestBase):
 
 
 class PausedUserTests(WatchdogTestBase):
+    def test_a_stop_said_to_the_router_keeps_the_timer_quiet(self):
+        import crisis
+        import meta_router
+        self.ask()
+        dog = self.dog()
+        self.hear(dog, dog.present()["commands"])
+        router = meta_router.MetaRouter(self.answers, date=DATE)
+        for hold in (lambda: router.route("Can we stop for a minute."),
+                     lambda: crisis.hold(self.answers, DATE)):
+            hold()
+            result = self.after(dog, 9999)
+            self.assertEqual((result["status"], self.spoken(result)), ("waiting", []))
+            router.route("resume")
+        self.assertEqual(self.after(dog, 1)["status"], "reprompted")
+
     def test_pause_holds_everything_and_resume_asks_again(self):
         self.ask()
         for heard in (True, False):

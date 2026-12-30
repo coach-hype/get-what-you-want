@@ -117,6 +117,7 @@ class AmendTests(test_repair_amend.RepairTestBase):
         proc = self.cli(
             "amend", "--key", "pain_complaints", "--slot", "unchanged",
             "--answer-file", self.text("new.txt", "made-up new words"),
+            "--said-file", self.text("said.txt", "made-up new words"),
             "--reason", "misheard", "--actor", "user", ok=False)
         self.assertIn("without --slot", proc.stderr)
         self.assertEqual(self.answer_bytes(), before)

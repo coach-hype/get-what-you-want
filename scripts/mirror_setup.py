@@ -54,6 +54,7 @@ SETUP_EMBED_FILES = [
     "flow/clock.py",
     "flow/crisis.py",
     "flow/due.py",
+    "flow/pause.py",
     "flow/private_files.py",
     "flow_runner.py",
     "flow/dialogue_state.py",

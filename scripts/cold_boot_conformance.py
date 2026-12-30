@@ -91,7 +91,7 @@ def build_report(bundle_dir, bundle_only=False):
         "README.md", "INSTALL.md", "SKILL.md", "requirements.txt",
         *loader.SSOT_FILES, "ssot/loader.py", "ssot/models.py", "flow_runner.py", "flow/dialogue_state.py",
         "flow/reply_obligations.py", "flow/voice_adapter.py", "flow/playback_confirmation.py",
-        "flow/watchdog.py", "flow/repair_amend.py", "flow/meta_router.py", "flow/space_mirror.py",
+        "flow/watchdog.py", "flow/repair_amend.py", "flow/meta_router.py", "flow/pause.py", "flow/space_mirror.py",
         "setup.html", "scripts/mirror_setup.py", "scripts/final_metrics.py",
     ]
     for name in required:
@@ -292,6 +292,8 @@ def build_report(bundle_dir, bundle_only=False):
             ["--answers-dir", str(answers), "--date", DATE, "amend",
              "--key", "pain_tolerate", "--answer-file",
              _write_answer(work, "amend.txt", amend_text),
+             "--said-file",
+             _write_answer(work, "amend-said.txt", amend_text),
              "--reason", "fresh-agent amendment", "--actor", "fresh-agent"],
             module="flow/repair_amend.py",
         ))

@@ -306,7 +306,7 @@ def build_mirror_plan(text, date, contract):
     effective = {}
     for canonical in contract["canonical_keys"]:
         try:
-            item = repair_mod._effective_for_key(text, canonical)
+            item = repair_mod.effective_answer(text, canonical)
         except repair_mod.RepairError:
             item = None
         if item is not None:

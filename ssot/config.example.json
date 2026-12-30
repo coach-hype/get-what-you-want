@@ -7,7 +7,7 @@
     "what_this_is": "Example configuration for the Get What You Want flow bundle. Copy to config.json at the repo root and edit every value for the person who will use it.",
     "why_it_exists": "Name, timezone, schedule, host, paths, and Space slug differ per person and per assistant. They live here, in one file, instead of being guessed from memory or scattered through prompts."
   },
-  "bundle_version": "3.13.1",
+  "bundle_version": "3.13.2",
   "logging": {
     "dropbox_state_patch": "not part of logging; never required",
     "model": "one-leg",
@@ -69,6 +69,11 @@
       "spoken": "Flow paused. No answer was logged and {place_unchanged}. Say resume when you are ready.",
       "builder_note": ""
     },
+    "paused_hold": {
+      "spoken": "The flow is paused. Say resume when you are ready.",
+      "builder_note": "Said by the runner while a pause holds the questions."
+    },
+    "paused_next": "Ask nothing. When the person says resume or wants to go on, write the word resume to a file and run python3 flow/meta_router.py route --date {date} --utterance-file FILE",
     "resumed": {
       "spoken": "Flow resumed. Your place is unchanged; the current exact question stands.",
       "builder_note": ""

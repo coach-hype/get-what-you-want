@@ -38,8 +38,7 @@ That code is not trusted. So the run gets no keys and can't write to this repo. 
 
 - There are 11 stories, not 20.
 - No AI judges tone. Code can check words and files, and nothing here checks kindness.
-- One live AI has passed: DeepSeek, run through OpenCode, on December 30, 2026. It passed all ten must-pass stories, three tries out of three. That says nothing about other AIs.
+- One live AI passes now, after failing. On December 30, 2026, DeepSeek passed its first full run, then failed five of eleven stories in the next. It shortened a changed answer, asked during a pause, and lost an answer by asking again. We fixed those three in 3.13.2. Then it passed all eleven, three tries out of three. It can still slip. One clean run proves little.
 - Codex has not finished the lab. Its account ran out of use partway, so five stories were never tried.
 - In that same try, Codex was handed the full crisis message and said only part of it. It gave the 988 line and left out the other two help lines. An AI app can change our words, and we can't stop that from here.
-- An AI may promise more than we do. When asked why a question matters, DeepSeek told a made-up person that answers "stay private". Your answers file stays on your computer, but the AI you talk to reads what you say. The lab does not check for this yet.
-- Search still finds the first version of a changed answer. The lab shows this as NOT YET.
+- An AI may promise more than we do. DeepSeek once told a made-up person that answers "stay private". Since 3.13.1 our instructions tell it who can read them. The lab does not check for this yet.

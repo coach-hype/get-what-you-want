@@ -38,6 +38,7 @@ for _folder in (HERE / "flow", HERE):
         sys.path.insert(0, str(_folder))
 import clock  # noqa: E402
 import private_files  # noqa: E402
+import repair_amend  # noqa: E402
 import reply_obligations as ro  # noqa: E402
 from ssot import loader  # noqa: E402
 from ssot.models import CheckinAnswerRow  # noqa: E402
@@ -309,10 +310,18 @@ def read_only(answers_dir):
 
 
 def _answer_rows(text, date):
-    """Yield one validated row per logged answer in an answers file."""
-    for block in ro.parse_answer_blocks(text):
+    """Yield one validated row per answered question: the words that stand now.
+
+    Earlier versions stay in the answers file. They are not indexed, so search
+    never hands back words the person has changed.
+    """
+    latest = {block["key"]: block for block in ro.parse_answer_blocks(text)
+              if block["kind"] in ("log", "skip")}
+    changed = repair_amend.changed_keys(text)
+    for key, block in latest.items():
         if block["kind"] == "log":
-            answer = block["fragment"]
+            answer = (repair_amend.effective_answer(text, key)["text"] if key in changed
+                      else block["fragment"])
             yield CheckinAnswerRow(
                 date=date,
                 block_index=block["block_index"],

@@ -21,8 +21,8 @@ How to use:
   python3 flow/repair_amend.py --answers-dir DIR --date DATE position
   python3 flow/repair_amend.py --answers-dir DIR --date DATE repair-report
   python3 flow/repair_amend.py --answers-dir DIR --date DATE amend \\
-    --key KEY --answer-file FILE --reason TEXT --actor NAME [--slot SLOT] \\
-    [--target-block N] [--target-sha256 SHA]
+    --key KEY --answer-file FILE --said-file FILE --reason TEXT --actor NAME \\
+    [--slot SLOT] [--target-block N] [--target-sha256 SHA]
   python3 flow/repair_amend.py --answers-dir DIR --date DATE capture \\
     --source-key KEY --answer-file FILE [--target-hint KEY] [--actor NAME]
   python3 flow/repair_amend.py --answers-dir DIR --date DATE captures
@@ -73,6 +73,42 @@ def utc_now():
 
 def sha256_text(text):
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def amendment_in_said(new_text, said):
+    """Check new_text against the person's whole message.
+
+    Return (True, None) when new_text appears in said and stops only at a
+    sentence end. Otherwise return (False, remainder): None means the words
+    are not in said, and a string is what was left out after a cut-short stop.
+    """
+    target = crisis.plain(new_text)
+    source = crisis.plain(said)
+    if not target:
+        return False, None
+    places = []
+    start = 0
+    while True:
+        at = source.find(target, start)
+        if at < 0:
+            break
+        places.append(at)
+        start = at + 1
+    if not places:
+        return False, None
+    closers = "\"')]}"
+    for at in places:
+        rest = source[at + len(target):]
+        if all(char in closers for char in rest):
+            return True, None
+        if target[-1] in ".!?" and rest.startswith(" "):
+            return True, None
+        if rest and rest[0] in ".!?" and (
+            len(rest) == 1 or rest[1] == " "
+        ):
+            return True, None
+    first = places[0] + len(target)
+    return False, source[first:].strip()
 
 
 def require_date(date):
@@ -318,7 +354,13 @@ def _latest_block(blocks, key, kind=None):
     return found[-1] if found else None
 
 
-def _effective_for_key(text, key):
+def changed_keys(text):
+    """Return the keys of every answer that has an amendment."""
+    return {amendment["key"] for amendment in _parse_amendments(text)}
+
+
+def effective_answer(text, key):
+    """Return the answer that stands now for one question, or None."""
     questions, _order = _question_map()
     blocks = ro.parse_answer_blocks(text)
     amendments = _parse_amendments(text)
@@ -328,10 +370,12 @@ def _effective_for_key(text, key):
             latest = block
     if latest is None or latest["kind"] == "skip":
         return None
+    # A question we no longer ask is not in the registry, but its answer still counts.
+    qid = questions[key]["id"] if key in questions else latest["question_id"]
     if not any(a["key"] == key for a in amendments):
         body = latest.get("fragment") or ""
         return {
-            "id": questions[key]["id"],
+            "id": qid,
             "key": key,
             "text": body,
             "original_sha256": sha256_text(body),
@@ -382,7 +426,7 @@ def _effective_for_key(text, key):
             effective = amendment["text"]
         applied.append(amendment["amendment_id"])
     return {
-        "id": questions[key]["id"],
+        "id": qid,
         "key": key,
         "text": effective,
         "original_sha256": sha256_text(latest.get("fragment") or ""),
@@ -465,7 +509,7 @@ def effective_state(answers_dir, date):
     partials = {}
     open_progress = {}
     for key in order:
-        effective = _effective_for_key(text, key) if key in done or key in reopened else None
+        effective = effective_answer(text, key) if key in done or key in reopened else None
         if key in done and not done[key]["skipped"]:
             if effective:
                 answers.append(effective)
@@ -527,6 +571,7 @@ def append_amendment(
     target_block=None,
     target_sha256=None,
     append=False,
+    said=None,
 ):
     """Append one amendment record. Refuses anything invalid without writing."""
     require_date(date)
@@ -549,6 +594,23 @@ def append_amendment(
             "every amendment records who made the change.",
             "pass --actor NAME, then retry.",
         )
+    if said is not None:
+        ok, remainder = amendment_in_said(new_text, said)
+        if not ok:
+            fix = (
+                "put every word of the new answer in --answer-file, exactly as said."
+            )
+            if remainder is None:
+                raise RepairError(
+                    f"amendment words are not theirs: {new_text.strip()!r} is not in what they said.",
+                    "an amendment may only save words the person actually said.",
+                    fix,
+                )
+            raise RepairError(
+                f"amendment words are cut short; the words left out are {remainder!r}.",
+                "an amendment may not stop partway through the person's sentence.",
+                fix,
+            )
     store = ro.ObligationStore(answers_dir)
     path = _answers_path(answers_dir, date)
     with store._locked():
@@ -653,7 +715,7 @@ def append_amendment(
         if slot is None and question_for_slot.get("slots"):
             coverage_text = new_text
             if append:
-                existing = _effective_for_key(text, key)
+                existing = effective_answer(text, key)
                 base_text = existing["text"] if existing else (
                     target.get("fragment") or ""
                 )
@@ -712,9 +774,9 @@ def append_amendment(
                 "a correction changes an effective answer, never the current place.",
                 "restore the answers file from backup and report this defect.",
             )
-        effective = _effective_for_key(path.read_text(encoding="utf-8"), key)
+        effective = effective_answer(path.read_text(encoding="utf-8"), key)
         amendment = _parse_amendments(path.read_text(encoding="utf-8"))[-1]
-        return {
+        receipt = {
             "ok": True,
             "amended": f"{qid} {key}" + (f" slot={slot}" if slot else ""),
             "append": bool(append),
@@ -739,6 +801,8 @@ def append_amendment(
             "question_open": bool(slot_warning),
             "slot_progress": slot_warning,
         }
+    ro.index_answer(path)
+    return receipt
 
 
 def reopen_question(answers_dir, date, *, key, reason, actor):
@@ -823,7 +887,7 @@ def reopen_question(answers_dir, date, *, key, reason, actor):
                 "reopen must put the question back in open position.",
                 "restore the answers file from backup and report this defect.",
             )
-        effective = _effective_for_key(path.read_text(encoding="utf-8"), key)
+        effective = effective_answer(path.read_text(encoding="utf-8"), key)
         coverage = _slot_coverage(question, effective["text"]) if effective else None
         position_unchanged = pos_before == pos_after
         return {
@@ -1174,6 +1238,13 @@ def repair_report(answers_dir, date):
     }
 
 
+def _needs_help(args):
+    """True when the person's words, in either file, hold a crisis phrase."""
+    return any(crisis.has_phrase(Path(name).read_text(encoding="utf-8"))
+               for name in (args.answer_file, args.said_file)
+               if name and Path(name).is_file())
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -1185,6 +1256,10 @@ def main(argv=None):
     parser.add_argument("--date", required=True, help="YYYY-MM-DD")
     parser.add_argument("--key", help="question key")
     parser.add_argument("--answer-file", help="verbatim text file")
+    parser.add_argument(
+        "--said-file",
+        help="the person's whole message, exactly as they said it",
+    )
     parser.add_argument("--reason", help="why the amendment is made")
     parser.add_argument("--actor", default="user", help="who made the amendment/capture")
     parser.add_argument("--slot", help="slot name for a partial-fragment amendment")
@@ -1197,6 +1272,7 @@ def main(argv=None):
     parser.add_argument("--capture-id")
     parser.add_argument("--confirm", action="store_true")
     args = parser.parse_args(argv)
+    answers_dir = None
     try:
         answers_dir = ro.resolve_answers_dir(args.answers_dir)
         if not answers_dir.exists():
@@ -1215,7 +1291,7 @@ def main(argv=None):
                     "date": args.date,
                     "key": args.key,
                     "question_id": question["id"],
-                    "answer": _effective_for_key(text, args.key),
+                    "answer": effective_answer(text, args.key),
                     "partials": _effective_partials(text, args.key),
                     "position": result["position"],
                 }
@@ -1237,6 +1313,12 @@ def main(argv=None):
                     "an amendment names the question and the verbatim new text.",
                     "pass both flags, then retry.",
                 )
+            if not args.said_file:
+                raise RepairError(
+                    "--amend needs --said-file.",
+                    "a changed answer must be checked against the person's whole message.",
+                    "pass --said-file with the person's whole words, then retry.",
+                )
             if not args.reason:
                 raise RepairError(
                     "--amend needs --reason.",
@@ -1250,6 +1332,13 @@ def main(argv=None):
                     "an amendment reads verbatim replacement text from a real file.",
                     "write the corrected words to a file and pass --answer-file.",
                 )
+            said_path = Path(args.said_file)
+            if not said_path.exists() or not said_path.is_file():
+                raise RepairError(
+                    f"said file not found: {said_path}.",
+                    "a changed answer must be checked against the person's whole message.",
+                    "write the person's whole message to a file and pass --said-file.",
+                )
             result = append_amendment(
                 answers_dir,
                 args.date,
@@ -1261,6 +1350,7 @@ def main(argv=None):
                 target_block=args.target_block,
                 target_sha256=args.target_sha256,
                 append=args.append,
+                said=said_path.read_text(encoding="utf-8"),
             )
         elif args.command == "reopen":
             if not args.key:
@@ -1309,10 +1399,15 @@ def main(argv=None):
                 confirmed=args.confirm,
             )
     except (ro.ObligationError, registry_mod.RegistryError) as exc:
+        if _needs_help(args):
+            # Help is said even when the change itself is refused.
+            if answers_dir is not None and answers_dir.exists():
+                crisis.hold(answers_dir, args.date)
+            print(json.dumps({"say": crisis.help_text(),
+                              "next_action": crisis.action()}, indent=2))
         print(f"REFUSED: {exc}", file=sys.stderr)
         return 1
-    if args.answer_file and crisis.has_phrase(
-            Path(args.answer_file).read_text(encoding="utf-8")):
+    if _needs_help(args):
         crisis.hold(answers_dir, args.date)
         result.update(say=crisis.help_text(), next_action=crisis.action())
     print(json.dumps(result, indent=2, ensure_ascii=False))
