@@ -1,4 +1,6 @@
 """Acceptance tests for the public pages and contributor kit (COA-1429)."""
+import contextlib
+import io
 import json
 import re
 import shutil
@@ -153,6 +155,47 @@ class PublicPagesTests(StoreCase):
         ]
         for badge in expected:
             self.assertIn(badge, badge_line)
+
+    def test_every_assistant_gets_one_whole_message_on_the_page_and_in_its_setup(self):
+        launch = loader.load_config(
+            loader.ssot_paths(ROOT)[loader.CONFIG_FILE], ROOT).launch
+        readme = (ROOT / "README.md").read_text("utf-8")
+        start = readme.index("## Start here")
+        for host in launch.start.hosts:
+            message = launch.start.text_for(host, launch.repo_url)
+            with self.subTest(host=host.name):
+                self.assertIn(launch.repo_url, message)
+                self.assertNotIn("{", message)
+                self.assertIn(message, readme[start:])
+                page = ROOT / host.setup_page
+                self.assertIn(message, page.read_text("utf-8"))
+        self.assertLess(readme.index("```text", start), readme.index("```bash", start),
+                        "the message to paste comes before any terminal step")
+
+    def test_readme_pictures_exist_and_have_words_for_a_screen_reader(self):
+        readme = (ROOT / "README.md").read_text("utf-8")
+        shown = re.findall(r"!\[([^\]]*)\]\((visual/[^)]+)\)", readme)
+        shown += [(alt, src) for src, alt in
+                  re.findall(r'<img src="(visual/[^"]+)"[^>]*alt="([^"]*)"', readme)]
+        self.assertIn("visual/hero.png", [src for _, src in shown])
+        for alt, src in shown:
+            with self.subTest(picture=src):
+                self.assertTrue(alt.strip())
+                self.assertTrue((ROOT / src).is_file())
+
+    def test_a_stale_banner_or_demo_picture_is_refused(self):
+        scripts = str(ROOT / "scripts")
+        if scripts not in sys.path:
+            sys.path.insert(0, scripts)
+        import demo_svg
+        import hero
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            self.assertEqual(hero.main(["--check"]), 0)
+            self.assertEqual(demo_svg.main(["--check"]), 0)
+            with mock.patch.object(hero, "draw", return_value="<svg/>"):
+                self.assertEqual(hero.main(["--check"]), 1)
+            with mock.patch.object(demo_svg, "demo_output", return_value="You | Something new"):
+                self.assertEqual(demo_svg.main(["--check"]), 1)
 
     def test_python_badge_reads_lowest_python(self):
         scripts = str(ROOT / "scripts")

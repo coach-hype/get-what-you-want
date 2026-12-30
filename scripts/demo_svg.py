@@ -14,6 +14,8 @@ import sys
 import textwrap
 from pathlib import Path
 
+import hero
+
 ROOT = Path(__file__).resolve().parent.parent
 TOKENS = Path("visual") / "tokens.css"
 OUTPUT = Path("visual") / "demo.svg"
@@ -69,8 +71,8 @@ def escape(text):
 
 
 def family(value):
-    """Turn a token font stack into a plain SVG font-family value."""
-    return value.replace('"', "").strip()
+    """Quote a token font stack for use inside an SVG attribute."""
+    return value.replace('"', "'").strip()
 
 
 def wrap(text, width):
@@ -92,6 +94,7 @@ def render_svg(entries, tokens):
     display = family(tokens["display"])
     text_font = family(tokens["text"])
     label_font = family(tokens["label"])
+    words_font = tokens["text"].split('"')[1]
     parts = []
     y = 18
 
@@ -181,6 +184,7 @@ def render_svg(entries, tokens):
         f'width="{WIDTH}" height="{height}" role="img" '
         f'aria-label="Get What You Want demo chat">\n'
         f'  <title>Get What You Want demo chat</title>\n'
+        f'  <style>{hero.face(words_font, hero.tokens()[1][words_font])}</style>\n'
         f'  {background}\n  ' + "\n  ".join(parts) + "\n</svg>\n")
 
 
