@@ -235,9 +235,6 @@ class Scripted:
                          "--utterance-file", words)
         if route.get("control") == "skip":
             return self._speak(copy.run(*runner, "--date", copy.date, "--skip", self.open["key"]))
-        if route.get("control") == "resume":
-            return copy.run("flow/meta_router.py", "route", "--execute", "--date", copy.date,
-                            "--utterance-file", words).get("response", "")
         if route.get("intent") != "answer" and "response" in route:
             return route["response"]
         flags = [words if flag == FILE else flag for flag in shlex.split(self.open["next"])]

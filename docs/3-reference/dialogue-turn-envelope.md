@@ -25,7 +25,7 @@ JSON output from `flow_runner.py` (`--next`, `--status`, `--log`, `--partial`,
     `skipped_questions`, `percent_complete`, `day_complete`) plus current
     question identifiers and slot progress when relevant.
   - `next_action` — **exactly one** action object: `ask`, `log`,
-    `phase_complete`, or `complete`.
+    `phase_complete`, `complete`, `crisis`, or `paused`.
   - `provenance` — the framework mark from `wording.provenance` in the SSOT
     (`framework`), emitted on every runner envelope. `validate_turn_envelope`
     requires it and refuses any other value with `unknown provenance ...`.
@@ -56,7 +56,12 @@ etc.) remain present and unchanged during transition. Only `--partial` emits
 | `--nudge` day done | `nudge` | `day_complete` | `complete` |
 | `--due` with a check-in open | `nudge` | `nudge_sent` or `nudge_already_sent` | `ask` the question for this time of day |
 | `--due` at a quiet time | `due` | `nothing_due` | `phase_complete` |
+| `--next`, `--nudge` or `--due` while paused | the mode | `paused` | `paused` (no question, no nudge, no reply obligation; `--say` returns `kind: paused`, `say: null` and a `next` resume command) |
+| `--log`, `--partial` or `--skip` while paused | the mode | the same honest outcome as unpaused | `paused` (the answer is still saved and the receipt is in `saved`, and no next question follows) |
 | any mode after a crisis phrase | the mode | `crisis_help` | `crisis` (the help text is the only thing to say) |
+
+A crisis hold is checked before a pause. `--status` keeps working and shows the
+pause in its full output; `--proof` and `--arrived` are unchanged.
 
 Refusals keep their existing single-line `REFUSED: ... Fix: ...` exit-1
 format and are not turn envelopes.

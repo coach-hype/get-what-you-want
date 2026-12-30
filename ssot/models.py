@@ -421,6 +421,8 @@ class Wording(SsotModel):
     help: Spoken
     design_paused: Spoken
     paused: Spoken
+    paused_hold: Spoken
+    paused_next: Text
     resumed: Spoken
     unsure: Spoken
     watchdog_safe: Spoken

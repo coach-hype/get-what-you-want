@@ -38,7 +38,8 @@ This repository was inspired by **Dan Koe**, "How to fix your entire life in 1 d
 ## Changing course
 
 - `flow/repair_amend.py` — append-only repair, overflow capture, and amendment records; preserves original bytes and position, replays one effective answer.
-- `flow/meta_router.py` — allowlisted meta/control router with design pause; meta talk is retained without filling slots, and position stays unchanged unless an explicit control command is executed.
+- `flow/meta_router.py` — allowlisted meta/control router for pause, resume, and design talk; meta talk is retained without filling slots, `pause` and `resume` always save their state, and position stays unchanged unless an explicit control command is executed.
+- `flow/pause.py` — reads a user pause or design pause from the router's `router-DATE.json` file, so the runner holds the questions while paused; a missing or damaged file reads as not paused.
 
 ## Doing what you said
 

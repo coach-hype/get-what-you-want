@@ -309,13 +309,21 @@ details in `docs/3-reference/repair-amend.md`.
 appended to `<answers_dir>/.reply-obligations/meta-DATE.jsonl` with verbatim
 utterance text, intent, matched pattern, position before/after, and
 `answer_written: false` and `fills_answer_slot: false`; they never write the
-answers file or fill a slot. Control routing leaves position unchanged unless
-`--execute` is passed for an explicit control command, which calls the runner
-for the current exact question (skip) or updates `router-DATE.json` pause
-state. Design talk sets `paused: true` with `build_authorized: false` and fires
-no prompt command; resume clears it without moving position. Low-confidence or
-non-allowlisted classifier labels return one clarifying question. Verify with
-`bash scripts/check-meta-router.sh`; details in `docs/3-reference/meta-control.md`.
+answers file or fill a slot. Control routing leaves position unchanged.
+`pause` and `resume` always update `router-DATE.json` pause state, with or
+without `--execute`, and report `executed: true`; every other control still
+needs `--execute`. A crisis hold keeps its reason when a pause is asked, and
+only resume ends it. Design talk sets `paused: true` with reason `design_talk`
+and `build_authorized: false` and fires no prompt command; resume clears it
+without moving position. While `user_pause` or `design_talk` is set for that
+date, `flow_runner.py --next`, `--due` and `--nudge` ask nothing, write no
+nudge and record no reply obligation; with `--say` they emit `kind: paused`,
+`say: null` and a `next` resume command. An answer sent during a pause is still
+saved with its receipt and outcome, but its `next_action.type` is `paused` and
+no next question follows. `flow/pause.py` reads the same router file as
+`flow/crisis.py`; a missing or damaged file reads as not paused. Low-confidence
+or non-allowlisted classifier labels return one clarifying question. Verify
+with `bash scripts/check-meta-router.sh`; details in `docs/3-reference/meta-control.md`.
 
 ## 15. Reopen path and effective-answer mirror (COA-1415)
 
