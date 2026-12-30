@@ -36,4 +36,4 @@ jobs:
         shell: bash
       - name: Every unit test
         if: always()
-        run: rm -f config.json && .venv/bin/python3 -m unittest discover -s tests
+        run: rm -f config.json && bash scripts/check-all.sh --tests
