@@ -8,6 +8,14 @@
 
 The first number goes up when something you use has moved or stopped working. The second goes up for something new, and the third for a fix.
 
+## 3.11.0 (2026-12-29)
+
+**If you already use it:** nothing to do.
+
+- **One setup command:** `python3 scripts/setup.py` makes `.venv`, installs `requirements.txt`, asks four questions and saves `config.json` with only your six personal sections, then runs `scripts/doctor.py`. It changes nothing when `config.json` already exists.
+
+Security fixes: none in this version.
+
 ## 3.10.0 (2026-12-29)
 
 **If you already use it:** nothing to do.

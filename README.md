@@ -72,11 +72,13 @@ It is not therapy, and it is not for a crisis. If you are in danger or thinking 
 You need a computer with [Python](https://www.python.org/downloads/) and an AI assistant that can run commands. One you can talk to works best.
 
 1. Press the green **Code** button on this page, then **Download ZIP**. Open the ZIP.
-2. Check that you have Python 3.11 or newer. Then open a terminal in that folder and paste this:
+2. Check that you have Python 3.11 or newer. Then open a terminal in that folder and paste this one command:
 
    ```bash
-   python3 -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt
+   python3 scripts/setup.py
    ```
+
+   It makes the private Python, installs the packages, asks four questions (your name, time zone, whether the check-in times suit you, answers folder), saves `config.json`, then runs the doctor. If `config.json` already exists, it changes nothing and says so.
 
 3. See the first question. This test saves nothing you need to keep:
 
