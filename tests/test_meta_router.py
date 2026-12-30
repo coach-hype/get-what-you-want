@@ -195,7 +195,8 @@ class PositionUnchangedTests(MetaRouterTestBase):
         self.assertFalse(result["executed"])
         self.assertEqual(self.answer_bytes(), before)
         self.assertEqual(self.position(), pos)
-        self.assertIn("python3 flow/repair_amend.py amend", result["commands"])
+        self.assertIn("python3 flow/repair_amend.py amend", result["commands"][0])
+        self.assertIn("--said-file", result["commands"][0])
         self.assertNotIn("repair_amend", result["response"])
 
 
@@ -351,9 +352,6 @@ class CliTests(MetaRouterTestBase):
         self.assertIn("utterance file not found", refused.stderr)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
 
 class PauseExecutionTests(MetaRouterTestBase):
     """COA-1499: a pause really holds the questions."""
@@ -442,9 +440,11 @@ class RunnerPausedTests(MetaRouterTestBase):
             full = json.loads(self.runner(mode).stdout)
             action = full["turn_envelope"]["next_action"]
             self.assertEqual(action["type"], "paused", mode)
+            self.assertNotIn("dissatisfaction", json.dumps(full["turn_envelope"]), mode)
             said = json.loads(self.runner(mode, "--say").stdout)
             self.assertEqual(said["kind"], "paused", mode)
             self.assertIsNone(said["say"], mode)
+            self.assertNotIn("dissatisfaction", json.dumps(said), mode)
             self.assertIn("flow/meta_router.py route", said["next"], mode)
             self.assertIn("resume", said["next"], mode)
         self.assertNotIn(b"#### nudge", self.answer_bytes())
@@ -548,3 +548,7 @@ class RunnerPausedTests(MetaRouterTestBase):
         )
         self.assertEqual(next_day.returncode, 0, next_day.stderr)
         self.assertEqual(json.loads(next_day.stdout)["kind"], "ask")
+
+
+if __name__ == "__main__":
+    unittest.main()

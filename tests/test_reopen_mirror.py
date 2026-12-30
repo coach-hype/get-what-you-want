@@ -182,6 +182,7 @@ class ReopenTests(ReopenMirrorTestBase):
         )
         refused = self.cli(
             "amend", "--key", "pain_complaints", "--answer-file", incomplete,
+            "--said-file", incomplete,
             "--reason", "shorten answer", ok=False,
         )
         self.assertIn("drop required slots below minimum", refused.stderr)
@@ -200,6 +201,7 @@ class ReopenTests(ReopenMirrorTestBase):
         # Now the slot-dropping amendment succeeds but stays open asking for part.
         amended = json.loads(self.cli(
             "amend", "--key", "pain_complaints", "--answer-file", incomplete,
+            "--said-file", incomplete,
             "--reason", "replace answer", "--actor", "user",
         ).stdout)
         self.assertTrue(amended["question_open"])
@@ -231,6 +233,7 @@ class MirrorEffectiveHashTests(ReopenMirrorTestBase):
         )
         replacement = self.text("amend.txt", "synthetic effective replacement text")
         self.cli("amend", "--key", "pain_tolerate", "--answer-file", replacement,
+                 "--said-file", replacement,
                  "--reason", "correct wording", "--actor", "user")
         state = self.state()
         effective_m01 = next(
@@ -310,6 +313,7 @@ class EndToEndIntegrationTests(ReopenMirrorTestBase):
         replacement = self.text("amend.txt", "synthetic amended answer one")
         amended = json.loads(self.cli(
             "amend", "--key", "pain_tolerate", "--answer-file", replacement,
+            "--said-file", replacement,
             "--reason", "correct answer", "--actor", "user",
         ).stdout)
         self.assertTrue(amended["original_bytes_preserved"])

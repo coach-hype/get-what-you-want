@@ -121,7 +121,7 @@ assert b"synthetic overflow candidate" in data(D2)
 before, place = data(D), pos(D)
 replacement = write("amend.txt", "synthetic amended answer one")
 out = json.loads(repair(D, "amend", "--key", "pain_tolerate",
-                        "--answer-file", replacement,
+                        "--answer-file", replacement, "--said-file", replacement,
                         "--reason", "correct a word", "--actor", "user").stdout)
 assert out["original_bytes_preserved"] and out["position_unchanged"]
 assert data(D).startswith(before) and b"synthetic amended answer one" in data(D)
@@ -129,7 +129,7 @@ assert pos(D) == place
 # Invalid amendment refuses with no byte change.
 good = write("good.txt", "synthetic replacement")
 repair(D, "amend", "--key", "not_a_key", "--answer-file", good,
-       "--reason", "invalid", ok=False)
+       "--said-file", good, "--reason", "invalid", ok=False)
 assert data(D).startswith(before)
 effective = json.loads(repair(D, "effective", "--key", "pain_tolerate").stdout)
 assert effective["answer"]["text"] == "synthetic amended answer one"

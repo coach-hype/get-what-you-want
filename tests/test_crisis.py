@@ -143,10 +143,21 @@ class RealCommands(CrisisCase):
 
     def test_changing_an_answer(self):
         self.runner("--log", "pain_tolerate", "--answer-file", self.words("made up"))
+        words = self.words(self.TEXT)
         out = self.run_tool("flow/repair_amend.py", "amend", "--date", DAY, "--key", "pain_tolerate",
-                            "--answer-file", self.words(self.TEXT), "--reason", "made up",
-                            "--actor", "user")
+                            "--answer-file", words, "--said-file", words,
+                            "--reason", "made up", "--actor", "user")
         self.assert_help_only(out)
+
+    def test_a_refused_change_still_helps(self):
+        self.runner("--log", "pain_tolerate", "--answer-file", self.words("made up"))
+        said = self.dir / "said.txt"
+        said.write_text(self.TEXT, "utf-8")
+        out = self.run_tool("flow/repair_amend.py", "amend", "--date", DAY, "--key", "pain_tolerate",
+                            "--answer-file", self.words("not their words"), "--said-file", str(said),
+                            "--reason", "made up", "--actor", "user", code=1)
+        self.assertEqual(out, {"say": HELP, "next_action": crisis.action()})
+        self.assertTrue(crisis.held(self.dir, DAY))
 
     def test_words_never_become_a_to_do(self):
         text = f"{loader.load_config().commitments.action_marker} {self.TEXT}"

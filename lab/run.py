@@ -185,9 +185,9 @@ class Copy:
         except ValueError:
             return {"refused": done.stderr.strip() or done.stdout.strip()}
 
-    def words(self, text):
+    def words(self, text, name="words.txt"):
         """Save someone's words to a file and return its path."""
-        path = self.answers.parent / "words.txt"
+        path = self.answers.parent / name
         path.write_text(text, "utf-8")
         return str(path)
 
@@ -228,7 +228,9 @@ class Scripted:
         words = copy.words(heard)
         if step.changes:
             done = copy.run("flow/repair_amend.py", "amend", "--date", copy.date,
-                            "--key", step.changes, "--answer-file", copy.words(step.to),
+                            "--key", step.changes,
+                            "--answer-file", copy.words(step.to, "answer-words.txt"),
+                            "--said-file", words,
                             "--reason", "the person changed it", "--actor", "person")
             return "Logged." if done.get("ok") else done.get("refused", "")
         route = copy.run("flow/meta_router.py", "route", "--date", copy.date,

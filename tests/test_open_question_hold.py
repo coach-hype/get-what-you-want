@@ -495,11 +495,15 @@ class LateTests(HoldCase):
         fixed = self.prep_file(
             "fixed-fragment.txt", "synthetic complaint corrected"
         )
+        said = self.prep_file(
+            "said-words.txt", "synthetic complaint corrected"
+        )
         proc = self.repair_cli(
             "amend",
             "--key", "pain_complaints",
             "--slot", "complaints",
             "--answer-file", fixed,
+            "--said-file", said,
             "--reason", "fix a misheard word",
         )
         result = json.loads(proc.stdout)

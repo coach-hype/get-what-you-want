@@ -73,7 +73,7 @@
       "spoken": "The flow is paused. Say resume when you are ready.",
       "builder_note": "Said by the runner while a pause holds the questions."
     },
-    "paused_next": "run flow/meta_router.py route --date {date} --utterance-file FILE with the person's words when they say resume",
+    "paused_next": "Ask nothing. When the person says resume or wants to go on, write the word resume to a file and run python3 flow/meta_router.py route --date {date} --utterance-file FILE",
     "resumed": {
       "spoken": "Flow resumed. Your place is unchanged; the current exact question stands.",
       "builder_note": ""
