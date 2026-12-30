@@ -8,6 +8,14 @@
 
 The first number goes up when something you use has moved or stopped working. The second goes up for something new, and the third for a fix.
 
+## 3.13.2 (2026-12-30)
+
+**If you already use it:** run `python3 flow/store.py reindex` once, so search finds answers you changed before this update.
+
+- **Search finds what you changed:** if you change an answer, search now finds the new words. It used to find only the old ones. Your first words are still kept in your answers file.
+
+Security fixes: none in this version.
+
 ## 3.13.1 (2026-12-30)
 
 **If you already use it:** update SKILL.md, or your assistant may still promise too much.

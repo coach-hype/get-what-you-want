@@ -1,8 +1,8 @@
 {
   "id": "changed-mind-search",
   "title": "Search finds the changed answer, not the old one",
-  "must_pass": false,
-  "why": "Search still keeps each answer as it was first logged. The first simulated run found this.",
+  "must_pass": true,
+  "why": "Search once kept only the first version of an answer. The first simulated run found this.",
   "steps": [
     {
       "day": 1,

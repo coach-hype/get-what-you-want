@@ -318,7 +318,13 @@ def _latest_block(blocks, key, kind=None):
     return found[-1] if found else None
 
 
-def _effective_for_key(text, key):
+def changed_keys(text):
+    """Return the keys of every answer that has an amendment."""
+    return {amendment["key"] for amendment in _parse_amendments(text)}
+
+
+def effective_answer(text, key):
+    """Return the answer that stands now for one question, or None."""
     questions, _order = _question_map()
     blocks = ro.parse_answer_blocks(text)
     amendments = _parse_amendments(text)
@@ -328,10 +334,12 @@ def _effective_for_key(text, key):
             latest = block
     if latest is None or latest["kind"] == "skip":
         return None
+    # A question we no longer ask is not in the registry, but its answer still counts.
+    qid = questions[key]["id"] if key in questions else latest["question_id"]
     if not any(a["key"] == key for a in amendments):
         body = latest.get("fragment") or ""
         return {
-            "id": questions[key]["id"],
+            "id": qid,
             "key": key,
             "text": body,
             "original_sha256": sha256_text(body),
@@ -382,7 +390,7 @@ def _effective_for_key(text, key):
             effective = amendment["text"]
         applied.append(amendment["amendment_id"])
     return {
-        "id": questions[key]["id"],
+        "id": qid,
         "key": key,
         "text": effective,
         "original_sha256": sha256_text(latest.get("fragment") or ""),
@@ -465,7 +473,7 @@ def effective_state(answers_dir, date):
     partials = {}
     open_progress = {}
     for key in order:
-        effective = _effective_for_key(text, key) if key in done or key in reopened else None
+        effective = effective_answer(text, key) if key in done or key in reopened else None
         if key in done and not done[key]["skipped"]:
             if effective:
                 answers.append(effective)
@@ -653,7 +661,7 @@ def append_amendment(
         if slot is None and question_for_slot.get("slots"):
             coverage_text = new_text
             if append:
-                existing = _effective_for_key(text, key)
+                existing = effective_answer(text, key)
                 base_text = existing["text"] if existing else (
                     target.get("fragment") or ""
                 )
@@ -712,9 +720,9 @@ def append_amendment(
                 "a correction changes an effective answer, never the current place.",
                 "restore the answers file from backup and report this defect.",
             )
-        effective = _effective_for_key(path.read_text(encoding="utf-8"), key)
+        effective = effective_answer(path.read_text(encoding="utf-8"), key)
         amendment = _parse_amendments(path.read_text(encoding="utf-8"))[-1]
-        return {
+        receipt = {
             "ok": True,
             "amended": f"{qid} {key}" + (f" slot={slot}" if slot else ""),
             "append": bool(append),
@@ -739,6 +747,8 @@ def append_amendment(
             "question_open": bool(slot_warning),
             "slot_progress": slot_warning,
         }
+    ro.index_answer(path)
+    return receipt
 
 
 def reopen_question(answers_dir, date, *, key, reason, actor):
@@ -823,7 +833,7 @@ def reopen_question(answers_dir, date, *, key, reason, actor):
                 "reopen must put the question back in open position.",
                 "restore the answers file from backup and report this defect.",
             )
-        effective = _effective_for_key(path.read_text(encoding="utf-8"), key)
+        effective = effective_answer(path.read_text(encoding="utf-8"), key)
         coverage = _slot_coverage(question, effective["text"]) if effective else None
         position_unchanged = pos_before == pos_after
         return {
@@ -1215,7 +1225,7 @@ def main(argv=None):
                     "date": args.date,
                     "key": args.key,
                     "question_id": question["id"],
-                    "answer": _effective_for_key(text, args.key),
+                    "answer": effective_answer(text, args.key),
                     "partials": _effective_partials(text, args.key),
                     "position": result["position"],
                 }

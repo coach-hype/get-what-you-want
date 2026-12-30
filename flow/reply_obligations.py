@@ -117,6 +117,22 @@ def make_input_receipt_id(date, mode):
     )
 
 
+def index_answer(path):
+    """Copy a committed answer into the search index.
+
+    The answers file is already saved and stays the authority, so a failure
+    here is one stderr line. It never changes the receipt or the exit code.
+    """
+    try:
+        import store
+        store.index_answers_file(path.parent, path)
+        return True
+    except (Exception, SystemExit) as exc:
+        print(f"WARNING: the answer is saved, but the search index was not "
+              f"updated ({exc}). Fix: python3 flow/store.py reindex", file=sys.stderr)
+        return False
+
+
 def parse_answer_blocks(text):
     """Return ordered answers-file event blocks with exact raw text."""
     parts = BLOCK_SPLIT_RE.split(text)

@@ -164,6 +164,71 @@ class QueryTests(StoreCase):
                 call()
 
 
+class ChangedAnswerTests(StoreCase):
+    """Search finds what the person says now, not what they took back."""
+
+    def amend(self, text, *extra):
+        path = self.tmp / "changed.txt"
+        path.write_text(text, encoding="utf-8")
+        done = self.run_tool("flow/repair_amend.py", "--date", DAY, "amend", "--key",
+                             "pain_tolerate", "--answer-file", str(path),
+                             "--reason", "test", "--actor", "test", *extra)
+        self.assertEqual((done.returncode, done.stderr), (0, ""))
+
+    def found(self, word):
+        return [row.answer for row in store.search_answers(self.answers, word)]
+
+    def test_a_change_is_found_at_once_and_the_old_words_are_not(self):
+        self.assertEqual(self.log("my walnut kitchen").returncode, 0)
+        self.amend("the crimson garden")
+        self.assertEqual(self.found("garden"), ["the crimson garden"])
+        self.assertEqual(self.found("walnut"), [])
+        self.amend("the cobalt porch")
+        self.assertEqual((self.found("porch"), self.found("garden")), (["the cobalt porch"], []))
+        text = (self.answers / f"answers-{DAY}.md").read_text("utf-8")
+        for words in ("my walnut kitchen", "the crimson garden", "the cobalt porch"):
+            self.assertIn(words, text)
+
+    def test_added_words_keep_the_first_ones(self):
+        self.assertEqual(self.log("my walnut kitchen").returncode, 0)
+        self.amend("and the garden", "--append")
+        self.assertEqual(self.found("walnut"), ["my walnut kitchen and the garden"])
+
+    def test_every_query_and_a_rebuild_agree(self):
+        self.assertEqual(self.log("my walnut kitchen").returncode, 0)
+        self.amend("the crimson garden")
+        for _ in range(2):
+            self.assertEqual([row.answer for row in store.recent_answers(self.answers, 7, TODAY)],
+                             ["the crimson garden"])
+            self.assertEqual([row.answer for row in store.answers_for_question(
+                self.answers, "pain_tolerate", 7, TODAY)], ["the crimson garden"])
+            self.assertEqual(store.reindex(self.answers), 1)
+
+    def test_an_answer_given_again_replaces_the_first(self):
+        self.write_day(DAY, ("M01", "pain_tolerate", "first walnut"),
+                       ("M01", "pain_tolerate", "second garden"))
+        self.assertEqual(store.reindex(self.answers), 1)
+        self.assertEqual((self.found("walnut"), self.found("garden")), ([], ["second garden"]))
+
+    def test_a_question_we_no_longer_ask_is_still_found(self):
+        self.write_day(DAY, ("M99", "a_retired_question", "an old lantern"))
+        self.assertEqual(store.reindex(self.answers), 1)
+        self.assertEqual(self.found("lantern"), ["an old lantern"])
+
+    def test_a_broken_index_never_blocks_a_change(self):
+        self.assertEqual(self.log("my walnut kitchen").returncode, 0)
+        store.database_path(self.answers).write_bytes(b"not a database")
+        path = self.tmp / "changed.txt"
+        path.write_text("the crimson garden", encoding="utf-8")
+        done = self.run_tool("flow/repair_amend.py", "--date", DAY, "amend", "--key",
+                             "pain_tolerate", "--answer-file", str(path),
+                             "--reason", "test", "--actor", "test")
+        self.assertEqual(done.returncode, 0)
+        self.assertIn("store.py reindex", done.stderr)
+        self.assertIn("the crimson garden",
+                      (self.answers / f"answers-{DAY}.md").read_text("utf-8"))
+
+
 class RunnerAndCliTests(StoreCase):
     def test_log_then_every_command(self):
         logged = self.log("a synthetic cobalt answer")

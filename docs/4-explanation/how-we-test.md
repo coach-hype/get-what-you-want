@@ -42,4 +42,3 @@ That code is not trusted. So the run gets no keys and can't write to this repo. 
 - Codex has not finished the lab. Its account ran out of use partway, so five stories were never tried.
 - In that same try, Codex was handed the full crisis message and said only part of it. It gave the 988 line and left out the other two help lines. An AI app can change our words, and we can't stop that from here.
 - An AI may promise more than we do. When asked why a question matters, DeepSeek told a made-up person that answers "stay private". Your answers file stays on your computer, but the AI you talk to reads what you say. The lab does not check for this yet.
-- Search still finds the first version of a changed answer. The lab shows this as NOT YET.

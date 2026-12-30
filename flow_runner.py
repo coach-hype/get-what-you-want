@@ -722,21 +722,6 @@ def assemble_from_partials(date, q):
         parts.append(f"[{s['name']}]\n" + "\n".join(have.get(s["name"], [])))
     return "\n\n".join(parts)
 
-def index_answer(path):
-    """Copy a committed answer into the search index.
-
-    The answers file is already saved and stays the authority, so a failure
-    here is one stderr line. It never changes the receipt or the exit code.
-    """
-    try:
-        import store
-        store.index_answers_file(path.parent, path)
-        return True
-    except (Exception, SystemExit) as exc:
-        print(f"WARNING: the answer is saved, but the search index was not "
-              f"updated ({exc}). Fix: python3 flow/store.py reindex", file=sys.stderr)
-        return False
-
 def warn_if_installed_skill_is_old():
     """Name the fix when an installed copy of the skill no longer matches.
 
@@ -859,7 +844,7 @@ def log_answer(date, key, actual_dt, answer, late=False):
         request={"mode": "log", "date": date, "key": key,
                  "late": bool(late)},
     )
-    index_ok = index_answer(p)
+    index_ok = reply_obligations_mod.index_answer(p)
     file_commitments(date, key, index_ok=index_ok)
     emit(receipt)
 
