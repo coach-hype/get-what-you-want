@@ -427,6 +427,34 @@
       "title": "DayOff",
       "type": "object"
     },
+    "DayPicture": {
+      "additionalProperties": false,
+      "description": "One picture in the README day strip, with its alt text and caption.",
+      "properties": {
+        "file": {
+          "minLength": 1,
+          "title": "File",
+          "type": "string"
+        },
+        "alt": {
+          "minLength": 1,
+          "title": "Alt",
+          "type": "string"
+        },
+        "caption": {
+          "minLength": 1,
+          "title": "Caption",
+          "type": "string"
+        }
+      },
+      "required": [
+        "file",
+        "alt",
+        "caption"
+      ],
+      "title": "DayPicture",
+      "type": "object"
+    },
     "Docs": {
       "additionalProperties": false,
       "description": "Rules every doc follows, such as the headings each one opens with.",
@@ -815,6 +843,32 @@
           "title": "Walkthroughs",
           "type": "array"
         },
+        "social_proof_intro": {
+          "minLength": 1,
+          "title": "Social Proof Intro",
+          "type": "string"
+        },
+        "social_proof": {
+          "items": {
+            "$ref": "#/$defs/SocialProof"
+          },
+          "minItems": 1,
+          "title": "Social Proof",
+          "type": "array"
+        },
+        "social_proof_closing": {
+          "minLength": 1,
+          "title": "Social Proof Closing",
+          "type": "string"
+        },
+        "day_pictures": {
+          "items": {
+            "$ref": "#/$defs/DayPicture"
+          },
+          "minItems": 1,
+          "title": "Day Pictures",
+          "type": "array"
+        },
         "license_name": {
           "minLength": 1,
           "title": "License Name",
@@ -867,6 +921,10 @@
         "companion",
         "on_ramp",
         "walkthroughs",
+        "social_proof_intro",
+        "social_proof",
+        "social_proof_closing",
+        "day_pictures",
         "license_name",
         "license_holder",
         "license_year",
@@ -2148,6 +2206,54 @@
         "live_files"
       ],
       "title": "Skill",
+      "type": "object"
+    },
+    "SocialProof": {
+      "additionalProperties": false,
+      "description": "One checked claim with its link, shown in the README proof block.\n\nA link is either an https URL or a repo path. A link that already lives on\nlaunch, such as letter_url, is named by url_field instead of typed again.",
+      "properties": {
+        "claim": {
+          "minLength": 1,
+          "title": "Claim",
+          "type": "string"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "pattern": "^(https://\\S+|[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)+)$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Url"
+        },
+        "url_field": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Url Field"
+        },
+        "checked_on": {
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "title": "Checked On",
+          "type": "string"
+        }
+      },
+      "required": [
+        "claim",
+        "checked_on"
+      ],
+      "title": "SocialProof",
       "type": "object"
     },
     "Space": {

@@ -453,6 +453,52 @@
           "Run the check it gives you before you ask for each new picture."
         ]
       }
+    ],
+    "social_proof_intro": "Here is the work this repo builds on, with a link for every claim.",
+    "social_proof": [
+      {
+        "claim": "Dan Koe's letter had 12.8k likes and 2.4k restacks on Dec 30, 2026.",
+        "url_field": "letter_url",
+        "checked_on": "2026-12-30"
+      },
+      {
+        "claim": "His X article was reported at 150M+ views.",
+        "url": "https://www.kucoin.com/news/flash/dan-koe-s-article-on-x-hits-150m-views-sparks-discussion-on-solo-creator-earnings",
+        "checked_on": "2026-12-30"
+      },
+      {
+        "claim": "Planning ideas come from Neil Fiore's The Now Habit.",
+        "url": "https://openlibrary.org/works/OL4439701W",
+        "checked_on": "2026-12-30"
+      },
+      {
+        "claim": "King and queen language comes from Moore and Gillette's The King Within. Jungian theory, not tested research.",
+        "url": "https://openlibrary.org/works/OL15410800W",
+        "checked_on": "2026-12-30"
+      },
+      {
+        "claim": "Our own test: seven simulated ADHD users played day one. Every one hit a point where they would quit. We published all of it.",
+        "url": "docs/4-explanation/evidence/adhd-dry-run/README.md",
+        "checked_on": "2026-12-30"
+      }
+    ],
+    "social_proof_closing": "This is an adaptation of Dan Koe's work, not his product.",
+    "day_pictures": [
+      {
+        "file": "visual/art/L06-s01.webp",
+        "alt": "A garden at sunrise with paths meeting at a pillar",
+        "caption": "Morning: What do you want? What are you done with?"
+      },
+      {
+        "file": "visual/art/L18-s01.webp",
+        "alt": "A hand on a ship's tiller beside an open compass",
+        "caption": "Daytime: Six short check-ins. What are you avoiding right now?"
+      },
+      {
+        "file": "visual/art/L17-s02.webp",
+        "alt": "An empty throne inside a pyramid of light",
+        "caption": "Evening: What was true today?"
+      }
     ]
   },
   "store": {

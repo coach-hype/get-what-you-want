@@ -45,6 +45,18 @@ your list | [ ] Clear one shelf (open)
 
 </details>
 
+## Why people trust it
+
+Here is the work this repo builds on, with a link for every claim.
+
+- Dan Koe's letter had 12.8k likes and 2.4k restacks on Dec 30, 2026. ([link](https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1))
+- His X article was reported at 150M+ views. ([link](https://www.kucoin.com/news/flash/dan-koe-s-article-on-x-hits-150m-views-sparks-discussion-on-solo-creator-earnings))
+- Planning ideas come from Neil Fiore's The Now Habit. ([link](https://openlibrary.org/works/OL4439701W))
+- King and queen language comes from Moore and Gillette's The King Within. Jungian theory, not tested research. ([link](https://openlibrary.org/works/OL15410800W))
+- Our own test: seven simulated ADHD users played day one. Every one hit a point where they would quit. We published all of it. ([link](docs/4-explanation/evidence/adhd-dry-run/README.md))
+
+This is an adaptation of Dan Koe's work, not his product.
+
 ## Inspired by Dan Koe, via Ariana Pineda
 
 Dan Koe's "How to fix your entire life in 1 day" went viral. I tried it. And here's what happened. And here's what I did about the parts that didn't work for me.

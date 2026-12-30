@@ -15,6 +15,8 @@ USAGE
   templates/NAME.tmpl becomes NAME. A field such as {{launch.license_year}}
   is replaced by that SSOT value. {{ssot.lowest_python}} is the minimum
   Python version from ssot.LOWEST_PYTHON. {{path|numbered}} makes a numbered list.
+  {{for:launch.day_pictures}} ... {{end}} repeats the block for each item,
+  with {{file}}, {{alt}} and {{caption}} replaced from that item.
   {{run:examples/demo.py}} runs that script and shows what it printed, so a
   demo on a page is always real output.
   {{start:Muse Bot}} is the message a person pastes into that assistant.
@@ -35,6 +37,7 @@ sys.path.insert(0, str(ROOT))
 from ssot import LOWEST_PYTHON, loader  # noqa: E402
 
 FIELD = re.compile(r"\{\{([a-z0-9_.]+)(\|numbered)?\}\}")
+FOR = re.compile(r"\{\{for:([a-z0-9_.]+)\}\}(.*?)\{\{end\}\}", re.S)
 START = re.compile(r"\{\{start:([A-Za-z ]+)\}\}")
 RUN = re.compile(r"\{\{run:(examples/[a-z0-9_/-]+\.py)\}\}")
 
@@ -56,6 +59,21 @@ def output_of(match):
     return done.stdout.rstrip()
 
 
+def item_at(item, path):
+    """Return a field from one loop item, or None when it is not there."""
+    value = item
+    for part in path.split("."):
+        if isinstance(value, dict):
+            if part not in value:
+                return None
+            value = value[part]
+        else:
+            value = getattr(value, part, None)
+        if value is None:
+            return None
+    return value
+
+
 def render(text, config):
     """Fill in every field of one template."""
     def fill(match):
@@ -63,12 +81,27 @@ def render(text, config):
         if match[2]:
             return "\n".join(f"{n}. {item}" for n, item in enumerate(value, 1))
         return str(value)
+    def repeat(match):
+        items = value_at(config, match[1])
+        blocks = []
+        for item in items:
+            def item_fill(field):
+                value = item_at(item, field[1])
+                if value is None:
+                    return fill(field)
+                if field[2]:
+                    return "\n".join(
+                        f"{n}. {entry}" for n, entry in enumerate(value, 1))
+                return str(value)
+            blocks.append(FIELD.sub(item_fill, match[2]))
+        return "".join(blocks)
     def start_message(match):
         host = next((item for item in config.launch.start.hosts if item.name == match[1]), None)
         if host is None:
             raise AttributeError(f"launch.start.hosts has no {match[1]!r}")
         return config.launch.start.text_for(host, config.launch.repo_url)
-    return RUN.sub(output_of, START.sub(start_message, FIELD.sub(fill, text)))
+    filled = FOR.sub(repeat, text)
+    return RUN.sub(output_of, START.sub(start_message, FIELD.sub(fill, filled)))
 
 
 def pages(root):
