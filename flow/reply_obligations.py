@@ -39,13 +39,14 @@ import re
 import sys
 import uuid
 from contextlib import contextmanager
-from datetime import datetime, timezone
+from datetime import timezone
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent.parent  # the repository root
 for _folder in (HERE / "flow", HERE):
     if str(_folder) not in sys.path:
         sys.path.insert(0, str(_folder))
+import clock  # noqa: E402
 import dialogue_state as dialogue_state_mod  # noqa: E402
 import private_files  # noqa: E402
 import registry as registry_mod  # noqa: E402
@@ -87,7 +88,7 @@ class ObligationError(Exception):
 
 
 def utc_now():
-    return datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+    return clock.now(timezone.utc).replace(microsecond=0).isoformat()
 
 
 def canonical_json(obj):

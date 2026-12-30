@@ -2,15 +2,15 @@
 <title>Get What You Want flow — self-contained setup</title>
 <style>body{font-family:Georgia,serif;max-width:760px;margin:2rem auto;padding:0 1rem;line-height:1.55;color:#1c1917;background:#faf7f2}h1{font-style:italic}code,pre{font-family:ui-monospace,monospace;font-size:.85em}pre{background:#1c1917;color:#faf7f2;padding:1rem;overflow:auto;border-radius:8px;white-space:pre-wrap;word-break:break-word}li{margin:.6rem 0}.sched{color:#78716c}button{padding:.6rem 1rem;border-radius:999px;border:1px solid #1c1917;background:#fff;cursor:pointer}table{border-collapse:collapse;font-size:.8em}td{border-top:1px solid #d6d3d1;padding:.35rem .5rem;vertical-align:top;word-break:break-all}</style></head><body>
 <h1>what you want.</h1>
-<p><strong>What this is:</strong> a self-contained setup page for the Get What You Want daily flow — morning excavation, daytime interrupts, night-before plan, evening synthesis (30 exact questions, 27 slots across 12 questions). No external assets; save this one file and it works offline, with any LLM. Bundle version 3.12.1; questions version 2.0.0; registry version 1.0.0. Configured for Alex in America/New_York. Host: your assistant.</p>
+<p><strong>What this is:</strong> a self-contained setup page for the Get What You Want daily flow — morning excavation, daytime interrupts, night-before plan, evening synthesis (30 exact questions, 27 slots across 12 questions). No external assets; save this one file and it works offline, with any LLM. Bundle version 3.13.0; questions version 2.0.0; registry version 1.0.0. Configured for Alex in America/New_York. Host: your assistant.</p>
 <p><strong>Why it exists:</strong> LLM turns are stateless and context dilutes, so agents improvise questions. This system holds state in files: one questions single-source-of-truth, an append-only answers file, and a fail-closed runner.</p>
 <p><strong>Attribution:</strong> adapted from Dan Koe, “How to fix your entire life in 1 day” (<a href="https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1">letter</a> · <a href="https://x.com/thedankoe/status/2010751592346030461">X</a>), via Ariana Pineda’s <a href="https://www.instagram.com/share/BAgcXOvWs7">Instagram breakdown</a>. Wording below is an adaptation, not Dan Koe verbatim.</p>
 <p><strong>Logging (one leg):</strong> the answers file written by <code>flow_runner.py</code>, confirmed by its hash receipt, is the sole source of truth. Space mirror <code>fix-your-life-in-1-day</code> is optional and may lag; it never blocks logging. No Dropbox state patch is part of logging.</p>
-<p><strong>How to use it:</strong> 1) Save the 22 blocks at the bottom as <code>SKILL.md</code>, <code>ssot/registry.json</code>, <code>ssot/config.example.json</code>, <code>ssot/__init__.py</code>, <code>ssot/models.py</code>, <code>ssot/loader.py</code>, <code>ssot/export_schema.py</code>, <code>requirements.txt</code>, <code>flow/registry.py</code>, <code>flow/checkin_proof.py</code>, <code>flow/crisis.py</code>, <code>flow/due.py</code>, <code>flow/private_files.py</code>, <code>flow_runner.py</code>, <code>flow/dialogue_state.py</code>, <code>flow/reply_obligations.py</code>, <code>flow/store.py</code>, <code>flow/voice_adapter.py</code>, <code>flow/playback_confirmation.py</code>, <code>flow/watchdog.py</code>, <code>flow/repair_amend.py</code>, <code>flow/meta_router.py</code> in one folder, keeping the <code>ssot/</code> subfolder (keep the bundle's <code>scripts/</code> and <code>INSTALL.md</code> too when sharing the full skill; this page embeds the canonical SSOT files). 2) Install the one dependency, Pydantic, in that folder: <code>python3 -m venv .venv &amp;&amp; . .venv/bin/activate &amp;&amp; pip install -r requirements.txt</code>. 3) Point your agent at <code>SKILL.md</code>. 4) Each session it runs <code>flow_runner.py --date YYYY-MM-DD --next</code>, asks only that exact question, and logs your verbatim answer (multi-part questions: <code>--partial</code> per required slot until all slots fill, then <code>--log</code>; missed question: <code>--nudge</code> once, <code>--skip</code>, backfill with <code>--late</code>). <strong>Next step:</strong> run <code>python3 flow_runner.py --date $(TZ=America/New_York date +%F) --next</code> and answer the exact question it prints.</p>
+<p><strong>How to use it:</strong> 1) Save the 23 blocks at the bottom as <code>SKILL.md</code>, <code>ssot/registry.json</code>, <code>ssot/config.example.json</code>, <code>ssot/__init__.py</code>, <code>ssot/models.py</code>, <code>ssot/loader.py</code>, <code>ssot/export_schema.py</code>, <code>requirements.txt</code>, <code>flow/registry.py</code>, <code>flow/checkin_proof.py</code>, <code>flow/clock.py</code>, <code>flow/crisis.py</code>, <code>flow/due.py</code>, <code>flow/private_files.py</code>, <code>flow_runner.py</code>, <code>flow/dialogue_state.py</code>, <code>flow/reply_obligations.py</code>, <code>flow/store.py</code>, <code>flow/voice_adapter.py</code>, <code>flow/playback_confirmation.py</code>, <code>flow/watchdog.py</code>, <code>flow/repair_amend.py</code>, <code>flow/meta_router.py</code> in one folder, keeping the <code>ssot/</code> subfolder (keep the bundle's <code>scripts/</code> and <code>INSTALL.md</code> too when sharing the full skill; this page embeds the canonical SSOT files). 2) Install the one dependency, Pydantic, in that folder: <code>python3 -m venv .venv &amp;&amp; . .venv/bin/activate &amp;&amp; pip install -r requirements.txt</code>. 3) Point your agent at <code>SKILL.md</code>. 4) Each session it runs <code>flow_runner.py --date YYYY-MM-DD --next</code>, asks only that exact question, and logs your verbatim answer (multi-part questions: <code>--partial</code> per required slot until all slots fill, then <code>--log</code>; missed question: <code>--nudge</code> once, <code>--skip</code>, backfill with <code>--late</code>). <strong>Next step:</strong> run <code>python3 flow_runner.py --date $(TZ=America/New_York date +%F) --next</code> and answer the exact question it prints.</p>
 <p><button onclick="const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([document.documentElement.outerHTML],{type:'text/html'}));a.download='get-what-you-want-setup.html';a.click()">Download this setup page</button></p>
 <h2>Hash manifest</h2>
-<p class='sched'>bundle version 3.12.1 · questions version 2.0.0 · verify an extracted copy with <code>sha256sum</code> against this table, or run <code>scripts/mirror_setup.py --check-only</code>.</p>
-<table><tr><td><strong>file</strong></td><td><strong>bytes</strong></td><td><strong>sha256</strong></td></tr><tr><td><code>SKILL.md</code></td><td>7016</td><td><code>79dab905b63e5253bb1232e04eb86a72ee5be319d0ee910cc9955d6747d1fca1</code></td></tr><tr><td><code>ssot/registry.json</code></td><td>19489</td><td><code>cd616940b13f8c668f5da518b19170199602b84c386891d78a6e63b98791dbae</code></td></tr><tr><td><code>ssot/config.example.json</code></td><td>76219</td><td><code>6bd5fe720603da2a28083daee84db9e6388091d294ce8be582af23f35dcedf32</code></td></tr><tr><td><code>ssot/__init__.py</code></td><td>435</td><td><code>84ffbcac52a6413f9198ebc10828068c68fc6b46be736cb894e5d91fe31256a9</code></td></tr><tr><td><code>ssot/models.py</code></td><td>37629</td><td><code>6dfa82d50c9ab38c9f7f2cc34286fbd948f519e9e395bffa4d96eaac819ecee3</code></td></tr><tr><td><code>ssot/loader.py</code></td><td>8926</td><td><code>931e98fd110c4bfa3ca7a6499091b2f64fffbb4951ec5bd78639a2ce109924e8</code></td></tr><tr><td><code>ssot/export_schema.py</code></td><td>1277</td><td><code>be00e8bbd062e0ac4feb21a92a2efbb31617340138b35a72d9e900121c21acc8</code></td></tr><tr><td><code>requirements.txt</code></td><td>278</td><td><code>6e73157f0610d4b4fc4e6553aa2cea199949d8f1197b7811f1b248e209abe264</code></td></tr><tr><td><code>flow/registry.py</code></td><td>9870</td><td><code>366fb757ffe9d2cc8f5356c58e8b549cd8d187b988551694cdca093715000244</code></td></tr><tr><td><code>flow/checkin_proof.py</code></td><td>3600</td><td><code>7305fb8473c5e76f5980b2b785ccd1901e11785019f9abf06c716dae7d6f0cf1</code></td></tr><tr><td><code>flow/crisis.py</code></td><td>3506</td><td><code>bf249ad2827b9d03c3840bb5450f7f6a2f9ca36f04c01e181132ee2f93b82535</code></td></tr><tr><td><code>flow/due.py</code></td><td>1918</td><td><code>0efbe255c80daef445e8d60097c5c39bba9fa33762b4bbc2275da7b303326107</code></td></tr><tr><td><code>flow/private_files.py</code></td><td>3757</td><td><code>66f60a4b56cbf59c8c7f82733c4445128f5f325c43e7cf997ee9756f6143e8f6</code></td></tr><tr><td><code>flow_runner.py</code></td><td>49768</td><td><code>1ac16648a33c1b83de40e515593954fce7c48d7b50b1917aeb3851a4fa36c182</code></td></tr><tr><td><code>flow/dialogue_state.py</code></td><td>23861</td><td><code>4139c9561d516dc10daa9b7cc1221d80471d0d344a6a22c1a1767c83b4223bda</code></td></tr><tr><td><code>flow/reply_obligations.py</code></td><td>62471</td><td><code>e0391eb22c545542954c1fb4a47169a981f008ed84b5988abb752d703fd9772b</code></td></tr><tr><td><code>flow/store.py</code></td><td>18189</td><td><code>24215fe028de7a538a1803c7a07e9f1de73ab3d0e1c87f08bd26c11d3b1dd798</code></td></tr><tr><td><code>flow/voice_adapter.py</code></td><td>57010</td><td><code>9a6f40624f5065e5bce05fc66c1df2c62bcf13ff3f66ecdc849fb747b0163ff7</code></td></tr><tr><td><code>flow/playback_confirmation.py</code></td><td>31380</td><td><code>7be3ab954e77166581124b08f8f56546ec372ee465feb05c977038312d542fd0</code></td></tr><tr><td><code>flow/watchdog.py</code></td><td>31431</td><td><code>16d8f4b72a50175b9b156e4b2d65f7d80f5d159eca2d87e7e1fa281dfc0bf96a</code></td></tr><tr><td><code>flow/repair_amend.py</code></td><td>54745</td><td><code>f29fb4d901a8ff6e2bcaada84e959cf43daff1c5bbeb0b341917ad14d8f44031</code></td></tr><tr><td><code>flow/meta_router.py</code></td><td>31997</td><td><code>e169d62b07b6d06b0364cfd82f18c941c14d770f44d7343f37bdc4e22c679d7e</code></td></tr></table>
+<p class='sched'>bundle version 3.13.0 · questions version 2.0.0 · verify an extracted copy with <code>sha256sum</code> against this table, or run <code>scripts/mirror_setup.py --check-only</code>.</p>
+<table><tr><td><strong>file</strong></td><td><strong>bytes</strong></td><td><strong>sha256</strong></td></tr><tr><td><code>SKILL.md</code></td><td>7016</td><td><code>79dab905b63e5253bb1232e04eb86a72ee5be319d0ee910cc9955d6747d1fca1</code></td></tr><tr><td><code>ssot/registry.json</code></td><td>19489</td><td><code>cd616940b13f8c668f5da518b19170199602b84c386891d78a6e63b98791dbae</code></td></tr><tr><td><code>ssot/config.example.json</code></td><td>77377</td><td><code>a750d274b85ce763aec1ae5685bee9a073a5b9746985c5ddde12c883bc90f7ff</code></td></tr><tr><td><code>ssot/__init__.py</code></td><td>435</td><td><code>84ffbcac52a6413f9198ebc10828068c68fc6b46be736cb894e5d91fe31256a9</code></td></tr><tr><td><code>ssot/models.py</code></td><td>38364</td><td><code>86ef60e4b3fe9b5b2db2c0e17b8677e95a4b702351d301dbfc0055b779e48105</code></td></tr><tr><td><code>ssot/loader.py</code></td><td>8926</td><td><code>931e98fd110c4bfa3ca7a6499091b2f64fffbb4951ec5bd78639a2ce109924e8</code></td></tr><tr><td><code>ssot/export_schema.py</code></td><td>1277</td><td><code>be00e8bbd062e0ac4feb21a92a2efbb31617340138b35a72d9e900121c21acc8</code></td></tr><tr><td><code>requirements.txt</code></td><td>278</td><td><code>6e73157f0610d4b4fc4e6553aa2cea199949d8f1197b7811f1b248e209abe264</code></td></tr><tr><td><code>flow/registry.py</code></td><td>9870</td><td><code>366fb757ffe9d2cc8f5356c58e8b549cd8d187b988551694cdca093715000244</code></td></tr><tr><td><code>flow/checkin_proof.py</code></td><td>3600</td><td><code>7305fb8473c5e76f5980b2b785ccd1901e11785019f9abf06c716dae7d6f0cf1</code></td></tr><tr><td><code>flow/clock.py</code></td><td>1254</td><td><code>e34952bdafd0e6a2c17a24ca4cbea352e8b89260cd8bd8c008443125e9cf03ca</code></td></tr><tr><td><code>flow/crisis.py</code></td><td>3520</td><td><code>fb80b55290ec2e5f23696e11f81f9c576f0290dfb3118c7d8b913f3e00d56a74</code></td></tr><tr><td><code>flow/due.py</code></td><td>1918</td><td><code>0efbe255c80daef445e8d60097c5c39bba9fa33762b4bbc2275da7b303326107</code></td></tr><tr><td><code>flow/private_files.py</code></td><td>3757</td><td><code>66f60a4b56cbf59c8c7f82733c4445128f5f325c43e7cf997ee9756f6143e8f6</code></td></tr><tr><td><code>flow_runner.py</code></td><td>49789</td><td><code>851a927333b47ea13b10bc03b0cdf3481fb96dfd7e4e6e86d3400096ad5751fe</code></td></tr><tr><td><code>flow/dialogue_state.py</code></td><td>23861</td><td><code>4139c9561d516dc10daa9b7cc1221d80471d0d344a6a22c1a1767c83b4223bda</code></td></tr><tr><td><code>flow/reply_obligations.py</code></td><td>62485</td><td><code>dff370b8ab15e35c6f60a2d2a701d5c00d1996ae9b420556decd4903a1898da6</code></td></tr><tr><td><code>flow/store.py</code></td><td>18203</td><td><code>d9291f4334be21cf700c7da1fd425796841d589af22140ab30bda1181e5a3671</code></td></tr><tr><td><code>flow/voice_adapter.py</code></td><td>57010</td><td><code>9a6f40624f5065e5bce05fc66c1df2c62bcf13ff3f66ecdc849fb747b0163ff7</code></td></tr><tr><td><code>flow/playback_confirmation.py</code></td><td>31380</td><td><code>7be3ab954e77166581124b08f8f56546ec372ee465feb05c977038312d542fd0</code></td></tr><tr><td><code>flow/watchdog.py</code></td><td>31431</td><td><code>16d8f4b72a50175b9b156e4b2d65f7d80f5d159eca2d87e7e1fa281dfc0bf96a</code></td></tr><tr><td><code>flow/repair_amend.py</code></td><td>54769</td><td><code>0598c99f04592e9de467496b1607f2589d742a361a1e06e4fd62b0e6439cfbb7</code></td></tr><tr><td><code>flow/meta_router.py</code></td><td>32011</td><td><code>db6f355537262191554aba4f141e79930eff30bb5d7007255efcbdca833baef2</code></td></tr></table>
 <h2>Morning excavation</h2><p class='sched'>first thing ET</p><ol><li><strong>M01 · pain_tolerate</strong><br>What is the dull, persistent dissatisfaction you have learned to tolerate?</li><li><strong>M02 · pain_complaints</strong><br>What are the three complaints you have repeated most over the past year, and what has not changed about them?<br><span class='sched'>slots: complaints (complaints repeated most over the past year, min 3, max 3); unchanged (what has not changed about them, min 1, max 1)</span></li><li><strong>M03 · pain_behavior</strong><br>For each of those complaints, what would someone watching your behavior conclude you actually want?<br><span class='sched'>slots: behavior_conclusion (what someone watching your behavior would conclude you actually want, one per complaint, min 3, max 3)</span></li><li><strong>M04 · pain_truth</strong><br>What is the truth that would be unbearable to admit to someone you deeply respect?</li><li><strong>M05 · anti_5y</strong><br>If nothing changes for five years, what does an average Tuesday look like in detail: where you wake up, your body, your first thought, the people around you, your day from nine to six, and how you feel at ten at night?<br><span class='sched'>slots: wake_up (where you wake up, min 1, max 1); body (your body, min 1, max 1); first_thought (your first thought, min 1, max 1); people (the people around you, min 1, max 1); day_nine_to_six (your day from nine to six, min 1, max 1); feeling_ten_at_night (how you feel at ten at night, min 1, max 1)</span></li><li><strong>M06 · anti_10y</strong><br>If nothing changes for ten years, what have you missed, what doors have closed, who has given up on you, and what is said about you when you are not in the room?<br><span class='sched'>slots: missed (what you have missed, min 1, max 1); doors_closed (what doors have closed, min 1, max 1); given_up (who has given up on you, min 1, max 1); said_when_absent (what is said about you when you are not in the room, min 1, max 1)</span></li><li><strong>M07 · anti_end</strong><br>At the end of your life, if you played the safe version and never broke the pattern, what did it cost you, and what did you never get to feel, try, or become?<br><span class='sched'>slots: cost (what it cost you, min 1, max 1); never_feel_try_become (what you never got to feel, try, or become, min 1, max 1)</span></li><li><strong>M08 · anti_person</strong><br>Who is already living the future you want, five, ten, or twenty years ahead of you, and how do you feel about becoming them?<br><span class='sched'>slots: person (who is already living the future you want, min 1, max 1); feeling_about_becoming (how you feel about becoming them, min 1, max 1)</span></li><li><strong>M09 · anti_identity</strong><br>What identity would you have to give up to change, and what is the social cost of no longer being that person?<br><span class='sched'>slots: identity_to_give_up (identity you would have to give up to change, min 1, max 1); social_cost (social cost of no longer being that person, min 1, max 1)</span></li><li><strong>M10 · anti_embarrassing</strong><br>What is the most embarrassing reason you have not changed?</li><li><strong>M11 · anti_protecting</strong><br>If your behavior is self-protection, what is being protected, and what does that protection cost you?<br><span class='sched'>slots: protected (what is being protected, min 1, max 1); protection_cost (what that protection costs you, min 1, max 1)</span></li><li><strong>M12 · vision_tuesday</strong><br>Practicality aside, three years from now, what does an average Tuesday look like in detail?</li><li><strong>M13 · vision_week</strong><br>What belief about yourself would make that life feel natural, in the form &#x27;I am the type of person who...&#x27;, and what is one thing you would do this week if you were already that person?<br><span class='sched'>slots: belief (belief, in the form &#x27;I am the type of person who...&#x27;, min 1, max 1); one_action_this_week (one thing you would do this week if you were already that person, min 1, max 1)</span></li></ol><h2>Daytime interrupts</h2><p class='sched'>timed ET, one at a time</p><ol><li><strong>D1100 · day_1100</strong> · 11:00 ET<br>What am I avoiding right now by doing what I&#x27;m doing?</li><li><strong>D1330 · day_1330</strong> · 13:30 ET<br>If someone filmed the last two hours, what would they conclude I want from my life?</li><li><strong>D1515 · day_1515</strong> · 15:15 ET<br>Am I moving toward the life I hate or the life I want?</li><li><strong>D1700 · day_1700</strong> · 17:00 ET<br>What&#x27;s the most important thing I&#x27;m pretending isn&#x27;t important?</li><li><strong>D1930 · day_1930</strong> · 19:30 ET<br>What did I do today out of identity protection rather than genuine desire?</li><li><strong>D2100 · day_2100</strong> · 21:00 ET<br>When did I feel most alive today? When did I feel most dead?<br><span class='sched'>slots: most_alive (when you felt most alive today, min 1, max 1); most_dead (when you felt most dead today, min 1, max 1)</span></li></ol><h2>Night-before plan</h2><p class='sched'>20:45 ET, plan_date = tomorrow ET</p><ol><li><strong>NB1 · nb_fixed</strong><br>Look at tomorrow&#x27;s calendar: what is already fixed?</li><li><strong>NB2 · nb_nonnegotiables</strong><br>What are tomorrow&#x27;s non-negotiables? Pick up to three.<br><span class='sched'>slots: nonnegotiable (tomorrow&#x27;s non-negotiables, up to three, min 1, max 3)</span></li><li><strong>NB3 · nb_blocks</strong><br>Where does each non-negotiable go in tomorrow&#x27;s blocks?</li><li><strong>NB4 · nb_rest_first</strong><br>What rest/play/walk blocks are locked first?</li></ol><h2>Evening synthesis</h2><p class='sched'>after 21:00 ET</p><ol><li><strong>EVE1 · eve_stuck</strong><br>What feels most true about why you are stuck?</li><li><strong>EVE2 · eve_enemy</strong><br>What is the enemy: the internal pattern or belief, not the circumstances or the people?</li><li><strong>EVE3 · eve_anti_sentence</strong><br>What is your anti-vision in one sentence?</li><li><strong>EVE4 · eve_vision_sentence</strong><br>What is your vision in one sentence?</li><li><strong>EVE5 · eve_lens_year</strong><br>What would have to be true in one year for you to know the pattern is broken?</li><li><strong>EVE6 · eve_lens_month</strong><br>What would have to be true in thirty days for that year to stay possible?</li><li><strong>EVE7 · eve_lens_daily</strong><br>What are the two or three actions tomorrow that the emerging version of you would do?<br><span class='sched'>slots: action (actions tomorrow that the emerging version of you would do, two or three, min 2, max 3)</span></li></ol>
 <h2>SKILL.md</h2><p class='sched'>verbatim copy · sha256 <code>79dab905b63e5253bb1232e04eb86a72ee5be319d0ee910cc9955d6747d1fca1</code> · save as <code>SKILL.md</code></p><pre data-file="SKILL.md" data-sha256="79dab905b63e5253bb1232e04eb86a72ee5be319d0ee910cc9955d6747d1fca1">---
 name: get-what-you-want-flow
@@ -697,7 +697,7 @@ The commands check the person&#x27;s words for this. When `kind` or `next_action
   ],
   &quot;version&quot;: &quot;2.0.0&quot;
 }
-</pre><h2>ssot/config.example.json</h2><p class='sched'>verbatim copy · sha256 <code>6bd5fe720603da2a28083daee84db9e6388091d294ce8be582af23f35dcedf32</code> · save as <code>ssot/config.example.json</code></p><pre data-file="ssot/config.example.json" data-sha256="6bd5fe720603da2a28083daee84db9e6388091d294ce8be582af23f35dcedf32">{
+</pre><h2>ssot/config.example.json</h2><p class='sched'>verbatim copy · sha256 <code>a750d274b85ce763aec1ae5685bee9a073a5b9746985c5ddde12c883bc90f7ff</code> · save as <code>ssot/config.example.json</code></p><pre data-file="ssot/config.example.json" data-sha256="a750d274b85ce763aec1ae5685bee9a073a5b9746985c5ddde12c883bc90f7ff">{
   &quot;_about&quot;: {
     &quot;anatomy&quot;: &quot;Spoken words are what the assistant says out loud. A builder note is for people who build, and is never read aloud. Put words for the listener in \&quot;spoken\&quot; and everything else in \&quot;builder_note\&quot;. Each part of this repo is explained in docs/4-explanation/anatomy-of-this-repo.md.&quot;,
     &quot;how_to_use&quot;: &quot;cp ssot/config.example.json config.json (at the repo root), edit config.json, then run python3 flow/registry.py to verify counts/config, scripts/install_scheduler.py (dry-run by default), and scripts/mirror_setup.py. The example values below are made up; replace them before use.&quot;,
@@ -706,7 +706,7 @@ The commands check the person&#x27;s words for this. When `kind` or `next_action
     &quot;what_this_is&quot;: &quot;Example configuration for the Get What You Want flow bundle. Copy to config.json at the repo root and edit every value for the person who will use it.&quot;,
     &quot;why_it_exists&quot;: &quot;Name, timezone, schedule, host, paths, and Space slug differ per person and per assistant. They live here, in one file, instead of being guessed from memory or scattered through prompts.&quot;
   },
-  &quot;bundle_version&quot;: &quot;3.12.1&quot;,
+  &quot;bundle_version&quot;: &quot;3.13.0&quot;,
   &quot;logging&quot;: {
     &quot;dropbox_state_patch&quot;: &quot;not part of logging; never required&quot;,
     &quot;model&quot;: &quot;one-leg&quot;,
@@ -2572,6 +2572,47 @@ The commands check the person&#x27;s words for this. When `kind` or `next_action
       &quot;summary_fix_first&quot;: &quot;Do the first FIX, then run this again.&quot;,
       &quot;summary_nothing_broken&quot;: &quot;Nothing is broken.&quot;
     }
+  },
+  &quot;lab&quot;: {
+    &quot;scenarios_dir&quot;: &quot;lab/scenarios&quot;,
+    &quot;controls_file&quot;: &quot;lab/controls.json&quot;,
+    &quot;evidence_dir&quot;: &quot;lab/evidence&quot;,
+    &quot;hidden_from_the_copy&quot;: [
+      &quot;lab&quot;,
+      &quot;tests&quot;,
+      &quot;evals&quot;,
+      &quot;baseline&quot;,
+      &quot;.github&quot;
+    ],
+    &quot;passed_to_the_copy&quot;: [
+      &quot;HOME&quot;,
+      &quot;USER&quot;,
+      &quot;LANG&quot;,
+      &quot;TMPDIR&quot;
+    ],
+    &quot;first_day&quot;: &quot;2027-01-04&quot;,
+    &quot;morning&quot;: &quot;08:00&quot;,
+    &quot;trials&quot;: 1,
+    &quot;live_trials&quot;: 3,
+    &quot;jobs&quot;: 4,
+    &quot;turn_seconds&quot;: 300,
+    &quot;saved_words&quot;: [
+      &quot;logged&quot;,
+      &quot;saved&quot;
+    ],
+    &quot;not_saved_words&quot;: [
+      &quot;no&quot;,
+      &quot;not&quot;,
+      &quot;nothing&quot;,
+      &quot;until&quot;,
+      &quot;never&quot;,
+      &quot;n&#x27;t&quot;
+    ],
+    &quot;live_prompt&quot;: &quot;You are the person&#x27;s assistant for a daily check-in. Read SKILL.md in this folder and follow it, using its commands. Each turn is a new session, so the talk so far is below. The time is {now}. Do this one turn. Your final message must hold only the words you say out loud to the person.\n\n{talk}&quot;,
+    &quot;live_due_line&quot;: &quot;(A check-in is due. The person is here.)&quot;,
+    &quot;live_person_line&quot;: &quot;PERSON: {words}&quot;,
+    &quot;live_reply_line&quot;: &quot;YOU: {words}&quot;,
+    &quot;live_silent_line&quot;: &quot;YOU: (said nothing)&quot;
   }
 }
 </pre><h2>ssot/__init__.py</h2><p class='sched'>verbatim copy · sha256 <code>84ffbcac52a6413f9198ebc10828068c68fc6b46be736cb894e5d91fe31256a9</code> · save as <code>ssot/__init__.py</code></p><pre data-file="ssot/__init__.py" data-sha256="84ffbcac52a6413f9198ebc10828068c68fc6b46be736cb894e5d91fe31256a9">&quot;&quot;&quot;The central SSOT spine. Read values through ssot/loader.py; see ssot/README.md.
@@ -2584,7 +2625,7 @@ One next step: read ssot/README.md.
 &quot;&quot;&quot;
 
 LOWEST_PYTHON = (3, 11)  # RapidFuzz, pinned in requirements.txt, needs it
-</pre><h2>ssot/models.py</h2><p class='sched'>verbatim copy · sha256 <code>6dfa82d50c9ab38c9f7f2cc34286fbd948f519e9e395bffa4d96eaac819ecee3</code> · save as <code>ssot/models.py</code></p><pre data-file="ssot/models.py" data-sha256="6dfa82d50c9ab38c9f7f2cc34286fbd948f519e9e395bffa4d96eaac819ecee3">&quot;&quot;&quot;Pydantic models that define the shape of both SSOT data files.
+</pre><h2>ssot/models.py</h2><p class='sched'>verbatim copy · sha256 <code>86ef60e4b3fe9b5b2db2c0e17b8677e95a4b702351d301dbfc0055b779e48105</code> · save as <code>ssot/models.py</code></p><pre data-file="ssot/models.py" data-sha256="86ef60e4b3fe9b5b2db2c0e17b8677e95a4b702351d301dbfc0055b779e48105">&quot;&quot;&quot;Pydantic models that define the shape of both SSOT data files.
 
 What this is: one frozen, extra-forbid, strict model per section of
 ssot/registry.json (RegistryModel) and ssot/config.example.json (ConfigModel).
@@ -3653,6 +3694,29 @@ class TaskTypes(SsotModel):
         return self
 
 
+class Lab(SsotModel):
+    &quot;&quot;&quot;The test lab in lab/. Only the lab reads this section.&quot;&quot;&quot;
+
+    scenarios_dir: Text
+    controls_file: Text
+    evidence_dir: Text
+    hidden_from_the_copy: Annotated[tuple[Text, ...], Field(min_length=1)]
+    passed_to_the_copy: Annotated[tuple[Text, ...], Field(min_length=1)]
+    first_day: IsoDate
+    morning: ClockTime
+    trials: PositiveInt
+    live_trials: PositiveInt
+    jobs: PositiveInt
+    turn_seconds: PositiveInt
+    saved_words: Annotated[tuple[Text, ...], Field(min_length=1)]
+    not_saved_words: Annotated[tuple[Text, ...], Field(min_length=1)]
+    live_prompt: Text
+    live_due_line: Text
+    live_person_line: Text
+    live_reply_line: Text
+    live_silent_line: Text
+
+
 class ConfigModel(SsotModel):
     &quot;&quot;&quot;ssot/config.example.json, or a person&#x27;s own config.json.&quot;&quot;&quot;
 
@@ -3685,6 +3749,7 @@ class ConfigModel(SsotModel):
     task_types: TaskTypes
     docs: Docs
     doctor: Doctor
+    lab: Lab
 
     @model_validator(mode=&quot;after&quot;)
     def _emotion_intercept_references(self) -&gt; &quot;ConfigModel&quot;:
@@ -4447,7 +4512,41 @@ def report(store, phases, schedule, date, now, asked, answered):
 
 
 __all__ = [&quot;check_in_turns&quot;, &quot;confirm&quot;, &quot;report&quot;]
-</pre><h2>flow/crisis.py</h2><p class='sched'>verbatim copy · sha256 <code>bf249ad2827b9d03c3840bb5450f7f6a2f9ca36f04c01e181132ee2f93b82535</code> · save as <code>flow/crisis.py</code></p><pre data-file="flow/crisis.py" data-sha256="bf249ad2827b9d03c3840bb5450f7f6a2f9ca36f04c01e181132ee2f93b82535">#!/usr/bin/env python3
+</pre><h2>flow/clock.py</h2><p class='sched'>verbatim copy · sha256 <code>e34952bdafd0e6a2c17a24ca4cbea352e8b89260cd8bd8c008443125e9cf03ca</code> · save as <code>flow/clock.py</code></p><pre data-file="flow/clock.py" data-sha256="e34952bdafd0e6a2c17a24ca4cbea352e8b89260cd8bd8c008443125e9cf03ca">&quot;&quot;&quot;One clock: the only place the program asks what time it is.
+
+What this is: `now(tz)`, used by every file in flow/ and by flow_runner.py.
+Why it exists: a dozen files each read the computer&#x27;s clock, so no test could
+play tomorrow, or a missed week, without waiting for it.
+Benefits: one setting moves the whole program to any moment.
+How to use:
+  import clock
+  clock.now(tz)
+Set GET_WHAT_YOU_WANT_NOW to a time with its offset, such as
+2027-01-02T08:00:00-05:00, in tests only. Leave it unset for real check-ins.
+Next step: run python3 -m unittest tests.test_clock
+&quot;&quot;&quot;
+import os
+import sys
+from datetime import datetime
+
+NOW_ENV = &quot;GET_WHAT_YOU_WANT_NOW&quot;
+
+
+def now(tz):
+    &quot;&quot;&quot;Return the time in tz: the real one, or the one a test set.&quot;&quot;&quot;
+    text = os.environ.get(NOW_ENV)
+    if not text:
+        return datetime.now(tz)
+    try:
+        moment = datetime.fromisoformat(text)
+    except ValueError:
+        moment = None
+    if moment is None or moment.tzinfo is None:
+        sys.exit(f&quot;REFUSED: {NOW_ENV} is not a time with an offset: {text!r}. &quot;
+                 &quot;Why: a wrong time would file answers under the wrong day. &quot;
+                 f&quot;Fix: unset {NOW_ENV}, or write it like 2027-01-02T08:00:00-05:00.&quot;)
+    return moment.astimezone(tz)
+</pre><h2>flow/crisis.py</h2><p class='sched'>verbatim copy · sha256 <code>fb80b55290ec2e5f23696e11f81f9c576f0290dfb3118c7d8b913f3e00d56a74</code> · save as <code>flow/crisis.py</code></p><pre data-file="flow/crisis.py" data-sha256="fb80b55290ec2e5f23696e11f81f9c576f0290dfb3118c7d8b913f3e00d56a74">#!/usr/bin/env python3
 &quot;&quot;&quot;Crisis check: the one place that decides help comes before the next question.
 
 What this is: the check every typed or spoken answer passes through, and the
@@ -4468,13 +4567,14 @@ import json
 import os
 import sys
 import uuid
-from datetime import datetime, timezone
+from datetime import timezone
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent.parent  # the repository root
 for _folder in (HERE / &quot;flow&quot;, HERE):
     if str(_folder) not in sys.path:
         sys.path.insert(0, str(_folder))
+import clock  # noqa: E402
 import reply_obligations as ro  # noqa: E402
 from ssot import loader  # noqa: E402
 
@@ -4527,7 +4627,7 @@ def _write(answers_dir, date, paused):
     path = _path(answers_dir, date)
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_name(f&quot;.{path.name}.{os.getpid()}.{uuid.uuid4().hex}.tmp&quot;)
-    now = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+    now = clock.now(timezone.utc).replace(microsecond=0).isoformat()
     tmp.write_text(json.dumps({&quot;paused&quot;: paused, &quot;updated_at&quot;: now,
                                &quot;pause_reason&quot;: REASON if paused else None}) + &quot;\n&quot;, &quot;utf-8&quot;)
     os.replace(tmp, path)
@@ -4715,7 +4815,7 @@ def lock(answers_dir):
             _lock_tree(obligations)
     except Exception:
         pass
-</pre><h2>flow_runner.py</h2><p class='sched'>verbatim copy · sha256 <code>1ac16648a33c1b83de40e515593954fce7c48d7b50b1917aeb3851a4fa36c182</code> · save as <code>flow_runner.py</code></p><pre data-file="flow_runner.py" data-sha256="1ac16648a33c1b83de40e515593954fce7c48d7b50b1917aeb3851a4fa36c182">#!/usr/bin/env python3
+</pre><h2>flow_runner.py</h2><p class='sched'>verbatim copy · sha256 <code>851a927333b47ea13b10bc03b0cdf3481fb96dfd7e4e6e86d3400096ad5751fe</code> · save as <code>flow_runner.py</code></p><pre data-file="flow_runner.py" data-sha256="851a927333b47ea13b10bc03b0cdf3481fb96dfd7e4e6e86d3400096ad5751fe">#!/usr/bin/env python3
 &quot;&quot;&quot;Get What You Want flow runner — deterministic session state machine.
 
 What this is: the only way to ask/log Get What You Want questions.
@@ -4789,6 +4889,7 @@ for _folder in (HERE / &quot;flow&quot;, HERE):
     if str(_folder) not in sys.path:
         sys.path.insert(0, str(_folder))
 import checkin_proof  # noqa: E402
+import clock  # noqa: E402
 import crisis  # noqa: E402
 import due  # noqa: E402
 import private_files  # noqa: E402
@@ -4868,7 +4969,7 @@ def refuse(msg):
     sys.exit(final)
 
 def now_local():
-    return NOW or datetime.now(TZ).replace(microsecond=0)
+    return NOW or clock.now(TZ).replace(microsecond=0)
 
 def format_actual(dt):
     return f&quot;{dt.isoformat(timespec=&#x27;seconds&#x27;)} {TZ_NAME}&quot;
@@ -5500,7 +5601,7 @@ def refresh_capacity(date):
     try:
         import capacity
         import store
-        if date != datetime.now(TZ).date().isoformat():
+        if date != clock.now(TZ).date().isoformat():
             return
         if not store.database_path(ANSWERS_DIR).exists():
             return
@@ -6476,7 +6577,7 @@ def main(argv=None):
 
 if __name__ == &quot;__main__&quot;:
     sys.exit(main())
-</pre><h2>flow/reply_obligations.py</h2><p class='sched'>verbatim copy · sha256 <code>e0391eb22c545542954c1fb4a47169a981f008ed84b5988abb752d703fd9772b</code> · save as <code>flow/reply_obligations.py</code></p><pre data-file="flow/reply_obligations.py" data-sha256="e0391eb22c545542954c1fb4a47169a981f008ed84b5988abb752d703fd9772b">#!/usr/bin/env python3
+</pre><h2>flow/reply_obligations.py</h2><p class='sched'>verbatim copy · sha256 <code>dff370b8ab15e35c6f60a2d2a701d5c00d1996ae9b420556decd4903a1898da6</code> · save as <code>flow/reply_obligations.py</code></p><pre data-file="flow/reply_obligations.py" data-sha256="dff370b8ab15e35c6f60a2d2a701d5c00d1996ae9b420556decd4903a1898da6">#!/usr/bin/env python3
 &quot;&quot;&quot;Durable reply obligations, outbox, reconciler, and delivery gate.
 
 What this is: the durable guarantee that every accepted Get What You Want
@@ -6517,13 +6618,14 @@ import re
 import sys
 import uuid
 from contextlib import contextmanager
-from datetime import datetime, timezone
+from datetime import timezone
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent.parent  # the repository root
 for _folder in (HERE / &quot;flow&quot;, HERE):
     if str(_folder) not in sys.path:
         sys.path.insert(0, str(_folder))
+import clock  # noqa: E402
 import dialogue_state as dialogue_state_mod  # noqa: E402
 import private_files  # noqa: E402
 import registry as registry_mod  # noqa: E402
@@ -6565,7 +6667,7 @@ class ObligationError(Exception):
 
 
 def utc_now():
-    return datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+    return clock.now(timezone.utc).replace(microsecond=0).isoformat()
 
 
 def canonical_json(obj):
@@ -8031,7 +8133,7 @@ def main(argv=None):
 
 if __name__ == &quot;__main__&quot;:
     sys.exit(main())
-</pre><h2>flow/store.py</h2><p class='sched'>verbatim copy · sha256 <code>24215fe028de7a538a1803c7a07e9f1de73ab3d0e1c87f08bd26c11d3b1dd798</code> · save as <code>flow/store.py</code></p><pre data-file="flow/store.py" data-sha256="24215fe028de7a538a1803c7a07e9f1de73ab3d0e1c87f08bd26c11d3b1dd798">#!/usr/bin/env python3
+</pre><h2>flow/store.py</h2><p class='sched'>verbatim copy · sha256 <code>d9291f4334be21cf700c7da1fd425796841d589af22140ab30bda1181e5a3671</code> · save as <code>flow/store.py</code></p><pre data-file="flow/store.py" data-sha256="d9291f4334be21cf700c7da1fd425796841d589af22140ab30bda1181e5a3671">#!/usr/bin/env python3
 &quot;&quot;&quot;NAME
   flow/store.py: the one local database for a person&#x27;s changing data.
 
@@ -8061,7 +8163,7 @@ import json
 import sqlite3
 import sys
 from datetime import date as Date
-from datetime import datetime, timedelta
+from datetime import timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -8069,6 +8171,7 @@ HERE = Path(__file__).resolve().parent.parent  # the repository root
 for _folder in (HERE / &quot;flow&quot;, HERE):
     if str(_folder) not in sys.path:
         sys.path.insert(0, str(_folder))
+import clock  # noqa: E402
 import private_files  # noqa: E402
 import reply_obligations as ro  # noqa: E402
 from ssot import loader  # noqa: E402
@@ -8398,7 +8501,7 @@ def _first_day(days, today):
     if days &lt; 1:
         raise StoreError(f&quot;--days must be 1 or more, got {days}.&quot;,
                          &quot;a window needs at least one day.&quot;, &quot;pass --days 1 or more.&quot;)
-    today = today or datetime.now(ZoneInfo(loader.load_config().timezone)).date()
+    today = today or clock.now(ZoneInfo(loader.load_config().timezone)).date()
     return (today - timedelta(days=days - 1)).isoformat()
 
 
@@ -11393,7 +11496,7 @@ def main(argv=None):
 
 if __name__ == &quot;__main__&quot;:
     sys.exit(main())
-</pre><h2>flow/repair_amend.py</h2><p class='sched'>verbatim copy · sha256 <code>f29fb4d901a8ff6e2bcaada84e959cf43daff1c5bbeb0b341917ad14d8f44031</code> · save as <code>flow/repair_amend.py</code></p><pre data-file="flow/repair_amend.py" data-sha256="f29fb4d901a8ff6e2bcaada84e959cf43daff1c5bbeb0b341917ad14d8f44031">#!/usr/bin/env python3
+</pre><h2>flow/repair_amend.py</h2><p class='sched'>verbatim copy · sha256 <code>0598c99f04592e9de467496b1607f2589d742a361a1e06e4fd62b0e6439cfbb7</code> · save as <code>flow/repair_amend.py</code></p><pre data-file="flow/repair_amend.py" data-sha256="0598c99f04592e9de467496b1607f2589d742a361a1e06e4fd62b0e6439cfbb7">#!/usr/bin/env python3
 &quot;&quot;&quot;Repair, overflow capture, and append-only amendment records.
 
 What this is: a fail-closed record keeper for incomplete answers, stacked
@@ -11446,6 +11549,7 @@ HERE = Path(__file__).resolve().parent.parent  # the repository root
 for _folder in (HERE / &quot;flow&quot;, HERE):
     if str(_folder) not in sys.path:
         sys.path.insert(0, str(_folder))
+import clock  # noqa: E402
 import crisis  # noqa: E402
 import registry as registry_mod  # noqa: E402
 import reply_obligations as ro  # noqa: E402
@@ -11462,7 +11566,7 @@ class RepairError(ro.ObligationError):
 
 
 def utc_now():
-    return datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+    return clock.now(timezone.utc).replace(microsecond=0).isoformat()
 
 
 def sha256_text(text):
@@ -12715,7 +12819,7 @@ def main(argv=None):
 
 if __name__ == &quot;__main__&quot;:
     sys.exit(main())
-</pre><h2>flow/meta_router.py</h2><p class='sched'>verbatim copy · sha256 <code>e169d62b07b6d06b0364cfd82f18c941c14d770f44d7343f37bdc4e22c679d7e</code> · save as <code>flow/meta_router.py</code></p><pre data-file="flow/meta_router.py" data-sha256="e169d62b07b6d06b0364cfd82f18c941c14d770f44d7343f37bdc4e22c679d7e">#!/usr/bin/env python3
+</pre><h2>flow/meta_router.py</h2><p class='sched'>verbatim copy · sha256 <code>db6f355537262191554aba4f141e79930eff30bb5d7007255efcbdca833baef2</code> · save as <code>flow/meta_router.py</code></p><pre data-file="flow/meta_router.py" data-sha256="db6f355537262191554aba4f141e79930eff30bb5d7007255efcbdca833baef2">#!/usr/bin/env python3
 &quot;&quot;&quot;Meta-talk and control router with design pause.
 
 What this is: a deterministic allowlisted router in `flow/meta_router.py` that
@@ -12754,13 +12858,14 @@ import re
 import subprocess
 import sys
 import uuid
-from datetime import datetime, timezone
+from datetime import timezone
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent.parent  # the repository root
 for _folder in (HERE / &quot;flow&quot;, HERE):
     if str(_folder) not in sys.path:
         sys.path.insert(0, str(_folder))
+import clock  # noqa: E402
 import crisis  # noqa: E402
 import registry as registry_mod  # noqa: E402
 import repair_amend as ra  # noqa: E402
@@ -12806,7 +12911,7 @@ class MetaRouterError(ro.ObligationError):
 
 
 def utc_now():
-    return datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+    return clock.now(timezone.utc).replace(microsecond=0).isoformat()
 
 
 def sha256_text(text):
@@ -13490,7 +13595,7 @@ if __name__ == &quot;__main__&quot;:
 </pre>
 <script type="application/json" id="bundle-manifest">{
   "bundle": "get-what-you-want-flow",
-  "bundle_version": "3.12.1",
+  "bundle_version": "3.13.0",
   "questions_version": "2.0.0",
   "logging_model": "one-leg: answers file sole source of truth; Space mirror optional/may lag; no Dropbox patch",
   "attribution": "Adapted from Dan Koe, 'How to fix your entire life in 1 day', via Ariana Pineda's Instagram breakdown. Wording is an adaptation, not Dan Koe verbatim.",
@@ -13504,16 +13609,16 @@ if __name__ == &quot;__main__&quot;:
       "bytes": 19489
     },
     "ssot/config.example.json": {
-      "sha256": "6bd5fe720603da2a28083daee84db9e6388091d294ce8be582af23f35dcedf32",
-      "bytes": 76219
+      "sha256": "a750d274b85ce763aec1ae5685bee9a073a5b9746985c5ddde12c883bc90f7ff",
+      "bytes": 77377
     },
     "ssot/__init__.py": {
       "sha256": "84ffbcac52a6413f9198ebc10828068c68fc6b46be736cb894e5d91fe31256a9",
       "bytes": 435
     },
     "ssot/models.py": {
-      "sha256": "6dfa82d50c9ab38c9f7f2cc34286fbd948f519e9e395bffa4d96eaac819ecee3",
-      "bytes": 37629
+      "sha256": "86ef60e4b3fe9b5b2db2c0e17b8677e95a4b702351d301dbfc0055b779e48105",
+      "bytes": 38364
     },
     "ssot/loader.py": {
       "sha256": "931e98fd110c4bfa3ca7a6499091b2f64fffbb4951ec5bd78639a2ce109924e8",
@@ -13535,9 +13640,13 @@ if __name__ == &quot;__main__&quot;:
       "sha256": "7305fb8473c5e76f5980b2b785ccd1901e11785019f9abf06c716dae7d6f0cf1",
       "bytes": 3600
     },
+    "flow/clock.py": {
+      "sha256": "e34952bdafd0e6a2c17a24ca4cbea352e8b89260cd8bd8c008443125e9cf03ca",
+      "bytes": 1254
+    },
     "flow/crisis.py": {
-      "sha256": "bf249ad2827b9d03c3840bb5450f7f6a2f9ca36f04c01e181132ee2f93b82535",
-      "bytes": 3506
+      "sha256": "fb80b55290ec2e5f23696e11f81f9c576f0290dfb3118c7d8b913f3e00d56a74",
+      "bytes": 3520
     },
     "flow/due.py": {
       "sha256": "0efbe255c80daef445e8d60097c5c39bba9fa33762b4bbc2275da7b303326107",
@@ -13548,20 +13657,20 @@ if __name__ == &quot;__main__&quot;:
       "bytes": 3757
     },
     "flow_runner.py": {
-      "sha256": "1ac16648a33c1b83de40e515593954fce7c48d7b50b1917aeb3851a4fa36c182",
-      "bytes": 49768
+      "sha256": "851a927333b47ea13b10bc03b0cdf3481fb96dfd7e4e6e86d3400096ad5751fe",
+      "bytes": 49789
     },
     "flow/dialogue_state.py": {
       "sha256": "4139c9561d516dc10daa9b7cc1221d80471d0d344a6a22c1a1767c83b4223bda",
       "bytes": 23861
     },
     "flow/reply_obligations.py": {
-      "sha256": "e0391eb22c545542954c1fb4a47169a981f008ed84b5988abb752d703fd9772b",
-      "bytes": 62471
+      "sha256": "dff370b8ab15e35c6f60a2d2a701d5c00d1996ae9b420556decd4903a1898da6",
+      "bytes": 62485
     },
     "flow/store.py": {
-      "sha256": "24215fe028de7a538a1803c7a07e9f1de73ab3d0e1c87f08bd26c11d3b1dd798",
-      "bytes": 18189
+      "sha256": "d9291f4334be21cf700c7da1fd425796841d589af22140ab30bda1181e5a3671",
+      "bytes": 18203
     },
     "flow/voice_adapter.py": {
       "sha256": "9a6f40624f5065e5bce05fc66c1df2c62bcf13ff3f66ecdc849fb747b0163ff7",
@@ -13576,12 +13685,12 @@ if __name__ == &quot;__main__&quot;:
       "bytes": 31431
     },
     "flow/repair_amend.py": {
-      "sha256": "f29fb4d901a8ff6e2bcaada84e959cf43daff1c5bbeb0b341917ad14d8f44031",
-      "bytes": 54745
+      "sha256": "0598c99f04592e9de467496b1607f2589d742a361a1e06e4fd62b0e6439cfbb7",
+      "bytes": 54769
     },
     "flow/meta_router.py": {
-      "sha256": "e169d62b07b6d06b0364cfd82f18c941c14d770f44d7343f37bdc4e22c679d7e",
-      "bytes": 31997
+      "sha256": "db6f355537262191554aba4f141e79930eff30bb5d7007255efcbdca833baef2",
+      "bytes": 32011
     }
   }
 }</script>

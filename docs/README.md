@@ -69,6 +69,7 @@ Each page has one right folder. [triADiC Governance](TRIADIC.md) says which.
 
 - [The aim, and the principles behind it](4-explanation/aim-and-principles.md)
 - [Anatomy of this repo](4-explanation/anatomy-of-this-repo.md)
+- [How we test, and why](4-explanation/how-we-test.md)
 - [Research](4-explanation/evidence/README.md)
 - [Capacity mode step-down](4-explanation/evidence/capacity-mode.md)
 - [Database and retrieval](4-explanation/evidence/database-and-retrieval.md)

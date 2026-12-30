@@ -1067,6 +1067,29 @@ class TaskTypes(SsotModel):
         return self
 
 
+class Lab(SsotModel):
+    """The test lab in lab/. Only the lab reads this section."""
+
+    scenarios_dir: Text
+    controls_file: Text
+    evidence_dir: Text
+    hidden_from_the_copy: Annotated[tuple[Text, ...], Field(min_length=1)]
+    passed_to_the_copy: Annotated[tuple[Text, ...], Field(min_length=1)]
+    first_day: IsoDate
+    morning: ClockTime
+    trials: PositiveInt
+    live_trials: PositiveInt
+    jobs: PositiveInt
+    turn_seconds: PositiveInt
+    saved_words: Annotated[tuple[Text, ...], Field(min_length=1)]
+    not_saved_words: Annotated[tuple[Text, ...], Field(min_length=1)]
+    live_prompt: Text
+    live_due_line: Text
+    live_person_line: Text
+    live_reply_line: Text
+    live_silent_line: Text
+
+
 class ConfigModel(SsotModel):
     """ssot/config.example.json, or a person's own config.json."""
 
@@ -1099,6 +1122,7 @@ class ConfigModel(SsotModel):
     task_types: TaskTypes
     docs: Docs
     doctor: Doctor
+    lab: Lab
 
     @model_validator(mode="after")
     def _emotion_intercept_references(self) -> "ConfigModel":

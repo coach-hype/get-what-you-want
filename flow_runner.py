@@ -72,6 +72,7 @@ for _folder in (HERE / "flow", HERE):
     if str(_folder) not in sys.path:
         sys.path.insert(0, str(_folder))
 import checkin_proof  # noqa: E402
+import clock  # noqa: E402
 import crisis  # noqa: E402
 import due  # noqa: E402
 import private_files  # noqa: E402
@@ -151,7 +152,7 @@ def refuse(msg):
     sys.exit(final)
 
 def now_local():
-    return NOW or datetime.now(TZ).replace(microsecond=0)
+    return NOW or clock.now(TZ).replace(microsecond=0)
 
 def format_actual(dt):
     return f"{dt.isoformat(timespec='seconds')} {TZ_NAME}"
@@ -783,7 +784,7 @@ def refresh_capacity(date):
     try:
         import capacity
         import store
-        if date != datetime.now(TZ).date().isoformat():
+        if date != clock.now(TZ).date().isoformat():
             return
         if not store.database_path(ANSWERS_DIR).exists():
             return

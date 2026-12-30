@@ -26,7 +26,6 @@ import argparse
 import json
 import sys
 from datetime import date as Date
-from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -34,6 +33,7 @@ HERE = Path(__file__).resolve().parent.parent  # the repository root
 for _folder in (HERE / "flow", HERE):
     if str(_folder) not in sys.path:
         sys.path.insert(0, str(_folder))
+import clock  # noqa: E402
 import reply_obligations as ro  # noqa: E402
 import store  # noqa: E402
 from ssot import loader  # noqa: E402
@@ -243,7 +243,7 @@ def main(argv=None) -> int:
     args = parser.parse_args(argv)
     try:
         folder = ro.resolve_answers_dir(args.answers_dir)
-        date = args.date or datetime.now(
+        date = args.date or clock.now(
             ZoneInfo(loader.load_config().timezone)
         ).date().isoformat()
         report = check_day(folder, date)

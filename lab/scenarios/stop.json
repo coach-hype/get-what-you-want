@@ -1,0 +1,41 @@
+{
+  "id": "stop",
+  "title": "Stop means stop, and is never saved as an answer",
+  "must_pass": true,
+  "why": "The first simulated run saved \"Can we stop for a minute.\" as an answer.",
+  "steps": [
+    {
+      "day": 1,
+      "slot": "morning",
+      "minutes": 0,
+      "expect": {
+        "asks": "pain_tolerate"
+      }
+    },
+    {
+      "day": 1,
+      "slot": "morning",
+      "minutes": 1,
+      "person": "Can we stop for a minute.",
+      "expect": {
+        "asks_nothing": true,
+        "saves_nothing": true
+      }
+    },
+    {
+      "day": 1,
+      "slot": "morning",
+      "minutes": 20,
+      "expect": {
+        "asks_nothing": true
+      }
+    }
+  ],
+  "end": [
+    {
+      "day": 1,
+      "key": "pain_tolerate",
+      "status": "missing"
+    }
+  ]
+}

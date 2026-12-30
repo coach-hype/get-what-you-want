@@ -55,6 +55,18 @@ COA-1420, 2026-12-27:
 >
 > No hardcoding; central SSOT spine: question wording, ids, keys, slots, counts, phases, and order live only in `registry.json` (`questions.json` symlink); timezone, schedule, paths, person, and presentation values live only in `config.example.json`/`config.json`; attribution and other shared strings live once in their canonical SSOT, and `setup.html`/Space mirror derive from them. New code reads values from the central SSOT and fails closed if missing; declare any new configurable value (marker text, lane names, thresholds) once in the central SSOT and read it from code/tests. Do not duplicate literals, counts, lists, or phrases in code or tests. Tests prove derivation by mutating a copy of the SSOT (pattern in `tests/test_registry.py`), and `flow/space_mirror.py --check`/`scripts/mirror_setup.py --check-only` keep drift 0.
 
+## The test lab may call an AI; the program may not
+
+Where it lives: `lab/`, `docs/4-explanation/how-we-test.md`
+
+Oliver, 2026-12-30:
+
+> But yes, separation, some sort of isolation within the repo.
+
+> embrace ssot. keep ssot spine. no hardcoding
+
+This narrows the COA-1420 line above, "Build no model calls, host-specific SDKs, or prompt builder here." It still holds for the program. Only `lab/` may start an AI, through any command the person running it picks. Normal setup and GitHub's checks never do. The lab's settings live in the `lab` section of `ssot/config.example.json`.
+
 ## One home for every value (the spine)
 
 Where it lives: `ssot/`, `ssot/README.md`

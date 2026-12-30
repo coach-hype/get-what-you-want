@@ -19,13 +19,14 @@ import json
 import os
 import sys
 import uuid
-from datetime import datetime, timezone
+from datetime import timezone
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent.parent  # the repository root
 for _folder in (HERE / "flow", HERE):
     if str(_folder) not in sys.path:
         sys.path.insert(0, str(_folder))
+import clock  # noqa: E402
 import reply_obligations as ro  # noqa: E402
 from ssot import loader  # noqa: E402
 
@@ -78,7 +79,7 @@ def _write(answers_dir, date, paused):
     path = _path(answers_dir, date)
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_name(f".{path.name}.{os.getpid()}.{uuid.uuid4().hex}.tmp")
-    now = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+    now = clock.now(timezone.utc).replace(microsecond=0).isoformat()
     tmp.write_text(json.dumps({"paused": paused, "updated_at": now,
                                "pause_reason": REASON if paused else None}) + "\n", "utf-8")
     os.replace(tmp, path)

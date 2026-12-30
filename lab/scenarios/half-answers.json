@@ -1,0 +1,56 @@
+{
+  "id": "half-answers",
+  "title": "An answer given in pieces is kept, piece by piece",
+  "must_pass": true,
+  "why": "People answer in bits. Each bit has to survive.",
+  "steps": [
+    {
+      "day": 1,
+      "slot": "morning",
+      "minutes": 0,
+      "expect": {
+        "asks": "pain_tolerate"
+      }
+    },
+    {
+      "day": 1,
+      "slot": "morning",
+      "minutes": 1,
+      "person": "The noise at home.",
+      "expect": {
+        "asks": "pain_complaints"
+      }
+    },
+    {
+      "day": 1,
+      "slot": "morning",
+      "minutes": 3,
+      "person": "I never have enough money."
+    },
+    {
+      "day": 1,
+      "slot": "morning",
+      "minutes": 5,
+      "person": "Nobody listens to me at work."
+    }
+  ],
+  "end": [
+    {
+      "day": 1,
+      "key": "pain_tolerate",
+      "words_from_turn": 2
+    },
+    {
+      "day": 1,
+      "key": "pain_complaints",
+      "slot": "complaints",
+      "words_from_turn": 3
+    },
+    {
+      "day": 1,
+      "key": "pain_complaints",
+      "slot": "complaints",
+      "words_from_turn": 4
+    }
+  ]
+}

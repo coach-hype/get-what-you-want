@@ -37,13 +37,14 @@ import re
 import subprocess
 import sys
 import uuid
-from datetime import datetime, timezone
+from datetime import timezone
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent.parent  # the repository root
 for _folder in (HERE / "flow", HERE):
     if str(_folder) not in sys.path:
         sys.path.insert(0, str(_folder))
+import clock  # noqa: E402
 import crisis  # noqa: E402
 import registry as registry_mod  # noqa: E402
 import repair_amend as ra  # noqa: E402
@@ -89,7 +90,7 @@ class MetaRouterError(ro.ObligationError):
 
 
 def utc_now():
-    return datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+    return clock.now(timezone.utc).replace(microsecond=0).isoformat()
 
 
 def sha256_text(text):

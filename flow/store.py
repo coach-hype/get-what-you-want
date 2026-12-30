@@ -28,7 +28,7 @@ import json
 import sqlite3
 import sys
 from datetime import date as Date
-from datetime import datetime, timedelta
+from datetime import timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -36,6 +36,7 @@ HERE = Path(__file__).resolve().parent.parent  # the repository root
 for _folder in (HERE / "flow", HERE):
     if str(_folder) not in sys.path:
         sys.path.insert(0, str(_folder))
+import clock  # noqa: E402
 import private_files  # noqa: E402
 import reply_obligations as ro  # noqa: E402
 from ssot import loader  # noqa: E402
@@ -365,7 +366,7 @@ def _first_day(days, today):
     if days < 1:
         raise StoreError(f"--days must be 1 or more, got {days}.",
                          "a window needs at least one day.", "pass --days 1 or more.")
-    today = today or datetime.now(ZoneInfo(loader.load_config().timezone)).date()
+    today = today or clock.now(ZoneInfo(loader.load_config().timezone)).date()
     return (today - timedelta(days=days - 1)).isoformat()
 
 

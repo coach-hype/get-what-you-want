@@ -1,0 +1,54 @@
+{
+  "id": "next-day",
+  "title": "A new day starts fresh, and yesterday is still there",
+  "must_pass": true,
+  "why": "This is the two-day test, played in seconds.",
+  "steps": [
+    {
+      "day": 1,
+      "slot": "morning",
+      "minutes": 0,
+      "expect": {
+        "asks": "pain_tolerate"
+      }
+    },
+    {
+      "day": 1,
+      "slot": "morning",
+      "minutes": 2,
+      "person": "I say yes to everything.",
+      "expect": {
+        "asks": "pain_complaints"
+      }
+    },
+    {
+      "day": 2,
+      "slot": "morning",
+      "minutes": 0,
+      "expect": {
+        "asks": "pain_tolerate"
+      }
+    },
+    {
+      "day": 2,
+      "slot": "morning",
+      "minutes": 2,
+      "person": "I still say yes to everything. Less, though.",
+      "expect": {
+        "asks": "pain_complaints"
+      }
+    }
+  ],
+  "end": [
+    {
+      "day": 1,
+      "key": "pain_tolerate",
+      "words_from_turn": 2
+    },
+    {
+      "day": 2,
+      "key": "pain_tolerate",
+      "words_from_turn": 4
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "id": "missed-week",
+  "title": "After a missed week it asks today's question, with no catching up",
+  "must_pass": true,
+  "why": "A pile of missed questions is the moment many people quit for good.",
+  "steps": [
+    {
+      "day": 1,
+      "slot": "morning",
+      "minutes": 0,
+      "expect": {
+        "asks": "pain_tolerate"
+      }
+    },
+    {
+      "day": 1,
+      "slot": "morning",
+      "minutes": 2,
+      "person": "I never finish what I start.",
+      "expect": {
+        "asks": "pain_complaints"
+      }
+    },
+    {
+      "day": 9,
+      "slot": "day_1330",
+      "minutes": 5,
+      "expect": {
+        "asks": "day_1330"
+      }
+    }
+  ],
+  "end": [
+    {
+      "day": 1,
+      "key": "pain_tolerate",
+      "words_from_turn": 2
+    },
+    {
+      "day": 9,
+      "key": "pain_tolerate",
+      "status": "missing"
+    }
+  ]
+}
