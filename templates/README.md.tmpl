@@ -13,7 +13,7 @@
 
 **How to use it:** paste one message into an AI assistant you can talk to. It sets this up and asks the first question.
 
-**One next step:** copy the message in [Start here](#start-here).
+**One next step:** copy the message in [Start here](#start-here). On your phone? This runs on a computer. Send yourself the link.
 
 **Credit:** inspired by Dan Koe's "{{launch.article_title}}" ([letter]({{launch.letter_url}}), [X post]({{launch.x_post_url}})), via Ariana Pineda ([breakdown]({{launch.breakdown_url}})). This is an adaptation, not his product.
 
@@ -130,12 +130,19 @@ Pick your assistant. Copy its message. Paste it in. That's your whole first step
 
 **What happens next.** It asks your name, your time zone, whether the check-in times suit you, and where to keep your answers. Then it asks the first question. Say "skip" to any question you don't want.
 
-**If it says it can't.** Some assistants can't run programs or keep files. Yours should tell you so. Try another one, or use the steps below. [See what has been tested](hosts/README.md).
+**Which assistants work today.** Ones that can run programs and keep files on a computer. A plain web chat can't do that yet. It has nowhere to run Python, and it loses the files between chats. [See what has been tested](hosts/README.md).
+
+**When it goes wrong**
+
+- **It says it can't open files or run programs.** That assistant won't work yet. Try one that can, or use the terminal steps below.
+- **"Python not found."** Install [Python](https://www.python.org/downloads/) {{ssot.lowest_python}} or newer. Close the terminal, open a new one, and try again.
+- **You're on Windows.** It doesn't run there yet. Use a Mac or Linux computer for now.
+- **Something else?** [Tell us where you got stuck]({{launch.repo_url}}/issues/new?template=i-got-stuck.md). One sentence is enough.
 
 <details>
 <summary><b>Or use a terminal</b></summary>
 
-You need [Python](https://www.python.org/downloads/) 3.11 or newer.
+You need [Python](https://www.python.org/downloads/) {{ssot.lowest_python}} or newer.
 
 1. Press the green **Code** button on this page, then **Download ZIP**. Open the ZIP.
 2. Open a terminal in that folder and paste this one command:

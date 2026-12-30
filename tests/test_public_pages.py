@@ -172,6 +172,18 @@ class PublicPagesTests(StoreCase):
         self.assertLess(readme.index("```text", start), readme.index("```bash", start),
                         "the message to paste comes before any terminal step")
 
+    def test_a_stuck_person_has_a_form_and_both_pages_link_to_it(self):
+        form = ROOT / ".github" / "ISSUE_TEMPLATE" / "i-got-stuck.md"
+        text = form.read_text("utf-8")
+        for asked in ("Start here", "My assistant", "My computer", "last message"):
+            self.assertIn(asked, text)
+        launch = loader.load_config(
+            loader.ssot_paths(ROOT)[loader.CONFIG_FILE], ROOT).launch
+        link = f"{launch.repo_url}/issues/new?template={form.name}"
+        for page in ("README.md", "CONTRIBUTING.md"):
+            with self.subTest(page=page):
+                self.assertIn(link, (ROOT / page).read_text("utf-8"))
+
     def test_readme_pictures_exist_and_have_words_for_a_screen_reader(self):
         readme = (ROOT / "README.md").read_text("utf-8")
         shown = re.findall(r"!\[([^\]]*)\]\((visual/[^)]+)\)", readme)

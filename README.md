@@ -13,7 +13,7 @@
 
 **How to use it:** paste one message into an AI assistant you can talk to. It sets this up and asks the first question.
 
-**One next step:** copy the message in [Start here](#start-here).
+**One next step:** copy the message in [Start here](#start-here). On your phone? This runs on a computer. Send yourself the link.
 
 **Credit:** inspired by Dan Koe's "How to fix your entire life in 1 day" ([letter](https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1), [X post](https://x.com/thedankoe/status/2010751592346030461)), via Ariana Pineda ([breakdown](https://www.instagram.com/share/BAgcXOvWs7)). This is an adaptation, not his product.
 
@@ -178,7 +178,14 @@ If you can't run programs or keep files, tell me and stop.
 
 **What happens next.** It asks your name, your time zone, whether the check-in times suit you, and where to keep your answers. Then it asks the first question. Say "skip" to any question you don't want.
 
-**If it says it can't.** Some assistants can't run programs or keep files. Yours should tell you so. Try another one, or use the steps below. [See what has been tested](hosts/README.md).
+**Which assistants work today.** Ones that can run programs and keep files on a computer. A plain web chat can't do that yet. It has nowhere to run Python, and it loses the files between chats. [See what has been tested](hosts/README.md).
+
+**When it goes wrong**
+
+- **It says it can't open files or run programs.** That assistant won't work yet. Try one that can, or use the terminal steps below.
+- **"Python not found."** Install [Python](https://www.python.org/downloads/) 3.11 or newer. Close the terminal, open a new one, and try again.
+- **You're on Windows.** It doesn't run there yet. Use a Mac or Linux computer for now.
+- **Something else?** [Tell us where you got stuck](https://github.com/enclave402/get-what-you-want/issues/new?template=i-got-stuck.md). One sentence is enough.
 
 <details>
 <summary><b>Or use a terminal</b></summary>
