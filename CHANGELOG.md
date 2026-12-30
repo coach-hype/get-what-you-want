@@ -8,6 +8,15 @@
 
 The first number goes up when something you use has moved or stopped working. The second goes up for something new, and the third for a fix.
 
+## 3.11.1 (2026-12-29)
+
+**If you already use it:** nothing to do. The next save locks the real answers folder.
+
+- **A linked answers folder is locked too:** if the answers folder path is a shortcut, the folder it points to is set to owner-only after each save. Links inside the folder are still never followed.
+- **No empty export:** `python3 scripts/my_answers.py export --to FILE` stops and makes no file when there are no answers yet.
+
+Security fixes: if the answers folder path is a shortcut, the real folder is now locked to its owner.
+
 ## 3.11.0 (2026-12-29)
 
 **If you already use it:** nothing to do.

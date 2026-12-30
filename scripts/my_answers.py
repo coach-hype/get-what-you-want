@@ -64,8 +64,13 @@ def export(destination):
     if os.path.lexists(str(destination)):
         refuse(f"{destination} already exists. Why: export never overwrites "
                "an existing file. Fix: choose a different FILE name.")
+    folder = answers_folder()
+    files = answer_files(folder)
+    if not files:
+        refuse(f"no answers to export in {folder}. Why: there are no "
+               "answers-YYYY-MM-DD.md files yet. Fix: save an answer first.")
     parts = []
-    for path in answer_files(answers_folder()):
+    for path in files:
         data = path.read_bytes()
         if not data.endswith(b"\n"):
             data += b"\n"
