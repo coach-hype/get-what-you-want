@@ -17,6 +17,7 @@ import json
 import os
 import sys
 from functools import partial
+from importlib.util import find_spec
 from pathlib import Path
 
 from ssot import LOWEST_PYTHON
@@ -33,9 +34,10 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 def _use_private_python():
     """Start this same command again with the Python that setup made.
 
-    People type python3, which is the computer's own and has no packages. This
-    is the one place that notices, so no page has to tell them to activate
-    anything. It switches only a program that lives in this folder.
+    People type python3, which is the computer's own. It may have none of the
+    packages, some of them, or other versions. This is the one place that
+    notices, so no page has to tell them to activate anything. It switches only
+    a program that lives in this folder.
     """
     main = sys.modules.get("__main__")
     program = getattr(main, "__file__", None)
@@ -52,16 +54,14 @@ def _use_private_python():
     os.execv(python, [str(python), *start, *sys.argv[1:]])
 
 
-try:
-    from pydantic import ValidationError
-except ModuleNotFoundError as exc:
-    if exc.name != "pydantic":
-        raise
-    _use_private_python()
+# Setup's own Python always wins: it has every package, at the version we tested.
+_use_private_python()
+if any(find_spec(package) is None for package in ("pydantic", "rapidfuzz")):
     raise SystemExit(
         "REFUSED: this folder is not set up yet. Why: the packages that check "
-        "every question and setting are missing. Fix: python3 scripts/setup.py"
-    ) from exc
+        "every question and setting are missing. Fix: python3 scripts/setup.py")
+
+from pydantic import ValidationError  # noqa: E402
 
 from ssot.models import ConfigModel, LanguageRulesModel, RegistryModel  # noqa: E402
 

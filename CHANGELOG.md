@@ -13,6 +13,7 @@ The first number goes up when something you use has moved or stopped working. Th
 **If you already use it:** nothing to do. Your settings still work. If a command says a package is missing, run `python3 scripts/setup.py` again.
 
 - **The front page's commands work as typed:** `python3` is your computer's own Python, and it has none of the packages. The program now switches to the private one that setup made. Before this, setup said "Nothing is broken," and the next command stopped.
+- **Works when your computer has only some of the packages:** before, the program thought it was set up, and stopped with an error. GitHub's own Mac caught this one.
 - **One fix, not three steps:** if you skip setup, the error names one command.
 - **See the demo first:** `python3 examples/demo.py` plays a recording of a real run before you install anything.
 - **Setup can repair itself:** run it again to put back missing packages. It leaves your settings alone.

@@ -36,7 +36,6 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from rapidfuzz import fuzz
 
 HERE = Path(__file__).resolve().parent.parent  # the repository root
 for _folder in (HERE / "flow", HERE):
@@ -46,7 +45,8 @@ import clock  # noqa: E402
 import crisis  # noqa: E402
 import reply_obligations as ro  # noqa: E402
 import store  # noqa: E402
-from ssot import loader  # noqa: E402
+from ssot import loader  # noqa: E402  (first: it finds the Python that has the packages)
+from rapidfuzz import fuzz  # noqa: E402
 from ssot.models import CommitmentCandidateRow, CommitmentRow  # noqa: E402
 
 ITEM_COLUMNS = (

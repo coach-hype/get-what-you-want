@@ -38,6 +38,43 @@ class FrontDoorTests(_Setup):
         self.assertEqual(done.stderr.count("Fix:"), 1)
         self.assertTrue(done.stderr.strip().endswith("Fix: python3 scripts/setup.py"), done.stderr)
 
+    def half_ready(self):
+        """Every package but rapidfuzz, as on GitHub's Mac of 2026-12-30."""
+        some = self.tmp / "some-packages"
+        some.mkdir()
+        for folder in [Path(p) for p in sys.path if p.endswith("site-packages")]:
+            for item in folder.iterdir():
+                if "rapidfuzz" not in item.name.lower() and not (some / item.name).exists():
+                    (some / item.name).symlink_to(item)
+        return {"PYTHONPATH": str(some)}
+
+    def test_a_computer_with_some_of_the_packages_is_still_not_set_up(self):
+        done = self.bare("flow/commitment_ledger.py", "list", **self.half_ready())
+        self.assertEqual(done.returncode, 1)
+        self.assertTrue(done.stderr.strip().endswith("Fix: python3 scripts/setup.py"), done.stderr)
+
+    def test_a_computer_with_some_of_the_packages_uses_the_private_python(self):
+        self.make_offline_venv()
+        done = self.bare("flow/commitment_ledger.py", "list", **self.half_ready())
+        self.assertEqual(done.returncode, 0, done.stderr)
+
+    def test_the_demo_plays_on_a_computer_with_some_of_the_packages(self):
+        (self.site / "examples").mkdir()
+        for name in ("README.md", "examples/demo.py"):
+            (self.site / name).write_text((ROOT / name).read_text("utf-8"), "utf-8")
+        done = self.bare("examples/demo.py", **self.half_ready())
+        self.assertEqual(done.returncode, 0, done.stderr)
+        self.assertIn("recording", done.stderr)
+
+    def test_every_program_says_the_one_fix_before_setup(self):
+        programs = [p for p in sorted((self.site / "flow").glob("*.py"))
+                    if "__main__" in p.read_text("utf-8")]
+        self.assertGreater(len(programs), 5)
+        for program in programs:
+            with self.subTest(program.name):
+                done = self.bare(str(program), "--help")
+                self.assertNotIn("Traceback", done.stderr)
+
     def test_a_private_python_without_the_packages_stops_and_never_loops(self):
         subprocess.run([sys._base_executable, "-m", "venv", "--without-pip",
                         str(self.site / ".venv")], check=True)
