@@ -284,7 +284,7 @@ We assume nobody knows anything, and we have no ego about it. We also hold a hig
 - **Docs with one place for each page.** The layout is called triADiC: Agreed, Docs, Charts. [How it works](docs/TRIADIC.md).
 - **Free to use.** The license is MIT, held by Coach Hype LLC, 2026. See [LICENSE](LICENSE). The pictures in `visual/art/` have their own terms: [visual/LICENSE-ART.md](visual/LICENSE-ART.md).
 - **Scanned skills.** Each `SKILL.md` here scores 0 on NVIDIA's [SkillSpector](https://github.com/NVIDIA/skillspector), version 2.14.0, checked 2026-12-28. Zero means it found nothing risky.
-- **Checks run on your own computer.** No cloud bill, no hidden step. [CONTRIBUTING.md](CONTRIBUTING.md) has the commands.
+- **Checks run on your own computer.** No cloud bill, no hidden step. GitHub also runs the unit tests and the [test lab](lab/README.md) on each pull request. [CONTRIBUTING.md](CONTRIBUTING.md) has the commands.
 - **Scored in the open.** We checked this repo against five projects we admire, and wrote down where it still falls short. [The scorecard](docs/3-reference/repo-scorecard.md).
 
 <a href="docs/TRIADIC.md"><img src="docs/triadic.svg" width="600" alt="triADiC: A is Agreed, the choices and why. D is Docs, help for a reader. C is Charts, the pictures."></a>
