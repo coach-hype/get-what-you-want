@@ -8,6 +8,14 @@
 
 The first number goes up when something you use has moved or stopped working. The second goes up for something new, and the third for a fix.
 
+## 3.12.1 (2026-12-30)
+
+**If you already use it:** nothing to do.
+
+- **Setup finishes on a new computer:** `python3 scripts/setup.py` used to stop with "Pydantic is not installed" right after installing it. Now it goes on to the four questions. If it stopped for you, run the same command again.
+
+Security fixes: none in this version.
+
 ## 3.12.0 (2026-12-30)
 
 **If you already use it:** nothing to do.
