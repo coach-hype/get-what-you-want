@@ -30,6 +30,8 @@ import voice_adapter as va  # noqa: E402
 from ssot import loader  # noqa: E402
 
 DATE = "2026-12-27"
+RUNNING_AS_ROOT = hasattr(os, "geteuid") and os.geteuid() == 0
+ROOT_SKIP_REASON = "root ignores folder permissions"
 SPEECH = {"type": "speech_start", "duration_ms": 400}
 NOISE = {"type": "speech_start", "duration_ms": 40}
 SILENCE = {"type": "speech_stop"}
@@ -633,7 +635,13 @@ class AuditRegressionTests(DeliveryTestBase):
             return lambda: state.chmod(0o700)
         yield "read-only folder", lock_out
 
-    def test_state_failure_never_loses_a_command_or_the_owed_turn(self):
+    def state_failures(self, read_only):
+        """Yield only the read-only folder or only the other state failures."""
+        for failure, damage in self.break_state():
+            if (failure == "read-only folder") == read_only:
+                yield failure, damage
+
+    def assert_state_failure_keeps_owed_turn(self, read_only):
         moments = {
             "speech": (SPEECH, "cancel_playback"),
             "cancel": ({"type": "cancel"}, "cancel_playback"),
@@ -643,7 +651,7 @@ class AuditRegressionTests(DeliveryTestBase):
         }
         self.runner("--next")
         for moment, (event, command) in moments.items():
-            for failure, damage in self.break_state():
+            for failure, damage in self.state_failures(read_only):
                 with self.subTest(moment=moment, failure=failure):
                     self.store._save_map(ro.CONFIRMATIONS_FILE, {})
                     delivery = self.delivery()
@@ -691,9 +699,16 @@ class AuditRegressionTests(DeliveryTestBase):
                     self.assertTrue(done["satisfied"])
                     self.assertTrue(done["ok"])
 
-    def test_noise_replay_survives_a_state_failure(self):
+    def test_state_failure_never_loses_a_command_or_the_owed_turn(self):
+        self.assert_state_failure_keeps_owed_turn(read_only=False)
+
+    @unittest.skipIf(RUNNING_AS_ROOT, ROOT_SKIP_REASON)
+    def test_state_failure_in_a_read_only_folder_never_loses_a_command_or_the_owed_turn(self):
+        self.assert_state_failure_keeps_owed_turn(read_only=True)
+
+    def assert_noise_replay_survives_a_state_failure(self, read_only):
         self.runner("--next")
-        for failure, damage in self.break_state():
+        for failure, damage in self.state_failures(read_only):
             with self.subTest(failure):
                 self.store._save_map(ro.CONFIRMATIONS_FILE, {})
                 delivery = self.delivery()
@@ -710,6 +725,14 @@ class AuditRegressionTests(DeliveryTestBase):
                     ]
                 )
 
+    def test_noise_replay_survives_a_state_failure(self):
+        self.assert_noise_replay_survives_a_state_failure(read_only=False)
+
+    @unittest.skipIf(RUNNING_AS_ROOT, ROOT_SKIP_REASON)
+    def test_noise_replay_survives_a_read_only_folder_failure(self):
+        self.assert_noise_replay_survives_a_state_failure(read_only=True)
+
+    @unittest.skipIf(RUNNING_AS_ROOT, ROOT_SKIP_REASON)
     def test_fallback_is_not_sent_when_it_could_not_be_confirmed(self):
         self.runner("--next")
         sent = []
