@@ -4,7 +4,7 @@
 **Why it exists:** it is easier to see what a tool does on one real snag than in a long list.
 **Benefits:** you go from a full head to one thing in motion.
 **How to use it:** read the problem, then do the steps in order.
-**One next step:** open [Flourishing Engine](https://www.coachhype.com/#flourish-engine).
+**One next step:** open [Flourishing Engine](https://www.coachhype.com).
 
 ## The problem
 

@@ -8,6 +8,23 @@
 
 The first number goes up when something you use has moved or stopped working. The second goes up for something new, and the third for a fix.
 
+## 3.12.0 (2026-12-30)
+
+**If you already use it:** nothing to do.
+
+**What it is:** a free daily check-in you talk to, built for ADHD brains. This is the version for the first public release, New Year 2027.
+
+**How to start:** copy one message from [Start here](README.md#start-here) and paste it into your assistant.
+
+- **Start in one message:** the README and each setup page open with a message to paste. The terminal steps are still there, below it.
+- **A calmer first report:** on day one, `python3 scripts/doctor.py` says "Later" for things that can't have happened yet, not "CHECK". It no longer asks about your name when it matches the example.
+- **See it before you try it:** the README shows a banner, the demo as a chat, a day in three pictures and the page on made-up data.
+- **Stuck?** There is a list of fixes in Start here, and an "I got stuck" form on GitHub. It doesn't run on Windows yet.
+
+**Credit:** adapted from Dan Koe's "How to fix your entire life in 1 day", via Ariana Pineda. This is not his product.
+
+Security fixes: none in this version.
+
 ## 3.11.1 (2026-12-29)
 
 **If you already use it:** nothing to do. The next save locks the real answers folder.

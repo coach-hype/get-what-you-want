@@ -12,7 +12,7 @@ This project adapts Dan Koe's "How to fix your entire life in 1 day" ([letter](h
 
 ## Just have a thought?
 
-You do not need to write code. [Open an issue](https://github.com/enclave402/get-what-you-want/issues/new) and say what happened, what you hoped for, and where you got stuck. One sentence is enough. "This part confused me" is a great report.
+You do not need to write code. [Open an issue](https://github.com/enclave402/get-what-you-want/issues/new/choose) and say what happened and what you hoped for. Stuck in setup? Use the [I got stuck](https://github.com/enclave402/get-what-you-want/issues/new?template=i-got-stuck.md) form. One sentence is enough. "This part confused me" is a great report.
 
 ## Before you open a pull request
 

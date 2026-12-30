@@ -1,6 +1,9 @@
 # {{launch.tagline}}
 
-**{{launch.second_line}}**
+![{{launch.tagline}} {{launch.second_line}}](visual/hero.png)
+
+**{{launch.second_line}}**<br>
+![License: {{launch.license_name}}](https://img.shields.io/badge/License-{{launch.license_name}}-blue.svg) ![Python {{ssot.lowest_python}}+](https://img.shields.io/badge/Python-{{ssot.lowest_python}}%2B-blue.svg) ![Tests: passing](https://img.shields.io/badge/Tests-passing-brightgreen.svg) ![SkillSpector: {{launch.skillspector_score}}](https://img.shields.io/badge/SkillSpector-{{launch.skillspector_score}}-brightgreen.svg) ![Free to use](https://img.shields.io/badge/Free-to%20use-brightgreen.svg)
 
 **What this is:** a daily check-in you talk to. It asks short questions, keeps your words, and turns what you say you'll do into a small list.
 
@@ -8,19 +11,43 @@
 
 **Benefits:** you talk, it keeps your place, and nothing depends on you or the AI remembering.
 
-**How to use it:** give this folder to an AI assistant you can talk to. It reads [SKILL.md](SKILL.md) and asks the first question.
+**How to use it:** paste one message into an AI assistant you can talk to. It sets this up and asks the first question.
 
-**One next step:** follow [Start here](#start-here). It takes about ten minutes.
+**One next step:** copy the message in [Start here](#start-here). It takes about ten minutes.
 
-**Credit:** inspired by Dan Koe ([letter]({{launch.letter_url}}), [X post]({{launch.x_post_url}})), via Ariana Pineda ([breakdown]({{launch.breakdown_url}})).
+**Credit:** inspired by Dan Koe's "{{launch.article_title}}" ([letter]({{launch.letter_url}}), [X post]({{launch.x_post_url}})), via Ariana Pineda ([breakdown]({{launch.breakdown_url}})). This is an adaptation, not his product.
 
 ## See it work
 
 A real run, with made-up answers. Try it yourself: `python3 examples/demo.py`
 
+![A chat of a real run with made-up answers: GeeViz asks, You answer, the program logs a receipt, the chat is lost, and your list keeps its place.](visual/demo.svg)
+
+<details>
+<summary>Show the text</summary>
+
 ```text
 {{run:examples/demo.py}}
 ```
+
+</details>
+
+## What it's built on
+
+{{launch.social_proof_intro}}
+
+{{for:launch.social_proof}}- {{claim}} ([see it]({{url}}))
+{{end}}
+{{launch.social_proof_closing}}
+
+<details>
+<summary><b>What the research says, and what it doesn't</b></summary>
+
+{{launch.evidence_intro}}
+
+{{for:launch.evidence}}- {{claim}} ([study]({{url}}))
+{{end}}
+</details>
 
 ## Inspired by Dan Koe, via Ariana Pineda
 
@@ -38,6 +65,17 @@ The part that didn't work for me was the setup. Set the alarms. Write it down. K
 
 ## What a day looks like
 
+<table>
+  <tr>
+{{for:launch.day_pictures}}    <td align="center" width="33%">
+      <img src="{{file}}" width="280" alt="{{alt}}"><br>
+      <em>{{caption}}</em>
+    </td>
+{{end}}  </tr>
+</table>
+
+*Pictures: [visual/LICENSE-ART.md](visual/LICENSE-ART.md) (not covered by MIT).*
+
 ```mermaid
 flowchart LR
     A["Morning<br/>What do you want?<br/>What are you done with?"] --> B["Six short check-ins<br/>What are you avoiding<br/>right now?"]
@@ -48,6 +86,12 @@ flowchart LR
 
 You can wander. You can stop. You can say "skip." The question waits, and tomorrow starts clean.
 
+## Your page
+
+![The space page on sample data: today's next check-in question and the Test data label](visual/space-sample.png)
+
+*Sample data only: the page shows made-up answers and the "Test data" label.*
+
 ## Who it is for
 
 Adults who want a daily ritual, help with planning, and a plan that bends on a hard day. It was built for ADHD brains first. It is a New Year's resolution tool that still works in March. First release: January 1, 2027.
@@ -56,10 +100,63 @@ It is not therapy, and it is not for a crisis. If you are in danger or thinking 
 
 ## Start here
 
-You need a computer with [Python](https://www.python.org/downloads/) and an AI assistant that can run commands. One you can talk to works best.
+Pick your assistant. Copy its message. Paste it in. That's your whole first step.
+
+On your phone? This runs on a computer. Send yourself the link.
+
+**Claude Duet**
+
+```text
+{{start:Claude Duet}}
+```
+
+**Muse Bot**
+
+```text
+{{start:Muse Bot}}
+```
+
+<details>
+<summary><b>ChatGPT Dots, Grok Bot, or any other</b></summary>
+
+**ChatGPT Dots**
+
+```text
+{{start:ChatGPT Dots}}
+```
+
+**Grok Bot**
+
+```text
+{{start:Grok Bot}}
+```
+
+**Any other assistant**
+
+```text
+{{start:Any other assistant}}
+```
+
+</details>
+
+**What happens next.** It asks your name, your time zone, whether the check-in times suit you, and where to keep your answers. Then it asks the first question. Say "skip" to any question you don't want.
+
+**Which assistants work today.** Ones that can run programs and keep files on a computer. A plain web chat can't do that yet. It has nowhere to run Python, and it loses the files between chats. [See what has been tested](hosts/README.md).
+
+**When it goes wrong**
+
+- **It says it can't open files or run programs.** That assistant won't work yet. Try one that can, or use the terminal steps below.
+- **"Python not found."** Install [Python](https://www.python.org/downloads/) {{ssot.lowest_python}} or newer. Close the terminal, open a new one, and try again.
+- **You're on Windows.** It doesn't run there yet. Use a Mac or Linux computer for now.
+- **Something else?** [Tell us where you got stuck]({{launch.repo_url}}/issues/new?template=i-got-stuck.md). One sentence is enough.
+
+<details>
+<summary><b>Or use a terminal</b></summary>
+
+You need [Python](https://www.python.org/downloads/) {{ssot.lowest_python}} or newer.
 
 1. Press the green **Code** button on this page, then **Download ZIP**. Open the ZIP.
-2. Check that you have Python 3.11 or newer. Then open a terminal in that folder and paste this one command:
+2. Open a terminal in that folder and paste this one command:
 
    ```bash
    python3 scripts/setup.py
@@ -73,7 +170,7 @@ You need a computer with [Python](https://www.python.org/downloads/) and an AI a
    GET_WHAT_YOU_WANT_ANSWERS_DIR="$(mktemp -d)" python3 flow_runner.py --date "$(date +%F)" --next
    ```
 
-4. Tell your assistant: **"Read INSTALL.md and SKILL.md in this folder, set it up for me, and ask me the first question."**
+</details>
 
 Its name is {{launch.companion.name}}, as in Grand Vizier. "{{launch.companion.aliases.0}}" works too.
 
@@ -123,7 +220,7 @@ We assume nobody knows anything, and we have no ego about it. We also hold a hig
 
 - **Four plain rules.** Say what you assume. Keep it simple. Change only what you came to change. Set a goal you can check. The rules come from [Forrest Chang's repo](https://github.com/forrestchang/andrej-karpathy-skills), which is based on Andrej Karpathy's posts about where AI coders go wrong. Karpathy did not write them and has no link to this project.
 - **Docs with one place for each page.** The layout is called triADiC: Agreed, Docs, Charts. [How it works](docs/TRIADIC.md).
-- **Free to use.** The license is MIT, held by {{launch.license_holder}}, {{launch.license_year}}. See [LICENSE](LICENSE). The pictures in `visual/art/` have their own terms: [visual/LICENSE-ART.md](visual/LICENSE-ART.md).
+- **Free to use.** The license is {{launch.license_name}}, held by {{launch.license_holder}}, {{launch.license_year}}. See [LICENSE](LICENSE). The pictures in `visual/art/` have their own terms: [visual/LICENSE-ART.md](visual/LICENSE-ART.md).
 - **Scanned skills.** Each `SKILL.md` here scores {{launch.skillspector_score}} on NVIDIA's [SkillSpector](https://github.com/NVIDIA/skillspector), version {{launch.skillspector_version}}, checked {{launch.skillspector_date}}. Zero means it found nothing risky.
 - **Checks run on your own computer.** No cloud bill, no hidden step. [CONTRIBUTING.md](CONTRIBUTING.md) has the commands.
 - **Scored in the open.** We checked this repo against five projects we admire, and wrote down where it still falls short. [The scorecard](docs/3-reference/repo-scorecard.md).

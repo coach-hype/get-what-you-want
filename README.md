@@ -1,6 +1,9 @@
 # Get What You Want: Dan Koe's "fix your life in 1 day," rebuilt to stick.
 
-**Free, open-source, voice-first. Built for ADHD brains.**
+![Get What You Want: Dan Koe's "fix your life in 1 day," rebuilt to stick. Free, open-source, voice-first. Built for ADHD brains.](visual/hero.png)
+
+**Free, open-source, voice-first. Built for ADHD brains.**<br>
+![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg) ![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-blue.svg) ![Tests: passing](https://img.shields.io/badge/Tests-passing-brightgreen.svg) ![SkillSpector: 0](https://img.shields.io/badge/SkillSpector-0-brightgreen.svg) ![Free to use](https://img.shields.io/badge/Free-to%20use-brightgreen.svg)
 
 **What this is:** a daily check-in you talk to. It asks short questions, keeps your words, and turns what you say you'll do into a small list.
 
@@ -8,15 +11,20 @@
 
 **Benefits:** you talk, it keeps your place, and nothing depends on you or the AI remembering.
 
-**How to use it:** give this folder to an AI assistant you can talk to. It reads [SKILL.md](SKILL.md) and asks the first question.
+**How to use it:** paste one message into an AI assistant you can talk to. It sets this up and asks the first question.
 
-**One next step:** follow [Start here](#start-here). It takes about ten minutes.
+**One next step:** copy the message in [Start here](#start-here). It takes about ten minutes.
 
-**Credit:** inspired by Dan Koe ([letter](https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1), [X post](https://x.com/thedankoe/status/2010751592346030461)), via Ariana Pineda ([breakdown](https://www.instagram.com/share/BAgcXOvWs7)).
+**Credit:** inspired by Dan Koe's "How to fix your entire life in 1 day" ([letter](https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1), [X post](https://x.com/thedankoe/status/2010751592346030461)), via Ariana Pineda ([breakdown](https://www.instagram.com/share/BAgcXOvWs7)). This is an adaptation, not his product.
 
 ## See it work
 
 A real run, with made-up answers. Try it yourself: `python3 examples/demo.py`
+
+![A chat of a real run with made-up answers: GeeViz asks, You answer, the program logs a receipt, the chat is lost, and your list keeps its place.](visual/demo.svg)
+
+<details>
+<summary>Show the text</summary>
 
 ```text
    GeeViz | What is the dull, persistent dissatisfaction you have learned to
@@ -35,6 +43,31 @@ A real run, with made-up answers. Try it yourself: `python3 examples/demo.py`
 your list | [ ] Clear one shelf (open)
 ```
 
+</details>
+
+## What it's built on
+
+A little help, kept up, beats a big plan you can't hold. That's the idea here, and nothing depends on you remembering. This is where the pieces come from.
+
+- Dan Koe's letter started it. It had over 12,800 likes and 2,400 restacks on Dec 30, 2026. ([see it](https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1))
+- One news site reported 150 million views for his X article. ([see it](https://www.kucoin.com/news/flash/dan-koe-s-article-on-x-hits-150m-views-sparks-discussion-on-solo-creator-earnings))
+- Putting play first, and saying "I choose to start," come from Neil Fiore's The Now Habit. ([see it](https://openlibrary.org/works/OL4439701W))
+- King and queen language comes from Moore and Gillette's The King Within. That is Jungian theory, not tested research. ([see it](https://openlibrary.org/works/OL15410800W))
+- We ran a fake first day with seven simulated ADHD users. Every one hit a point where they would quit. You can read all of it. ([see it](docs/4-explanation/evidence/adhd-dry-run/README.md))
+
+This is an adaptation of Dan Koe's work, not his product.
+
+<details>
+<summary><b>What the research says, and what it doesn't</b></summary>
+
+These studies tested the ideas, not this tool.
+
+- Picture what you want, then what's in your way. A review of 21 papers found a small to medium gain. The real gain may be smaller, because studies that work get published more. ([study](https://pmc.ncbi.nlm.nih.gov/articles/PMC8149892/))
+- Make an if-then plan, such as "If it's 5:00, then I walk." One review pooled 642 tests of plans like that. It asked when they work best. ([study](https://doi.org/10.1080/10463283.2024.2334563))
+- Keep track of what you do. Across 122 tests of diet and exercise programs, tracking explained more of the difference in results than any other step. That review didn't look at life goals. ([study](https://pubmed.ncbi.nlm.nih.gov/19916637/))
+
+</details>
+
 ## Inspired by Dan Koe, via Ariana Pineda
 
 Dan Koe's "How to fix your entire life in 1 day" went viral. I tried it. And here's what happened. And here's what I did about the parts that didn't work for me.
@@ -51,6 +84,25 @@ You talk, and it listens. It asks the day's questions out loud and lets you wand
 
 ## What a day looks like
 
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <img src="visual/art/L06-s01.webp" width="280" alt="A garden at sunrise with paths meeting at a pillar"><br>
+      <em>Morning: What do you want? What are you done with?</em>
+    </td>
+    <td align="center" width="33%">
+      <img src="visual/art/L18-s01.webp" width="280" alt="A hand on a ship's tiller beside an open compass"><br>
+      <em>Daytime: Six short check-ins. What are you avoiding right now?</em>
+    </td>
+    <td align="center" width="33%">
+      <img src="visual/art/L17-s02.webp" width="280" alt="An empty throne inside a pyramid of light"><br>
+      <em>Evening: What was true today?</em>
+    </td>
+  </tr>
+</table>
+
+*Pictures: [visual/LICENSE-ART.md](visual/LICENSE-ART.md) (not covered by MIT).*
+
 ```mermaid
 flowchart LR
     A["Morning<br/>What do you want?<br/>What are you done with?"] --> B["Six short check-ins<br/>What are you avoiding<br/>right now?"]
@@ -61,6 +113,12 @@ flowchart LR
 
 You can wander. You can stop. You can say "skip." The question waits, and tomorrow starts clean.
 
+## Your page
+
+![The space page on sample data: today's next check-in question and the Test data label](visual/space-sample.png)
+
+*Sample data only: the page shows made-up answers and the "Test data" label.*
+
 ## Who it is for
 
 Adults who want a daily ritual, help with planning, and a plan that bends on a hard day. It was built for ADHD brains first. It is a New Year's resolution tool that still works in March. First release: January 1, 2027.
@@ -69,10 +127,98 @@ It is not therapy, and it is not for a crisis. If you are in danger or thinking 
 
 ## Start here
 
-You need a computer with [Python](https://www.python.org/downloads/) and an AI assistant that can run commands. One you can talk to works best.
+Pick your assistant. Copy its message. Paste it in. That's your whole first step.
+
+On your phone? This runs on a computer. Send yourself the link.
+
+**Claude Duet**
+
+```text
+Set up Get What You Want for me.
+It is here: https://github.com/enclave402/get-what-you-want
+Read hosts/claude/SETUP.md, INSTALL.md and SKILL.md first.
+Then run python3 scripts/setup.py for me.
+Ask me its questions one at a time.
+Set the check-ins as tasks that repeat.
+When it is ready, ask me the first check-in question.
+If you can't run programs or keep files, tell me and stop.
+```
+
+**Muse Bot**
+
+```text
+Set up Get What You Want for me.
+It is here: https://github.com/enclave402/get-what-you-want
+Read hosts/muse/SETUP.md, INSTALL.md and SKILL.md first.
+Then run python3 scripts/setup.py for me.
+Ask me its questions one at a time.
+Keep the folder on your own computer, and set the check-in times.
+When it is ready, ask me the first check-in question.
+If you can't run programs or keep files, tell me and stop.
+```
+
+<details>
+<summary><b>ChatGPT Dots, Grok Bot, or any other</b></summary>
+
+**ChatGPT Dots**
+
+```text
+Set up Get What You Want for me.
+It is here: https://github.com/enclave402/get-what-you-want
+Read hosts/chatgpt/SETUP.md, INSTALL.md and SKILL.md first.
+Then run python3 scripts/setup.py for me.
+Ask me its questions one at a time.
+Check that a new chat can still find the folder.
+When it is ready, ask me the first check-in question.
+If you can't run programs or keep files, tell me and stop.
+```
+
+**Grok Bot**
+
+```text
+Set up Get What You Want for me.
+It is here: https://github.com/enclave402/get-what-you-want
+Read hosts/grok/SETUP.md, INSTALL.md and SKILL.md first.
+Then run python3 scripts/setup.py for me.
+Ask me its questions one at a time.
+Make one routine for each check-in.
+When it is ready, ask me the first check-in question.
+If you can't run programs or keep files, tell me and stop.
+```
+
+**Any other assistant**
+
+```text
+Set up Get What You Want for me.
+It is here: https://github.com/enclave402/get-what-you-want
+Read hosts/SETUP.md, INSTALL.md and SKILL.md first.
+Then run python3 scripts/setup.py for me.
+Ask me its questions one at a time.
+If you can't send me messages on a schedule, say so. I'll say "check in."
+When it is ready, ask me the first check-in question.
+If you can't run programs or keep files, tell me and stop.
+```
+
+</details>
+
+**What happens next.** It asks your name, your time zone, whether the check-in times suit you, and where to keep your answers. Then it asks the first question. Say "skip" to any question you don't want.
+
+**Which assistants work today.** Ones that can run programs and keep files on a computer. A plain web chat can't do that yet. It has nowhere to run Python, and it loses the files between chats. [See what has been tested](hosts/README.md).
+
+**When it goes wrong**
+
+- **It says it can't open files or run programs.** That assistant won't work yet. Try one that can, or use the terminal steps below.
+- **"Python not found."** Install [Python](https://www.python.org/downloads/) 3.11 or newer. Close the terminal, open a new one, and try again.
+- **You're on Windows.** It doesn't run there yet. Use a Mac or Linux computer for now.
+- **Something else?** [Tell us where you got stuck](https://github.com/enclave402/get-what-you-want/issues/new?template=i-got-stuck.md). One sentence is enough.
+
+<details>
+<summary><b>Or use a terminal</b></summary>
+
+You need [Python](https://www.python.org/downloads/) 3.11 or newer.
 
 1. Press the green **Code** button on this page, then **Download ZIP**. Open the ZIP.
-2. Check that you have Python 3.11 or newer. Then open a terminal in that folder and paste this one command:
+2. Open a terminal in that folder and paste this one command:
 
    ```bash
    python3 scripts/setup.py
@@ -86,7 +232,7 @@ You need a computer with [Python](https://www.python.org/downloads/) and an AI a
    GET_WHAT_YOU_WANT_ANSWERS_DIR="$(mktemp -d)" python3 flow_runner.py --date "$(date +%F)" --next
    ```
 
-4. Tell your assistant: **"Read INSTALL.md and SKILL.md in this folder, set it up for me, and ask me the first question."**
+</details>
 
 Its name is GeeViz, as in Grand Vizier. "Gee whiz" works too.
 
@@ -113,7 +259,7 @@ This project is one door into the same house. Pick the one that fits the problem
 
 | If this is you | Try | See it work |
 |---|---|---|
-| "I have nine things to do and can't start one." | [Flourishing Engine](https://www.coachhype.com/#flourish-engine) | [Walkthrough](docs/2-how-to/flourishing-engine.md) |
+| "I have nine things to do and can't start one." | [Flourishing Engine](https://www.coachhype.com) | [Walkthrough](docs/2-how-to/flourishing-engine.md) |
 | "My AI coder keeps forgetting my rules." | [The Antidote](https://sloppyxbaby.com) | [Walkthrough](docs/2-how-to/the-antidote.md) |
 | "They read my text and said nothing." | [Rel8r](https://rel8r.me) | [Walkthrough](docs/2-how-to/rel8r.md) |
 | "My character's face changes in each picture." | [Continuity Bible](https://github.com/enclave402/continuity-bible) | [Walkthrough](docs/2-how-to/continuity-bible.md) |

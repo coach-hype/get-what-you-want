@@ -240,6 +240,77 @@ class Docs(SsotModel):
     amnesiac_headings: Annotated[tuple[Text, ...], Field(min_length=1)]
 
 
+class DoctorLabels(SsotModel):
+    """The name of each check in scripts/doctor.py."""
+
+    python: Text
+    packages: Text
+    settings: Text
+    time_zone: Text
+    answers_folder: Text
+    check_in: Text
+    schedule: Text
+    delivery: Text
+    program: Text
+
+
+class DoctorLines(SsotModel):
+    """The lines scripts/doctor.py prints, with {placeholders} filled in.
+
+    Calm day-one news uses the Later state; CHECK stays for real problems.
+    """
+
+    python_too_old: Text
+    python_fix: Text
+    python_ok: Text
+    packages_unread: Text
+    packages_fix_no_venv: Text
+    packages_fix_pip: Text
+    program_fix: Text
+    retry_fix: Text
+    settings_ok: Text
+    settings_example: Text
+    settings_example_fix: Text
+    time_zone_ok: Text
+    answers_will_make: Text
+    answers_cannot_make: Text
+    answers_cannot_write: Text
+    answers_write_fix: Text
+    answers_open_warning: Text
+    answers_chmod_fix: Text
+    answers_private_ok: Text
+    check_in_trial_ok: Text
+    check_in_nothing_due: Text
+    schedule_how: Text
+    schedule_old_command: Text
+    schedule_local_jobs: Text
+    schedule_local_jobs_fix: Text
+    schedule_not_visible: Text
+    schedule_not_visible_fix: Text
+    schedule_later: Text
+    schedule_missing: Text
+    schedule_both_send: Text
+    schedule_both_send_fix: Text
+    schedule_ok: Text
+    delivery_later: Text
+    delivery_no_run_recent: Text
+    delivery_no_run_recent_fix: Text
+    delivery_did_not_run: Text
+    delivery_did_not_run_fix: Text
+    delivery_unproven: Text
+    delivery_unproven_fix: Text
+    delivery_arrived: Text
+    summary_fix_first: Text
+    summary_nothing_broken: Text
+
+
+class Doctor(SsotModel):
+    """The labels and lines scripts/doctor.py prints."""
+
+    labels: DoctorLabels
+    lines: DoctorLines
+
+
 class Logging(SsotModel):
     """How answers are recorded."""
 
@@ -434,6 +505,63 @@ class Walkthrough(SsotModel):
     steps: Annotated[tuple[Text, ...], Field(min_length=1)]
 
 
+class StartHost(SsotModel):
+    """One assistant's own part of the start message."""
+
+    name: Text
+    setup_page: Annotated[str, StringConstraints(pattern=r"^hosts/([a-z]+/)?SETUP\.md$")]
+    note: Text
+
+
+class StartMessage(SsotModel):
+    """The one message a person pastes, and what each assistant adds to it."""
+
+    lines: Annotated[tuple[Text, ...], Field(min_length=1)]
+    hosts: Annotated[tuple[StartHost, ...], Field(min_length=1)]
+
+    def text_for(self, host: StartHost, repo_url: str) -> str:
+        """Return the whole message for one assistant, one short line each."""
+        return "\n".join(line.format(repo_url=repo_url, setup_page=host.setup_page,
+                                     note=host.note) for line in self.lines)
+
+    @model_validator(mode="after")
+    def _message_is_whole(self) -> "StartMessage":
+        joined = "\n".join(self.lines)
+        for field in ("{repo_url}", "{setup_page}", "{note}"):
+            if joined.count(field) != 1:
+                raise ValueError(f"start.lines must hold {field} exactly once")
+        return self
+
+
+class SocialProof(SsotModel):
+    """One checked claim with its link, shown in the README proof block.
+
+    A link is either an https URL or a repo path. A link that already lives on
+    launch, such as letter_url, is named by url_field instead of typed again.
+    """
+
+    claim: Text
+    url: Annotated[
+        str, StringConstraints(pattern=r"^(https://\S+|[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)+)$")
+    ] | None = None
+    url_field: Text | None = None
+    checked_on: IsoDate
+
+    @model_validator(mode="after")
+    def _has_a_link(self) -> "SocialProof":
+        if not self.url and not self.url_field:
+            raise ValueError("social proof entry needs a url or a url_field")
+        return self
+
+
+class DayPicture(SsotModel):
+    """One picture in the README day strip, with its alt text and caption."""
+
+    file: Text
+    alt: Text
+    caption: Text
+
+
 class Launch(SsotModel):
     """Approved public copy and links."""
 
@@ -441,6 +569,8 @@ class Launch(SsotModel):
     plain_statement: Text
     origin_hook: Text
     coach_hype_url: Url
+    repo_url: Url
+    start: StartMessage
     products: Annotated[tuple[Product, ...], Field(min_length=1)]
     tagline: Text
     tagline_new_year: Text
@@ -454,6 +584,13 @@ class Launch(SsotModel):
     companion: Companion
     on_ramp: Text
     walkthroughs: Annotated[tuple[Walkthrough, ...], Field(min_length=1)]
+    social_proof_intro: Text
+    social_proof: Annotated[tuple[SocialProof, ...], Field(min_length=1)]
+    social_proof_closing: Text
+    evidence_intro: Text
+    evidence: Annotated[tuple[SocialProof, ...], Field(min_length=1)]
+    day_pictures: Annotated[tuple[DayPicture, ...], Field(min_length=1)]
+    license_name: Text
     license_holder: Text
     license_year: PositiveInt
     skillspector_version: Text
@@ -468,6 +605,26 @@ class Launch(SsotModel):
             raise ValueError(
                 "walkthrough products must equal product names in order: "
                 f"{walkthrough_names!r} != {product_names!r}")
+        return self
+
+    @model_validator(mode="after")
+    def _social_proof_links_resolve(self) -> "Launch":
+        resolved = []
+        for entry in self.social_proof:
+            if entry.url_field is None:
+                resolved.append(entry)
+                continue
+            target = getattr(self, entry.url_field, None)
+            if not isinstance(target, str) or not target.startswith("https://"):
+                raise ValueError(
+                    f"social proof url_field {entry.url_field!r} is not an "
+                    "https link on launch")
+            if entry.url is not None and entry.url != target:
+                raise ValueError(
+                    f"social proof url does not equal launch.{entry.url_field}")
+            resolved.append(entry.model_copy(update={"url": target}))
+        if tuple(resolved) != self.social_proof:
+            return self.model_copy(update={"social_proof": tuple(resolved)})
         return self
 
 
@@ -941,6 +1098,7 @@ class ConfigModel(SsotModel):
     emotion_intercept: EmotionIntercept
     task_types: TaskTypes
     docs: Docs
+    doctor: Doctor
 
     @model_validator(mode="after")
     def _emotion_intercept_references(self) -> "ConfigModel":

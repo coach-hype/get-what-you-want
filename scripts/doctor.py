@@ -9,9 +9,9 @@ How to use:
   python3 scripts/doctor.py
   python3 scripts/doctor.py --jobs FILE   FILE holds your assistant's own list of scheduled jobs
   python3 scripts/doctor.py --json        the same answers for a program
-Each line starts with OK, CHECK (a person has to look) or FIX (it will not work).
-It exits 1 when there is a FIX. It never prints an answer, and it asks the test
-question in a throwaway folder.
+Each line starts with OK, CHECK (a person has to look), FIX (it will not work)
+or Later (expected on day one). It exits 1 when there is a FIX. It never prints
+an answer, and it asks the test question in a throwaway folder.
 Next step: do the first FIX, then run it again.
 """
 import argparse
@@ -31,7 +31,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from ssot import LOWEST_PYTHON  # noqa: E402
 
-OK, CHECK, FIX = "OK", "CHECK", "FIX"
+OK, CHECK, FIX, LATER = "OK", "CHECK", "FIX", "Later"
 LOOK_BACK_DAYS = 2
 RUNNER = ROOT / "flow_runner.py"
 
@@ -59,17 +59,33 @@ def own_python():
     return own if own.exists() else Path(sys.executable)
 
 
-def check_python(python):
+def load_wording():
+    """Read doctor wording from the SSOT, or None before its packages load."""
+    try:
+        from ssot import loader
+        shipped = loader.ssot_paths()[loader.CONFIG_FILE]
+        return loader.load_config(shipped).doctor
+    except (Exception, SystemExit):
+        return None
+
+
+def check_python(python, wording=None):
     need = ".".join(map(str, LOWEST_PYTHON))
     got = run(python, "-c", "import sys; print('%d.%d' % sys.version_info[:2])")
     version = got.stdout.strip()
+    label = wording.labels.python if wording else "Python"
     if got.returncode or tuple(map(int, version.split("."))) < LOWEST_PYTHON:
-        return row("Python", FIX, "this is Python " + (version or "unknown"),
-                   "install Python " + need + " or newer, then follow step 1 of INSTALL.md with it")
-    return row("Python", OK, "Python " + version)
+        found = (wording.lines.python_too_old.format(version=version or "unknown")
+                 if wording else "this is Python " + (version or "unknown"))
+        fix = (wording.lines.python_fix.format(need=need)
+               if wording else "install Python " + need + " or newer, then follow step 1 of INSTALL.md with it")
+        return row(label, FIX, found, fix)
+    found = wording.lines.python_ok.format(version=version) if wording else "Python " + version
+    return row(label, OK, found)
 
 
-def check_packages(python):
+def check_packages(python, wording=None):
+    label = wording.labels.packages if wording else "Packages"
     pins = re.findall(r"^([\w-]+)==(\S+)", (ROOT / "requirements.txt").read_text(encoding="utf-8"), re.M)
     code = ("import importlib.metadata as m, sys\n"
             "for name in sys.argv[1:]:\n"
@@ -79,94 +95,107 @@ def check_packages(python):
     wrong = [name + " is " + (have if have == "missing" else have + ", not " + want)
              for (name, want), have in zip(pins, got) if have != want]
     if wrong or len(got) != len(pins):
-        found = "; ".join(wrong) or "they could not be read"
+        found = "; ".join(wrong) or (
+            wording.lines.packages_unread if wording else "they could not be read")  # ssot-ok: before packages load
         if not (ROOT / ".venv").exists():
-            return row("Packages", FIX, found, "do step 1 of INSTALL.md, which makes a private Python for this folder")
-        return row("Packages", FIX, found,
-                   shlex.quote(str(python)) + " -m pip install -r " + shlex.quote(str(ROOT / "requirements.txt")))
-    return row("Packages", OK, ", ".join(name + " " + version for name, version in pins))
+            fix = (wording.lines.packages_fix_no_venv if wording
+                   else "do step 1 of INSTALL.md, which makes a private Python for this folder")  # ssot-ok: before packages load
+            return row(label, FIX, found, fix)
+        if wording:
+            fix = wording.lines.packages_fix_pip.format(
+                python=shlex.quote(str(python)),
+                requirements=shlex.quote(str(ROOT / "requirements.txt")))
+        else:
+            fix = (shlex.quote(str(python)) + " -m pip install -r "
+                   + shlex.quote(str(ROOT / "requirements.txt")))
+        return row(label, FIX, found, fix)
+    return row(label, OK, ", ".join(name + " " + version for name, version in pins))
 
 
-def check_settings(loader):
+def check_settings(loader, wording):
     """Return (rows, config). Config is None when it does not load."""
     try:
         config = loader.load_config()
     except loader.SsotError as error:
         text, _, fix = str(error).partition(" Fix: ")
-        return [row("Settings", FIX, text, fix)], None
+        return [row(wording.labels.settings, FIX, text, fix)], None
     path = loader.config_path()
     shipped = loader.ssot_paths()[loader.CONFIG_FILE]
     if path == shipped:
-        return [row("Settings", FIX, "these are the made-up example settings",
-                    "copy ssot/config.example.json to config.json, then put in your name, time zone, "
-                    "times and answers folder")], config
-    example = loader.load_config(shipped)
-    rows = [row("Settings", OK, "version " + config.bundle_version)]
-    if config.person.name == example.person.name:
-        rows = [row("Settings", CHECK, "the name is still the example name", "set person.name in config.json")]
-    return rows, config
+        return [row(wording.labels.settings, FIX, wording.lines.settings_example,
+                    wording.lines.settings_example_fix)], config
+    return [row(wording.labels.settings, OK,
+                wording.lines.settings_ok.format(version=config.bundle_version))], config
 
 
-def check_answers(folder):
+def check_answers(folder, wording):
     if not folder.exists():
         parent = next(p for p in folder.parents if p.exists())
         if parent.is_dir() and os.access(str(parent), os.W_OK):
-            return row("Answers folder", OK, "it will be made at the first answer")
-        return row("Answers folder", FIX, "it cannot be made in " + str(parent),
-                   "set paths.answers_dir in config.json to a folder you can write to")
+            return row(wording.labels.answers_folder, OK, wording.lines.answers_will_make)
+        return row(wording.labels.answers_folder, FIX,
+                   wording.lines.answers_cannot_make.format(parent=str(parent)),
+                   wording.lines.answers_write_fix)
     try:
         with tempfile.TemporaryFile(dir=str(folder)):
             pass
     except OSError as error:
-        return row("Answers folder", FIX, "it cannot be written to: " + str(error.strerror),
-                   "set paths.answers_dir in config.json to a folder you can write to")
+        return row(wording.labels.answers_folder, FIX,
+                   wording.lines.answers_cannot_write.format(error=str(error.strerror)),
+                   wording.lines.answers_write_fix)
     if stat.S_IMODE(folder.stat().st_mode) & 0o077:
-        return row("Answers folder", CHECK, "other accounts on this computer may be able to open it",
-                   "chmod 700 " + shlex.quote(str(folder)))
-    return row("Answers folder", OK, "only you can open it")
+        return row(wording.labels.answers_folder, CHECK,
+                   wording.lines.answers_open_warning,
+                   wording.lines.answers_chmod_fix.format(folder=shlex.quote(str(folder))))
+    return row(wording.labels.answers_folder, OK, wording.lines.answers_private_ok)
 
 
-def check_question(python):
+def check_question(python, wording):
     with tempfile.TemporaryDirectory() as made_up:
         got = run(python, RUNNER, "--due", "--say",
                   env=dict(os.environ, GET_WHAT_YOU_WANT_ANSWERS_DIR=made_up))
     try:
         kind = json.loads(got.stdout)["kind"]
     except (ValueError, KeyError):
-        return row("Check-in", FIX, last_line(got.stderr), "do what that line says, then run this again")
-    return row("Check-in", OK, "a trial check-in works" if kind == "ask" else "it runs; nothing is due now")
+        return row(wording.labels.check_in, FIX, last_line(got.stderr), wording.lines.retry_fix)
+    return row(wording.labels.check_in, OK,
+               wording.lines.check_in_trial_ok if kind == "ask" else wording.lines.check_in_nothing_due)
 
 
-def check_schedule(python, jobs):
+def check_schedule(python, jobs, ever_ran, wording):
     """Read this computer's crontab, and the assistant's own list when given."""
-    how = "run " + shlex.quote(str(python)) + " scripts/install_scheduler.py and use what it prints"
+    how = wording.lines.schedule_how.format(python=shlex.quote(str(python)))
     lines = [line for line in run("crontab", "-l").stdout.splitlines()
              if RUNNER.name in line and not line.lstrip().startswith("#")]
     text = "\n".join(lines) if jobs is None else jobs
     if any("--nudge" in part for part in (text, *lines)):
-        return row("Schedule", FIX, "a scheduled job uses the old command", how)
+        return row(wording.labels.schedule, FIX, wording.lines.schedule_old_command, how)
     if jobs is None:
         if lines:
-            return row("Schedule", CHECK, str(len(lines)) + " jobs on this computer; they print and do not message you",
-                       "let your assistant hold the schedule, so there is one sender")
-        return row("Schedule", CHECK, "this program cannot see your assistant's schedule",
-                   "ask your assistant to save its list of scheduled jobs to a file, "
-                   "then run this with --jobs FILE")
+            return row(wording.labels.schedule, CHECK,
+                       wording.lines.schedule_local_jobs.format(count=len(lines)),
+                       wording.lines.schedule_local_jobs_fix)
+        if not ever_ran:
+            return row(wording.labels.schedule, LATER, wording.lines.schedule_later)
+        return row(wording.labels.schedule, CHECK, wording.lines.schedule_not_visible,
+                   wording.lines.schedule_not_visible_fix)
     spec = run(python, ROOT / "scripts" / "install_scheduler.py")
     if spec.returncode:
-        return row("Schedule", FIX, last_line(spec.stderr), "do what that line says, then run this again")
+        return row(wording.labels.schedule, FIX, last_line(spec.stderr), wording.lines.retry_fix)
     wanted = [entry for entry in json.loads(spec.stdout)["spec"]["entries"] if entry["cron"]]
     missing = [entry["name"] for entry in wanted
                if entry["name"] not in jobs or not (entry["time"] in jobs or entry["cron"] in jobs)]
     if missing:
-        return row("Schedule", FIX, "missing or at another time: " + ", ".join(missing), how)
+        return row(wording.labels.schedule, FIX,
+                   wording.lines.schedule_missing.format(names=", ".join(missing)), how)
     if lines:
-        return row("Schedule", FIX, "this computer and your assistant both send check-ins",
-                   "take the " + RUNNER.name + " lines out with crontab -e")
-    return row("Schedule", OK, str(len(wanted)) + " timed check-ins")
+        return row(wording.labels.schedule, FIX, wording.lines.schedule_both_send,
+                   wording.lines.schedule_both_send_fix.format(runner=RUNNER.name))
+    return row(wording.labels.schedule, OK,
+               wording.lines.schedule_ok.format(count=len(wanted)))
 
 
-def check_delivery(python, folder, today):
+def check_delivery(python, folder, today, ever_ran, wording):
     """Look only from the first check-in that ran, so a new setup is not a failure."""
     rows = []
     for back in range(LOOK_BACK_DAYS, -1, -1):
@@ -175,22 +204,26 @@ def check_delivery(python, folder, today):
             continue
         got = run(python, RUNNER, "--date", date, "--proof")
         if got.returncode:
-            return row("Delivery", FIX, last_line(got.stderr), "do what that line says, then run this again")
+            return row(wording.labels.delivery, FIX, last_line(got.stderr), wording.lines.retry_fix)
         for item in json.loads(got.stdout)["check_ins"]:
             if rows or item["ran"]:
                 rows.append(dict(item, date=date))
     if not rows:
-        return row("Delivery", CHECK, "no timed check-in has run in the last few days",
-                   "wait for the next one, then run this again")
+        if not ever_ran:
+            return row(wording.labels.delivery, LATER, wording.lines.delivery_later)
+        return row(wording.labels.delivery, CHECK, wording.lines.delivery_no_run_recent,
+                   wording.lines.delivery_no_run_recent_fix)
     last = rows[-1]
     when = last["date"] + " " + last["time"]
     if last["problem"] == "did_not_run":
-        return row("Delivery", FIX, "the check-in at " + when + " did not run",
-                   "ask your assistant to look at its scheduled jobs")
+        return row(wording.labels.delivery, FIX,
+                   wording.lines.delivery_did_not_run.format(when=when),
+                   wording.lines.delivery_did_not_run_fix)
     if last["problem"]:
-        return row("Delivery", CHECK, "the check-in at " + when + " ran; nothing proves it reached you",
-                   "ask the person whether they got it")
-    return row("Delivery", OK, "the check-in at " + when + " arrived")
+        return row(wording.labels.delivery, CHECK,
+                   wording.lines.delivery_unproven.format(when=when),
+                   wording.lines.delivery_unproven_fix)
+    return row(wording.labels.delivery, OK, wording.lines.delivery_arrived.format(when=when))
 
 
 def inside(python, jobs):
@@ -199,14 +232,20 @@ def inside(python, jobs):
     from datetime import datetime
     from zoneinfo import ZoneInfo
     from ssot import loader
-    rows, config = check_settings(loader)
+    shipped = loader.ssot_paths()[loader.CONFIG_FILE]
+    wording = loader.load_config(shipped).doctor
+    rows, config = check_settings(loader, wording)
     if config is None:
         return rows
     now = datetime.now(ZoneInfo(config.timezone))
-    rows.append(row("Time zone", OK, "it is " + now.strftime("%H:%M") + " in " + config.timezone))
+    rows.append(row(wording.labels.time_zone, OK,
+                    wording.lines.time_zone_ok.format(time=now.strftime("%H:%M"),
+                                                       zone=config.timezone)))
     folder = Path(os.environ.get("GET_WHAT_YOU_WANT_ANSWERS_DIR") or config.paths.answers_dir).expanduser()
-    return rows + [check_answers(folder), check_question(python), check_schedule(python, jobs),
-                   check_delivery(python, folder, now.date())]
+    ever_ran = any(folder.glob("answers-*.md"))
+    return rows + [check_answers(folder, wording), check_question(python, wording),
+                   check_schedule(python, jobs, ever_ran, wording),
+                   check_delivery(python, folder, now.date(), ever_ran, wording)]
 
 
 def main():
@@ -222,17 +261,20 @@ def main():
         jobs = Path(args.jobs).read_text(encoding="utf-8") if args.jobs else None
         print(json.dumps(inside(Path(sys.executable), jobs)))
         return 0
+    wording = load_wording()
     python = own_python()
-    rows = [check_python(python)]
+    rows = [check_python(python, wording)]
     if rows[-1]["state"] == OK:
-        rows.append(check_packages(python))
+        rows.append(check_packages(python, wording))
     if rows[-1]["state"] == OK:
         more = ["--jobs", args.jobs] if args.jobs else []
         got = run(python, Path(__file__).resolve(), "--inside", *more)
         try:
             rows += json.loads(got.stdout)
         except ValueError:
-            rows.append(row("Program", FIX, last_line(got.stderr), "download this folder again"))
+            rows.append(row(wording.labels.program if wording else "Program", FIX,
+                            last_line(got.stderr),
+                            wording.lines.program_fix if wording else "download this folder again"))  # ssot-ok: before packages load
     bad = [item for item in rows if item["state"] == FIX]
     if args.json:
         print(json.dumps({"ok": not bad, "checks": rows}, indent=2))
@@ -241,7 +283,11 @@ def main():
             print("{:<6}{}: {}".format(item["state"], item["name"], item["found"]))
             if item["fix"]:
                 print("      Fix: " + item["fix"])
-        print("\n" + ("Do the first FIX, then run this again." if bad else "Nothing is broken."))
+        fix_first = (wording.lines.summary_fix_first if wording
+                     else "Do the first FIX, then run this again.")  # ssot-ok: before packages load
+        nothing_broken = (wording.lines.summary_nothing_broken if wording
+                          else "Nothing is broken.")  # ssot-ok: before packages load
+        print("\n" + (fix_first if bad else nothing_broken))
     return 1 if bad else 0
 
 

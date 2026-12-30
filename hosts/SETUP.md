@@ -8,7 +8,16 @@
 
 ## 1. Give your assistant this message
 
-> Set up Get What You Want for me from https://github.com/enclave402/get-what-you-want. Read `hosts/SETUP.md` and follow it. Ask me one question at a time. Tell me plainly if you cannot do a step.
+```text
+Set up Get What You Want for me.
+It is here: https://github.com/enclave402/get-what-you-want
+Read hosts/SETUP.md, INSTALL.md and SKILL.md first.
+Then run python3 scripts/setup.py for me.
+Ask me its questions one at a time.
+If you can't send me messages on a schedule, say so. I'll say "check in."
+When it is ready, ask me the first check-in question.
+If you can't run programs or keep files, tell me and stop.
+```
 
 ## 2. For the assistant: check yourself first
 

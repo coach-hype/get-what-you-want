@@ -12,7 +12,7 @@ sys.path.insert(0, str(ROOT))
 from ssot import loader  # noqa: E402
 
 PAGE = ROOT / "space" / "page"
-REPO = "https://github.com/enclave402/get-what-you-want"
+REPO = loader.load_config().launch.repo_url
 KINDS = {"object": dict, "array": list, "string": str, "integer": int, "boolean": bool, "null": type(None)}
 
 

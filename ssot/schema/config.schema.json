@@ -427,6 +427,34 @@
       "title": "DayOff",
       "type": "object"
     },
+    "DayPicture": {
+      "additionalProperties": false,
+      "description": "One picture in the README day strip, with its alt text and caption.",
+      "properties": {
+        "file": {
+          "minLength": 1,
+          "title": "File",
+          "type": "string"
+        },
+        "alt": {
+          "minLength": 1,
+          "title": "Alt",
+          "type": "string"
+        },
+        "caption": {
+          "minLength": 1,
+          "title": "Caption",
+          "type": "string"
+        }
+      },
+      "required": [
+        "file",
+        "alt",
+        "caption"
+      ],
+      "title": "DayPicture",
+      "type": "object"
+    },
     "Docs": {
       "additionalProperties": false,
       "description": "Rules every doc follows, such as the headings each one opens with.",
@@ -445,6 +473,350 @@
         "amnesiac_headings"
       ],
       "title": "Docs",
+      "type": "object"
+    },
+    "Doctor": {
+      "additionalProperties": false,
+      "description": "The labels and lines scripts/doctor.py prints.",
+      "properties": {
+        "labels": {
+          "$ref": "#/$defs/DoctorLabels"
+        },
+        "lines": {
+          "$ref": "#/$defs/DoctorLines"
+        }
+      },
+      "required": [
+        "labels",
+        "lines"
+      ],
+      "title": "Doctor",
+      "type": "object"
+    },
+    "DoctorLabels": {
+      "additionalProperties": false,
+      "description": "The name of each check in scripts/doctor.py.",
+      "properties": {
+        "python": {
+          "minLength": 1,
+          "title": "Python",
+          "type": "string"
+        },
+        "packages": {
+          "minLength": 1,
+          "title": "Packages",
+          "type": "string"
+        },
+        "settings": {
+          "minLength": 1,
+          "title": "Settings",
+          "type": "string"
+        },
+        "time_zone": {
+          "minLength": 1,
+          "title": "Time Zone",
+          "type": "string"
+        },
+        "answers_folder": {
+          "minLength": 1,
+          "title": "Answers Folder",
+          "type": "string"
+        },
+        "check_in": {
+          "minLength": 1,
+          "title": "Check In",
+          "type": "string"
+        },
+        "schedule": {
+          "minLength": 1,
+          "title": "Schedule",
+          "type": "string"
+        },
+        "delivery": {
+          "minLength": 1,
+          "title": "Delivery",
+          "type": "string"
+        },
+        "program": {
+          "minLength": 1,
+          "title": "Program",
+          "type": "string"
+        }
+      },
+      "required": [
+        "python",
+        "packages",
+        "settings",
+        "time_zone",
+        "answers_folder",
+        "check_in",
+        "schedule",
+        "delivery",
+        "program"
+      ],
+      "title": "DoctorLabels",
+      "type": "object"
+    },
+    "DoctorLines": {
+      "additionalProperties": false,
+      "description": "The lines scripts/doctor.py prints, with {placeholders} filled in.\n\nCalm day-one news uses the Later state; CHECK stays for real problems.",
+      "properties": {
+        "python_too_old": {
+          "minLength": 1,
+          "title": "Python Too Old",
+          "type": "string"
+        },
+        "python_fix": {
+          "minLength": 1,
+          "title": "Python Fix",
+          "type": "string"
+        },
+        "python_ok": {
+          "minLength": 1,
+          "title": "Python Ok",
+          "type": "string"
+        },
+        "packages_unread": {
+          "minLength": 1,
+          "title": "Packages Unread",
+          "type": "string"
+        },
+        "packages_fix_no_venv": {
+          "minLength": 1,
+          "title": "Packages Fix No Venv",
+          "type": "string"
+        },
+        "packages_fix_pip": {
+          "minLength": 1,
+          "title": "Packages Fix Pip",
+          "type": "string"
+        },
+        "program_fix": {
+          "minLength": 1,
+          "title": "Program Fix",
+          "type": "string"
+        },
+        "retry_fix": {
+          "minLength": 1,
+          "title": "Retry Fix",
+          "type": "string"
+        },
+        "settings_ok": {
+          "minLength": 1,
+          "title": "Settings Ok",
+          "type": "string"
+        },
+        "settings_example": {
+          "minLength": 1,
+          "title": "Settings Example",
+          "type": "string"
+        },
+        "settings_example_fix": {
+          "minLength": 1,
+          "title": "Settings Example Fix",
+          "type": "string"
+        },
+        "time_zone_ok": {
+          "minLength": 1,
+          "title": "Time Zone Ok",
+          "type": "string"
+        },
+        "answers_will_make": {
+          "minLength": 1,
+          "title": "Answers Will Make",
+          "type": "string"
+        },
+        "answers_cannot_make": {
+          "minLength": 1,
+          "title": "Answers Cannot Make",
+          "type": "string"
+        },
+        "answers_cannot_write": {
+          "minLength": 1,
+          "title": "Answers Cannot Write",
+          "type": "string"
+        },
+        "answers_write_fix": {
+          "minLength": 1,
+          "title": "Answers Write Fix",
+          "type": "string"
+        },
+        "answers_open_warning": {
+          "minLength": 1,
+          "title": "Answers Open Warning",
+          "type": "string"
+        },
+        "answers_chmod_fix": {
+          "minLength": 1,
+          "title": "Answers Chmod Fix",
+          "type": "string"
+        },
+        "answers_private_ok": {
+          "minLength": 1,
+          "title": "Answers Private Ok",
+          "type": "string"
+        },
+        "check_in_trial_ok": {
+          "minLength": 1,
+          "title": "Check In Trial Ok",
+          "type": "string"
+        },
+        "check_in_nothing_due": {
+          "minLength": 1,
+          "title": "Check In Nothing Due",
+          "type": "string"
+        },
+        "schedule_how": {
+          "minLength": 1,
+          "title": "Schedule How",
+          "type": "string"
+        },
+        "schedule_old_command": {
+          "minLength": 1,
+          "title": "Schedule Old Command",
+          "type": "string"
+        },
+        "schedule_local_jobs": {
+          "minLength": 1,
+          "title": "Schedule Local Jobs",
+          "type": "string"
+        },
+        "schedule_local_jobs_fix": {
+          "minLength": 1,
+          "title": "Schedule Local Jobs Fix",
+          "type": "string"
+        },
+        "schedule_not_visible": {
+          "minLength": 1,
+          "title": "Schedule Not Visible",
+          "type": "string"
+        },
+        "schedule_not_visible_fix": {
+          "minLength": 1,
+          "title": "Schedule Not Visible Fix",
+          "type": "string"
+        },
+        "schedule_later": {
+          "minLength": 1,
+          "title": "Schedule Later",
+          "type": "string"
+        },
+        "schedule_missing": {
+          "minLength": 1,
+          "title": "Schedule Missing",
+          "type": "string"
+        },
+        "schedule_both_send": {
+          "minLength": 1,
+          "title": "Schedule Both Send",
+          "type": "string"
+        },
+        "schedule_both_send_fix": {
+          "minLength": 1,
+          "title": "Schedule Both Send Fix",
+          "type": "string"
+        },
+        "schedule_ok": {
+          "minLength": 1,
+          "title": "Schedule Ok",
+          "type": "string"
+        },
+        "delivery_later": {
+          "minLength": 1,
+          "title": "Delivery Later",
+          "type": "string"
+        },
+        "delivery_no_run_recent": {
+          "minLength": 1,
+          "title": "Delivery No Run Recent",
+          "type": "string"
+        },
+        "delivery_no_run_recent_fix": {
+          "minLength": 1,
+          "title": "Delivery No Run Recent Fix",
+          "type": "string"
+        },
+        "delivery_did_not_run": {
+          "minLength": 1,
+          "title": "Delivery Did Not Run",
+          "type": "string"
+        },
+        "delivery_did_not_run_fix": {
+          "minLength": 1,
+          "title": "Delivery Did Not Run Fix",
+          "type": "string"
+        },
+        "delivery_unproven": {
+          "minLength": 1,
+          "title": "Delivery Unproven",
+          "type": "string"
+        },
+        "delivery_unproven_fix": {
+          "minLength": 1,
+          "title": "Delivery Unproven Fix",
+          "type": "string"
+        },
+        "delivery_arrived": {
+          "minLength": 1,
+          "title": "Delivery Arrived",
+          "type": "string"
+        },
+        "summary_fix_first": {
+          "minLength": 1,
+          "title": "Summary Fix First",
+          "type": "string"
+        },
+        "summary_nothing_broken": {
+          "minLength": 1,
+          "title": "Summary Nothing Broken",
+          "type": "string"
+        }
+      },
+      "required": [
+        "python_too_old",
+        "python_fix",
+        "python_ok",
+        "packages_unread",
+        "packages_fix_no_venv",
+        "packages_fix_pip",
+        "program_fix",
+        "retry_fix",
+        "settings_ok",
+        "settings_example",
+        "settings_example_fix",
+        "time_zone_ok",
+        "answers_will_make",
+        "answers_cannot_make",
+        "answers_cannot_write",
+        "answers_write_fix",
+        "answers_open_warning",
+        "answers_chmod_fix",
+        "answers_private_ok",
+        "check_in_trial_ok",
+        "check_in_nothing_due",
+        "schedule_how",
+        "schedule_old_command",
+        "schedule_local_jobs",
+        "schedule_local_jobs_fix",
+        "schedule_not_visible",
+        "schedule_not_visible_fix",
+        "schedule_later",
+        "schedule_missing",
+        "schedule_both_send",
+        "schedule_both_send_fix",
+        "schedule_ok",
+        "delivery_later",
+        "delivery_no_run_recent",
+        "delivery_no_run_recent_fix",
+        "delivery_did_not_run",
+        "delivery_did_not_run_fix",
+        "delivery_unproven",
+        "delivery_unproven_fix",
+        "delivery_arrived",
+        "summary_fix_first",
+        "summary_nothing_broken"
+      ],
+      "title": "DoctorLines",
       "type": "object"
     },
     "EmotionIntercept": {
@@ -738,6 +1110,14 @@
           "title": "Coach Hype Url",
           "type": "string"
         },
+        "repo_url": {
+          "pattern": "^https://\\S+$",
+          "title": "Repo Url",
+          "type": "string"
+        },
+        "start": {
+          "$ref": "#/$defs/StartMessage"
+        },
         "products": {
           "items": {
             "$ref": "#/$defs/Product"
@@ -807,6 +1187,50 @@
           "title": "Walkthroughs",
           "type": "array"
         },
+        "social_proof_intro": {
+          "minLength": 1,
+          "title": "Social Proof Intro",
+          "type": "string"
+        },
+        "social_proof": {
+          "items": {
+            "$ref": "#/$defs/SocialProof"
+          },
+          "minItems": 1,
+          "title": "Social Proof",
+          "type": "array"
+        },
+        "social_proof_closing": {
+          "minLength": 1,
+          "title": "Social Proof Closing",
+          "type": "string"
+        },
+        "evidence_intro": {
+          "minLength": 1,
+          "title": "Evidence Intro",
+          "type": "string"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/SocialProof"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "day_pictures": {
+          "items": {
+            "$ref": "#/$defs/DayPicture"
+          },
+          "minItems": 1,
+          "title": "Day Pictures",
+          "type": "array"
+        },
+        "license_name": {
+          "minLength": 1,
+          "title": "License Name",
+          "type": "string"
+        },
         "license_holder": {
           "minLength": 1,
           "title": "License Holder",
@@ -839,6 +1263,8 @@
         "plain_statement",
         "origin_hook",
         "coach_hype_url",
+        "repo_url",
+        "start",
         "products",
         "tagline",
         "tagline_new_year",
@@ -852,6 +1278,13 @@
         "companion",
         "on_ramp",
         "walkthroughs",
+        "social_proof_intro",
+        "social_proof",
+        "social_proof_closing",
+        "evidence_intro",
+        "evidence",
+        "day_pictures",
+        "license_name",
         "license_holder",
         "license_year",
         "skillspector_version",
@@ -2134,6 +2567,54 @@
       "title": "Skill",
       "type": "object"
     },
+    "SocialProof": {
+      "additionalProperties": false,
+      "description": "One checked claim with its link, shown in the README proof block.\n\nA link is either an https URL or a repo path. A link that already lives on\nlaunch, such as letter_url, is named by url_field instead of typed again.",
+      "properties": {
+        "claim": {
+          "minLength": 1,
+          "title": "Claim",
+          "type": "string"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "pattern": "^(https://\\S+|[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)+)$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Url"
+        },
+        "url_field": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Url Field"
+        },
+        "checked_on": {
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "title": "Checked On",
+          "type": "string"
+        }
+      },
+      "required": [
+        "claim",
+        "checked_on"
+      ],
+      "title": "SocialProof",
+      "type": "object"
+    },
     "Space": {
       "additionalProperties": false,
       "description": "The optional Space mirror.",
@@ -2174,6 +2655,63 @@
         "spoken"
       ],
       "title": "SpokenLine",
+      "type": "object"
+    },
+    "StartHost": {
+      "additionalProperties": false,
+      "description": "One assistant's own part of the start message.",
+      "properties": {
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "setup_page": {
+          "pattern": "^hosts/([a-z]+/)?SETUP\\.md$",
+          "title": "Setup Page",
+          "type": "string"
+        },
+        "note": {
+          "minLength": 1,
+          "title": "Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "setup_page",
+        "note"
+      ],
+      "title": "StartHost",
+      "type": "object"
+    },
+    "StartMessage": {
+      "additionalProperties": false,
+      "description": "The one message a person pastes, and what each assistant adds to it.",
+      "properties": {
+        "lines": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Lines",
+          "type": "array"
+        },
+        "hosts": {
+          "items": {
+            "$ref": "#/$defs/StartHost"
+          },
+          "minItems": 1,
+          "title": "Hosts",
+          "type": "array"
+        }
+      },
+      "required": [
+        "lines",
+        "hosts"
+      ],
+      "title": "StartMessage",
       "type": "object"
     },
     "StepDown": {
@@ -2941,6 +3479,9 @@
     },
     "docs": {
       "$ref": "#/$defs/Docs"
+    },
+    "doctor": {
+      "$ref": "#/$defs/Doctor"
     }
   },
   "required": [
@@ -2970,7 +3511,8 @@
     "micro_sequence",
     "emotion_intercept",
     "task_types",
-    "docs"
+    "docs",
+    "doctor"
   ],
   "title": "ConfigModel",
   "type": "object"
