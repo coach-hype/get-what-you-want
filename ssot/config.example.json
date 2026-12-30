@@ -327,6 +327,46 @@
     "plain_statement": "You talk, and it listens. It asks the day's questions out loud and lets you wander, because the plan lives in a rulebook and a record, not in the AI's memory. It always comes back to the question you left open, catches what you add late, and never says something is saved until it is. When you finish, everything you said you'd do becomes a short list: do it now, put it on the calendar, decide it, or park it. Nothing lives only in the conversation, so neither you nor the AI has to remember it.",
     "origin_hook": "I tried it. And here's what happened. And here's what I did about the parts that didn't work for me.",
     "coach_hype_url": "https://coachhype.com",
+    "repo_url": "https://github.com/enclave402/get-what-you-want",
+    "start": {
+      "lines": [
+        "Set up Get What You Want for me.",
+        "It is here: {repo_url}",
+        "Read {setup_page}, INSTALL.md and SKILL.md first.",
+        "Then run python3 scripts/setup.py for me.",
+        "Ask me its questions one at a time.",
+        "{note}",
+        "When it is ready, ask me the first check-in question.",
+        "If you can't run programs or keep files, tell me and stop."
+      ],
+      "hosts": [
+        {
+          "name": "Claude Duet",
+          "setup_page": "hosts/claude/SETUP.md",
+          "note": "Set the check-ins as tasks that repeat."
+        },
+        {
+          "name": "Muse Bot",
+          "setup_page": "hosts/muse/SETUP.md",
+          "note": "Keep the folder on your own computer, and set the check-in times."
+        },
+        {
+          "name": "ChatGPT Dots",
+          "setup_page": "hosts/chatgpt/SETUP.md",
+          "note": "Check that a new chat can still find the folder."
+        },
+        {
+          "name": "Grok Bot",
+          "setup_page": "hosts/grok/SETUP.md",
+          "note": "Make one routine for each check-in."
+        },
+        {
+          "name": "Any other assistant",
+          "setup_page": "hosts/SETUP.md",
+          "note": "If you can't send me messages on a schedule, say so. I'll say \"check in.\""
+        }
+      ]
+    },
     "products": [
       {
         "name": "Flourishing Engine",

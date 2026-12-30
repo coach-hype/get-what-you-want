@@ -4,7 +4,18 @@
 **Why it exists:** Grok Bot calls a scheduled job a routine.
 **Benefits:** you know what to ask for and what is unproven.
 **How to use it:** open [the setup steps](../SETUP.md), then use the notes below where they differ.
-**One next step:** paste the message from step 1 of the shared steps.
+**One next step:** paste this message into your assistant.
+
+```text
+Set up Get What You Want for me.
+It is here: https://github.com/enclave402/get-what-you-want
+Read hosts/grok/SETUP.md, INSTALL.md and SKILL.md first.
+Then run python3 scripts/setup.py for me.
+Ask me its questions one at a time.
+Make one routine for each check-in.
+When it is ready, ask me the first check-in question.
+If you can't run programs or keep files, tell me and stop.
+```
 
 From [xAI's Grok Bot pages](https://docs.grok.com/grok-bot/skills-routines-and-automations), read December 29, 2026:
 

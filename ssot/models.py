@@ -434,6 +434,34 @@ class Walkthrough(SsotModel):
     steps: Annotated[tuple[Text, ...], Field(min_length=1)]
 
 
+class StartHost(SsotModel):
+    """One assistant's own part of the start message."""
+
+    name: Text
+    setup_page: Annotated[str, StringConstraints(pattern=r"^hosts/([a-z]+/)?SETUP\.md$")]
+    note: Text
+
+
+class StartMessage(SsotModel):
+    """The one message a person pastes, and what each assistant adds to it."""
+
+    lines: Annotated[tuple[Text, ...], Field(min_length=1)]
+    hosts: Annotated[tuple[StartHost, ...], Field(min_length=1)]
+
+    def text_for(self, host: StartHost, repo_url: str) -> str:
+        """Return the whole message for one assistant, one short line each."""
+        return "\n".join(line.format(repo_url=repo_url, setup_page=host.setup_page,
+                                     note=host.note) for line in self.lines)
+
+    @model_validator(mode="after")
+    def _message_is_whole(self) -> "StartMessage":
+        joined = "\n".join(self.lines)
+        for field in ("{repo_url}", "{setup_page}", "{note}"):
+            if joined.count(field) != 1:
+                raise ValueError(f"start.lines must hold {field} exactly once")
+        return self
+
+
 class Launch(SsotModel):
     """Approved public copy and links."""
 
@@ -441,6 +469,8 @@ class Launch(SsotModel):
     plain_statement: Text
     origin_hook: Text
     coach_hype_url: Url
+    repo_url: Url
+    start: StartMessage
     products: Annotated[tuple[Product, ...], Field(min_length=1)]
     tagline: Text
     tagline_new_year: Text

@@ -8,9 +8,9 @@
 
 **Benefits:** you talk, it keeps your place, and nothing depends on you or the AI remembering.
 
-**How to use it:** give this folder to an AI assistant you can talk to. It reads [SKILL.md](SKILL.md) and asks the first question.
+**How to use it:** paste one message into an AI assistant you can talk to. It sets this up and asks the first question.
 
-**One next step:** follow [Start here](#start-here). It takes about ten minutes.
+**One next step:** copy the message in [Start here](#start-here).
 
 **Credit:** inspired by Dan Koe ([letter](https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1), [X post](https://x.com/thedankoe/status/2010751592346030461)), via Ariana Pineda ([breakdown](https://www.instagram.com/share/BAgcXOvWs7)).
 
@@ -69,10 +69,89 @@ It is not therapy, and it is not for a crisis. If you are in danger or thinking 
 
 ## Start here
 
-You need a computer with [Python](https://www.python.org/downloads/) and an AI assistant that can run commands. One you can talk to works best.
+Pick your assistant. Copy its message. Paste it in. That's your whole first step.
+
+**Claude Duet**
+
+```text
+Set up Get What You Want for me.
+It is here: https://github.com/enclave402/get-what-you-want
+Read hosts/claude/SETUP.md, INSTALL.md and SKILL.md first.
+Then run python3 scripts/setup.py for me.
+Ask me its questions one at a time.
+Set the check-ins as tasks that repeat.
+When it is ready, ask me the first check-in question.
+If you can't run programs or keep files, tell me and stop.
+```
+
+**Muse Bot**
+
+```text
+Set up Get What You Want for me.
+It is here: https://github.com/enclave402/get-what-you-want
+Read hosts/muse/SETUP.md, INSTALL.md and SKILL.md first.
+Then run python3 scripts/setup.py for me.
+Ask me its questions one at a time.
+Keep the folder on your own computer, and set the check-in times.
+When it is ready, ask me the first check-in question.
+If you can't run programs or keep files, tell me and stop.
+```
+
+<details>
+<summary><b>ChatGPT Dots, Grok Bot, or any other</b></summary>
+
+**ChatGPT Dots**
+
+```text
+Set up Get What You Want for me.
+It is here: https://github.com/enclave402/get-what-you-want
+Read hosts/chatgpt/SETUP.md, INSTALL.md and SKILL.md first.
+Then run python3 scripts/setup.py for me.
+Ask me its questions one at a time.
+Check that a new chat can still find the folder.
+When it is ready, ask me the first check-in question.
+If you can't run programs or keep files, tell me and stop.
+```
+
+**Grok Bot**
+
+```text
+Set up Get What You Want for me.
+It is here: https://github.com/enclave402/get-what-you-want
+Read hosts/grok/SETUP.md, INSTALL.md and SKILL.md first.
+Then run python3 scripts/setup.py for me.
+Ask me its questions one at a time.
+Make one routine for each check-in.
+When it is ready, ask me the first check-in question.
+If you can't run programs or keep files, tell me and stop.
+```
+
+**Any other assistant**
+
+```text
+Set up Get What You Want for me.
+It is here: https://github.com/enclave402/get-what-you-want
+Read hosts/SETUP.md, INSTALL.md and SKILL.md first.
+Then run python3 scripts/setup.py for me.
+Ask me its questions one at a time.
+If you can't send me messages on a schedule, say so. I'll say "check in."
+When it is ready, ask me the first check-in question.
+If you can't run programs or keep files, tell me and stop.
+```
+
+</details>
+
+**What happens next.** It asks your name, your time zone, whether the check-in times suit you, and where to keep your answers. Then it asks the first question. Say "skip" to any question you don't want.
+
+**If it says it can't.** Some assistants can't run programs or keep files. Yours should tell you so. Try another one, or use the steps below. [See what has been tested](hosts/README.md).
+
+<details>
+<summary><b>Or use a terminal</b></summary>
+
+You need [Python](https://www.python.org/downloads/) 3.11 or newer.
 
 1. Press the green **Code** button on this page, then **Download ZIP**. Open the ZIP.
-2. Check that you have Python 3.11 or newer. Then open a terminal in that folder and paste this one command:
+2. Open a terminal in that folder and paste this one command:
 
    ```bash
    python3 scripts/setup.py
@@ -86,7 +165,7 @@ You need a computer with [Python](https://www.python.org/downloads/) and an AI a
    GET_WHAT_YOU_WANT_ANSWERS_DIR="$(mktemp -d)" python3 flow_runner.py --date "$(date +%F)" --next
    ```
 
-4. Tell your assistant: **"Read INSTALL.md and SKILL.md in this folder, set it up for me, and ask me the first question."**
+</details>
 
 Its name is GeeViz, as in Grand Vizier. "Gee whiz" works too.
 

@@ -8,9 +8,9 @@
 
 **Benefits:** you talk, it keeps your place, and nothing depends on you or the AI remembering.
 
-**How to use it:** give this folder to an AI assistant you can talk to. It reads [SKILL.md](SKILL.md) and asks the first question.
+**How to use it:** paste one message into an AI assistant you can talk to. It sets this up and asks the first question.
 
-**One next step:** follow [Start here](#start-here). It takes about ten minutes.
+**One next step:** copy the message in [Start here](#start-here).
 
 **Credit:** inspired by Dan Koe ([letter]({{launch.letter_url}}), [X post]({{launch.x_post_url}})), via Ariana Pineda ([breakdown]({{launch.breakdown_url}})).
 
@@ -56,10 +56,54 @@ It is not therapy, and it is not for a crisis. If you are in danger or thinking 
 
 ## Start here
 
-You need a computer with [Python](https://www.python.org/downloads/) and an AI assistant that can run commands. One you can talk to works best.
+Pick your assistant. Copy its message. Paste it in. That's your whole first step.
+
+**Claude Duet**
+
+```text
+{{start:Claude Duet}}
+```
+
+**Muse Bot**
+
+```text
+{{start:Muse Bot}}
+```
+
+<details>
+<summary><b>ChatGPT Dots, Grok Bot, or any other</b></summary>
+
+**ChatGPT Dots**
+
+```text
+{{start:ChatGPT Dots}}
+```
+
+**Grok Bot**
+
+```text
+{{start:Grok Bot}}
+```
+
+**Any other assistant**
+
+```text
+{{start:Any other assistant}}
+```
+
+</details>
+
+**What happens next.** It asks your name, your time zone, whether the check-in times suit you, and where to keep your answers. Then it asks the first question. Say "skip" to any question you don't want.
+
+**If it says it can't.** Some assistants can't run programs or keep files. Yours should tell you so. Try another one, or use the steps below. [See what has been tested](hosts/README.md).
+
+<details>
+<summary><b>Or use a terminal</b></summary>
+
+You need [Python](https://www.python.org/downloads/) 3.11 or newer.
 
 1. Press the green **Code** button on this page, then **Download ZIP**. Open the ZIP.
-2. Check that you have Python 3.11 or newer. Then open a terminal in that folder and paste this one command:
+2. Open a terminal in that folder and paste this one command:
 
    ```bash
    python3 scripts/setup.py
@@ -73,7 +117,7 @@ You need a computer with [Python](https://www.python.org/downloads/) and an AI a
    GET_WHAT_YOU_WANT_ANSWERS_DIR="$(mktemp -d)" python3 flow_runner.py --date "$(date +%F)" --next
    ```
 
-4. Tell your assistant: **"Read INSTALL.md and SKILL.md in this folder, set it up for me, and ask me the first question."**
+</details>
 
 Its name is {{launch.companion.name}}, as in Grand Vizier. "{{launch.companion.aliases.0}}" works too.
 

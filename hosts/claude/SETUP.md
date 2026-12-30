@@ -4,7 +4,18 @@
 **Why it exists:** Claude Duet and Claude Code keep standing instructions in different places.
 **Benefits:** you know what to press and what is unproven.
 **How to use it:** open [the setup steps](../SETUP.md), then use the notes below where they differ.
-**One next step:** paste the message from step 1 of the shared steps.
+**One next step:** paste this message into your assistant.
+
+```text
+Set up Get What You Want for me.
+It is here: https://github.com/enclave402/get-what-you-want
+Read hosts/claude/SETUP.md, INSTALL.md and SKILL.md first.
+Then run python3 scripts/setup.py for me.
+Ask me its questions one at a time.
+Set the check-ins as tasks that repeat.
+When it is ready, ask me the first check-in question.
+If you can't run programs or keep files, tell me and stop.
+```
 
 **Claude Duet** (from [Anthropic's help page](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet), read December 29, 2026)
 

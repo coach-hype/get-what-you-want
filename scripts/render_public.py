@@ -16,6 +16,7 @@ USAGE
   is replaced by that SSOT value. {{path|numbered}} makes a numbered list.
   {{run:examples/demo.py}} runs that script and shows what it printed, so a
   demo on a page is always real output.
+  {{start:Muse Bot}} is the message a person pastes into that assistant.
 
 RECOMMENDED NEXT STEP
   Run: python3 scripts/render_public.py --check
@@ -33,6 +34,7 @@ sys.path.insert(0, str(ROOT))
 from ssot import loader  # noqa: E402
 
 FIELD = re.compile(r"\{\{([a-z0-9_.]+)(\|numbered)?\}\}")
+START = re.compile(r"\{\{start:([A-Za-z ]+)\}\}")
 RUN = re.compile(r"\{\{run:(examples/[a-z0-9_/-]+\.py)\}\}")
 
 
@@ -58,7 +60,12 @@ def render(text, config):
         if match[2]:
             return "\n".join(f"{n}. {item}" for n, item in enumerate(value, 1))
         return str(value)
-    return RUN.sub(output_of, FIELD.sub(fill, text))
+    def start_message(match):
+        host = next((item for item in config.launch.start.hosts if item.name == match[1]), None)
+        if host is None:
+            raise AttributeError(f"launch.start.hosts has no {match[1]!r}")
+        return config.launch.start.text_for(host, config.launch.repo_url)
+    return RUN.sub(output_of, START.sub(start_message, FIELD.sub(fill, text)))
 
 
 def pages(root):

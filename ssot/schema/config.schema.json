@@ -738,6 +738,14 @@
           "title": "Coach Hype Url",
           "type": "string"
         },
+        "repo_url": {
+          "pattern": "^https://\\S+$",
+          "title": "Repo Url",
+          "type": "string"
+        },
+        "start": {
+          "$ref": "#/$defs/StartMessage"
+        },
         "products": {
           "items": {
             "$ref": "#/$defs/Product"
@@ -839,6 +847,8 @@
         "plain_statement",
         "origin_hook",
         "coach_hype_url",
+        "repo_url",
+        "start",
         "products",
         "tagline",
         "tagline_new_year",
@@ -2174,6 +2184,63 @@
         "spoken"
       ],
       "title": "SpokenLine",
+      "type": "object"
+    },
+    "StartHost": {
+      "additionalProperties": false,
+      "description": "One assistant's own part of the start message.",
+      "properties": {
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "setup_page": {
+          "pattern": "^hosts/([a-z]+/)?SETUP\\.md$",
+          "title": "Setup Page",
+          "type": "string"
+        },
+        "note": {
+          "minLength": 1,
+          "title": "Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "setup_page",
+        "note"
+      ],
+      "title": "StartHost",
+      "type": "object"
+    },
+    "StartMessage": {
+      "additionalProperties": false,
+      "description": "The one message a person pastes, and what each assistant adds to it.",
+      "properties": {
+        "lines": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Lines",
+          "type": "array"
+        },
+        "hosts": {
+          "items": {
+            "$ref": "#/$defs/StartHost"
+          },
+          "minItems": 1,
+          "title": "Hosts",
+          "type": "array"
+        }
+      },
+      "required": [
+        "lines",
+        "hosts"
+      ],
+      "title": "StartMessage",
       "type": "object"
     },
     "StepDown": {
