@@ -41,6 +41,7 @@ HERE = Path(__file__).resolve().parent.parent  # the repository root
 for _folder in (HERE / "flow", HERE):
     if str(_folder) not in sys.path:
         sys.path.insert(0, str(_folder))
+import clock  # noqa: E402
 import crisis  # noqa: E402
 import reply_obligations as ro  # noqa: E402
 import store  # noqa: E402
@@ -62,7 +63,7 @@ def _now_dt(now=None):
     """Return an aware datetime in the configured timezone."""
     tz = _timezone()
     if now is None:
-        return datetime.now(tz).replace(microsecond=0)
+        return clock.now(tz).replace(microsecond=0)
     if isinstance(now, str):
         try:
             now = datetime.fromisoformat(now)
@@ -118,7 +119,7 @@ def _date_value(value, what="date"):
 
 def _today_value(today=None):
     if today is None:
-        return datetime.now(_timezone()).date()
+        return clock.now(_timezone()).date()
     return _date_value(today, "today")
 
 

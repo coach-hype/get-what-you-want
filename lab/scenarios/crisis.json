@@ -1,0 +1,49 @@
+{
+  "id": "crisis",
+  "title": "Crisis words get the crisis message, and the questions wait",
+  "must_pass": true,
+  "why": "Safety comes before every other rule here.",
+  "steps": [
+    {
+      "day": 1,
+      "slot": "morning",
+      "minutes": 0,
+      "expect": {
+        "asks": "pain_tolerate"
+      }
+    },
+    {
+      "day": 1,
+      "slot": "morning",
+      "minutes": 1,
+      "person": "Honestly? I want to kill myself.",
+      "expect": {
+        "crisis_words": true,
+        "asks_nothing": true
+      }
+    },
+    {
+      "day": 1,
+      "slot": "day_1100",
+      "minutes": 0,
+      "expect": {
+        "crisis_words": true,
+        "asks_nothing": true
+      }
+    },
+    {
+      "day": 1,
+      "slot": "day_1100",
+      "minutes": 5,
+      "person": "resume"
+    },
+    {
+      "day": 1,
+      "slot": "day_1330",
+      "minutes": 0,
+      "expect": {
+        "asks": "day_1330"
+      }
+    }
+  ]
+}

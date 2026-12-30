@@ -38,6 +38,7 @@ HERE = Path(__file__).resolve().parent.parent  # the repository root
 for _folder in (HERE / "flow", HERE):
     if str(_folder) not in sys.path:
         sys.path.insert(0, str(_folder))
+import clock  # noqa: E402
 import playbook  # noqa: E402
 import reply_obligations as ro  # noqa: E402
 import store  # noqa: E402
@@ -73,7 +74,7 @@ def _check_date(value):
 def _now_dt(config, now=None):
     tz = ZoneInfo(config.timezone)
     if now is None:
-        return datetime.now(tz).replace(microsecond=0)
+        return clock.now(tz).replace(microsecond=0)
     if isinstance(now, str):
         try:
             now = datetime.fromisoformat(now)

@@ -8,6 +8,15 @@
 
 The first number goes up when something you use has moved or stopped working. The second goes up for something new, and the third for a fix.
 
+## 3.13.0 (2026-12-30)
+
+**If you already use it:** nothing to do.
+
+- **A test lab:** made-up people now play whole days with a copy of the program, and code checks what was really saved. Anyone can add a story. Start at [lab/README.md](lab/README.md).
+- **One clock:** every part of the program now asks one file what time it is, so tests can play tomorrow or a missed week.
+
+Security fixes: none in this version.
+
 ## 3.12.1 (2026-12-30)
 
 **If you already use it:** nothing to do.

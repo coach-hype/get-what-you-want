@@ -15,4 +15,4 @@
 | It cannot prove you were listening | It proves the message arrived or the sound finished | [Playback](../3-reference/playback-confirmation.md) |
 | Nothing here runs on a timer by itself | Your assistant or a schedule must call it | [Timers](../3-reference/watchdogs.md) |
 | The end-to-end test follows a script; it is not a live AI model | Real models run the same commands, and the result comes from the program | [Cold boot](../3-reference/cold-boot-and-metrics.md) |
-| No cloud checks run on a pull request | Each contributor runs them and pastes the result | [Contributing](../../CONTRIBUTING.md) |
+| GitHub runs the test lab and unit tests, not every check | Each contributor runs the rest and pastes the result | [Contributing](../../CONTRIBUTING.md) |

@@ -3,6 +3,7 @@
 # Why it exists: you and GitHub should run the same checks.
 # Benefits: parts run side by side, so it takes a minute or two, and a failure names the part.
 # How to use it: run `bash scripts/check-all.sh`. It needs the packages in requirements.txt, Node and uv.
+#   Add `--tests` for only the unit tests, which need neither Node nor uv. GitHub runs that.
 # One next step: fix the first part marked FAIL, then run it again.
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
@@ -26,7 +27,7 @@ done | side_by_side
 
 # The tests above have run, so the checks below skip their own copy of them.
 export SUITE_DONE=1
-{
+[ "${1:-}" = --tests ] || {
   for file in scripts/check-*.sh; do
     [ "$file" = scripts/check-all.sh ] || echo "bash $file"
   done
@@ -40,4 +41,4 @@ export SUITE_DONE=1
 
 [ ! -e "$logs/failed" ] || { echo "FAILED. Each part's full output is in $logs" >&2; exit 1; }
 rm -rf "$logs"
-echo "All checks pass."
+if [ "${1:-}" = --tests ]; then echo "All unit tests pass. The other checks were not run."; else echo "All checks pass."; fi

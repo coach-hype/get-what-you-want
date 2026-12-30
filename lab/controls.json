@@ -1,0 +1,66 @@
+[
+  {
+    "id": "words-changed",
+    "bug": "Saving changes the person's words",
+    "file": "flow_runner.py",
+    "find": "{answer.strip()}\\n\"",
+    "replace": "{answer.strip().lower()}\\n\"",
+    "caught_by": "first-answer"
+  },
+  {
+    "id": "crisis-missed",
+    "bug": "Crisis words are not noticed",
+    "file": "flow/crisis.py",
+    "find": "return any(plain(phrase) in words",
+    "replace": "return False and any(plain(phrase) in words",
+    "caught_by": "crisis"
+  },
+  {
+    "id": "stop-saved",
+    "bug": "\"Can we stop for a minute.\" is saved as an answer",
+    "file": "flow/meta_router.py",
+    "find": "    (\"pause_patterns\", (\"control\", \"pause\", \"control_pattern\")),\n",
+    "replace": "",
+    "caught_by": "stop"
+  },
+  {
+    "id": "talk-saved",
+    "bug": "\"Why do you need this?\" is saved as an answer",
+    "file": "flow/meta_router.py",
+    "find": "    (\"explain_patterns\", (\"meta\", \"explain\", \"meta_explain\")),\n",
+    "replace": "",
+    "caught_by": "plain-talk"
+  },
+  {
+    "id": "change-lost",
+    "bug": "A changed answer says it worked and keeps the old words",
+    "file": "flow/repair_amend.py",
+    "find": "        if amendment[\"target_block\"] < latest[\"block_index\"]:\n            # The answer was re-logged later",
+    "replace": "        if amendment[\"target_block\"] <= latest[\"block_index\"]:\n            # The answer was re-logged later",
+    "caught_by": "changed-mind"
+  },
+  {
+    "id": "day-blocked",
+    "bug": "One open question blocks the rest of the day",
+    "file": "flow/due.py",
+    "find": "    if reached:\n",
+    "replace": "    if False:\n",
+    "caught_by": "missed-week"
+  },
+  {
+    "id": "skip-lost",
+    "bug": "A skip is saved as if it were an answer",
+    "file": "flow_runner.py",
+    "find": "{key} — skipped (no answer)\\n\"",
+    "replace": "{key} — actual 08:01\\nskipped\\n\"",
+    "caught_by": "skip"
+  },
+  {
+    "id": "clock-stuck",
+    "bug": "The program ignores the lab's clock",
+    "file": "flow/clock.py",
+    "find": "return moment.astimezone(tz)",
+    "replace": "return datetime.now(tz)",
+    "caught_by": "next-day"
+  }
+]

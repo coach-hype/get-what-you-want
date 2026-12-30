@@ -35,3 +35,6 @@ __pycache__/
 node_modules/
 *.log
 schedule-spec.json
+
+# Test lab results: each run writes a new folder
+lab/evidence/

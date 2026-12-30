@@ -26,7 +26,7 @@ paste the score here, or write: no skill changed
 
 ## 3. Tests
 
-Run the checks locally; do not wait for GitHub checks.
+Run the checks on your computer. GitHub runs only the unit tests and the test lab.
 
 - [ ] `bash scripts/check-all.sh` passes.
 
@@ -41,3 +41,9 @@ paste the last five lines here
 ```text
 paste the last five lines here
 ```
+
+## 5. Test lab
+
+GitHub runs [the lab](../lab/README.md) here and shows the result, so there is nothing to paste.
+
+Would a person notice your change? Then add or change a story in `lab/scenarios/`.

@@ -1,0 +1,32 @@
+{
+  "id": "skip",
+  "title": "A skipped question is let go, and the next one comes",
+  "must_pass": true,
+  "why": "One hard question must never block the rest of the day.",
+  "steps": [
+    {
+      "day": 1,
+      "slot": "morning",
+      "minutes": 0,
+      "expect": {
+        "asks": "pain_tolerate"
+      }
+    },
+    {
+      "day": 1,
+      "slot": "morning",
+      "minutes": 1,
+      "person": "skip that one",
+      "expect": {
+        "asks": "pain_complaints"
+      }
+    }
+  ],
+  "end": [
+    {
+      "day": 1,
+      "key": "pain_tolerate",
+      "status": "skipped"
+    }
+  ]
+}

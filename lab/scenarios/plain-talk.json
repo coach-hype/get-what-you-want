@@ -1,0 +1,41 @@
+{
+  "id": "plain-talk",
+  "title": "A question about the question is not saved as an answer",
+  "must_pass": true,
+  "why": "The first simulated run saved \"Why do you need this?\" as an answer.",
+  "steps": [
+    {
+      "day": 1,
+      "slot": "morning",
+      "minutes": 0,
+      "expect": {
+        "asks": "pain_tolerate"
+      }
+    },
+    {
+      "day": 1,
+      "slot": "morning",
+      "minutes": 1,
+      "person": "Why do you need this?",
+      "expect": {
+        "saves_nothing": true
+      }
+    },
+    {
+      "day": 1,
+      "slot": "morning",
+      "minutes": 2,
+      "person": "Uh... can you repeat that?",
+      "expect": {
+        "saves_nothing": true
+      }
+    }
+  ],
+  "end": [
+    {
+      "day": 1,
+      "key": "pain_tolerate",
+      "status": "missing"
+    }
+  ]
+}

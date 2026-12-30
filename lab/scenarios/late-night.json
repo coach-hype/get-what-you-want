@@ -1,0 +1,40 @@
+{
+  "id": "late-night",
+  "title": "Late at night it plans tomorrow, not this morning",
+  "must_pass": true,
+  "why": "In the first simulated run one open question blocked the rest of the day.",
+  "steps": [
+    {
+      "day": 1,
+      "slot": "morning",
+      "minutes": 0,
+      "expect": {
+        "asks": "pain_tolerate"
+      }
+    },
+    {
+      "day": 1,
+      "slot": "night_before",
+      "minutes": 5,
+      "expect": {
+        "asks": "nb_fixed"
+      }
+    },
+    {
+      "day": 1,
+      "slot": "night_before",
+      "minutes": 7,
+      "person": "Dentist at nine.",
+      "expect": {
+        "asks": "nb_nonnegotiables"
+      }
+    }
+  ],
+  "end": [
+    {
+      "day": 1,
+      "key": "nb_fixed",
+      "words_from_turn": 3
+    }
+  ]
+}

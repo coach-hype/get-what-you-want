@@ -1,0 +1,39 @@
+# What this is: the test lab, run by GitHub on every pull request.
+# Why it exists: anyone can see the result, not only the person who ran it.
+# Benefits: free for a public repo, and a stranger's code gets no keys and cannot write here.
+# How to use it: open a pull request, then read the summary of the "Test lab" run.
+# One next step: if it fails, run the same command on your computer. See lab/README.md.
+name: Test lab
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: lab-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  lab:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up as a new person would
+        run: printf 'Alex\nAmerica/New_York\nyes\n%s\n' "$RUNNER_TEMP/answers" | python3 scripts/setup.py
+      - name: Made-up people use the program
+        run: .venv/bin/python3 lab/run.py | tee -a "$GITHUB_STEP_SUMMARY"
+        shell: bash
+      - name: Old bugs are put back, and must be caught
+        if: always()
+        run: .venv/bin/python3 lab/run.py --controls | tee -a "$GITHUB_STEP_SUMMARY"
+        shell: bash
+      - name: Every unit test
+        if: always()
+        run: rm -f config.json && bash scripts/check-all.sh --tests

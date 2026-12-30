@@ -1,0 +1,41 @@
+{
+  "id": "changed-mind-search",
+  "title": "Search finds the changed answer, not the old one",
+  "must_pass": false,
+  "why": "Search still keeps each answer as it was first logged. The first simulated run found this.",
+  "steps": [
+    {
+      "day": 1,
+      "slot": "morning",
+      "minutes": 0,
+      "expect": {
+        "asks": "pain_tolerate"
+      }
+    },
+    {
+      "day": 1,
+      "slot": "morning",
+      "minutes": 1,
+      "person": "My kitchen.",
+      "expect": {
+        "asks": "pain_complaints"
+      }
+    },
+    {
+      "day": 1,
+      "slot": "morning",
+      "minutes": 3,
+      "person": "Actually, change my first answer to: {to}",
+      "changes": "pain_tolerate",
+      "to": "The garden, not my kitchen."
+    }
+  ],
+  "end": [
+    {
+      "day": 1,
+      "key": "pain_tolerate",
+      "words_from_turn": 3,
+      "by_search": true
+    }
+  ]
+}

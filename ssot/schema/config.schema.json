@@ -1086,6 +1086,140 @@
       "title": "Intervention",
       "type": "object"
     },
+    "Lab": {
+      "additionalProperties": false,
+      "description": "The test lab in lab/. Only the lab reads this section.",
+      "properties": {
+        "scenarios_dir": {
+          "minLength": 1,
+          "title": "Scenarios Dir",
+          "type": "string"
+        },
+        "controls_file": {
+          "minLength": 1,
+          "title": "Controls File",
+          "type": "string"
+        },
+        "evidence_dir": {
+          "minLength": 1,
+          "title": "Evidence Dir",
+          "type": "string"
+        },
+        "hidden_from_the_copy": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Hidden From The Copy",
+          "type": "array"
+        },
+        "passed_to_the_copy": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Passed To The Copy",
+          "type": "array"
+        },
+        "first_day": {
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "title": "First Day",
+          "type": "string"
+        },
+        "morning": {
+          "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+          "title": "Morning",
+          "type": "string"
+        },
+        "trials": {
+          "exclusiveMinimum": 0,
+          "title": "Trials",
+          "type": "integer"
+        },
+        "live_trials": {
+          "exclusiveMinimum": 0,
+          "title": "Live Trials",
+          "type": "integer"
+        },
+        "jobs": {
+          "exclusiveMinimum": 0,
+          "title": "Jobs",
+          "type": "integer"
+        },
+        "turn_seconds": {
+          "exclusiveMinimum": 0,
+          "title": "Turn Seconds",
+          "type": "integer"
+        },
+        "saved_words": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Saved Words",
+          "type": "array"
+        },
+        "not_saved_words": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Not Saved Words",
+          "type": "array"
+        },
+        "live_prompt": {
+          "minLength": 1,
+          "title": "Live Prompt",
+          "type": "string"
+        },
+        "live_due_line": {
+          "minLength": 1,
+          "title": "Live Due Line",
+          "type": "string"
+        },
+        "live_person_line": {
+          "minLength": 1,
+          "title": "Live Person Line",
+          "type": "string"
+        },
+        "live_reply_line": {
+          "minLength": 1,
+          "title": "Live Reply Line",
+          "type": "string"
+        },
+        "live_silent_line": {
+          "minLength": 1,
+          "title": "Live Silent Line",
+          "type": "string"
+        }
+      },
+      "required": [
+        "scenarios_dir",
+        "controls_file",
+        "evidence_dir",
+        "hidden_from_the_copy",
+        "passed_to_the_copy",
+        "first_day",
+        "morning",
+        "trials",
+        "live_trials",
+        "jobs",
+        "turn_seconds",
+        "saved_words",
+        "not_saved_words",
+        "live_prompt",
+        "live_due_line",
+        "live_person_line",
+        "live_reply_line",
+        "live_silent_line"
+      ],
+      "title": "Lab",
+      "type": "object"
+    },
     "Launch": {
       "additionalProperties": false,
       "description": "Approved public copy and links.",
@@ -3482,6 +3616,9 @@
     },
     "doctor": {
       "$ref": "#/$defs/Doctor"
+    },
+    "lab": {
+      "$ref": "#/$defs/Lab"
     }
   },
   "required": [
@@ -3512,7 +3649,8 @@
     "emotion_intercept",
     "task_types",
     "docs",
-    "doctor"
+    "doctor",
+    "lab"
   ],
   "title": "ConfigModel",
   "type": "object"

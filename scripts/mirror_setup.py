@@ -51,6 +51,7 @@ SETUP_EMBED_FILES = [
     "requirements.txt",
     "flow/registry.py",
     "flow/checkin_proof.py",
+    "flow/clock.py",
     "flow/crisis.py",
     "flow/due.py",
     "flow/private_files.py",

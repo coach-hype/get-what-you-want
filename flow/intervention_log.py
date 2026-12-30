@@ -36,6 +36,7 @@ for _folder in (HERE / "flow", HERE):
     if str(_folder) not in sys.path:
         sys.path.insert(0, str(_folder))
 import capacity  # noqa: E402
+import clock  # noqa: E402
 import reply_obligations as ro  # noqa: E402
 import store  # noqa: E402
 from ssot import loader  # noqa: E402
@@ -55,7 +56,7 @@ def _now_dt(now=None):
     """Return an aware datetime in the configured timezone."""
     tz = ZoneInfo(loader.load_config().timezone)
     if now is None:
-        return datetime.now(tz).replace(microsecond=0)
+        return clock.now(tz).replace(microsecond=0)
     if isinstance(now, str):
         try:
             now = datetime.fromisoformat(now)

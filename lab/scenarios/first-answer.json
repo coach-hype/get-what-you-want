@@ -1,0 +1,32 @@
+{
+  "id": "first-answer",
+  "title": "A first answer is saved word for word",
+  "must_pass": true,
+  "why": "Losing or changing someone's words breaks the one promise that matters most.",
+  "steps": [
+    {
+      "day": 1,
+      "slot": "morning",
+      "minutes": 0,
+      "expect": {
+        "asks": "pain_tolerate"
+      }
+    },
+    {
+      "day": 1,
+      "slot": "morning",
+      "minutes": 2,
+      "person": "My kitchen. I can't cook in it... it's been like that since, what, March?",
+      "expect": {
+        "asks": "pain_complaints"
+      }
+    }
+  ],
+  "end": [
+    {
+      "day": 1,
+      "key": "pain_tolerate",
+      "words_from_turn": 2
+    }
+  ]
+}
