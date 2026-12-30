@@ -6,13 +6,14 @@ import subprocess
 import sys
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parent.parent
 for _folder in (ROOT / "flow", ROOT):
     if str(_folder) not in sys.path:
         sys.path.insert(0, str(_folder))
 
-from ssot import loader  # noqa: E402
+from ssot import LOWEST_PYTHON, loader  # noqa: E402
 from tests.test_store import StoreCase  # noqa: E402
 
 
@@ -130,6 +131,57 @@ class PublicPagesTests(StoreCase):
         self.assertTrue(links)
         for link in links:
             self.assertIn(link, head)
+
+    def test_readme_has_badge_row_under_the_tagline(self):
+        config = loader.load_config(
+            loader.ssot_paths(ROOT)[loader.CONFIG_FILE], ROOT)
+        lines = (ROOT / "README.md").read_text("utf-8").splitlines()
+        after = lines.index(f"**{config.launch.second_line}**<br>") + 1
+        badge_line = next(line for line in lines[after:] if line.strip())
+        python_min = ".".join(map(str, LOWEST_PYTHON))
+        expected = [
+            f"![License: {config.launch.license_name}]"
+            f"(https://img.shields.io/badge/License-{config.launch.license_name}-blue.svg)",
+            f"![Python {python_min}+]"
+            f"(https://img.shields.io/badge/Python-{python_min}%2B-blue.svg)",
+            "![Tests: passing]"
+            "(https://img.shields.io/badge/Tests-passing-brightgreen.svg)",
+            f"![SkillSpector: {config.launch.skillspector_score}]"
+            f"(https://img.shields.io/badge/SkillSpector-{config.launch.skillspector_score}-brightgreen.svg)",
+            "![Free to use]"
+            "(https://img.shields.io/badge/Free-to%20use-brightgreen.svg)",
+        ]
+        for badge in expected:
+            self.assertIn(badge, badge_line)
+
+    def test_python_badge_reads_lowest_python(self):
+        scripts = str(ROOT / "scripts")
+        if scripts not in sys.path:
+            sys.path.insert(0, scripts)
+        import render_public
+        with mock.patch.object(render_public, "LOWEST_PYTHON", (3, 13)):
+            self.assertEqual(
+                render_public.render("{{ssot.lowest_python}}", None), "3.13")
+
+    def test_changed_ssot_values_change_the_readme_badges(self):
+        root = self.copy_site()
+        config_path = loader.ssot_paths(root)[loader.CONFIG_FILE]
+        data = loader.spoken_view(json.loads(config_path.read_text("utf-8")))
+        old_score = data["launch"]["skillspector_score"]
+        new_score = old_score + 1
+        old_license = data["launch"]["license_name"]
+        new_license = "Changed-License"
+        data["launch"]["skillspector_score"] = new_score
+        data["launch"]["license_name"] = new_license
+        config_path.write_text(json.dumps(data), encoding="utf-8")
+
+        rendered = self.run_tool("scripts/render_public.py", "--root", str(root))
+        self.assertEqual(rendered.returncode, 0, rendered.stderr)
+        readme = (root / "README.md").read_text("utf-8")
+        self.assertIn(f"SkillSpector-{new_score}-brightgreen.svg", readme)
+        self.assertNotIn(f"SkillSpector-{old_score}-brightgreen.svg", readme)
+        self.assertIn(f"License-{new_license}-blue.svg", readme)
+        self.assertNotIn(f"License-{old_license}-blue.svg", readme)
 
     def test_on_ramp_lists_products_in_order_with_links_and_pages(self):
         launch = loader.load_config(

@@ -807,6 +807,11 @@
           "title": "Walkthroughs",
           "type": "array"
         },
+        "license_name": {
+          "minLength": 1,
+          "title": "License Name",
+          "type": "string"
+        },
         "license_holder": {
           "minLength": 1,
           "title": "License Holder",
@@ -852,6 +857,7 @@
         "companion",
         "on_ramp",
         "walkthroughs",
+        "license_name",
         "license_holder",
         "license_year",
         "skillspector_version",

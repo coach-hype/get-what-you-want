@@ -454,6 +454,7 @@ class Launch(SsotModel):
     companion: Companion
     on_ramp: Text
     walkthroughs: Annotated[tuple[Walkthrough, ...], Field(min_length=1)]
+    license_name: Text
     license_holder: Text
     license_year: PositiveInt
     skillspector_version: Text

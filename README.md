@@ -1,6 +1,7 @@
 # Get What You Want: Dan Koe's "fix your life in 1 day," rebuilt to stick.
 
-**Free, open-source, voice-first. Built for ADHD brains.**
+**Free, open-source, voice-first. Built for ADHD brains.**<br>
+![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg) ![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-blue.svg) ![Tests: passing](https://img.shields.io/badge/Tests-passing-brightgreen.svg) ![SkillSpector: 0](https://img.shields.io/badge/SkillSpector-0-brightgreen.svg) ![Free to use](https://img.shields.io/badge/Free-to%20use-brightgreen.svg)
 
 **What this is:** a daily check-in you talk to. It asks short questions, keeps your words, and turns what you say you'll do into a small list.
 
