@@ -8,6 +8,14 @@
 
 The first number goes up when something you use has moved or stopped working. The second goes up for something new, and the third for a fix.
 
+## 3.10.0 (2026-12-29)
+
+**If you already use it:** nothing to do.
+
+- **New brand colors:** gold is now `#D9A352`, the background is `#060A16` and muted text is `#A39C96`. The page and its crown mark take them from `visual/tokens.css`.
+
+Security fixes: none in this version.
+
 ## 3.9.0 (2026-12-29)
 
 **If you already use it:** nothing to do.

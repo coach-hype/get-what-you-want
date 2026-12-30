@@ -97,6 +97,7 @@ This repository was inspired by **Dan Koe**, "How to fix your entire life in 1 d
 - `scripts/check-lint.sh` — looks for likely mistakes in the Python.
 - `scripts/check-cold-boot.sh` — the widest check: a clean copy of the project runs a whole day by itself.
 - `tests/` — synthetic-only baseline, registry/config, Space mirror, private file modes, turn envelope, reply obligation, voice adapter, playback confirmation, watchdog, repair/amendment, meta/control, and reopen/mirror integration acceptance tests; scripts/ carries the cold-boot conformance proof and final metrics generator.
+- `tests/test_brand_colors.py` — checks the new brand tokens, the crown mark and page token use, and at least 4.5 to 1 contrast for text on the background and card colors.
 - `baseline/` — synthetic dialogue fixtures, event fields, and reproducible turn/dead-air baseline metrics (COA-1405).
 - `bin/run-all-tickets`, `runner/` — builds the open tickets one after another with an AI worker, checks and merges each one, then audits the result. Start at `runner/README.md`.
 
