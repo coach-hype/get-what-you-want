@@ -50,4 +50,7 @@ echo "[3/3] Repository acceptance checks: registry, full suite, baseline, setup 
 echo "[+] Public pages match their templates"
 python3 "$ROOT/scripts/render_public.py" --check
 
+echo "[+] The banner matches the words and colors it is drawn from"
+python3 "$ROOT/scripts/hero.py" --check
+
 echo "PASS: COA-1416 cold-boot portability, setup regeneration, and zero-dead-air metrics"

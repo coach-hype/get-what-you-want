@@ -13,7 +13,8 @@ USAGE
   python3 scripts/render_public.py --root DIR use another copy of the repository
 
   templates/NAME.tmpl becomes NAME. A field such as {{launch.license_year}}
-  is replaced by that SSOT value. {{path|numbered}} makes a numbered list.
+  is replaced by that SSOT value. {{ssot.lowest_python}} is the minimum
+  Python version from ssot.LOWEST_PYTHON. {{path|numbered}} makes a numbered list.
   {{run:examples/demo.py}} runs that script and shows what it printed, so a
   demo on a page is always real output.
   {{start:Muse Bot}} is the message a person pastes into that assistant.
@@ -31,7 +32,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from ssot import loader  # noqa: E402
+from ssot import LOWEST_PYTHON, loader  # noqa: E402
 
 FIELD = re.compile(r"\{\{([a-z0-9_.]+)(\|numbered)?\}\}")
 START = re.compile(r"\{\{start:([A-Za-z ]+)\}\}")
@@ -40,6 +41,8 @@ RUN = re.compile(r"\{\{run:(examples/[a-z0-9_/-]+\.py)\}\}")
 
 def value_at(config, path):
     """Return the SSOT value at a dotted path such as launch.products.0.url."""
+    if path == "ssot.lowest_python":
+        return ".".join(str(part) for part in LOWEST_PYTHON)
     value = config
     for part in path.split("."):
         value = value[int(part)] if part.isdigit() else getattr(value, part)
