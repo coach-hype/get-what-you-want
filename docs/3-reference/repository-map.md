@@ -69,7 +69,7 @@ This repository was inspired by **Dan Koe**, "How to fix your entire life in 1 d
 - `skills/template/SKILL.md` — a blank skill to copy.
 - `skills/dry-run/SKILL.md` — the read-only dry-run skill contributors run on their own model.
 - `skill.yaml` — skill metadata.
-- `scripts/check-all.sh` — runs every test and check at once on your own computer; run it locally before you open a pull request.
+- `scripts/check-all.sh` — runs every test and check at once. GitHub runs it on each change through `.github/workflows/checks.yml`.
 - `scripts/doctor.py` — checks the whole setup, from Python to the last check-in, and gives one fix for each problem.
 - `scripts/setup.py` — one command that makes `.venv`, installs `requirements.txt`, asks four questions, saves `config.json`, then runs `scripts/doctor.py`.
 - `scripts/my_answers.py` — exports every day's answers, oldest first and word for word, into one new Markdown file only you can read.
@@ -97,6 +97,8 @@ This repository was inspired by **Dan Koe**, "How to fix your entire life in 1 d
 - `scripts/pre-commit.sh` — the quick checks a commit must pass. `scripts/install_hook.sh` turns them on.
 - `scripts/check-lint.sh` — looks for likely mistakes in the Python.
 - `scripts/check-cold-boot.sh` — the widest check: a clean copy of the project runs a whole day by itself.
+- `test-lab/` — a small toolkit that tries your words on simulated readers and keeps each result. Start at `test-lab/README.md`.
+- `scripts/check-test-lab.sh` — runs the test lab's own tests and its made-up demo.
 - `tests/` — synthetic-only baseline, registry/config, Space mirror, private file modes, turn envelope, reply obligation, voice adapter, playback confirmation, watchdog, repair/amendment, meta/control, and reopen/mirror integration acceptance tests; scripts/ carries the cold-boot conformance proof and final metrics generator.
 - `tests/test_brand_colors.py` — checks the new brand tokens, the crown mark and page token use, and at least 4.5 to 1 contrast for text on the background and card colors.
 - `baseline/` — synthetic dialogue fixtures, event fields, and reproducible turn/dead-air baseline metrics (COA-1405).

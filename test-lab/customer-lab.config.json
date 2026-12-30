@@ -1,0 +1,35 @@
+{
+  "_about": {
+    "what": "The settings for the customer lab scripts: the judge command, the tie band, the evidence bar and the promo code rule.",
+    "why": "Every number a lab run depends on lives here once, so no script types its own.",
+    "how": "Edit a value here. A lab can pass its own copy with --config. Each run records the values it used.",
+    "next": "Read README.md before you change a rule."
+  },
+  "judge": {
+    "command": ["jev", "ask", "--timeout", "30"],
+    "concurrency": 8,
+    "retries": 3,
+    "usd_per_million_input_tokens": 0.042,
+    "chars_per_token": 4,
+    "overhead_tokens_per_call": 300
+  },
+  "decision": {
+    "tie_band": 0.05,
+    "decoy_must_score_lowest": true,
+    "ask_choices_in_both_orders": true
+  },
+  "personas": {
+    "min_findings_per_value": 2,
+    "allow_draft_personas": true
+  },
+  "promo_codes": {
+    "stores": ["stripe", "gumroad"],
+    "rule": "100 percent off codes are allowed for test runs only, and each one is deleted when the run ends. A ledger line with a code that has no deleted_at fails the check."
+  },
+  "paths": {
+    "ledger": "ledger/runs.jsonl",
+    "runs": "runs",
+    "baselines": "baselines",
+    "tests": "tests"
+  }
+}

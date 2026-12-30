@@ -1,0 +1,12 @@
+{
+  "schema_version": "persona.v1",
+  "id": "worried-texter",
+  "status": "sourced",
+  "values": {
+    "closeness": "worried",
+    "adhd": "inattentive",
+    "budget": "under_50"
+  },
+  "card": "27, rereads messages at night. Wants one clear thing to do.",
+  "origin": "invented for the demo"
+}

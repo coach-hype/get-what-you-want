@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/enclave402/continuity-bible/blob/main/schemas/persona.v1.schema.json",
+  "title": "Persona, version 1",
+  "description": "What this is: the shape of one simulated customer in a lab's persona registry. Why it exists: tests name personas by id, so the same reader is used run after run and results compare. How to use it: write one file per persona in registry/personas/, named by its id. Next step: list the persona's id in a product's coverage file or a test's persona set.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "status",
+    "values",
+    "card"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "persona.v1",
+      "description": "the version of this shape"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]*$",
+      "description": "the persona id, the same as the file name. A made-up reader, never a real person"
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "sourced"
+      ],
+      "description": "draft until every value it uses has enough evidence, then sourced. Runs say which"
+    },
+    "read": {
+      "type": "boolean",
+      "description": "false marks a no-read control: it answers without seeing the page"
+    },
+    "control": {
+      "type": "boolean",
+      "description": "true for a control reader, such as a secure reader with no ADHD"
+    },
+    "values": {
+      "type": "object",
+      "description": "dimension id to value id, both from registry/dimensions.json",
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9_-]*$",
+        "description": "a value id"
+      }
+    },
+    "card": {
+      "type": "string",
+      "minLength": 1,
+      "description": "two or three sentences in the reader's own situation. This is what the judge reads"
+    },
+    "origin": {
+      "type": "string",
+      "minLength": 1,
+      "description": "where the card came from, such as an older panel file, so old runs can be matched"
+    },
+    "evidence": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "description": "a finding id"
+      },
+      "description": "extra finding ids for the card itself"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "schema_version": "persona.v1",
+  "id": "calm-reader",
+  "status": "sourced",
+  "values": {
+    "closeness": "steady",
+    "adhd": "none",
+    "budget": "under_50"
+  },
+  "card": "40, keeps a paper planner. Buys a tool when it saves time.",
+  "origin": "invented for the demo",
+  "control": true
+}

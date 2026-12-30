@@ -1,0 +1,36 @@
+{
+  "_about": {
+    "what": "Which reader groups every test of the demo product must include.",
+    "why": "A test that skips a group the product sells to can pass for the wrong reason.",
+    "how": "The panel runner refuses a persona set that leaves a group short.",
+    "next": "Add a group with its reason when a new buyer shows up."
+  },
+  "schema_version": "product-coverage.v1",
+  "product": "demo-notes",
+  "version": 1,
+  "strata": [
+    {
+      "id": "worried",
+      "why": "The product promises a calm next step.",
+      "match": {
+        "closeness": [
+          "worried"
+        ]
+      },
+      "min": 1
+    },
+    {
+      "id": "distant",
+      "why": "Pushy lines lose these readers.",
+      "match": {
+        "closeness": [
+          "distant"
+        ]
+      },
+      "min": 1
+    }
+  ],
+  "controls": [
+    "calm-reader"
+  ]
+}

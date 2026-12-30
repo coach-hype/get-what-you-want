@@ -1,0 +1,40 @@
+{
+  "_about": {
+    "what": "A demo message test: two headlines, a decoy, one pick in both orders.",
+    "why": "It shows a full test file that the runner and its tests use.",
+    "how": "Run node scripts/customer-lab/panel.mjs --lab examples/customer-lab --test examples/customer-lab/tests/demo-notes/hero.json.",
+    "next": "Seal it with --seal, then --run with a judge."
+  },
+  "schema_version": "message-test.v1",
+  "simulated": true,
+  "id": "hero",
+  "product": "demo-notes",
+  "status": "draft",
+  "persona_set": [
+    "calm-reader",
+    "worried-texter",
+    "needs-space"
+  ],
+  "decision_rule": "Top mean wins. Within the tie band, keep both for a real split test. The decoy must score lowest or the test is void.",
+  "tests": {
+    "1_hero": {
+      "slot": "home-hero",
+      "what": "Which headline keeps a first-time visitor reading.",
+      "questions": [
+        "keep_reading",
+        "names_problem"
+      ],
+      "stimuli": {
+        "plain": "One note a day. Know what to say next.",
+        "promise": "Never wonder what to text again.",
+        "decoy": "Welcome to our website."
+      },
+      "decoy": "decoy",
+      "pick_one": {
+        "id": "pick",
+        "type": "choice",
+        "instructions": "These are versions of the top of one page. Which one would most make this `shopper` stay?"
+      }
+    }
+  }
+}

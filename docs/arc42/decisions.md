@@ -297,6 +297,20 @@ COA-1429, 2026-12-27:
 >
 > No GitHub Actions minutes: every check runs locally (CI is local).
 
+## Test lab and automatic checks on GitHub
+
+Where it lives: `test-lab/`, `scripts/check-test-lab.sh`, `.github/workflows/checks.yml`
+
+2026-12-30:
+
+> Oliver: "publish the test lab to the public Get What You Want repo and turn on GitHub's free automatic checks there"
+
+This replaces "No GitHub Actions minutes" above, for this repo only. GitHub does not charge a public repo for its standard machines. The checks have read access only and use no secrets.
+
+Only the engine and an invented demo are here. Real readers, test words and results stay private.
+
+Undo: delete `.github/workflows/checks.yml` to stop the checks, or `test-lab/` and its check to remove the lab.
+
 ## What was left out on purpose
 
 Each item was in the research or an earlier draft and was not built. The research files keep it as written.

@@ -26,7 +26,7 @@ paste the score here, or write: no skill changed
 
 ## 3. Tests
 
-Run the checks locally; do not wait for GitHub checks.
+Run the checks on your own computer first. GitHub runs them again by itself.
 
 - [ ] `bash scripts/check-all.sh` passes.
 

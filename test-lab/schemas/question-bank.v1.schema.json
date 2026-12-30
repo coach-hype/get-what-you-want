@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/enclave402/continuity-bible/blob/main/schemas/question-bank.v1.schema.json",
+  "title": "Question bank, version 1",
+  "description": "What this is: the shape of the one file that holds every closed question the lab asks a judge. Why it exists: a question asked in two tests is then the same question, so scores line up over time. How to use it: write registry/questions.json in a lab. Tests name questions by id. The runner hashes each question it asks. Next step: add a new question here before any test names it.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "questions"
+  ],
+  "properties": {
+    "_about": {
+      "type": "object",
+      "description": "the four lines that say what this file is, why it exists, how to use it and the next step"
+    },
+    "schema_version": {
+      "const": "question-bank.v1",
+      "description": "the version of this shape"
+    },
+    "questions": {
+      "type": "object",
+      "description": "question id to question",
+      "additionalProperties": {
+        "$ref": "#/$defs/question"
+      }
+    }
+  },
+  "$defs": {
+    "question": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "instructions",
+        "criteria"
+      ],
+      "description": "one closed question",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9_-]*$",
+          "description": "the same id as its key"
+        },
+        "type": {
+          "enum": [
+            "noul",
+            "choice",
+            "score"
+          ],
+          "description": "the judge's answer type: yes or no, one of a list, or a point on a scale"
+        },
+        "instructions": {
+          "type": "string",
+          "minLength": 1,
+          "description": "the one atomic statement the judge weighs. Names the fields of the state it reads in back quotes"
+        },
+        "criteria": {
+          "type": "object",
+          "description": "what each answer means",
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1,
+            "description": "the meaning of one answer"
+          }
+        }
+      }
+    }
+  }
+}

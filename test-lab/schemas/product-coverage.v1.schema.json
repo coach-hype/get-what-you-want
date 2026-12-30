@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/enclave402/continuity-bible/blob/main/schemas/product-coverage.v1.schema.json",
+  "title": "Product coverage, version 1",
+  "description": "What this is: the shape of one product's list of the reader groups every test must include. Why it exists: a test that skips a reader group the product sells to would pass for the wrong reason. How to use it: write products/<product>.json in a lab. The panel runner refuses a persona set that leaves a group short. Next step: add a group with its reason when the product finds a new kind of buyer.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "product",
+    "version",
+    "strata",
+    "controls"
+  ],
+  "properties": {
+    "_about": {
+      "type": "object",
+      "description": "the four lines that say what this file is, why it exists, how to use it and the next step"
+    },
+    "schema_version": {
+      "const": "product-coverage.v1",
+      "description": "the version of this shape"
+    },
+    "product": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]*$",
+      "description": "the product id used across the lab"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "goes up by one when a group is added or changed. Runs record it"
+    },
+    "strata": {
+      "type": "array",
+      "minItems": 1,
+      "description": "the reader groups",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "why",
+          "match",
+          "min"
+        ],
+        "description": "one reader group",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9_-]*$",
+            "description": "the group id"
+          },
+          "why": {
+            "type": "string",
+            "minLength": 1,
+            "description": "why this product must be tested on this group"
+          },
+          "match": {
+            "type": "object",
+            "description": "dimension id to the list of values that put a persona in the group",
+            "additionalProperties": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9_-]*$",
+                "description": "a value id"
+              },
+              "description": "values that count"
+            }
+          },
+          "min": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "how many personas in a set must fit this group"
+          }
+        }
+      }
+    },
+    "controls": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9_-]*$",
+        "description": "a persona id"
+      },
+      "description": "control personas every set must include"
+    }
+  }
+}

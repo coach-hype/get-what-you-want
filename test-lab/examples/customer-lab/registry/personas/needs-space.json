@@ -1,0 +1,12 @@
+{
+  "schema_version": "persona.v1",
+  "id": "needs-space",
+  "status": "draft",
+  "values": {
+    "closeness": "distant",
+    "adhd": "none",
+    "budget": "free_only"
+  },
+  "card": "35, dislikes self-help that feels emotional. Rarely pays.",
+  "origin": "invented for the demo"
+}

@@ -1,0 +1,218 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/enclave402/continuity-bible/blob/main/schemas/message-test.v1.schema.json",
+  "title": "Message test, version 1",
+  "description": "What this is: the shape of one message test: copy lines for one product, run by the panel script. Why it exists: each test has a decoy, both orders and a rule set first, so a message result can be trusted. How to use it: write a file in tests/, run the panel script to see the cost, seal it, then run it. Next step: compare the run with the baseline script.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "simulated",
+    "id",
+    "product",
+    "status",
+    "persona_set",
+    "tests"
+  ],
+  "properties": {
+    "_about": {
+      "type": "object",
+      "description": "the four lines that say what this file is, why it exists, how to use it and the next step"
+    },
+    "schema_version": {
+      "const": "message-test.v1",
+      "description": "the version of this shape"
+    },
+    "simulated": {
+      "const": true,
+      "description": "always true: a simulated panel is not a human audience"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]*$",
+      "description": "the test set id, the same as the file name"
+    },
+    "product": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]*$",
+      "description": "the product id, which names its coverage file"
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "sealed"
+      ],
+      "description": "draft while it is being written. sealed fixes the file; the runner refuses a sealed file that changed"
+    },
+    "sealed": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "hash",
+        "at"
+      ],
+      "description": "written by the runner's --seal",
+      "properties": {
+        "hash": {
+          "type": "string",
+          "minLength": 1,
+          "description": "hash of the file without this field"
+        },
+        "at": {
+          "type": "string",
+          "minLength": 1,
+          "description": "when it was sealed"
+        }
+      }
+    },
+    "persona_set": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9_-]*$",
+        "description": "a persona id"
+      },
+      "description": "the readers, by id"
+    },
+    "decision_rule": {
+      "type": "string",
+      "minLength": 1,
+      "description": "the win rule in words. The tie band itself comes from the config"
+    },
+    "tests": {
+      "type": "object",
+      "description": "test id to test",
+      "additionalProperties": {
+        "$ref": "#/$defs/test"
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "sealed"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "sealed"
+        ]
+      }
+    }
+  ],
+  "$defs": {
+    "test": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "slot",
+        "what"
+      ],
+      "description": "one test",
+      "properties": {
+        "slot": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9_-]*$",
+          "description": "the place on the product being tested, such as home-hero. Baselines are kept per slot"
+        },
+        "what": {
+          "type": "string",
+          "minLength": 1,
+          "description": "what the test decides, in one sentence"
+        },
+        "questions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9_-]*$",
+            "description": "a question id from the bank"
+          },
+          "description": "scored questions asked of each variant"
+        },
+        "stimuli": {
+          "type": "object",
+          "description": "variant id to the text shown",
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1,
+            "description": "the text"
+          }
+        },
+        "decoy": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9_-]*$",
+          "description": "the variant id that must score lowest, or the test is void"
+        },
+        "blank": {
+          "type": "string",
+          "minLength": 1,
+          "description": "a blank or empty control page, scored like a variant"
+        },
+        "offer": {
+          "type": "string",
+          "minLength": 1,
+          "description": "the offer the reader is shown with each variant"
+        },
+        "price_usd": {
+          "type": "number",
+          "minimum": 0,
+          "description": "the price, copied from the store record named in price_source"
+        },
+        "price_source": {
+          "type": "string",
+          "minLength": 1,
+          "description": "the store record the price was read from"
+        },
+        "pick_one": {
+          "type": "object",
+          "description": "a choice question built from the variants, asked in both orders",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9_-]*$",
+              "description": "answer key"
+            },
+            "type": {
+              "const": "choice",
+              "description": "always choice"
+            },
+            "instructions": {
+              "type": "string",
+              "minLength": 1,
+              "description": "the statement"
+            }
+          }
+        },
+        "after_choice": {
+          "type": "object",
+          "description": "a choice question asked after each variant, in both orders"
+        },
+        "choice": {
+          "type": "object",
+          "description": "one standalone choice question with the offer, in both orders"
+        },
+        "groups": {
+          "type": "object",
+          "description": "group name to variant ids, to report the best variant per group",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9_-]*$",
+              "description": "a variant id"
+            },
+            "description": "variants in the group"
+          }
+        }
+      }
+    }
+  }
+}

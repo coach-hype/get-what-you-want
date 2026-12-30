@@ -1,0 +1,29 @@
+{
+  "_about": {
+    "what": "The closed questions the demo test asks the judge.",
+    "why": "Each question lives here once, so two tests that ask it ask the same thing.",
+    "how": "Name a question by id in a test. The runner hashes it into the run.",
+    "next": "Add a question here before a test names it."
+  },
+  "schema_version": "question-bank.v1",
+  "questions": {
+    "keep_reading": {
+      "id": "keep_reading",
+      "type": "noul",
+      "instructions": "After reading `stimulus`, this `shopper` would keep reading the page.",
+      "criteria": {
+        "true": "They would keep reading.",
+        "false": "They would stop or scroll past."
+      }
+    },
+    "names_problem": {
+      "id": "names_problem",
+      "type": "noul",
+      "instructions": "`stimulus` names a problem this `shopper` has.",
+      "criteria": {
+        "true": "It names their problem.",
+        "false": "It does not."
+      }
+    }
+  }
+}

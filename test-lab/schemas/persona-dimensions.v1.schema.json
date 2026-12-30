@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/enclave402/continuity-bible/blob/main/schemas/persona-dimensions.v1.schema.json",
+  "title": "Persona dimensions, version 1",
+  "description": "What this is: the shape of the one file that names every way a simulated customer can differ, such as reading patience. Why it exists: a persona can then only use values that are named once, each with the evidence behind it. How to use it: write registry/dimensions.json in a lab to this shape. scripts/customer-lab/lib.mjs checks it. Next step: add a value with its evidence ids before any persona uses it.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "dimensions"
+  ],
+  "properties": {
+    "_about": {
+      "type": "object",
+      "description": "the four lines that say what this file is, why it exists, how to use it and the next step"
+    },
+    "schema_version": {
+      "const": "persona-dimensions.v1",
+      "description": "the version of this shape"
+    },
+    "dimensions": {
+      "type": "object",
+      "description": "one entry per dimension, keyed by its id",
+      "additionalProperties": {
+        "$ref": "#/$defs/dimension"
+      }
+    }
+  },
+  "$defs": {
+    "dimension": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "values"
+      ],
+      "description": "one way customers differ",
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "description": "the plain name a person reads"
+        },
+        "why": {
+          "type": "string",
+          "minLength": 1,
+          "description": "why this dimension changes how a page lands"
+        },
+        "values": {
+          "type": "object",
+          "description": "the allowed values, keyed by id",
+          "additionalProperties": {
+            "$ref": "#/$defs/value"
+          }
+        }
+      }
+    },
+    "value": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "description",
+        "evidence"
+      ],
+      "description": "one allowed value",
+      "properties": {
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "description": "what this value means, in plain words"
+        },
+        "predicts": {
+          "type": "string",
+          "minLength": 1,
+          "description": "what a customer with this value tends to do on a page: skim, quit, reread, distrust"
+        },
+        "evidence": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "description": "a finding id from the research ledger"
+          },
+          "description": "finding ids that back this value. A persona that uses it is sourced only when there are enough"
+        }
+      }
+    }
+  }
+}

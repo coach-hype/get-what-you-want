@@ -1,0 +1,84 @@
+{
+  "_about": {
+    "what": "The dimensions a demo persona can use, each value with its evidence ids.",
+    "why": "It shows the shape a real lab fills in, with made-up evidence ids.",
+    "how": "Copy the shape into a private lab and replace the evidence with real finding ids.",
+    "next": "Read README.md."
+  },
+  "schema_version": "persona-dimensions.v1",
+  "dimensions": {
+    "closeness": {
+      "label": "How they handle closeness",
+      "why": "A line that calms one reader can push another away.",
+      "values": {
+        "steady": {
+          "description": "Comfortable with closeness and with space.",
+          "predicts": "Reads at an even pace and trusts plain claims.",
+          "evidence": [
+            "demo-f1",
+            "demo-f2"
+          ]
+        },
+        "worried": {
+          "description": "Worries when replies slow down.",
+          "predicts": "Looks for a fast, clear next step.",
+          "evidence": [
+            "demo-f3",
+            "demo-f4"
+          ]
+        },
+        "distant": {
+          "description": "Pulls back when pushed.",
+          "predicts": "Leaves a page that sounds needy or pushy.",
+          "evidence": [
+            "demo-f5"
+          ]
+        }
+      }
+    },
+    "adhd": {
+      "label": "ADHD presentation",
+      "why": "Attention and follow-through change how far a reader gets.",
+      "values": {
+        "none": {
+          "description": "No ADHD.",
+          "predicts": "Reads long blocks.",
+          "evidence": [
+            "demo-f6",
+            "demo-f7"
+          ]
+        },
+        "inattentive": {
+          "description": "Drifts in long text.",
+          "predicts": "Skims headings, quits dense blocks.",
+          "evidence": [
+            "demo-f8",
+            "demo-f9"
+          ]
+        }
+      }
+    },
+    "budget": {
+      "label": "Budget",
+      "why": "Price decides who reaches checkout.",
+      "values": {
+        "free_only": {
+          "description": "Rarely pays.",
+          "predicts": "Leaves at a price.",
+          "evidence": [
+            "demo-f10",
+            "demo-f11"
+          ]
+        },
+        "under_50": {
+          "description": "Pays for small tools.",
+          "predicts": "Compares the price with the promise.",
+          "evidence": [
+            "demo-f12",
+            "demo-f13"
+          ]
+        }
+      }
+    }
+  }
+}
