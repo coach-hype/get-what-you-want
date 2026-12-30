@@ -42,9 +42,9 @@ PRIVATE_PATHS = (
 
 
 class PublicPagesTests(StoreCase):
-    def copy_site(self):
+    def copy_site(self, name="site"):
         """Copy ssot/, templates/ and their rendered pages into a temp root."""
-        root = self.tmp / "site"
+        root = self.tmp / name
         shutil.copytree(ROOT / "ssot", root / "ssot",
                         ignore=shutil.ignore_patterns("__pycache__"))
         shutil.copytree(ROOT / "templates", root / "templates")
@@ -304,6 +304,121 @@ class PublicPagesTests(StoreCase):
         self.assertNotIn(old_step, walkthrough)
         self.assertIn(new_url, walkthrough)
         self.assertNotIn(old_url, walkthrough)
+
+    def test_readme_shows_social_proof_block_after_see_it_work(self):
+        launch = loader.load_config(
+            loader.ssot_paths(ROOT)[loader.CONFIG_FILE], ROOT).launch
+        readme = (ROOT / "README.md").read_text("utf-8")
+        see = readme.index("## See it work")
+        proof = readme.index("## What it's built on")
+        later = readme.index("## Inspired by Dan Koe")
+        self.assertLess(see, proof)
+        self.assertLess(proof, later)
+        block = readme[proof:later]
+        self.assertIn(launch.social_proof_intro, block)
+        self.assertIn(launch.social_proof_closing, block)
+        self.assertIn("Dan Koe", block)
+        self.assertTrue(4 <= len(launch.social_proof) <= 6)
+        self.assertIn(launch.evidence_intro, block)
+        for entry in (*launch.social_proof, *launch.evidence):
+            self.assertIn(entry.claim, block)
+            self.assertIn(f"({entry.url})", block)
+            self.assertRegex(entry.checked_on, r"^\d{4}-\d{2}-\d{2}$")
+
+    def test_social_proof_links_are_https_or_an_existing_repo_file(self):
+        launch = loader.load_config(
+            loader.ssot_paths(ROOT)[loader.CONFIG_FILE], ROOT).launch
+        for entry in launch.social_proof:
+            with self.subTest(entry.claim):
+                if entry.url.startswith("https://"):
+                    continue
+                path = Path(entry.url)
+                self.assertFalse(path.is_absolute())
+                self.assertNotIn("..", path.parts)
+                self.assertTrue((ROOT / path).is_file(), entry.url)
+
+    def test_letter_proof_entry_points_at_the_launch_letter_url(self):
+        root = self.copy_site()
+        config_path = loader.ssot_paths(root)[loader.CONFIG_FILE]
+        data = json.loads(config_path.read_text("utf-8"))
+        first = data["launch"]["social_proof"][0]
+        self.assertNotIn("url", first)
+        self.assertEqual(first["url_field"], "letter_url")
+        loaded = loader.load_config(config_path, root)
+        self.assertEqual(loaded.launch.social_proof[0].url,
+                         loaded.launch.letter_url)
+
+    def test_changed_ssot_social_proof_copy_changes_the_readme_block(self):
+        root = self.copy_site()
+        config_path = loader.ssot_paths(root)[loader.CONFIG_FILE]
+        data = loader.spoken_view(json.loads(config_path.read_text("utf-8")))
+        old_claim = data["launch"]["social_proof"][0]["claim"]
+        new_claim = "A changed proof claim for the copy test."
+        old_intro = data["launch"]["social_proof_intro"]
+        new_intro = "A changed intro for the copy test."
+        old_link = data["launch"]["social_proof"][1]["url"]
+        new_link = "https://changed.example/proof"
+        data["launch"]["social_proof"][0]["claim"] = new_claim
+        data["launch"]["social_proof_intro"] = new_intro
+        data["launch"]["social_proof"][1]["url"] = new_link
+        config_path.write_text(json.dumps(data), encoding="utf-8")
+
+        rendered = self.run_tool("scripts/render_public.py", "--root", str(root))
+        self.assertEqual(rendered.returncode, 0, rendered.stderr)
+        readme = (root / "README.md").read_text("utf-8")
+        self.assertIn(new_claim, readme)
+        self.assertNotIn(old_claim, readme)
+        self.assertIn(new_intro, readme)
+        self.assertNotIn(old_intro, readme)
+        self.assertIn(new_link, readme)
+        self.assertNotIn(old_link, readme)
+
+    def test_social_proof_entry_without_url_or_checked_on_is_refused(self):
+        for change in ("no_url", "no_url_field", "no_checked_on"):
+            with self.subTest(change):
+                root = self.copy_site(change)
+                config_path = loader.ssot_paths(root)[loader.CONFIG_FILE]
+                data = loader.spoken_view(json.loads(config_path.read_text("utf-8")))
+                if change == "no_url":
+                    data["launch"]["social_proof"][1].pop("url")
+                elif change == "no_url_field":
+                    data["launch"]["social_proof"][0].pop("url_field")
+                else:
+                    data["launch"]["social_proof"][1].pop("checked_on")
+                config_path.write_text(json.dumps(data), encoding="utf-8")
+                done = self.run_tool("scripts/render_public.py", "--root",
+                                     str(root), "--check")
+                self.assertEqual(done.returncode, 1, done.stdout + done.stderr)
+                self.assertIn("REFUSED", done.stderr)
+                self.assertIn("Fix:", done.stderr)
+
+    def test_day_pictures_render_and_every_file_is_listed_in_the_art_license(self):
+        launch = loader.load_config(
+            loader.ssot_paths(ROOT)[loader.CONFIG_FILE], ROOT).launch
+        readme = (ROOT / "README.md").read_text("utf-8")
+        license_text = (ROOT / "visual" / "LICENSE-ART.md").read_text("utf-8")
+        self.assertEqual(len(launch.day_pictures), 3)
+        for picture in launch.day_pictures:
+            with self.subTest(picture.file):
+                self.assertIn(picture.file, readme)
+                self.assertIn(picture.alt, readme)
+                self.assertIn(picture.caption, readme)
+                self.assertTrue((ROOT / picture.file).is_file(), picture.file)
+                self.assertIn(f"`art/{Path(picture.file).name}`", license_text)
+
+    def test_changed_ssot_day_picture_changes_the_readme(self):
+        root = self.copy_site()
+        config_path = loader.ssot_paths(root)[loader.CONFIG_FILE]
+        data = loader.spoken_view(json.loads(config_path.read_text("utf-8")))
+        old_caption = data["launch"]["day_pictures"][0]["caption"]
+        new_caption = "A changed day caption for the copy test."
+        data["launch"]["day_pictures"][0]["caption"] = new_caption
+        config_path.write_text(json.dumps(data), encoding="utf-8")
+        rendered = self.run_tool("scripts/render_public.py", "--root", str(root))
+        self.assertEqual(rendered.returncode, 0, rendered.stderr)
+        readme = (root / "README.md").read_text("utf-8")
+        self.assertIn(new_caption, readme)
+        self.assertNotIn(old_caption, readme)
 
     def test_no_answers_state_or_config_are_tracked(self):
         listed = subprocess.run(["git", "ls-files", "-z"], cwd=ROOT,

@@ -45,6 +45,29 @@ your list | [ ] Clear one shelf (open)
 
 </details>
 
+## What it's built on
+
+A little help, kept up, beats a big plan you can't hold. That's the idea here, and nothing depends on you remembering. This is where the pieces come from.
+
+- Dan Koe's letter started it. It had over 12,800 likes and 2,400 restacks on Dec 30, 2026. ([see it](https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1))
+- One news site reported 150 million views for his X article. ([see it](https://www.kucoin.com/news/flash/dan-koe-s-article-on-x-hits-150m-views-sparks-discussion-on-solo-creator-earnings))
+- Putting play first, and saying "I choose to start," come from Neil Fiore's The Now Habit. ([see it](https://openlibrary.org/works/OL4439701W))
+- King and queen language comes from Moore and Gillette's The King Within. That is Jungian theory, not tested research. ([see it](https://openlibrary.org/works/OL15410800W))
+- We ran a fake first day with seven simulated ADHD users. Every one hit a point where they would quit. You can read all of it. ([see it](docs/4-explanation/evidence/adhd-dry-run/README.md))
+
+This is an adaptation of Dan Koe's work, not his product.
+
+<details>
+<summary><b>What the research says, and what it doesn't</b></summary>
+
+These studies tested the ideas, not this tool.
+
+- Picture what you want, then what's in your way. A review of 21 papers found a small to medium gain. The real gain may be smaller, because studies that work get published more. ([study](https://pmc.ncbi.nlm.nih.gov/articles/PMC8149892/))
+- Make an if-then plan, such as "If it's 5:00, then I walk." One review pooled 642 tests of plans like that. It asked when they work best. ([study](https://doi.org/10.1080/10463283.2024.2334563))
+- Keep track of what you do. Across 122 tests of diet and exercise programs, tracking explained more of the difference in results than any other step. That review didn't look at life goals. ([study](https://pubmed.ncbi.nlm.nih.gov/19916637/))
+
+</details>
+
 ## Inspired by Dan Koe, via Ariana Pineda
 
 Dan Koe's "How to fix your entire life in 1 day" went viral. I tried it. And here's what happened. And here's what I did about the parts that didn't work for me.

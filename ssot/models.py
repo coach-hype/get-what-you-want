@@ -533,6 +533,35 @@ class StartMessage(SsotModel):
         return self
 
 
+class SocialProof(SsotModel):
+    """One checked claim with its link, shown in the README proof block.
+
+    A link is either an https URL or a repo path. A link that already lives on
+    launch, such as letter_url, is named by url_field instead of typed again.
+    """
+
+    claim: Text
+    url: Annotated[
+        str, StringConstraints(pattern=r"^(https://\S+|[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)+)$")
+    ] | None = None
+    url_field: Text | None = None
+    checked_on: IsoDate
+
+    @model_validator(mode="after")
+    def _has_a_link(self) -> "SocialProof":
+        if not self.url and not self.url_field:
+            raise ValueError("social proof entry needs a url or a url_field")
+        return self
+
+
+class DayPicture(SsotModel):
+    """One picture in the README day strip, with its alt text and caption."""
+
+    file: Text
+    alt: Text
+    caption: Text
+
+
 class Launch(SsotModel):
     """Approved public copy and links."""
 
@@ -555,6 +584,12 @@ class Launch(SsotModel):
     companion: Companion
     on_ramp: Text
     walkthroughs: Annotated[tuple[Walkthrough, ...], Field(min_length=1)]
+    social_proof_intro: Text
+    social_proof: Annotated[tuple[SocialProof, ...], Field(min_length=1)]
+    social_proof_closing: Text
+    evidence_intro: Text
+    evidence: Annotated[tuple[SocialProof, ...], Field(min_length=1)]
+    day_pictures: Annotated[tuple[DayPicture, ...], Field(min_length=1)]
     license_name: Text
     license_holder: Text
     license_year: PositiveInt
@@ -570,6 +605,26 @@ class Launch(SsotModel):
             raise ValueError(
                 "walkthrough products must equal product names in order: "
                 f"{walkthrough_names!r} != {product_names!r}")
+        return self
+
+    @model_validator(mode="after")
+    def _social_proof_links_resolve(self) -> "Launch":
+        resolved = []
+        for entry in self.social_proof:
+            if entry.url_field is None:
+                resolved.append(entry)
+                continue
+            target = getattr(self, entry.url_field, None)
+            if not isinstance(target, str) or not target.startswith("https://"):
+                raise ValueError(
+                    f"social proof url_field {entry.url_field!r} is not an "
+                    "https link on launch")
+            if entry.url is not None and entry.url != target:
+                raise ValueError(
+                    f"social proof url does not equal launch.{entry.url_field}")
+            resolved.append(entry.model_copy(update={"url": target}))
+        if tuple(resolved) != self.social_proof:
+            return self.model_copy(update={"social_proof": tuple(resolved)})
         return self
 
 
