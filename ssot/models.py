@@ -240,6 +240,77 @@ class Docs(SsotModel):
     amnesiac_headings: Annotated[tuple[Text, ...], Field(min_length=1)]
 
 
+class DoctorLabels(SsotModel):
+    """The name of each check in scripts/doctor.py."""
+
+    python: Text
+    packages: Text
+    settings: Text
+    time_zone: Text
+    answers_folder: Text
+    check_in: Text
+    schedule: Text
+    delivery: Text
+    program: Text
+
+
+class DoctorLines(SsotModel):
+    """The lines scripts/doctor.py prints, with {placeholders} filled in.
+
+    Calm day-one news uses the Later state; CHECK stays for real problems.
+    """
+
+    python_too_old: Text
+    python_fix: Text
+    python_ok: Text
+    packages_unread: Text
+    packages_fix_no_venv: Text
+    packages_fix_pip: Text
+    program_fix: Text
+    retry_fix: Text
+    settings_ok: Text
+    settings_example: Text
+    settings_example_fix: Text
+    time_zone_ok: Text
+    answers_will_make: Text
+    answers_cannot_make: Text
+    answers_cannot_write: Text
+    answers_write_fix: Text
+    answers_open_warning: Text
+    answers_chmod_fix: Text
+    answers_private_ok: Text
+    check_in_trial_ok: Text
+    check_in_nothing_due: Text
+    schedule_how: Text
+    schedule_old_command: Text
+    schedule_local_jobs: Text
+    schedule_local_jobs_fix: Text
+    schedule_not_visible: Text
+    schedule_not_visible_fix: Text
+    schedule_later: Text
+    schedule_missing: Text
+    schedule_both_send: Text
+    schedule_both_send_fix: Text
+    schedule_ok: Text
+    delivery_later: Text
+    delivery_no_run_recent: Text
+    delivery_no_run_recent_fix: Text
+    delivery_did_not_run: Text
+    delivery_did_not_run_fix: Text
+    delivery_unproven: Text
+    delivery_unproven_fix: Text
+    delivery_arrived: Text
+    summary_fix_first: Text
+    summary_nothing_broken: Text
+
+
+class Doctor(SsotModel):
+    """The labels and lines scripts/doctor.py prints."""
+
+    labels: DoctorLabels
+    lines: DoctorLines
+
+
 class Logging(SsotModel):
     """How answers are recorded."""
 
@@ -941,6 +1012,7 @@ class ConfigModel(SsotModel):
     emotion_intercept: EmotionIntercept
     task_types: TaskTypes
     docs: Docs
+    doctor: Doctor
 
     @model_validator(mode="after")
     def _emotion_intercept_references(self) -> "ConfigModel":

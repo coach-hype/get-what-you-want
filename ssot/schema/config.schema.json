@@ -447,6 +447,350 @@
       "title": "Docs",
       "type": "object"
     },
+    "Doctor": {
+      "additionalProperties": false,
+      "description": "The labels and lines scripts/doctor.py prints.",
+      "properties": {
+        "labels": {
+          "$ref": "#/$defs/DoctorLabels"
+        },
+        "lines": {
+          "$ref": "#/$defs/DoctorLines"
+        }
+      },
+      "required": [
+        "labels",
+        "lines"
+      ],
+      "title": "Doctor",
+      "type": "object"
+    },
+    "DoctorLabels": {
+      "additionalProperties": false,
+      "description": "The name of each check in scripts/doctor.py.",
+      "properties": {
+        "python": {
+          "minLength": 1,
+          "title": "Python",
+          "type": "string"
+        },
+        "packages": {
+          "minLength": 1,
+          "title": "Packages",
+          "type": "string"
+        },
+        "settings": {
+          "minLength": 1,
+          "title": "Settings",
+          "type": "string"
+        },
+        "time_zone": {
+          "minLength": 1,
+          "title": "Time Zone",
+          "type": "string"
+        },
+        "answers_folder": {
+          "minLength": 1,
+          "title": "Answers Folder",
+          "type": "string"
+        },
+        "check_in": {
+          "minLength": 1,
+          "title": "Check In",
+          "type": "string"
+        },
+        "schedule": {
+          "minLength": 1,
+          "title": "Schedule",
+          "type": "string"
+        },
+        "delivery": {
+          "minLength": 1,
+          "title": "Delivery",
+          "type": "string"
+        },
+        "program": {
+          "minLength": 1,
+          "title": "Program",
+          "type": "string"
+        }
+      },
+      "required": [
+        "python",
+        "packages",
+        "settings",
+        "time_zone",
+        "answers_folder",
+        "check_in",
+        "schedule",
+        "delivery",
+        "program"
+      ],
+      "title": "DoctorLabels",
+      "type": "object"
+    },
+    "DoctorLines": {
+      "additionalProperties": false,
+      "description": "The lines scripts/doctor.py prints, with {placeholders} filled in.\n\nCalm day-one news uses the Later state; CHECK stays for real problems.",
+      "properties": {
+        "python_too_old": {
+          "minLength": 1,
+          "title": "Python Too Old",
+          "type": "string"
+        },
+        "python_fix": {
+          "minLength": 1,
+          "title": "Python Fix",
+          "type": "string"
+        },
+        "python_ok": {
+          "minLength": 1,
+          "title": "Python Ok",
+          "type": "string"
+        },
+        "packages_unread": {
+          "minLength": 1,
+          "title": "Packages Unread",
+          "type": "string"
+        },
+        "packages_fix_no_venv": {
+          "minLength": 1,
+          "title": "Packages Fix No Venv",
+          "type": "string"
+        },
+        "packages_fix_pip": {
+          "minLength": 1,
+          "title": "Packages Fix Pip",
+          "type": "string"
+        },
+        "program_fix": {
+          "minLength": 1,
+          "title": "Program Fix",
+          "type": "string"
+        },
+        "retry_fix": {
+          "minLength": 1,
+          "title": "Retry Fix",
+          "type": "string"
+        },
+        "settings_ok": {
+          "minLength": 1,
+          "title": "Settings Ok",
+          "type": "string"
+        },
+        "settings_example": {
+          "minLength": 1,
+          "title": "Settings Example",
+          "type": "string"
+        },
+        "settings_example_fix": {
+          "minLength": 1,
+          "title": "Settings Example Fix",
+          "type": "string"
+        },
+        "time_zone_ok": {
+          "minLength": 1,
+          "title": "Time Zone Ok",
+          "type": "string"
+        },
+        "answers_will_make": {
+          "minLength": 1,
+          "title": "Answers Will Make",
+          "type": "string"
+        },
+        "answers_cannot_make": {
+          "minLength": 1,
+          "title": "Answers Cannot Make",
+          "type": "string"
+        },
+        "answers_cannot_write": {
+          "minLength": 1,
+          "title": "Answers Cannot Write",
+          "type": "string"
+        },
+        "answers_write_fix": {
+          "minLength": 1,
+          "title": "Answers Write Fix",
+          "type": "string"
+        },
+        "answers_open_warning": {
+          "minLength": 1,
+          "title": "Answers Open Warning",
+          "type": "string"
+        },
+        "answers_chmod_fix": {
+          "minLength": 1,
+          "title": "Answers Chmod Fix",
+          "type": "string"
+        },
+        "answers_private_ok": {
+          "minLength": 1,
+          "title": "Answers Private Ok",
+          "type": "string"
+        },
+        "check_in_trial_ok": {
+          "minLength": 1,
+          "title": "Check In Trial Ok",
+          "type": "string"
+        },
+        "check_in_nothing_due": {
+          "minLength": 1,
+          "title": "Check In Nothing Due",
+          "type": "string"
+        },
+        "schedule_how": {
+          "minLength": 1,
+          "title": "Schedule How",
+          "type": "string"
+        },
+        "schedule_old_command": {
+          "minLength": 1,
+          "title": "Schedule Old Command",
+          "type": "string"
+        },
+        "schedule_local_jobs": {
+          "minLength": 1,
+          "title": "Schedule Local Jobs",
+          "type": "string"
+        },
+        "schedule_local_jobs_fix": {
+          "minLength": 1,
+          "title": "Schedule Local Jobs Fix",
+          "type": "string"
+        },
+        "schedule_not_visible": {
+          "minLength": 1,
+          "title": "Schedule Not Visible",
+          "type": "string"
+        },
+        "schedule_not_visible_fix": {
+          "minLength": 1,
+          "title": "Schedule Not Visible Fix",
+          "type": "string"
+        },
+        "schedule_later": {
+          "minLength": 1,
+          "title": "Schedule Later",
+          "type": "string"
+        },
+        "schedule_missing": {
+          "minLength": 1,
+          "title": "Schedule Missing",
+          "type": "string"
+        },
+        "schedule_both_send": {
+          "minLength": 1,
+          "title": "Schedule Both Send",
+          "type": "string"
+        },
+        "schedule_both_send_fix": {
+          "minLength": 1,
+          "title": "Schedule Both Send Fix",
+          "type": "string"
+        },
+        "schedule_ok": {
+          "minLength": 1,
+          "title": "Schedule Ok",
+          "type": "string"
+        },
+        "delivery_later": {
+          "minLength": 1,
+          "title": "Delivery Later",
+          "type": "string"
+        },
+        "delivery_no_run_recent": {
+          "minLength": 1,
+          "title": "Delivery No Run Recent",
+          "type": "string"
+        },
+        "delivery_no_run_recent_fix": {
+          "minLength": 1,
+          "title": "Delivery No Run Recent Fix",
+          "type": "string"
+        },
+        "delivery_did_not_run": {
+          "minLength": 1,
+          "title": "Delivery Did Not Run",
+          "type": "string"
+        },
+        "delivery_did_not_run_fix": {
+          "minLength": 1,
+          "title": "Delivery Did Not Run Fix",
+          "type": "string"
+        },
+        "delivery_unproven": {
+          "minLength": 1,
+          "title": "Delivery Unproven",
+          "type": "string"
+        },
+        "delivery_unproven_fix": {
+          "minLength": 1,
+          "title": "Delivery Unproven Fix",
+          "type": "string"
+        },
+        "delivery_arrived": {
+          "minLength": 1,
+          "title": "Delivery Arrived",
+          "type": "string"
+        },
+        "summary_fix_first": {
+          "minLength": 1,
+          "title": "Summary Fix First",
+          "type": "string"
+        },
+        "summary_nothing_broken": {
+          "minLength": 1,
+          "title": "Summary Nothing Broken",
+          "type": "string"
+        }
+      },
+      "required": [
+        "python_too_old",
+        "python_fix",
+        "python_ok",
+        "packages_unread",
+        "packages_fix_no_venv",
+        "packages_fix_pip",
+        "program_fix",
+        "retry_fix",
+        "settings_ok",
+        "settings_example",
+        "settings_example_fix",
+        "time_zone_ok",
+        "answers_will_make",
+        "answers_cannot_make",
+        "answers_cannot_write",
+        "answers_write_fix",
+        "answers_open_warning",
+        "answers_chmod_fix",
+        "answers_private_ok",
+        "check_in_trial_ok",
+        "check_in_nothing_due",
+        "schedule_how",
+        "schedule_old_command",
+        "schedule_local_jobs",
+        "schedule_local_jobs_fix",
+        "schedule_not_visible",
+        "schedule_not_visible_fix",
+        "schedule_later",
+        "schedule_missing",
+        "schedule_both_send",
+        "schedule_both_send_fix",
+        "schedule_ok",
+        "delivery_later",
+        "delivery_no_run_recent",
+        "delivery_no_run_recent_fix",
+        "delivery_did_not_run",
+        "delivery_did_not_run_fix",
+        "delivery_unproven",
+        "delivery_unproven_fix",
+        "delivery_arrived",
+        "summary_fix_first",
+        "summary_nothing_broken"
+      ],
+      "title": "DoctorLines",
+      "type": "object"
+    },
     "EmotionIntercept": {
       "additionalProperties": false,
       "description": "The deterministic emotion interceptor states in precedence order.",
@@ -2941,6 +3285,9 @@
     },
     "docs": {
       "$ref": "#/$defs/Docs"
+    },
+    "doctor": {
+      "$ref": "#/$defs/Doctor"
     }
   },
   "required": [
@@ -2970,7 +3317,8 @@
     "micro_sequence",
     "emotion_intercept",
     "task_types",
-    "docs"
+    "docs",
+    "doctor"
   ],
   "title": "ConfigModel",
   "type": "object"
