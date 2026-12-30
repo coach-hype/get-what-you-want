@@ -236,7 +236,7 @@ This project is one door into the same house. Pick the one that fits the problem
 
 | If this is you | Try | See it work |
 |---|---|---|
-| "I have nine things to do and can't start one." | [Flourishing Engine](https://www.coachhype.com/#flourish-engine) | [Walkthrough](docs/2-how-to/flourishing-engine.md) |
+| "I have nine things to do and can't start one." | [Flourishing Engine](https://www.coachhype.com) | [Walkthrough](docs/2-how-to/flourishing-engine.md) |
 | "My AI coder keeps forgetting my rules." | [The Antidote](https://sloppyxbaby.com) | [Walkthrough](docs/2-how-to/the-antidote.md) |
 | "They read my text and said nothing." | [Rel8r](https://rel8r.me) | [Walkthrough](docs/2-how-to/rel8r.md) |
 | "My character's face changes in each picture." | [Continuity Bible](https://github.com/enclave402/continuity-bible) | [Walkthrough](docs/2-how-to/continuity-bible.md) |
