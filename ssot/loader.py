@@ -17,6 +17,7 @@ import json
 import os
 import sys
 from functools import partial
+from importlib.util import find_spec
 from pathlib import Path
 
 from ssot import LOWEST_PYTHON
@@ -27,21 +28,43 @@ if sys.version_info < LOWEST_PYTHON:
         + " Why: the packages this needs do not run on it. Fix: install Python "
         "%d.%d or newer, then follow step 1 of INSTALL.md with it." % LOWEST_PYTHON)
 
-try:
-    from pydantic import ValidationError
-except ModuleNotFoundError as exc:
-    if exc.name != "pydantic":
-        raise
-    raise SystemExit(
-        "REFUSED: Pydantic is not installed for this Python. Why: it checks "
-        "every question and setting before use. Fix: run python3 -m venv .venv "
-        "&& . .venv/bin/activate && pip install -r requirements.txt, then "
-        "re-run."
-    ) from exc
-
-from ssot.models import ConfigModel, LanguageRulesModel, RegistryModel
-
 REPO_ROOT = Path(__file__).resolve().parent.parent
+
+
+def _use_private_python():
+    """Start this same command again with the Python that setup made.
+
+    People type python3, which is the computer's own. It may have none of the
+    packages, some of them, or other versions. This is the one place that
+    notices, so no page has to tell them to activate anything. It switches only
+    a program that lives in this folder.
+    """
+    main = sys.modules.get("__main__")
+    program = getattr(main, "__file__", None)
+    private = REPO_ROOT / ".venv"
+    python = private / "bin" / "python3"
+    if (not program or not python.exists()
+            or Path(sys.prefix).resolve() == private.resolve()
+            or REPO_ROOT not in Path(program).resolve().parents):
+        return
+    spec = getattr(main, "__spec__", None)
+    start = ["-m", spec.name] if spec else [str(Path(program).resolve())]
+    sys.stdout.flush()
+    sys.stderr.flush()
+    os.execv(python, [str(python), *start, *sys.argv[1:]])
+
+
+# Setup's own Python always wins: it has every package, at the version we tested.
+_use_private_python()
+if any(find_spec(package) is None for package in ("pydantic", "rapidfuzz")):
+    raise SystemExit(
+        "REFUSED: this folder is not set up yet. Why: the packages that check "
+        "every question and setting are missing. Fix: python3 scripts/setup.py")
+
+from pydantic import ValidationError  # noqa: E402
+
+from ssot.models import ConfigModel, LanguageRulesModel, RegistryModel  # noqa: E402
+
 REGISTRY_FILE = "ssot/registry.json"
 CONFIG_FILE = "ssot/config.example.json"
 SSOT_FILES = (REGISTRY_FILE, CONFIG_FILE)
@@ -50,7 +73,7 @@ RULES_FILE = "ssot/language_rules.json"
 PERSONAL = ("paths", "person", "schedule", "space", "timezone", "timezone_label")
 # Settings an earlier version had. An own config.json that still has them works.
 # Add a name here when you remove a setting from ssot/models.py.
-RETIRED = {"endpointing": (
+RETIRED = {"launch": ("hosts",), "endpointing": (
     "base_ms", "min_ms", "max_ms", "reflection_multiplier", "low_capacity_multiplier",
     "assent_multiplier", "dysfluency_extension_ms", "turn_type_by_phase")}
 LOCAL_CONFIG_NAME = "config.json"
@@ -194,6 +217,11 @@ def _brought_up_to_date(raw, root):
         mine = own.setdefault(key, value)
         if isinstance(mine, dict) and isinstance(value, dict):
             own[key] = {**value, **mine}
+    # The front page's lists change shape between versions. They are the program's too.
+    if not isinstance(own["launch"], dict):
+        return raw
+    own["launch"].update({k: v for k, v in shipped["launch"].items()
+                          if isinstance(v, (dict, list))})
     own["bundle_version"] = shipped["bundle_version"]  # the program's, not the person's
     return json.dumps(own).encode("utf-8")
 

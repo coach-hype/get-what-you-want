@@ -4,6 +4,10 @@
 // How to use it: the Space page imports it; ssot/registry.json stays the source.
 // One next step: run `python3 flow/space_mirror.py --check`.
 //
+import config from "../ssot/config.example.json";
+
+const LAUNCH = config.launch;
+
 // Question set, concept refresher, and evidence cards.
 //
 // Questions follow the protocol the person discussed in the thread: morning
@@ -27,15 +31,15 @@ export const CHAT_THREAD = {
 export const SOURCE_REFERENCES: { label: string; url: string }[] = [
   {
     label: "Ariana Pineda — Instagram breakdown",
-    url: "https://www.instagram.com/share/BAgcXOvWs7",
+    url: LAUNCH.breakdown_url,
   },
   {
-    label: "Dan Koe article — “How to Fix Your Entire Life in 1 Day” (X)",
-    url: "https://x.com/thedankoe/status/2010751592346030461",
+    label: `Dan Koe article — “${LAUNCH.article_title}” (X)`,
+    url: LAUNCH.x_post_url,
   },
   {
-    label: "Dan Koe letter — “How to Fix Your Entire Life in 1 Day”",
-    url: "https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1",
+    label: `Dan Koe letter — “${LAUNCH.article_title}”`,
+    url: LAUNCH.letter_url,
   },
 ];
 
@@ -813,47 +817,7 @@ export interface EvidenceCard {
   mapsTo: string;
   url: string;
   source: string;
+  checked_on: string;
 }
 
-export const EVIDENCE: EvidenceCard[] = [
-  {
-    title: "Vision vs anti-vision = mental contrasting",
-    claim:
-      "Picturing the desired future and then deliberately contrasting it with the obstacle in you (the WOOP/MCII method) improves goal attainment more than positive fantasy alone.",
-    numbers: "Meta-analysis: 21 studies, 15,907 participants, small-to-medium effect (g = 0.336).",
-    caveat: "Publication bias may shrink the true effect; spoken, guided delivery beat worksheets.",
-    mapsTo: "Your morning pairing: vision Tuesday held up against the anti-vision Tuesdays and the identity you'd have to give up.",
-    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8149892/",
-    source: "Wang, Wang & Gai (2021), Frontiers in Psychology",
-  },
-  {
-    title: "Daily lever = implementation intention (if–then plan)",
-    claim:
-      "Plans in true if–then form — “If situation Y, then I will do X” — help people follow through better than goal intentions alone, especially when rehearsed and when motivation is already high.",
-    numbers: "642 independent tests; effects d = 0.27–0.66 depending on outcome.",
-    caveat: "The famous older figure (d = 0.65) was optimistic; the 642-test update is the honest range.",
-    mapsTo: "Write the daily lever as an if–then tied to a real moment in your day, not a vague intention.",
-    url: "https://psycnet.apa.org/record/2024-71260-001",
-    source: "Sheeran, Listrom & Gollwitzer (2025), European Review of Social Psychology",
-  },
-  {
-    title: "Answering daily = self-monitoring",
-    claim:
-      "Simply recording your own behavior is itself an active behavior-change technique, and it works better combined with feedback against a goal — which is what the word cloud and trend chart are for.",
-    numbers: "122 evaluations, N = 44,747; pooled effect 0.31; self-monitoring explained the most variation of any single technique.",
-    caveat: "Evidence base is healthy-eating and physical-activity interventions; transfer to life-direction journaling is reasonable but not proven.",
-    mapsTo: "Every saved answer feeds the charts, so the tracking and the feedback loop are the same act.",
-    url: "https://pubmed.ncbi.nlm.nih.gov/19916637/?dopt=Abstract",
-    source: "Michie et al. (2009), Health Psychology",
-  },
-  {
-    title: "The original article",
-    claim:
-      "Dan Koe's “How to Fix Your Entire Life in 1 Day” — seven ideas plus the one-day protocol this page is built around. Summaries here are paraphrases; read the original for his exact wording.",
-    numbers: "≈15-minute read; the protocol itself is designed to take a full day, effects longer.",
-    caveat: "It's a newsletter essay, not a study. The ideas are a framework; the evidence cards above cover which ingredients have receipts.",
-    mapsTo: "Concept refresher tab walks the seven ideas in plain language.",
-    url: "https://x.com/thedankoe/status/2010751592346030461",
-    source: "Dan Koe's article on X — also as a letter at letters.thedankoe.com, and the Instagram post that referenced it is linked at the top of this page",
-  },
-];
+export const EVIDENCE: EvidenceCard[] = LAUNCH.evidence as EvidenceCard[];

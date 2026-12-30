@@ -134,27 +134,18 @@ class PublicPagesTests(StoreCase):
         for link in links:
             self.assertIn(link, head)
 
-    def test_readme_has_badge_row_under_the_tagline(self):
+    def test_readme_has_a_live_test_badge_under_the_tagline(self):
         config = loader.load_config(
             loader.ssot_paths(ROOT)[loader.CONFIG_FILE], ROOT)
         lines = (ROOT / "README.md").read_text("utf-8").splitlines()
         after = lines.index(f"**{config.launch.second_line}**<br>") + 1
-        badge_line = next(line for line in lines[after:] if line.strip())
-        python_min = ".".join(map(str, LOWEST_PYTHON))
-        expected = [
-            f"![License: {config.launch.license_name}]"
-            f"(https://img.shields.io/badge/License-{config.launch.license_name}-blue.svg)",
-            f"![Python {python_min}+]"
-            f"(https://img.shields.io/badge/Python-{python_min}%2B-blue.svg)",
-            "![Tests: passing]"
-            "(https://img.shields.io/badge/Tests-passing-brightgreen.svg)",
-            f"![SkillSpector: {config.launch.skillspector_score}]"
-            f"(https://img.shields.io/badge/SkillSpector-{config.launch.skillspector_score}-brightgreen.svg)",
-            "![Free to use]"
-            "(https://img.shields.io/badge/Free-to%20use-brightgreen.svg)",
-        ]
-        for badge in expected:
-            self.assertIn(badge, badge_line)
+        status = next(line for line in lines[after:] if line.strip())
+        runs = f"{config.launch.repo_url}/actions/workflows/{config.launch.test_workflow}"
+        self.assertIn(f"[![Test lab]({runs}/badge.svg?branch=main)]({runs})", status)
+        self.assertTrue((ROOT / ".github" / "workflows" / config.launch.test_workflow).is_file())
+        self.assertIn(f"{config.launch.license_name} license", status)
+        self.assertIn(f"Python {'.'.join(map(str, LOWEST_PYTHON))} or newer", status)
+        self.assertNotIn("img.shields.io", "\n".join(lines), "a typed badge proves nothing")
 
     def test_every_assistant_gets_one_whole_message_on_the_page_and_in_its_setup(self):
         launch = loader.load_config(
@@ -218,7 +209,7 @@ class PublicPagesTests(StoreCase):
             self.assertEqual(
                 render_public.render("{{ssot.lowest_python}}", None), "3.13")
 
-    def test_changed_ssot_values_change_the_readme_badges(self):
+    def test_changed_ssot_values_change_the_readme_facts(self):
         root = self.copy_site()
         config_path = loader.ssot_paths(root)[loader.CONFIG_FILE]
         data = loader.spoken_view(json.loads(config_path.read_text("utf-8")))
@@ -233,10 +224,10 @@ class PublicPagesTests(StoreCase):
         rendered = self.run_tool("scripts/render_public.py", "--root", str(root))
         self.assertEqual(rendered.returncode, 0, rendered.stderr)
         readme = (root / "README.md").read_text("utf-8")
-        self.assertIn(f"SkillSpector-{new_score}-brightgreen.svg", readme)
-        self.assertNotIn(f"SkillSpector-{old_score}-brightgreen.svg", readme)
-        self.assertIn(f"License-{new_license}-blue.svg", readme)
-        self.assertNotIn(f"License-{old_license}-blue.svg", readme)
+        self.assertIn(f"scores {new_score} on", readme)
+        self.assertNotIn(f"scores {old_score} on", readme)
+        self.assertIn(f"{new_license} license", readme)
+        self.assertNotIn(f"{old_license} license", readme)
 
     def test_on_ramp_lists_products_in_order_with_links_and_pages(self):
         launch = loader.load_config(

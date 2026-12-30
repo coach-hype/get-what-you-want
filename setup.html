@@ -1,16 +1,16 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Get What You Want flow — self-contained setup</title>
-<style>body{font-family:Georgia,serif;max-width:760px;margin:2rem auto;padding:0 1rem;line-height:1.55;color:#1c1917;background:#faf7f2}h1{font-style:italic}code,pre{font-family:ui-monospace,monospace;font-size:.85em}pre{background:#1c1917;color:#faf7f2;padding:1rem;overflow:auto;border-radius:8px;white-space:pre-wrap;word-break:break-word}li{margin:.6rem 0}.sched{color:#78716c}button{padding:.6rem 1rem;border-radius:999px;border:1px solid #1c1917;background:#fff;cursor:pointer}table{border-collapse:collapse;font-size:.8em}td{border-top:1px solid #d6d3d1;padding:.35rem .5rem;vertical-align:top;word-break:break-all}</style></head><body>
+<style>:root{--void:#060A16;--navy:#0B0F19;--card:#141416;--raised:#1A1A1E;--line:#222226;--line-strong:#333338;--gold:#D9A352;--gold-hi:#D4BCA0;--white:#F5F0EB;--body:#D4CECA;--muted:#A39C96;--pride-red:#FF6B70;--pride-orange:#FF9F45;--pride-yellow:#FFDD55;--pride-green:#55D187;--pride-blue:#62A8FF;--pride-violet:#BE8CFF;--trans-blue:#5BCEFA;--trans-pink:#F5A9B8;--display:"Montserrat", system-ui, sans-serif;--text:"Source Sans 3", system-ui, sans-serif;--label:"JetBrains Mono", ui-monospace, Menlo, monospace;}body{font-family:var(--text);max-width:760px;margin:2rem auto;padding:0 1rem;line-height:1.55;color:var(--body);background:var(--void)}h1{font-family:var(--display);color:var(--white);font-weight:700}a{color:var(--gold)}code,pre{font-family:var(--label);font-size:.85em}pre{background:var(--card);color:var(--white);border:1px solid var(--line);padding:1rem;overflow:auto;border-radius:8px;white-space:pre-wrap;word-break:break-word}li{margin:.6rem 0}.sched{color:var(--muted)}button{font-family:var(--text);padding:.6rem 1rem;border-radius:999px;border:1px solid var(--gold);background:var(--raised);color:var(--white);cursor:pointer}table{border-collapse:collapse;font-size:.8em}td{border-top:1px solid var(--line);padding:.35rem .5rem;vertical-align:top;word-break:break-all}</style></head><body>
 <h1>what you want.</h1>
-<p><strong>What this is:</strong> a self-contained setup page for the Get What You Want daily flow — morning excavation, daytime interrupts, night-before plan, evening synthesis (30 exact questions, 27 slots across 12 questions). No external assets; save this one file and it works offline, with any LLM. Bundle version 3.13.2; questions version 2.0.0; registry version 1.0.0. Configured for Alex in America/New_York. Host: your assistant.</p>
+<p><strong>What this is:</strong> a self-contained setup page for the Get What You Want daily flow — morning excavation, daytime interrupts, night-before plan, evening synthesis (30 exact questions, 27 slots across 12 questions). No external assets; save this one file and it works offline, with any LLM. Bundle version 3.14.0; questions version 2.0.0; registry version 1.0.0. Configured for Alex in America/New_York. Host: your assistant.</p>
 <p><strong>Why it exists:</strong> LLM turns are stateless and context dilutes, so agents improvise questions. This system holds state in files: one questions single-source-of-truth, an append-only answers file, and a fail-closed runner.</p>
 <p><strong>Attribution:</strong> adapted from Dan Koe, “How to fix your entire life in 1 day” (<a href="https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1">letter</a> · <a href="https://x.com/thedankoe/status/2010751592346030461">X</a>), via Ariana Pineda’s <a href="https://www.instagram.com/share/BAgcXOvWs7">Instagram breakdown</a>. Wording below is an adaptation, not Dan Koe verbatim.</p>
 <p><strong>Logging (one leg):</strong> the answers file written by <code>flow_runner.py</code>, confirmed by its hash receipt, is the sole source of truth. Space mirror <code>fix-your-life-in-1-day</code> is optional and may lag; it never blocks logging. No Dropbox state patch is part of logging.</p>
 <p><strong>How to use it:</strong> 1) Save the 24 blocks at the bottom as <code>SKILL.md</code>, <code>ssot/registry.json</code>, <code>ssot/config.example.json</code>, <code>ssot/__init__.py</code>, <code>ssot/models.py</code>, <code>ssot/loader.py</code>, <code>ssot/export_schema.py</code>, <code>requirements.txt</code>, <code>flow/registry.py</code>, <code>flow/checkin_proof.py</code>, <code>flow/clock.py</code>, <code>flow/crisis.py</code>, <code>flow/due.py</code>, <code>flow/pause.py</code>, <code>flow/private_files.py</code>, <code>flow_runner.py</code>, <code>flow/dialogue_state.py</code>, <code>flow/reply_obligations.py</code>, <code>flow/store.py</code>, <code>flow/voice_adapter.py</code>, <code>flow/playback_confirmation.py</code>, <code>flow/watchdog.py</code>, <code>flow/repair_amend.py</code>, <code>flow/meta_router.py</code> in one folder, keeping the <code>ssot/</code> subfolder (keep the bundle's <code>scripts/</code> and <code>INSTALL.md</code> too when sharing the full skill; this page embeds the canonical SSOT files). 2) Install the one dependency, Pydantic, in that folder: <code>python3 -m venv .venv &amp;&amp; . .venv/bin/activate &amp;&amp; pip install -r requirements.txt</code>. 3) Point your agent at <code>SKILL.md</code>. 4) Each session it runs <code>flow_runner.py --date YYYY-MM-DD --next</code>, asks only that exact question, and logs your verbatim answer (multi-part questions: <code>--partial</code> per required slot until all slots fill, then <code>--log</code>; missed question: <code>--nudge</code> once, <code>--skip</code>, backfill with <code>--late</code>). <strong>Next step:</strong> run <code>python3 flow_runner.py --date $(TZ=America/New_York date +%F) --next</code> and answer the exact question it prints.</p>
 <p><button onclick="const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([document.documentElement.outerHTML],{type:'text/html'}));a.download='get-what-you-want-setup.html';a.click()">Download this setup page</button></p>
 <h2>Hash manifest</h2>
-<p class='sched'>bundle version 3.13.2 · questions version 2.0.0 · verify an extracted copy with <code>sha256sum</code> against this table, or run <code>scripts/mirror_setup.py --check-only</code>.</p>
-<table><tr><td><strong>file</strong></td><td><strong>bytes</strong></td><td><strong>sha256</strong></td></tr><tr><td><code>SKILL.md</code></td><td>7593</td><td><code>94815e89d427fd1169b6ef8be4bb6e4b6bef74a4ceeaf351fe5008a65c00ab35</code></td></tr><tr><td><code>ssot/registry.json</code></td><td>19489</td><td><code>cd616940b13f8c668f5da518b19170199602b84c386891d78a6e63b98791dbae</code></td></tr><tr><td><code>ssot/config.example.json</code></td><td>77952</td><td><code>c4d87e79da5a0edb3e287104a6cc3210aadb5cac972f919ba255b21251a2112a</code></td></tr><tr><td><code>ssot/__init__.py</code></td><td>435</td><td><code>84ffbcac52a6413f9198ebc10828068c68fc6b46be736cb894e5d91fe31256a9</code></td></tr><tr><td><code>ssot/models.py</code></td><td>38550</td><td><code>e0bed0a16e39285f182a64d64142c8c89816557b3d893cc220870c9f3c0e91c4</code></td></tr><tr><td><code>ssot/loader.py</code></td><td>8926</td><td><code>931e98fd110c4bfa3ca7a6499091b2f64fffbb4951ec5bd78639a2ce109924e8</code></td></tr><tr><td><code>ssot/export_schema.py</code></td><td>1277</td><td><code>be00e8bbd062e0ac4feb21a92a2efbb31617340138b35a72d9e900121c21acc8</code></td></tr><tr><td><code>requirements.txt</code></td><td>278</td><td><code>6e73157f0610d4b4fc4e6553aa2cea199949d8f1197b7811f1b248e209abe264</code></td></tr><tr><td><code>flow/registry.py</code></td><td>9870</td><td><code>366fb757ffe9d2cc8f5356c58e8b549cd8d187b988551694cdca093715000244</code></td></tr><tr><td><code>flow/checkin_proof.py</code></td><td>3600</td><td><code>7305fb8473c5e76f5980b2b785ccd1901e11785019f9abf06c716dae7d6f0cf1</code></td></tr><tr><td><code>flow/clock.py</code></td><td>1254</td><td><code>e34952bdafd0e6a2c17a24ca4cbea352e8b89260cd8bd8c008443125e9cf03ca</code></td></tr><tr><td><code>flow/crisis.py</code></td><td>3523</td><td><code>0d0c105d4c7fb6a39ff013d1b156677a535b4fc5927c33c2020e5cd4dcd3cdf1</code></td></tr><tr><td><code>flow/due.py</code></td><td>1918</td><td><code>0efbe255c80daef445e8d60097c5c39bba9fa33762b4bbc2275da7b303326107</code></td></tr><tr><td><code>flow/pause.py</code></td><td>2280</td><td><code>405877504a2b329ccd9f2f5ad7e9850f8c03ea94542f27c5dd1414a661c66957</code></td></tr><tr><td><code>flow/private_files.py</code></td><td>3757</td><td><code>66f60a4b56cbf59c8c7f82733c4445128f5f325c43e7cf997ee9756f6143e8f6</code></td></tr><tr><td><code>flow_runner.py</code></td><td>51127</td><td><code>f32fdcb8fdf33ed978eed17ee86ae4c6d35baf671f781e3b66251e2a51e5c276</code></td></tr><tr><td><code>flow/dialogue_state.py</code></td><td>23921</td><td><code>80279daf51c977b9a4d923252c0c30c45c33adc202afcef7106674b7a59fa297</code></td></tr><tr><td><code>flow/reply_obligations.py</code></td><td>63056</td><td><code>c043b775e7ba164cf43741151174944f3e85861fceed30605e39f9de9119559f</code></td></tr><tr><td><code>flow/store.py</code></td><td>18644</td><td><code>5df08f3e111cc1a1ef3635eec64148ac860ab499ddc9cd585a87348d1847d54e</code></td></tr><tr><td><code>flow/voice_adapter.py</code></td><td>57010</td><td><code>9a6f40624f5065e5bce05fc66c1df2c62bcf13ff3f66ecdc849fb747b0163ff7</code></td></tr><tr><td><code>flow/playback_confirmation.py</code></td><td>31380</td><td><code>7be3ab954e77166581124b08f8f56546ec372ee465feb05c977038312d542fd0</code></td></tr><tr><td><code>flow/watchdog.py</code></td><td>31874</td><td><code>222624f5451f672e6ea186092c05a151937cea8a13be3e1830d033a6336b2dbb</code></td></tr><tr><td><code>flow/repair_amend.py</code></td><td>58553</td><td><code>4bdbc0ae3a928f8f5a7015407060978d908a40ecfc52fc2f0926fc9c16308bee</code></td></tr><tr><td><code>flow/meta_router.py</code></td><td>32223</td><td><code>33f54769ecfa0167f7a211e6c90313c30d17b8d926f60a4b16d0209ec99b1a84</code></td></tr></table>
+<p class='sched'>bundle version 3.14.0 · questions version 2.0.0 · verify an extracted copy with <code>sha256sum</code> against this table, or run <code>scripts/mirror_setup.py --check-only</code>.</p>
+<table><tr><td><strong>file</strong></td><td><strong>bytes</strong></td><td><strong>sha256</strong></td></tr><tr><td><code>SKILL.md</code></td><td>7593</td><td><code>94815e89d427fd1169b6ef8be4bb6e4b6bef74a4ceeaf351fe5008a65c00ab35</code></td></tr><tr><td><code>ssot/registry.json</code></td><td>19489</td><td><code>cd616940b13f8c668f5da518b19170199602b84c386891d78a6e63b98791dbae</code></td></tr><tr><td><code>ssot/config.example.json</code></td><td>81801</td><td><code>fd56bbea148016b4fb4506d0c7536345e80afe4f58d0820a3511e8281c24db00</code></td></tr><tr><td><code>ssot/__init__.py</code></td><td>435</td><td><code>84ffbcac52a6413f9198ebc10828068c68fc6b46be736cb894e5d91fe31256a9</code></td></tr><tr><td><code>ssot/models.py</code></td><td>41677</td><td><code>a2be6193a93d8cd84c922de287a3f9e7b4766848866f0af1ec915f343161e829</code></td></tr><tr><td><code>ssot/loader.py</code></td><td>10230</td><td><code>c47039404ceeeb315ce9cbdb77c0e9c71a61c8652a0421decee2cf18727c2a3c</code></td></tr><tr><td><code>ssot/export_schema.py</code></td><td>1277</td><td><code>be00e8bbd062e0ac4feb21a92a2efbb31617340138b35a72d9e900121c21acc8</code></td></tr><tr><td><code>requirements.txt</code></td><td>278</td><td><code>6e73157f0610d4b4fc4e6553aa2cea199949d8f1197b7811f1b248e209abe264</code></td></tr><tr><td><code>flow/registry.py</code></td><td>9870</td><td><code>366fb757ffe9d2cc8f5356c58e8b549cd8d187b988551694cdca093715000244</code></td></tr><tr><td><code>flow/checkin_proof.py</code></td><td>3600</td><td><code>7305fb8473c5e76f5980b2b785ccd1901e11785019f9abf06c716dae7d6f0cf1</code></td></tr><tr><td><code>flow/clock.py</code></td><td>1254</td><td><code>e34952bdafd0e6a2c17a24ca4cbea352e8b89260cd8bd8c008443125e9cf03ca</code></td></tr><tr><td><code>flow/crisis.py</code></td><td>3523</td><td><code>0d0c105d4c7fb6a39ff013d1b156677a535b4fc5927c33c2020e5cd4dcd3cdf1</code></td></tr><tr><td><code>flow/due.py</code></td><td>1918</td><td><code>0efbe255c80daef445e8d60097c5c39bba9fa33762b4bbc2275da7b303326107</code></td></tr><tr><td><code>flow/pause.py</code></td><td>2280</td><td><code>405877504a2b329ccd9f2f5ad7e9850f8c03ea94542f27c5dd1414a661c66957</code></td></tr><tr><td><code>flow/private_files.py</code></td><td>3757</td><td><code>66f60a4b56cbf59c8c7f82733c4445128f5f325c43e7cf997ee9756f6143e8f6</code></td></tr><tr><td><code>flow_runner.py</code></td><td>51127</td><td><code>f32fdcb8fdf33ed978eed17ee86ae4c6d35baf671f781e3b66251e2a51e5c276</code></td></tr><tr><td><code>flow/dialogue_state.py</code></td><td>23921</td><td><code>80279daf51c977b9a4d923252c0c30c45c33adc202afcef7106674b7a59fa297</code></td></tr><tr><td><code>flow/reply_obligations.py</code></td><td>63056</td><td><code>c043b775e7ba164cf43741151174944f3e85861fceed30605e39f9de9119559f</code></td></tr><tr><td><code>flow/store.py</code></td><td>18644</td><td><code>5df08f3e111cc1a1ef3635eec64148ac860ab499ddc9cd585a87348d1847d54e</code></td></tr><tr><td><code>flow/voice_adapter.py</code></td><td>57010</td><td><code>9a6f40624f5065e5bce05fc66c1df2c62bcf13ff3f66ecdc849fb747b0163ff7</code></td></tr><tr><td><code>flow/playback_confirmation.py</code></td><td>31380</td><td><code>7be3ab954e77166581124b08f8f56546ec372ee465feb05c977038312d542fd0</code></td></tr><tr><td><code>flow/watchdog.py</code></td><td>31874</td><td><code>222624f5451f672e6ea186092c05a151937cea8a13be3e1830d033a6336b2dbb</code></td></tr><tr><td><code>flow/repair_amend.py</code></td><td>58553</td><td><code>4bdbc0ae3a928f8f5a7015407060978d908a40ecfc52fc2f0926fc9c16308bee</code></td></tr><tr><td><code>flow/meta_router.py</code></td><td>32223</td><td><code>33f54769ecfa0167f7a211e6c90313c30d17b8d926f60a4b16d0209ec99b1a84</code></td></tr></table>
 <h2>Morning excavation</h2><p class='sched'>first thing ET</p><ol><li><strong>M01 · pain_tolerate</strong><br>What is the dull, persistent dissatisfaction you have learned to tolerate?</li><li><strong>M02 · pain_complaints</strong><br>What are the three complaints you have repeated most over the past year, and what has not changed about them?<br><span class='sched'>slots: complaints (complaints repeated most over the past year, min 3, max 3); unchanged (what has not changed about them, min 1, max 1)</span></li><li><strong>M03 · pain_behavior</strong><br>For each of those complaints, what would someone watching your behavior conclude you actually want?<br><span class='sched'>slots: behavior_conclusion (what someone watching your behavior would conclude you actually want, one per complaint, min 3, max 3)</span></li><li><strong>M04 · pain_truth</strong><br>What is the truth that would be unbearable to admit to someone you deeply respect?</li><li><strong>M05 · anti_5y</strong><br>If nothing changes for five years, what does an average Tuesday look like in detail: where you wake up, your body, your first thought, the people around you, your day from nine to six, and how you feel at ten at night?<br><span class='sched'>slots: wake_up (where you wake up, min 1, max 1); body (your body, min 1, max 1); first_thought (your first thought, min 1, max 1); people (the people around you, min 1, max 1); day_nine_to_six (your day from nine to six, min 1, max 1); feeling_ten_at_night (how you feel at ten at night, min 1, max 1)</span></li><li><strong>M06 · anti_10y</strong><br>If nothing changes for ten years, what have you missed, what doors have closed, who has given up on you, and what is said about you when you are not in the room?<br><span class='sched'>slots: missed (what you have missed, min 1, max 1); doors_closed (what doors have closed, min 1, max 1); given_up (who has given up on you, min 1, max 1); said_when_absent (what is said about you when you are not in the room, min 1, max 1)</span></li><li><strong>M07 · anti_end</strong><br>At the end of your life, if you played the safe version and never broke the pattern, what did it cost you, and what did you never get to feel, try, or become?<br><span class='sched'>slots: cost (what it cost you, min 1, max 1); never_feel_try_become (what you never got to feel, try, or become, min 1, max 1)</span></li><li><strong>M08 · anti_person</strong><br>Who is already living the future you want, five, ten, or twenty years ahead of you, and how do you feel about becoming them?<br><span class='sched'>slots: person (who is already living the future you want, min 1, max 1); feeling_about_becoming (how you feel about becoming them, min 1, max 1)</span></li><li><strong>M09 · anti_identity</strong><br>What identity would you have to give up to change, and what is the social cost of no longer being that person?<br><span class='sched'>slots: identity_to_give_up (identity you would have to give up to change, min 1, max 1); social_cost (social cost of no longer being that person, min 1, max 1)</span></li><li><strong>M10 · anti_embarrassing</strong><br>What is the most embarrassing reason you have not changed?</li><li><strong>M11 · anti_protecting</strong><br>If your behavior is self-protection, what is being protected, and what does that protection cost you?<br><span class='sched'>slots: protected (what is being protected, min 1, max 1); protection_cost (what that protection costs you, min 1, max 1)</span></li><li><strong>M12 · vision_tuesday</strong><br>Practicality aside, three years from now, what does an average Tuesday look like in detail?</li><li><strong>M13 · vision_week</strong><br>What belief about yourself would make that life feel natural, in the form &#x27;I am the type of person who...&#x27;, and what is one thing you would do this week if you were already that person?<br><span class='sched'>slots: belief (belief, in the form &#x27;I am the type of person who...&#x27;, min 1, max 1); one_action_this_week (one thing you would do this week if you were already that person, min 1, max 1)</span></li></ol><h2>Daytime interrupts</h2><p class='sched'>timed ET, one at a time</p><ol><li><strong>D1100 · day_1100</strong> · 11:00 ET<br>What am I avoiding right now by doing what I&#x27;m doing?</li><li><strong>D1330 · day_1330</strong> · 13:30 ET<br>If someone filmed the last two hours, what would they conclude I want from my life?</li><li><strong>D1515 · day_1515</strong> · 15:15 ET<br>Am I moving toward the life I hate or the life I want?</li><li><strong>D1700 · day_1700</strong> · 17:00 ET<br>What&#x27;s the most important thing I&#x27;m pretending isn&#x27;t important?</li><li><strong>D1930 · day_1930</strong> · 19:30 ET<br>What did I do today out of identity protection rather than genuine desire?</li><li><strong>D2100 · day_2100</strong> · 21:00 ET<br>When did I feel most alive today? When did I feel most dead?<br><span class='sched'>slots: most_alive (when you felt most alive today, min 1, max 1); most_dead (when you felt most dead today, min 1, max 1)</span></li></ol><h2>Night-before plan</h2><p class='sched'>20:45 ET, plan_date = tomorrow ET</p><ol><li><strong>NB1 · nb_fixed</strong><br>Look at tomorrow&#x27;s calendar: what is already fixed?</li><li><strong>NB2 · nb_nonnegotiables</strong><br>What are tomorrow&#x27;s non-negotiables? Pick up to three.<br><span class='sched'>slots: nonnegotiable (tomorrow&#x27;s non-negotiables, up to three, min 1, max 3)</span></li><li><strong>NB3 · nb_blocks</strong><br>Where does each non-negotiable go in tomorrow&#x27;s blocks?</li><li><strong>NB4 · nb_rest_first</strong><br>What rest/play/walk blocks are locked first?</li></ol><h2>Evening synthesis</h2><p class='sched'>after 21:00 ET</p><ol><li><strong>EVE1 · eve_stuck</strong><br>What feels most true about why you are stuck?</li><li><strong>EVE2 · eve_enemy</strong><br>What is the enemy: the internal pattern or belief, not the circumstances or the people?</li><li><strong>EVE3 · eve_anti_sentence</strong><br>What is your anti-vision in one sentence?</li><li><strong>EVE4 · eve_vision_sentence</strong><br>What is your vision in one sentence?</li><li><strong>EVE5 · eve_lens_year</strong><br>What would have to be true in one year for you to know the pattern is broken?</li><li><strong>EVE6 · eve_lens_month</strong><br>What would have to be true in thirty days for that year to stay possible?</li><li><strong>EVE7 · eve_lens_daily</strong><br>What are the two or three actions tomorrow that the emerging version of you would do?<br><span class='sched'>slots: action (actions tomorrow that the emerging version of you would do, two or three, min 2, max 3)</span></li></ol>
 <h2>SKILL.md</h2><p class='sched'>verbatim copy · sha256 <code>94815e89d427fd1169b6ef8be4bb6e4b6bef74a4ceeaf351fe5008a65c00ab35</code> · save as <code>SKILL.md</code></p><pre data-file="SKILL.md" data-sha256="94815e89d427fd1169b6ef8be4bb6e4b6bef74a4ceeaf351fe5008a65c00ab35">---
 name: get-what-you-want-flow
@@ -699,7 +699,7 @@ The commands check the person&#x27;s words for this. When `kind` or `next_action
   ],
   &quot;version&quot;: &quot;2.0.0&quot;
 }
-</pre><h2>ssot/config.example.json</h2><p class='sched'>verbatim copy · sha256 <code>c4d87e79da5a0edb3e287104a6cc3210aadb5cac972f919ba255b21251a2112a</code> · save as <code>ssot/config.example.json</code></p><pre data-file="ssot/config.example.json" data-sha256="c4d87e79da5a0edb3e287104a6cc3210aadb5cac972f919ba255b21251a2112a">{
+</pre><h2>ssot/config.example.json</h2><p class='sched'>verbatim copy · sha256 <code>fd56bbea148016b4fb4506d0c7536345e80afe4f58d0820a3511e8281c24db00</code> · save as <code>ssot/config.example.json</code></p><pre data-file="ssot/config.example.json" data-sha256="fd56bbea148016b4fb4506d0c7536345e80afe4f58d0820a3511e8281c24db00">{
   &quot;_about&quot;: {
     &quot;anatomy&quot;: &quot;Spoken words are what the assistant says out loud. A builder note is for people who build, and is never read aloud. Put words for the listener in \&quot;spoken\&quot; and everything else in \&quot;builder_note\&quot;. Each part of this repo is explained in docs/4-explanation/anatomy-of-this-repo.md.&quot;,
     &quot;how_to_use&quot;: &quot;cp ssot/config.example.json config.json (at the repo root), edit config.json, then run python3 flow/registry.py to verify counts/config, scripts/install_scheduler.py (dry-run by default), and scripts/mirror_setup.py. The example values below are made up; replace them before use.&quot;,
@@ -708,7 +708,7 @@ The commands check the person&#x27;s words for this. When `kind` or `next_action
     &quot;what_this_is&quot;: &quot;Example configuration for the Get What You Want flow bundle. Copy to config.json at the repo root and edit every value for the person who will use it.&quot;,
     &quot;why_it_exists&quot;: &quot;Name, timezone, schedule, host, paths, and Space slug differ per person and per assistant. They live here, in one file, instead of being guessed from memory or scattered through prompts.&quot;
   },
-  &quot;bundle_version&quot;: &quot;3.13.2&quot;,
+  &quot;bundle_version&quot;: &quot;3.14.0&quot;,
   &quot;logging&quot;: {
     &quot;dropbox_state_patch&quot;: &quot;not part of logging; never required&quot;,
     &quot;model&quot;: &quot;one-leg&quot;,
@@ -1049,27 +1049,42 @@ The commands check the person&#x27;s words for this. When `kind` or `next_action
         {
           &quot;name&quot;: &quot;Claude Duet&quot;,
           &quot;setup_page&quot;: &quot;hosts/claude/SETUP.md&quot;,
-          &quot;note&quot;: &quot;Set the check-ins as tasks that repeat.&quot;
+          &quot;note&quot;: &quot;Set the check-ins as tasks that repeat.&quot;,
+          &quot;space_label&quot;: &quot;page&quot;,
+          &quot;space_page&quot;: &quot;claude/SPACE.md&quot;,
+          &quot;tested_on&quot;: null
         },
         {
           &quot;name&quot;: &quot;Muse Bot&quot;,
           &quot;setup_page&quot;: &quot;hosts/muse/SETUP.md&quot;,
-          &quot;note&quot;: &quot;Keep the folder on your own computer, and set the check-in times.&quot;
+          &quot;note&quot;: &quot;Keep the folder on your own computer, and set the check-in times.&quot;,
+          &quot;space_label&quot;: &quot;page&quot;,
+          &quot;space_page&quot;: &quot;muse/SPACE.md&quot;,
+          &quot;tested_on&quot;: null
         },
         {
           &quot;name&quot;: &quot;ChatGPT Dots&quot;,
           &quot;setup_page&quot;: &quot;hosts/chatgpt/SETUP.md&quot;,
-          &quot;note&quot;: &quot;Check that a new chat can still find the folder.&quot;
+          &quot;note&quot;: &quot;Check that a new chat can still find the folder.&quot;,
+          &quot;space_label&quot;: &quot;your computer&quot;,
+          &quot;space_page&quot;: &quot;other/SPACE.md&quot;,
+          &quot;tested_on&quot;: null
         },
         {
           &quot;name&quot;: &quot;Grok Bot&quot;,
           &quot;setup_page&quot;: &quot;hosts/grok/SETUP.md&quot;,
-          &quot;note&quot;: &quot;Make one routine for each check-in.&quot;
+          &quot;note&quot;: &quot;Make one routine for each check-in.&quot;,
+          &quot;space_label&quot;: &quot;your computer&quot;,
+          &quot;space_page&quot;: &quot;other/SPACE.md&quot;,
+          &quot;tested_on&quot;: null
         },
         {
           &quot;name&quot;: &quot;Any other assistant&quot;,
           &quot;setup_page&quot;: &quot;hosts/SETUP.md&quot;,
-          &quot;note&quot;: &quot;If you can&#x27;t send me messages on a schedule, say so. I&#x27;ll say \&quot;check in.\&quot;&quot;
+          &quot;note&quot;: &quot;If you can&#x27;t send me messages on a schedule, say so. I&#x27;ll say \&quot;check in.\&quot;&quot;,
+          &quot;space_label&quot;: &quot;your computer&quot;,
+          &quot;space_page&quot;: &quot;other/SPACE.md&quot;,
+          &quot;tested_on&quot;: null
         }
       ]
     },
@@ -1105,13 +1120,49 @@ The commands check the person&#x27;s words for this. When `kind` or `next_action
     &quot;letter_url&quot;: &quot;https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1&quot;,
     &quot;x_post_url&quot;: &quot;https://x.com/thedankoe/status/2010751592346030461&quot;,
     &quot;breakdown_url&quot;: &quot;https://www.instagram.com/share/BAgcXOvWs7&quot;,
+    &quot;python_url&quot;: &quot;https://www.python.org/downloads/&quot;,
+    &quot;four_rules_url&quot;: &quot;https://github.com/forrestchang/andrej-karpathy-skills&quot;,
+    &quot;skillspector_url&quot;: &quot;https://github.com/NVIDIA/skillspector&quot;,
+    &quot;setup_minutes&quot;: &quot;about ten minutes&quot;,
+    &quot;crisis_line&quot;: &quot;If you are in danger or thinking about hurting yourself in the US, call or text 988.&quot;,
+    &quot;evidence&quot;: [
+      {
+        &quot;title&quot;: &quot;Vision vs anti-vision = mental contrasting&quot;,
+        &quot;claim&quot;: &quot;Picture what you want, then what&#x27;s in your way. A review of 21 papers found a small to medium gain. The real gain may be smaller, because studies that work get published more.&quot;,
+        &quot;numbers&quot;: &quot;Meta-analysis: 21 studies, 15,907 participants, small-to-medium effect (g = 0.336).&quot;,
+        &quot;caveat&quot;: &quot;Publication bias may shrink the true effect; spoken, guided delivery beat worksheets.&quot;,
+        &quot;mapsTo&quot;: &quot;Your morning pairing: vision Tuesday held up against the anti-vision Tuesdays and the identity you&#x27;d have to give up.&quot;,
+        &quot;url&quot;: &quot;https://pmc.ncbi.nlm.nih.gov/articles/PMC8149892/&quot;,
+        &quot;source&quot;: &quot;Wang, Wang &amp; Gai (2021), Frontiers in Psychology&quot;,
+        &quot;checked_on&quot;: &quot;2026-12-30&quot;
+      },
+      {
+        &quot;title&quot;: &quot;Daily lever = implementation intention (if–then plan)&quot;,
+        &quot;claim&quot;: &quot;Make an if-then plan, such as \&quot;If it&#x27;s 5:00, then I walk.\&quot; One review pooled 642 tests of plans like that. It asked when they work best.&quot;,
+        &quot;numbers&quot;: &quot;642 independent tests; effects d = 0.27–0.66 depending on outcome.&quot;,
+        &quot;caveat&quot;: &quot;The famous older figure (d = 0.65) was optimistic; the 642-test update is the honest range.&quot;,
+        &quot;mapsTo&quot;: &quot;Write the daily lever as an if–then tied to a real moment in your day, not a vague intention.&quot;,
+        &quot;url&quot;: &quot;https://doi.org/10.1080/10463283.2024.2334563&quot;,
+        &quot;source&quot;: &quot;Sheeran, Listrom &amp; Gollwitzer (2025), European Review of Social Psychology&quot;,
+        &quot;checked_on&quot;: &quot;2026-12-30&quot;
+      },
+      {
+        &quot;title&quot;: &quot;Answering daily = self-monitoring&quot;,
+        &quot;claim&quot;: &quot;Keep track of what you do. Across 122 tests of diet and exercise programs, tracking explained more of the difference in results than any other step. That review didn&#x27;t look at life goals.&quot;,
+        &quot;numbers&quot;: &quot;122 evaluations, N = 44,747; pooled effect 0.31; self-monitoring explained the most variation of any single technique.&quot;,
+        &quot;caveat&quot;: &quot;Evidence base is healthy-eating and physical-activity interventions; transfer to life-direction journaling is reasonable but not proven.&quot;,
+        &quot;mapsTo&quot;: &quot;Every saved answer feeds the charts, so the tracking and the feedback loop are the same act.&quot;,
+        &quot;url&quot;: &quot;https://pubmed.ncbi.nlm.nih.gov/19916637/&quot;,
+        &quot;source&quot;: &quot;Michie et al. (2009), Health Psychology&quot;,
+        &quot;checked_on&quot;: &quot;2026-12-30&quot;
+      }
+    ],
     &quot;companion&quot;: {
       &quot;name&quot;: &quot;GeeViz&quot;,
       &quot;aliases&quot;: [
         &quot;Gee whiz&quot;
       ]
     },
-    &quot;hosts&quot;: &quot;Claude Duet, ChatGPT Dots, Grok Bot and Muse Bot&quot;,
     &quot;on_ramp&quot;: &quot;Need help with something smaller first?&quot;,
     &quot;walkthroughs&quot;: [
       {
@@ -1165,7 +1216,8 @@ The commands check the person&#x27;s words for this. When `kind` or `next_action
       {
         &quot;claim&quot;: &quot;Dan Koe&#x27;s letter started it. It had over 12,800 likes and 2,400 restacks on Dec 30, 2026.&quot;,
         &quot;url_field&quot;: &quot;letter_url&quot;,
-        &quot;checked_on&quot;: &quot;2026-12-30&quot;
+        &quot;checked_on&quot;: &quot;2026-12-30&quot;,
+        &quot;code&quot;: &quot;./ssot/registry.json&quot;
       },
       {
         &quot;claim&quot;: &quot;One news site reported 150 million views for his X article.&quot;,
@@ -1173,40 +1225,24 @@ The commands check the person&#x27;s words for this. When `kind` or `next_action
         &quot;checked_on&quot;: &quot;2026-12-30&quot;
       },
       {
-        &quot;claim&quot;: &quot;Putting play first, and saying \&quot;I choose to start,\&quot; come from Neil Fiore&#x27;s The Now Habit.&quot;,
-        &quot;url&quot;: &quot;https://openlibrary.org/works/OL4439701W&quot;,
+        &quot;claim&quot;: &quot;Ariana Pineda&#x27;s video is how it reached us. It had 89.9K likes and 642 comments on Dec 30, 2026.&quot;,
+        &quot;url&quot;: &quot;https://www.instagram.com/reel/DfWYlogK5mS/&quot;,
         &quot;checked_on&quot;: &quot;2026-12-30&quot;
+      },
+      {
+        &quot;claim&quot;: &quot;Putting play first, and saying \&quot;I choose to start,\&quot; come from Neil Fiore&#x27;s The Now Habit. The 2007 edition is still sold new.&quot;,
+        &quot;checked_on&quot;: &quot;2026-12-30&quot;,
+        &quot;code&quot;: &quot;./flow/unschedule.py&quot;,
+        &quot;url_field&quot;: &quot;book_url&quot;
       },
       {
         &quot;claim&quot;: &quot;King and queen language comes from Moore and Gillette&#x27;s The King Within. That is Jungian theory, not tested research.&quot;,
         &quot;url&quot;: &quot;https://openlibrary.org/works/OL15410800W&quot;,
         &quot;checked_on&quot;: &quot;2026-12-30&quot;
-      },
-      {
-        &quot;claim&quot;: &quot;We ran a fake first day with seven simulated ADHD users. Every one hit a point where they would quit. You can read all of it.&quot;,
-        &quot;url&quot;: &quot;docs/4-explanation/evidence/adhd-dry-run/README.md&quot;,
-        &quot;checked_on&quot;: &quot;2026-12-30&quot;
       }
     ],
     &quot;social_proof_closing&quot;: &quot;This is an adaptation of Dan Koe&#x27;s work, not his product.&quot;,
     &quot;evidence_intro&quot;: &quot;These studies tested the ideas, not this tool.&quot;,
-    &quot;evidence&quot;: [
-      {
-        &quot;claim&quot;: &quot;Picture what you want, then what&#x27;s in your way. A review of 21 papers found a small to medium gain. The real gain may be smaller, because studies that work get published more.&quot;,
-        &quot;url&quot;: &quot;https://pmc.ncbi.nlm.nih.gov/articles/PMC8149892/&quot;,
-        &quot;checked_on&quot;: &quot;2026-12-30&quot;
-      },
-      {
-        &quot;claim&quot;: &quot;Make an if-then plan, such as \&quot;If it&#x27;s 5:00, then I walk.\&quot; One review pooled 642 tests of plans like that. It asked when they work best.&quot;,
-        &quot;url&quot;: &quot;https://doi.org/10.1080/10463283.2024.2334563&quot;,
-        &quot;checked_on&quot;: &quot;2026-12-30&quot;
-      },
-      {
-        &quot;claim&quot;: &quot;Keep track of what you do. Across 122 tests of diet and exercise programs, tracking explained more of the difference in results than any other step. That review didn&#x27;t look at life goals.&quot;,
-        &quot;url&quot;: &quot;https://pubmed.ncbi.nlm.nih.gov/19916637/&quot;,
-        &quot;checked_on&quot;: &quot;2026-12-30&quot;
-      }
-    ],
     &quot;day_pictures&quot;: [
       {
         &quot;file&quot;: &quot;visual/art/L06-s01.webp&quot;,
@@ -1223,7 +1259,50 @@ The commands check the person&#x27;s words for this. When `kind` or `next_action
         &quot;alt&quot;: &quot;An empty throne inside a pyramid of light&quot;,
         &quot;caption&quot;: &quot;Evening: What was true today?&quot;
       }
-    ]
+    ],
+    &quot;simulated_day&quot;: {
+      &quot;claim&quot;: &quot;We ran a fake first day with seven simulated ADHD users. Every one hit a point where they would quit. You can read all of it.&quot;,
+      &quot;url&quot;: &quot;docs/4-explanation/evidence/adhd-dry-run/README.md&quot;,
+      &quot;checked_on&quot;: &quot;2026-12-30&quot;
+    },
+    &quot;test_workflow&quot;: &quot;lab.yml&quot;,
+    &quot;memory&quot;: [
+      {
+        &quot;forgets&quot;: &quot;Which question you were on&quot;,
+        &quot;keeps&quot;: &quot;It stays open until you answer&quot;,
+        &quot;code&quot;: &quot;./flow/reply_obligations.py&quot;
+      },
+      {
+        &quot;forgets&quot;: &quot;The words you used&quot;,
+        &quot;keeps&quot;: &quot;Saved word for word, with a receipt&quot;,
+        &quot;code&quot;: &quot;./flow_runner.py&quot;
+      },
+      {
+        &quot;forgets&quot;: &quot;What you said you&#x27;d do&quot;,
+        &quot;keeps&quot;: &quot;One list, one line for each thing&quot;,
+        &quot;code&quot;: &quot;./flow/commitment_ledger.py&quot;
+      },
+      {
+        &quot;forgets&quot;: &quot;What you changed&quot;,
+        &quot;keeps&quot;: &quot;Both versions are kept&quot;,
+        &quot;code&quot;: &quot;./flow/repair_amend.py&quot;
+      }
+    ],
+    &quot;memory_line&quot;: &quot;The AI can forget. The program can&#x27;t.&quot;,
+    &quot;buttons&quot;: [
+      {
+        &quot;file&quot;: &quot;visual/button-start.svg&quot;,
+        &quot;words&quot;: &quot;Start here&quot;,
+        &quot;target&quot;: &quot;#start-here&quot;
+      },
+      {
+        &quot;file&quot;: &quot;visual/button-code.svg&quot;,
+        &quot;words&quot;: &quot;Show me the code&quot;,
+        &quot;target&quot;: &quot;#for-developers&quot;
+      }
+    ],
+    &quot;book_url&quot;: &quot;https://www.penguinrandomhouse.com/books/300389/the-now-habit-by-fiore-neil/9781585425525&quot;,
+    &quot;book_library_url&quot;: &quot;https://openlibrary.org/works/OL4439701W&quot;
   },
   &quot;store&quot;: {
     &quot;file_name&quot;: &quot;store.db&quot;,
@@ -2644,7 +2723,7 @@ One next step: read ssot/README.md.
 &quot;&quot;&quot;
 
 LOWEST_PYTHON = (3, 11)  # RapidFuzz, pinned in requirements.txt, needs it
-</pre><h2>ssot/models.py</h2><p class='sched'>verbatim copy · sha256 <code>e0bed0a16e39285f182a64d64142c8c89816557b3d893cc220870c9f3c0e91c4</code> · save as <code>ssot/models.py</code></p><pre data-file="ssot/models.py" data-sha256="e0bed0a16e39285f182a64d64142c8c89816557b3d893cc220870c9f3c0e91c4">&quot;&quot;&quot;Pydantic models that define the shape of both SSOT data files.
+</pre><h2>ssot/models.py</h2><p class='sched'>verbatim copy · sha256 <code>a2be6193a93d8cd84c922de287a3f9e7b4766848866f0af1ec915f343161e829</code> · save as <code>ssot/models.py</code></p><pre data-file="ssot/models.py" data-sha256="a2be6193a93d8cd84c922de287a3f9e7b4766848866f0af1ec915f343161e829">&quot;&quot;&quot;Pydantic models that define the shape of both SSOT data files.
 
 What this is: one frozen, extra-forbid, strict model per section of
 ssot/registry.json (RegistryModel) and ssot/config.example.json (ConfigModel).
@@ -3153,12 +3232,50 @@ class Walkthrough(SsotModel):
     steps: Annotated[tuple[Text, ...], Field(min_length=1)]
 
 
+# A link to a file in this repo, written the way a page links to it.
+RepoPath = Annotated[str, StringConstraints(pattern=r&quot;^\./[A-Za-z0-9_-]+(?:/[A-Za-z0-9_-]+)*\.(?:py|json|md)$&quot;)]
+
+
 class StartHost(SsotModel):
     &quot;&quot;&quot;One assistant&#x27;s own part of the start message.&quot;&quot;&quot;
 
     name: Text
     setup_page: Annotated[str, StringConstraints(pattern=r&quot;^hosts/([a-z]+/)?SETUP\.md$&quot;)]
     note: Text
+    space_label: Text
+    space_page: Annotated[str, StringConstraints(pattern=r&quot;^[a-z]+/SPACE\.md$&quot;)]
+    tested_on: IsoDate | None = None
+
+    @property
+    def tested(self) -&gt; str:
+        &quot;&quot;&quot;The table&#x27;s last column: a date, or a plain &quot;Not yet&quot;.&quot;&quot;&quot;
+        return self.tested_on or &quot;Not yet&quot;
+
+    @property
+    def setup_link(self) -&gt; str:
+        &quot;&quot;&quot;The setup page as hosts/README.md links to it.&quot;&quot;&quot;
+        return self.setup_page.removeprefix(&quot;hosts/&quot;)
+
+
+class MemoryRow(SsotModel):
+    &quot;&quot;&quot;One thing an AI loses, what the program does about it, and the code.&quot;&quot;&quot;
+
+    forgets: Text
+    keeps: Text
+    code: RepoPath
+
+    @property
+    def code_name(self) -&gt; str:
+        &quot;&quot;&quot;The file as people say it.&quot;&quot;&quot;
+        return self.code.removeprefix(&quot;./&quot;)
+
+
+class Button(SsotModel):
+    &quot;&quot;&quot;One drawn button on the front page.&quot;&quot;&quot;
+
+    file: Annotated[str, StringConstraints(pattern=r&quot;^visual/[a-z-]+\.svg$&quot;)]
+    words: Text
+    target: Annotated[str, StringConstraints(pattern=r&quot;^#[a-z-]+$&quot;)]
 
 
 class StartMessage(SsotModel):
@@ -3166,6 +3283,21 @@ class StartMessage(SsotModel):
 
     lines: Annotated[tuple[Text, ...], Field(min_length=1)]
     hosts: Annotated[tuple[StartHost, ...], Field(min_length=1)]
+
+    @property
+    def first(self) -&gt; tuple[StartHost, ...]:
+        &quot;&quot;&quot;The two assistants shown open on the front page.&quot;&quot;&quot;
+        return self.hosts[:2]
+
+    @property
+    def rest(self) -&gt; tuple[StartHost, ...]:
+        &quot;&quot;&quot;The assistants folded away under one line.&quot;&quot;&quot;
+        return self.hosts[2:]
+
+    @property
+    def rest_names(self) -&gt; str:
+        &quot;&quot;&quot;The words on that line.&quot;&quot;&quot;
+        return f&quot;{&#x27;, &#x27;.join(host.name for host in self.rest[:-1])}, or any other&quot;
 
     def text_for(self, host: StartHost, repo_url: str) -&gt; str:
         &quot;&quot;&quot;Return the whole message for one assistant, one short line each.&quot;&quot;&quot;
@@ -3193,7 +3325,13 @@ class SocialProof(SsotModel):
         str, StringConstraints(pattern=r&quot;^(https://\S+|[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)+)$&quot;)
     ] | None = None
     url_field: Text | None = None
+    code: RepoPath | None = None
     checked_on: IsoDate
+
+    @property
+    def code_link(self) -&gt; str:
+        &quot;&quot;&quot;A link to the file that uses the idea, or nothing.&quot;&quot;&quot;
+        return f&quot;, [the code]({self.code})&quot; if self.code else &quot;&quot;
 
     @model_validator(mode=&quot;after&quot;)
     def _has_a_link(self) -&gt; &quot;SocialProof&quot;:
@@ -3208,6 +3346,19 @@ class DayPicture(SsotModel):
     file: Text
     alt: Text
     caption: Text
+
+
+class EvidenceCard(SsotModel):
+    &quot;&quot;&quot;One evidence card shown on public pages, with its limit and source.&quot;&quot;&quot;
+
+    title: Text
+    claim: Text
+    numbers: Text
+    caveat: Text
+    mapsTo: Text
+    url: Url
+    source: Text
+    checked_on: IsoDate
 
 
 class Launch(SsotModel):
@@ -3228,7 +3379,19 @@ class Launch(SsotModel):
     letter_url: Text
     x_post_url: Text
     breakdown_url: Text
-    hosts: Text
+    python_url: Url
+    four_rules_url: Url
+    skillspector_url: Url
+    setup_minutes: Text
+    crisis_line: Text
+    evidence: Annotated[tuple[EvidenceCard, ...], Field(min_length=1)]
+    book_url: Url
+    book_library_url: Url
+    memory_line: Text
+    memory: Annotated[tuple[MemoryRow, ...], Field(min_length=1)]
+    buttons: Annotated[tuple[Button, ...], Field(min_length=1)]
+    test_workflow: Annotated[str, StringConstraints(pattern=r&quot;^[a-z-]+\.yml$&quot;)]
+    simulated_day: SocialProof
     companion: Companion
     on_ramp: Text
     walkthroughs: Annotated[tuple[Walkthrough, ...], Field(min_length=1)]
@@ -3236,7 +3399,6 @@ class Launch(SsotModel):
     social_proof: Annotated[tuple[SocialProof, ...], Field(min_length=1)]
     social_proof_closing: Text
     evidence_intro: Text
-    evidence: Annotated[tuple[SocialProof, ...], Field(min_length=1)]
     day_pictures: Annotated[tuple[DayPicture, ...], Field(min_length=1)]
     license_name: Text
     license_holder: Text
@@ -3244,6 +3406,22 @@ class Launch(SsotModel):
     skillspector_version: Text
     skillspector_score: Annotated[int, Field(ge=0, le=100)]
     skillspector_date: IsoDate
+
+    @property
+    def voice_hosts(self) -&gt; str:
+        &quot;&quot;&quot;The named assistants as one sentence part, from the start messages.&quot;&quot;&quot;
+        names = [host.name for host in self.start.hosts if not host.name.startswith(&quot;Any &quot;)]
+        return f&quot;{&#x27;, &#x27;.join(names[:-1])} and {names[-1]}&quot;
+
+    @property
+    def repo_slug(self) -&gt; str:
+        &quot;&quot;&quot;owner/name, as GitHub and plugin commands write it.&quot;&quot;&quot;
+        return &quot;/&quot;.join(self.repo_url.rstrip(&quot;/&quot;).split(&quot;/&quot;)[-2:])
+
+    @property
+    def about(self) -&gt; str:
+        &quot;&quot;&quot;The line GitHub shows beside the repo name.&quot;&quot;&quot;
+        return f&quot;{self.tagline} {self.second_line}&quot;
 
     @model_validator(mode=&quot;after&quot;)
     def _walkthroughs_match_products(self) -&gt; &quot;Launch&quot;:
@@ -3910,7 +4088,7 @@ class InterventionTelemetryEvent(SsotModel):
         &quot;HONEST_START_WIN&quot;, &quot;FULL_COMPLETION&quot;, &quot;PAUSED_CLEAN&quot;, &quot;ABANDONED&quot;
     ]
     capacity_mode_at_event: CapacityMode | None = None
-</pre><h2>ssot/loader.py</h2><p class='sched'>verbatim copy · sha256 <code>931e98fd110c4bfa3ca7a6499091b2f64fffbb4951ec5bd78639a2ce109924e8</code> · save as <code>ssot/loader.py</code></p><pre data-file="ssot/loader.py" data-sha256="931e98fd110c4bfa3ca7a6499091b2f64fffbb4951ec5bd78639a2ce109924e8">&quot;&quot;&quot;The one door to the SSOT data files.
+</pre><h2>ssot/loader.py</h2><p class='sched'>verbatim copy · sha256 <code>c47039404ceeeb315ce9cbdb77c0e9c71a61c8652a0421decee2cf18727c2a3c</code> · save as <code>ssot/loader.py</code></p><pre data-file="ssot/loader.py" data-sha256="c47039404ceeeb315ce9cbdb77c0e9c71a61c8652a0421decee2cf18727c2a3c">&quot;&quot;&quot;The one door to the SSOT data files.
 
 What this is: the only code that opens ssot/registry.json,
 ssot/config.example.json, or a person&#x27;s own config.json.
@@ -3929,6 +4107,7 @@ import json
 import os
 import sys
 from functools import partial
+from importlib.util import find_spec
 from pathlib import Path
 
 from ssot import LOWEST_PYTHON
@@ -3939,21 +4118,43 @@ if sys.version_info &lt; LOWEST_PYTHON:
         + &quot; Why: the packages this needs do not run on it. Fix: install Python &quot;
         &quot;%d.%d or newer, then follow step 1 of INSTALL.md with it.&quot; % LOWEST_PYTHON)
 
-try:
-    from pydantic import ValidationError
-except ModuleNotFoundError as exc:
-    if exc.name != &quot;pydantic&quot;:
-        raise
-    raise SystemExit(
-        &quot;REFUSED: Pydantic is not installed for this Python. Why: it checks &quot;
-        &quot;every question and setting before use. Fix: run python3 -m venv .venv &quot;
-        &quot;&amp;&amp; . .venv/bin/activate &amp;&amp; pip install -r requirements.txt, then &quot;
-        &quot;re-run.&quot;
-    ) from exc
-
-from ssot.models import ConfigModel, LanguageRulesModel, RegistryModel
-
 REPO_ROOT = Path(__file__).resolve().parent.parent
+
+
+def _use_private_python():
+    &quot;&quot;&quot;Start this same command again with the Python that setup made.
+
+    People type python3, which is the computer&#x27;s own. It may have none of the
+    packages, some of them, or other versions. This is the one place that
+    notices, so no page has to tell them to activate anything. It switches only
+    a program that lives in this folder.
+    &quot;&quot;&quot;
+    main = sys.modules.get(&quot;__main__&quot;)
+    program = getattr(main, &quot;__file__&quot;, None)
+    private = REPO_ROOT / &quot;.venv&quot;
+    python = private / &quot;bin&quot; / &quot;python3&quot;
+    if (not program or not python.exists()
+            or Path(sys.prefix).resolve() == private.resolve()
+            or REPO_ROOT not in Path(program).resolve().parents):
+        return
+    spec = getattr(main, &quot;__spec__&quot;, None)
+    start = [&quot;-m&quot;, spec.name] if spec else [str(Path(program).resolve())]
+    sys.stdout.flush()
+    sys.stderr.flush()
+    os.execv(python, [str(python), *start, *sys.argv[1:]])
+
+
+# Setup&#x27;s own Python always wins: it has every package, at the version we tested.
+_use_private_python()
+if any(find_spec(package) is None for package in (&quot;pydantic&quot;, &quot;rapidfuzz&quot;)):
+    raise SystemExit(
+        &quot;REFUSED: this folder is not set up yet. Why: the packages that check &quot;
+        &quot;every question and setting are missing. Fix: python3 scripts/setup.py&quot;)
+
+from pydantic import ValidationError  # noqa: E402
+
+from ssot.models import ConfigModel, LanguageRulesModel, RegistryModel  # noqa: E402
+
 REGISTRY_FILE = &quot;ssot/registry.json&quot;
 CONFIG_FILE = &quot;ssot/config.example.json&quot;
 SSOT_FILES = (REGISTRY_FILE, CONFIG_FILE)
@@ -3962,7 +4163,7 @@ RULES_FILE = &quot;ssot/language_rules.json&quot;
 PERSONAL = (&quot;paths&quot;, &quot;person&quot;, &quot;schedule&quot;, &quot;space&quot;, &quot;timezone&quot;, &quot;timezone_label&quot;)
 # Settings an earlier version had. An own config.json that still has them works.
 # Add a name here when you remove a setting from ssot/models.py.
-RETIRED = {&quot;endpointing&quot;: (
+RETIRED = {&quot;launch&quot;: (&quot;hosts&quot;,), &quot;endpointing&quot;: (
     &quot;base_ms&quot;, &quot;min_ms&quot;, &quot;max_ms&quot;, &quot;reflection_multiplier&quot;, &quot;low_capacity_multiplier&quot;,
     &quot;assent_multiplier&quot;, &quot;dysfluency_extension_ms&quot;, &quot;turn_type_by_phase&quot;)}
 LOCAL_CONFIG_NAME = &quot;config.json&quot;
@@ -4106,6 +4307,11 @@ def _brought_up_to_date(raw, root):
         mine = own.setdefault(key, value)
         if isinstance(mine, dict) and isinstance(value, dict):
             own[key] = {**value, **mine}
+    # The front page&#x27;s lists change shape between versions. They are the program&#x27;s too.
+    if not isinstance(own[&quot;launch&quot;], dict):
+        return raw
+    own[&quot;launch&quot;].update({k: v for k, v in shipped[&quot;launch&quot;].items()
+                          if isinstance(v, (dict, list))})
     own[&quot;bundle_version&quot;] = shipped[&quot;bundle_version&quot;]  # the program&#x27;s, not the person&#x27;s
     return json.dumps(own).encode(&quot;utf-8&quot;)
 
@@ -13843,7 +14049,7 @@ if __name__ == &quot;__main__&quot;:
 </pre>
 <script type="application/json" id="bundle-manifest">{
   "bundle": "get-what-you-want-flow",
-  "bundle_version": "3.13.2",
+  "bundle_version": "3.14.0",
   "questions_version": "2.0.0",
   "logging_model": "one-leg: answers file sole source of truth; Space mirror optional/may lag; no Dropbox patch",
   "attribution": "Adapted from Dan Koe, 'How to fix your entire life in 1 day', via Ariana Pineda's Instagram breakdown. Wording is an adaptation, not Dan Koe verbatim.",
@@ -13857,20 +14063,20 @@ if __name__ == &quot;__main__&quot;:
       "bytes": 19489
     },
     "ssot/config.example.json": {
-      "sha256": "c4d87e79da5a0edb3e287104a6cc3210aadb5cac972f919ba255b21251a2112a",
-      "bytes": 77952
+      "sha256": "fd56bbea148016b4fb4506d0c7536345e80afe4f58d0820a3511e8281c24db00",
+      "bytes": 81801
     },
     "ssot/__init__.py": {
       "sha256": "84ffbcac52a6413f9198ebc10828068c68fc6b46be736cb894e5d91fe31256a9",
       "bytes": 435
     },
     "ssot/models.py": {
-      "sha256": "e0bed0a16e39285f182a64d64142c8c89816557b3d893cc220870c9f3c0e91c4",
-      "bytes": 38550
+      "sha256": "a2be6193a93d8cd84c922de287a3f9e7b4766848866f0af1ec915f343161e829",
+      "bytes": 41677
     },
     "ssot/loader.py": {
-      "sha256": "931e98fd110c4bfa3ca7a6499091b2f64fffbb4951ec5bd78639a2ce109924e8",
-      "bytes": 8926
+      "sha256": "c47039404ceeeb315ce9cbdb77c0e9c71a61c8652a0421decee2cf18727c2a3c",
+      "bytes": 10230
     },
     "ssot/export_schema.py": {
       "sha256": "be00e8bbd062e0ac4feb21a92a2efbb31617340138b35a72d9e900121c21acc8",

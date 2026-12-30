@@ -29,7 +29,6 @@ from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from pydantic import ValidationError
 
 HERE = Path(__file__).resolve().parent.parent  # the repository root
 for _folder in (HERE / "flow", HERE):
@@ -40,6 +39,7 @@ import clock  # noqa: E402
 import reply_obligations as ro  # noqa: E402
 import store  # noqa: E402
 from ssot import loader  # noqa: E402
+from pydantic import ValidationError  # noqa: E402
 from ssot.models import InterventionTelemetryEvent  # noqa: E402
 
 EVENT_COLUMNS = (

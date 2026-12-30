@@ -6,16 +6,16 @@
 **How to use it:** read the last column. Copy a table and score your own repo.
 **One next step:** pick one line from [what is still missing](#what-is-still-missing).
 
-We chose the checks ourselves on 2026-12-28, after reading each source. The five projects did not write them, and this is not a badge or a review by any of them. A check gets one point for yes and none for partly. "Before" is commit `93fba1f`.
+We chose the checks ourselves on 2026-12-28, after reading each source. The five projects did not write them, and this is not a badge or a review by any of them. A check gets one point for yes and none for partly. "Before" is commit `93fba1f`. "After" was last updated on 2026-12-30, for version 3.14.0.
 
 | Model | What we take from it | Before | After |
 |---|---|---|---|
-| [FastAPI](https://github.com/fastapi/fastapi) | A front page that teaches | 2 of 10 | 7 of 10 |
-| [Anthropic's skills](https://github.com/anthropics/skills) | One folder and one short file per skill | 4 of 10 | 8 of 10 |
+| [FastAPI](https://github.com/fastapi/fastapi) | A front page that teaches | 2 of 10 | 8 of 10 |
+| [Anthropic's skills](https://github.com/anthropics/skills) | One folder and one short file per skill | 4 of 10 | 9 of 10 |
 | [micrograd](https://github.com/karpathy/micrograd) | Small enough to read in one sitting | 4 of 10 | 7 of 10 |
 | [Diátaxis](https://diataxis.fr/start-here/) | Four kinds of help, kept apart | 5 of 10 | 9 of 10 |
 | [OpenSSF Best Practices](https://github.com/coreinfrastructure/best-practices-badge/blob/main/criteria/criteria.yml) | Safe to use and to contribute to | 5 of 10 | 9 of 10 |
-| **Total** | | **20 of 50** | **40 of 50** |
+| **Total** | | **20 of 50** | **42 of 50** |
 
 ## FastAPI
 
@@ -29,7 +29,7 @@ We chose the checks ourselves on 2026-12-28, after reading each source. The five
 | The examples are real files that tests run | no | yes | [test_show_and_tell.py](../../tests/test_show_and_tell.py) |
 | Each version lists what changed | no | yes | [CHANGELOG](../../CHANGELOG.md) |
 | The docs have their own website | no | no | |
-| Anyone can see the tests passing in public | no | no | Checks run on each person's computer |
+| Anyone can see the tests passing in public | no | yes | [Test lab runs](https://github.com/enclave402/get-what-you-want/actions/workflows/lab.yml) |
 | One command installs it as a package | no | no | You download the folder |
 
 ## Anthropic's skills
@@ -45,7 +45,7 @@ We chose the checks ourselves on 2026-12-28, after reading each source. The five
 | There is a blank skill to copy | no | yes | [template](../../skills/template/SKILL.md) |
 | One page lists the skills | no | yes | [skills/README.md](../../skills/README.md) |
 | Each skill has its own folder with the same name | no | no | The main skill is the top folder, because the program is part of it |
-| It installs from a plugin marketplace | no | no | |
+| It installs from a plugin marketplace | no | yes | [Claude Code plugin](../../plugins/claude/skills/set-up/SKILL.md) |
 
 ## micrograd
 
@@ -97,7 +97,5 @@ These ten come from the passing level, which has many more. No badge has been ap
 ## What is still missing
 
 - **Version tags.** The first release is planned for January 1, 2027. It should get one.
-- **A public test run.** We chose to run checks on our own computers. The cost is that you have to take a pasted result on trust, or run them yourself.
 - **Long program files.** `flow/reply_obligations.py`, `flow/voice_adapter.py` and `flow/repair_amend.py` each run past 1,000 lines. The six small examples are the way in until they are split.
 - **The main skill's folder.** It sits at the top, so its folder name depends on where you put the project. The installed link does get the right name.
-- **GitHub's private report button.** It was switched off on 2026-12-28. Until it is on, [SECURITY.md](../../SECURITY.md) gives a second way.

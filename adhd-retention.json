@@ -2,7 +2,7 @@
   "_about": {
     "what": "What this is: this repo's wiring to the ADHD retention design standard.",
     "why": "Why it exists: banned phrases and dead taps fail a command instead of relying on memory.",
-    "how": "How to use it: node \"$HOME/Documents/Machine-Norms/bin/check-adhd-retention.mjs\" . (see ~/Documents/Machine-Norms/standards/ADHD-RETENTION-DESIGN-STANDARD.md). baseline holds old hits per file and may only go down.",
+    "how": "How to use it: the maintainer runs the ADHD-RETENTION-DESIGN-STANDARD checker on this file. Everyone else runs bash scripts/check-all.sh. baseline holds old hits per file and may only go down.",
     "next": "Next step: add each new interactive screen to surfaces."
   },
   "copy_roots": [

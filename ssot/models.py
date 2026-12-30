@@ -507,12 +507,50 @@ class Walkthrough(SsotModel):
     steps: Annotated[tuple[Text, ...], Field(min_length=1)]
 
 
+# A link to a file in this repo, written the way a page links to it.
+RepoPath = Annotated[str, StringConstraints(pattern=r"^\./[A-Za-z0-9_-]+(?:/[A-Za-z0-9_-]+)*\.(?:py|json|md)$")]
+
+
 class StartHost(SsotModel):
     """One assistant's own part of the start message."""
 
     name: Text
     setup_page: Annotated[str, StringConstraints(pattern=r"^hosts/([a-z]+/)?SETUP\.md$")]
     note: Text
+    space_label: Text
+    space_page: Annotated[str, StringConstraints(pattern=r"^[a-z]+/SPACE\.md$")]
+    tested_on: IsoDate | None = None
+
+    @property
+    def tested(self) -> str:
+        """The table's last column: a date, or a plain "Not yet"."""
+        return self.tested_on or "Not yet"
+
+    @property
+    def setup_link(self) -> str:
+        """The setup page as hosts/README.md links to it."""
+        return self.setup_page.removeprefix("hosts/")
+
+
+class MemoryRow(SsotModel):
+    """One thing an AI loses, what the program does about it, and the code."""
+
+    forgets: Text
+    keeps: Text
+    code: RepoPath
+
+    @property
+    def code_name(self) -> str:
+        """The file as people say it."""
+        return self.code.removeprefix("./")
+
+
+class Button(SsotModel):
+    """One drawn button on the front page."""
+
+    file: Annotated[str, StringConstraints(pattern=r"^visual/[a-z-]+\.svg$")]
+    words: Text
+    target: Annotated[str, StringConstraints(pattern=r"^#[a-z-]+$")]
 
 
 class StartMessage(SsotModel):
@@ -520,6 +558,21 @@ class StartMessage(SsotModel):
 
     lines: Annotated[tuple[Text, ...], Field(min_length=1)]
     hosts: Annotated[tuple[StartHost, ...], Field(min_length=1)]
+
+    @property
+    def first(self) -> tuple[StartHost, ...]:
+        """The two assistants shown open on the front page."""
+        return self.hosts[:2]
+
+    @property
+    def rest(self) -> tuple[StartHost, ...]:
+        """The assistants folded away under one line."""
+        return self.hosts[2:]
+
+    @property
+    def rest_names(self) -> str:
+        """The words on that line."""
+        return f"{', '.join(host.name for host in self.rest[:-1])}, or any other"
 
     def text_for(self, host: StartHost, repo_url: str) -> str:
         """Return the whole message for one assistant, one short line each."""
@@ -547,7 +600,13 @@ class SocialProof(SsotModel):
         str, StringConstraints(pattern=r"^(https://\S+|[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)+)$")
     ] | None = None
     url_field: Text | None = None
+    code: RepoPath | None = None
     checked_on: IsoDate
+
+    @property
+    def code_link(self) -> str:
+        """A link to the file that uses the idea, or nothing."""
+        return f", [the code]({self.code})" if self.code else ""
 
     @model_validator(mode="after")
     def _has_a_link(self) -> "SocialProof":
@@ -562,6 +621,19 @@ class DayPicture(SsotModel):
     file: Text
     alt: Text
     caption: Text
+
+
+class EvidenceCard(SsotModel):
+    """One evidence card shown on public pages, with its limit and source."""
+
+    title: Text
+    claim: Text
+    numbers: Text
+    caveat: Text
+    mapsTo: Text
+    url: Url
+    source: Text
+    checked_on: IsoDate
 
 
 class Launch(SsotModel):
@@ -582,7 +654,19 @@ class Launch(SsotModel):
     letter_url: Text
     x_post_url: Text
     breakdown_url: Text
-    hosts: Text
+    python_url: Url
+    four_rules_url: Url
+    skillspector_url: Url
+    setup_minutes: Text
+    crisis_line: Text
+    evidence: Annotated[tuple[EvidenceCard, ...], Field(min_length=1)]
+    book_url: Url
+    book_library_url: Url
+    memory_line: Text
+    memory: Annotated[tuple[MemoryRow, ...], Field(min_length=1)]
+    buttons: Annotated[tuple[Button, ...], Field(min_length=1)]
+    test_workflow: Annotated[str, StringConstraints(pattern=r"^[a-z-]+\.yml$")]
+    simulated_day: SocialProof
     companion: Companion
     on_ramp: Text
     walkthroughs: Annotated[tuple[Walkthrough, ...], Field(min_length=1)]
@@ -590,7 +674,6 @@ class Launch(SsotModel):
     social_proof: Annotated[tuple[SocialProof, ...], Field(min_length=1)]
     social_proof_closing: Text
     evidence_intro: Text
-    evidence: Annotated[tuple[SocialProof, ...], Field(min_length=1)]
     day_pictures: Annotated[tuple[DayPicture, ...], Field(min_length=1)]
     license_name: Text
     license_holder: Text
@@ -598,6 +681,22 @@ class Launch(SsotModel):
     skillspector_version: Text
     skillspector_score: Annotated[int, Field(ge=0, le=100)]
     skillspector_date: IsoDate
+
+    @property
+    def voice_hosts(self) -> str:
+        """The named assistants as one sentence part, from the start messages."""
+        names = [host.name for host in self.start.hosts if not host.name.startswith("Any ")]
+        return f"{', '.join(names[:-1])} and {names[-1]}"
+
+    @property
+    def repo_slug(self) -> str:
+        """owner/name, as GitHub and plugin commands write it."""
+        return "/".join(self.repo_url.rstrip("/").split("/")[-2:])
+
+    @property
+    def about(self) -> str:
+        """The line GitHub shows beside the repo name."""
+        return f"{self.tagline} {self.second_line}"
 
     @model_validator(mode="after")
     def _walkthroughs_match_products(self) -> "Launch":

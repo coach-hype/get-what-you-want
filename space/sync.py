@@ -120,6 +120,7 @@ def build(fr) -> dict:
                  for phase, label, q in fr.ALL]
     config = fr.CONFIG
     space = config.get("space") or {}
+    launch = config.get("launch") or {}
     return {
         "today": today,
         "name": (config.get("person") or {}).get("name", ""),
@@ -128,6 +129,14 @@ def build(fr) -> dict:
         "crisis": {"phrases": list(fr.CONFIG["playbook"]["crisis_phrases"]),
                    "say": fr.crisis.help_text(), "contacts": fr.CONFIG["crisis"]["contacts"]},
         "thread": {"name": space.get("thread_name") or "Get What You Want", "url": space.get("thread_url") or ""},
+        "repo_url": launch.get("repo_url", ""),
+        "credit": {
+            "article_title": launch.get("article_title", ""),
+            "letter_url": launch.get("letter_url", ""),
+            "x_post_url": launch.get("x_post_url", ""),
+            "breakdown_url": launch.get("breakdown_url", ""),
+        },
+        "evidence": launch.get("evidence") or [],
         "checkin_times": (config.get("schedule") or {}).get("daytime_check_ins") or [],
         "questions": questions,
         "days": [day(fr, d) for d in dates],

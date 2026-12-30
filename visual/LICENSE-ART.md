@@ -32,3 +32,7 @@ Copyright (c) 2026 Coach Hype LLC. All rights reserved, except as given below.
 | `art/L17-s02.webp` | evening |
 | `art/L19-s01.webp` | your list |
 | `art/L04-s01.webp` | patterns (later) |
+
+## Everything else in `visual/`
+
+The banner, buttons, line, mark and demo pictures are MIT, like the code. The fonts in `visual/fonts/` are under the SIL Open Font License, and each has its license file there.

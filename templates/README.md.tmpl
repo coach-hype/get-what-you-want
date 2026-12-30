@@ -3,7 +3,7 @@
 ![{{launch.tagline}} {{launch.second_line}}](visual/hero.png)
 
 **{{launch.second_line}}**<br>
-![License: {{launch.license_name}}](https://img.shields.io/badge/License-{{launch.license_name}}-blue.svg) ![Python {{ssot.lowest_python}}+](https://img.shields.io/badge/Python-{{ssot.lowest_python}}%2B-blue.svg) ![Tests: passing](https://img.shields.io/badge/Tests-passing-brightgreen.svg) ![SkillSpector: {{launch.skillspector_score}}](https://img.shields.io/badge/SkillSpector-{{launch.skillspector_score}}-brightgreen.svg) ![Free to use](https://img.shields.io/badge/Free-to%20use-brightgreen.svg)
+[![Test lab]({{launch.repo_url}}/actions/workflows/{{launch.test_workflow}}/badge.svg?branch=main)]({{launch.repo_url}}/actions/workflows/{{launch.test_workflow}}) {{launch.license_name}} license. Python {{ssot.lowest_python}} or newer. Mac and Linux.
 
 **What this is:** a daily check-in you talk to. It asks short questions, keeps your words, and turns what you say you'll do into a small list.
 
@@ -13,13 +13,16 @@
 
 **How to use it:** paste one message into an AI assistant you can talk to. It sets this up and asks the first question.
 
-**One next step:** copy the message in [Start here](#start-here). It takes about ten minutes.
+**One next step:** copy the message in [Start here](#start-here). It takes {{launch.setup_minutes}}.
 
 **Credit:** inspired by Dan Koe's "{{launch.article_title}}" ([letter]({{launch.letter_url}}), [X post]({{launch.x_post_url}})), via Ariana Pineda ([breakdown]({{launch.breakdown_url}})). This is an adaptation, not his product.
 
+{{for:launch.buttons}}[![{{words}}]({{file}})]({{target}})
+{{end}}
+
 ## See it work
 
-A real run, with made-up answers. Try it yourself: `python3 examples/demo.py`
+A real run, with made-up answers. Play it back with `python3 examples/demo.py`. It needs Python and nothing else. After setup, the same command runs it live.
 
 ![A chat of a real run with made-up answers: GeeViz asks, You answer, the program logs a receipt, the chat is lost, and your list keeps its place.](visual/demo.svg)
 
@@ -32,11 +35,88 @@ A real run, with made-up answers. Try it yourself: `python3 examples/demo.py`
 
 </details>
 
+**You will forget this page exists.** So will we. A star is a bookmark: press **Star** at the top, and this waits in [your stars](https://github.com/stars) for the day you need it.
+
+<img src="visual/voice-line.svg" width="800" alt="A voice drawn in rainbow bars, settling to gold">
+
+## Start here
+
+Pick your assistant. Copy its message. Paste it in. That's your whole first step.
+
+On your phone? This runs on a computer. Send yourself the link.
+
+{{for:launch.start.first}}**{{name}}**
+
+```text
+{{start:{{name}}}}
+```
+
+{{end}}<details>
+<summary><b>{{launch.start.rest_names}}</b></summary>
+
+{{for:launch.start.rest}}**{{name}}**
+
+```text
+{{start:{{name}}}}
+```
+
+{{end}}</details>
+
+**What happens next.** It asks your name, your time zone, whether the check-in times suit you, and where to keep your answers. Then it asks the first question. Say "skip" to any question you don't want.
+
+**Which assistants work today.** Ones that can run programs and keep files on a computer. A plain web chat can't do that yet. It has nowhere to run Python, and it loses the files between chats. [See what has been tested](hosts/README.md).
+
+**When it goes wrong**
+
+- **It says it can't open files or run programs.** That assistant won't work yet. Try one that can, or use the terminal steps below.
+- **"Python not found."** Install [Python]({{launch.python_url}}) {{ssot.lowest_python}} or newer. Close the terminal, open a new one, and try again.
+- **You're on Windows.** It doesn't run there yet. Use a Mac or Linux computer for now.
+- **Setup says a package is missing.** Run `python3 scripts/setup.py` again. It repairs itself.
+- **Something else?** [Tell us where you got stuck]({{launch.repo_url}}/issues/new?template=i-got-stuck.md). One sentence is enough.
+
+<details>
+<summary><b>Use Claude Code? There's a plugin</b></summary>
+
+Type these two lines in Claude Code, one at a time. The plugin holds one short skill that sets this up for you. The program stays in its own folder, where updates can't touch your settings.
+
+```text
+/plugin marketplace add {{launch.repo_slug}}
+/plugin install get-what-you-want@get-what-you-want
+```
+
+Then say: "Set up Get What You Want."
+
+</details>
+
+<details>
+<summary><b>Or use a terminal</b></summary>
+
+You need [Python]({{launch.python_url}}) {{ssot.lowest_python}} or newer.
+
+1. Press the green **Code** button on this page, then **Download ZIP**. Open the ZIP.
+2. Open a terminal in that folder and paste this one command:
+
+   ```bash
+   python3 scripts/setup.py
+   ```
+
+   It makes the private Python, installs the packages, asks four questions (your name, time zone, whether the check-in times suit you, answers folder), saves `config.json`, then runs the doctor. Run it again any time to repair the packages. It never changes settings you saved.
+
+3. See the first question. This try-out uses a throwaway folder, so nothing is kept:
+
+   ```bash
+   GET_WHAT_YOU_WANT_ANSWERS_DIR="$(mktemp -d)" python3 flow_runner.py --date "$(date +%F)" --next
+   ```
+
+</details>
+
+Its name is {{launch.companion.name}}, as in Grand Vizier. "{{launch.companion.aliases.0}}" works too.
+
 ## What it's built on
 
 {{launch.social_proof_intro}}
 
-{{for:launch.social_proof}}- {{claim}} ([see it]({{url}}))
+{{for:launch.social_proof}}- {{claim}} ([see it]({{url}}){{code_link}})
 {{end}}
 {{launch.social_proof_closing}}
 
@@ -53,7 +133,9 @@ A real run, with made-up answers. Try it yourself: `python3 examples/demo.py`
 
 Dan Koe's "{{launch.article_title}}" went viral. {{launch.origin_hook}}
 
-Read his letter, then watch the breakdown that got me started. Both are linked at the top of this page.
+Read his letter. Then watch Ariana Pineda's breakdown, the one that got me started. Give them the like before you give us the star. Both are linked at the top of this page.
+
+**Get the book, too.** Neil Fiore's *The Now Habit* is where play comes first and "I have to" becomes "I choose to." The first edition is older than some of the people reading this. It still works. [Buy it new]({{launch.book_url}}), or [find a library copy]({{launch.book_library_url}}).
 
 The six daytime check-in times are Dan Koe's own. The question wording here is an adaptation, not his text, and this is not his product. Please keep both names on every copy.
 
@@ -86,6 +168,14 @@ flowchart LR
 
 You can wander. You can stop. You can say "skip." The question waits, and tomorrow starts clean.
 
+## Queer on purpose
+
+If the life you want has two boyfriends and a garden, it saves those exact words.
+
+The voice in our banner starts as a rainbow, passes through the trans flag, and ends at a crown. That's the whole idea. You show up loud and uneven, and you still get to rule your own day.
+
+Setup asks four things: a name, a time zone, your check-in times and a folder. Use the name you want. None of the questions asks your gender, and none assumes a husband or a wife.
+
 ## Your page
 
 ![The space page on sample data: today's next check-in question and the Test data label](visual/space-sample.png)
@@ -96,83 +186,7 @@ You can wander. You can stop. You can say "skip." The question waits, and tomorr
 
 Adults who want a daily ritual, help with planning, and a plan that bends on a hard day. It was built for ADHD brains first. It is a New Year's resolution tool that still works in March. First release: January 1, 2027.
 
-It is not therapy, and it is not for a crisis. If you are in danger or thinking about hurting yourself in the US, call or text 988.
-
-## Start here
-
-Pick your assistant. Copy its message. Paste it in. That's your whole first step.
-
-On your phone? This runs on a computer. Send yourself the link.
-
-**Claude Duet**
-
-```text
-{{start:Claude Duet}}
-```
-
-**Muse Bot**
-
-```text
-{{start:Muse Bot}}
-```
-
-<details>
-<summary><b>ChatGPT Dots, Grok Bot, or any other</b></summary>
-
-**ChatGPT Dots**
-
-```text
-{{start:ChatGPT Dots}}
-```
-
-**Grok Bot**
-
-```text
-{{start:Grok Bot}}
-```
-
-**Any other assistant**
-
-```text
-{{start:Any other assistant}}
-```
-
-</details>
-
-**What happens next.** It asks your name, your time zone, whether the check-in times suit you, and where to keep your answers. Then it asks the first question. Say "skip" to any question you don't want.
-
-**Which assistants work today.** Ones that can run programs and keep files on a computer. A plain web chat can't do that yet. It has nowhere to run Python, and it loses the files between chats. [See what has been tested](hosts/README.md).
-
-**When it goes wrong**
-
-- **It says it can't open files or run programs.** That assistant won't work yet. Try one that can, or use the terminal steps below.
-- **"Python not found."** Install [Python](https://www.python.org/downloads/) {{ssot.lowest_python}} or newer. Close the terminal, open a new one, and try again.
-- **You're on Windows.** It doesn't run there yet. Use a Mac or Linux computer for now.
-- **Something else?** [Tell us where you got stuck]({{launch.repo_url}}/issues/new?template=i-got-stuck.md). One sentence is enough.
-
-<details>
-<summary><b>Or use a terminal</b></summary>
-
-You need [Python](https://www.python.org/downloads/) {{ssot.lowest_python}} or newer.
-
-1. Press the green **Code** button on this page, then **Download ZIP**. Open the ZIP.
-2. Open a terminal in that folder and paste this one command:
-
-   ```bash
-   python3 scripts/setup.py
-   ```
-
-   It makes the private Python, installs the packages, asks four questions (your name, time zone, whether the check-in times suit you, answers folder), saves `config.json`, then runs the doctor. If `config.json` already exists, it changes nothing and says so.
-
-3. See the first question. This test saves nothing you need to keep:
-
-   ```bash
-   GET_WHAT_YOU_WANT_ANSWERS_DIR="$(mktemp -d)" python3 flow_runner.py --date "$(date +%F)" --next
-   ```
-
-</details>
-
-Its name is {{launch.companion.name}}, as in Grand Vizier. "{{launch.companion.aliases.0}}" works too.
+It is not therapy, and it is not for a crisis. {{launch.crisis_line}}
 
 ## Copy one good idea
 
@@ -202,30 +216,57 @@ This project is one door into the same house. Pick the one that fits the problem
 | "They read my text and said nothing." | [{{launch.products.2.name}}]({{launch.products.2.url}}) | [Walkthrough](docs/2-how-to/rel8r.md) |
 | "My character's face changes in each picture." | [{{launch.products.3.name}}]({{launch.products.3.url}}) | [Walkthrough](docs/2-how-to/continuity-bible.md) |
 
+## Made to be easy on your brain
+
+**Come back three days late, and it picks up at the same question.** You can skip, or stop. Talk or type, whichever is easier today.
+
+Nothing on this page moves. Every picture has its words written out for a screen reader.
+
+We measured the contrast, and a test fails if it drops. [What we checked, and what we haven't](ACCESSIBILITY.md).
+
 ## Privacy
 
 Your answers stay on your computer, in a folder you choose. This project sends them nowhere. The AI assistant you pick will hear them, so check its own privacy page. What we share here is the empty system: the questions and the program, never anyone's answers.
 
 ## For developers
 
+**{{launch.memory_line}}** Lose the chat, open a new one, and it asks the question you left open. Each row below links to the code that does it.
+
+![{{launch.memory_line}} The table below says the same thing.](visual/memory.svg)
+
+| The AI forgets | The program | Read the code |
+|---|---|---|
+{{for:launch.memory}}| {{forgets}} | {{keeps}} | [{{code_name}}]({{code}}) |
+{{end}}
+The longer version:
+
 {{launch.technical_statement}}
 
-This is an achievement framework, not a model wrapper. It makes no model calls and is tied to no vendor. It works best with full-duplex voice hosts, the kind you can talk over: {{launch.hosts}}. Hosts that take turns work too. [See the steps for yours, and what has been tested](hosts/README.md).
+This is an achievement framework, not a model wrapper. It makes no model calls and is tied to no vendor. It works best with full-duplex voice hosts, the kind you can talk over: {{launch.voice_hosts}}. Hosts that take turns work too. [See the steps for yours, and what has been tested](hosts/README.md).
 
-Start with a picture: [who uses it](docs/c4/context.md), [the parts](docs/c4/parts.md), or [one turn](docs/c4/one-turn.md). Then [the map of the code](docs/3-reference/repository-map.md), [the one home for every value](ssot/README.md), [what was decided and why](docs/arc42/decisions.md), and [where a simulated first day got stuck](docs/4-explanation/evidence/adhd-dry-run/README.md).
+**Building your own voice app?** Your assistant already does its own listening, so it doesn't use our turn-taking code. That code is for you: when to wait, when someone has cut in, and what they really heard. Start at [the voice adapter](docs/3-reference/voice-adapter.md).
+
+**Where it broke.** {{launch.simulated_day.claim}} ([see it]({{launch.simulated_day.url}}))
+
+**Make it yours.** Fork it, change the questions in [ssot/registry.json](ssot/registry.json), and run `bash scripts/check-all.sh`. Keep Dan Koe's and Ariana Pineda's names on your copy.
+
+Start with a picture: [who uses it](docs/c4/context.md), [the parts](docs/c4/parts.md), or [one turn](docs/c4/one-turn.md). Then [the map of the code](docs/3-reference/repository-map.md), [the one home for every value](ssot/README.md), and [what was decided and why](docs/arc42/decisions.md).
 
 ## How this repo is built
 
 We assume nobody knows anything, and we have no ego about it. We also hold a high bar. Both are on purpose.
 
-- **Four plain rules.** Say what you assume. Keep it simple. Change only what you came to change. Set a goal you can check. The rules come from [Forrest Chang's repo](https://github.com/forrestchang/andrej-karpathy-skills), which is based on Andrej Karpathy's posts about where AI coders go wrong. Karpathy did not write them and has no link to this project.
+- **Four plain rules.** Say what you assume. Keep it simple. Change only what you came to change. Set a goal you can check. The rules come from [Forrest Chang's repo]({{launch.four_rules_url}}), which is based on Andrej Karpathy's posts about where AI coders go wrong. Karpathy did not write them and has no link to this project.
 - **Docs with one place for each page.** The layout is called triADiC: Agreed, Docs, Charts. [How it works](docs/TRIADIC.md).
 - **Free to use.** The license is {{launch.license_name}}, held by {{launch.license_holder}}, {{launch.license_year}}. See [LICENSE](LICENSE). The pictures in `visual/art/` have their own terms: [visual/LICENSE-ART.md](visual/LICENSE-ART.md).
-- **Scanned skills.** Each `SKILL.md` here scores {{launch.skillspector_score}} on NVIDIA's [SkillSpector](https://github.com/NVIDIA/skillspector), version {{launch.skillspector_version}}, checked {{launch.skillspector_date}}. Zero means it found nothing risky.
-- **Checks run on your own computer.** No cloud bill, no hidden step. GitHub also runs the unit tests and the [test lab](lab/README.md) on each pull request. [CONTRIBUTING.md](CONTRIBUTING.md) has the commands.
+- **Scanned skills.** Each `SKILL.md` here scores {{launch.skillspector_score}} on NVIDIA's [SkillSpector]({{launch.skillspector_url}}), version {{launch.skillspector_version}}, checked {{launch.skillspector_date}}. Zero means it found nothing risky.
+- **Checks you can watch.** GitHub runs the unit tests and the [test lab](lab/README.md) on each change, on Linux and Mac. [See the runs]({{launch.repo_url}}/actions/workflows/{{launch.test_workflow}}). [CONTRIBUTING.md](CONTRIBUTING.md) has the commands to run them yourself.
 - **Scored in the open.** We checked this repo against five projects we admire, and wrote down where it still falls short. [The scorecard](docs/3-reference/repo-scorecard.md).
 
 <a href="docs/TRIADIC.md"><img src="docs/triadic.svg" width="600" alt="triADiC: A is Agreed, the choices and why. D is Docs, help for a reader. C is Charts, the pictures."></a>
 
 Want to help? Start with [CONTRIBUTING.md](CONTRIBUTING.md). You can send feedback without writing any code. Found a security problem? Read [SECURITY.md](SECURITY.md). What changed lately is in [CHANGELOG.md](CHANGELOG.md).
 
+<img src="visual/voice-line.svg" width="800" alt="A voice drawn in rainbow bars, settling to gold">
+
+Still here? That's the hard part done. [Start here](#start-here), or press **Star** so you can find your way back.

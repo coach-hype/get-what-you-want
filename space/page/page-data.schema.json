@@ -14,7 +14,10 @@
     "personal",
     "due_key",
     "held",
-    "crisis"
+    "crisis",
+    "repo_url",
+    "credit",
+    "evidence"
   ],
   "additionalProperties": false,
   "properties": {
@@ -37,6 +40,76 @@
         },
         "url": {
           "type": "string"
+        }
+      }
+    },
+    "repo_url": {
+      "type": "string"
+    },
+    "credit": {
+      "type": "object",
+      "required": [
+        "article_title",
+        "letter_url",
+        "x_post_url",
+        "breakdown_url"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "article_title": {
+          "type": "string"
+        },
+        "letter_url": {
+          "type": "string"
+        },
+        "x_post_url": {
+          "type": "string"
+        },
+        "breakdown_url": {
+          "type": "string"
+        }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "title",
+          "claim",
+          "numbers",
+          "caveat",
+          "mapsTo",
+          "url",
+          "source",
+          "checked_on"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "claim": {
+            "type": "string"
+          },
+          "numbers": {
+            "type": "string"
+          },
+          "caveat": {
+            "type": "string"
+          },
+          "mapsTo": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "checked_on": {
+            "type": "string"
+          }
         }
       }
     },

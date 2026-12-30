@@ -25,8 +25,14 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: The demo plays before anything is installed
+        run: python3 examples/demo.py
       - name: Set up as a new person would
         run: printf 'Alex\nAmerica/New_York\nyes\n%s\n' "$RUNNER_TEMP/answers" | python3 scripts/setup.py
+      - name: The front page's own commands, typed as a new person types them
+        run: |
+          GET_WHAT_YOU_WANT_ANSWERS_DIR="$(mktemp -d)" python3 flow_runner.py --date "$(date +%F)" --next
+          python3 examples/demo.py
       - name: Made-up people use the program
         run: .venv/bin/python3 lab/run.py | tee -a "$GITHUB_STEP_SUMMARY"
         shell: bash

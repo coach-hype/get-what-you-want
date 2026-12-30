@@ -93,6 +93,9 @@ This repository was inspired by **Dan Koe**, "How to fix your entire life in 1 d
 - `scripts/render_public.py` — writes the public pages from `templates/` and the SSOT, with a `--check` mode.
 - `scripts/triadic.py` — checks that each doc is in its folder and writes the list of docs.
 - `scripts/check-private.mjs` — the privacy gate: no personal paths, keys or emails in public files.
+- `scripts/hero.py`, `scripts/demo_svg.py`, `scripts/art.py` — draw the pictures from the shared words and colors. `--check` finds a stale one.
+- `scripts/github_about.py` — sets the line GitHub shows beside the repo name.
+- `plugins/claude/`, `.claude-plugin/` — a small Claude Code plugin that sets the program up in its own folder.
 - `scripts/check_skill_safety.py` — scans every `SKILL.md` with the pinned SkillSpector version.
 - `scripts/check_skill_evals.py` — checks the eval file shape, duplicate prompts, and replays the sample session against real receipts.
 - `scripts/check_triadic_copy.py` — notices when the published triADiC rule differs from the original.
@@ -104,7 +107,6 @@ This repository was inspired by **Dan Koe**, "How to fix your entire life in 1 d
 - `lab/` — the test lab: made-up people use a throwaway copy of the program, and code checks what was saved. Start at `lab/README.md`.
 - `.github/workflows/lab.yml` — runs the lab on every pull request, with no keys and no way to write here.
 - `baseline/` — synthetic dialogue fixtures, event fields, and reproducible turn/dead-air baseline metrics (COA-1405).
-- `bin/run-all-tickets`, `runner/` — builds the open tickets one after another with an AI worker, checks and merges each one, then audits the result. Start at `runner/README.md`.
 
 ## More examples
 
