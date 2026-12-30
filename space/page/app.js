@@ -312,7 +312,11 @@
       card("daytime", "Six check-ins", "Short interrupts while the day is still happening, so you can catch a habit as it runs."),
       card("night_before", "Night plan", "Tomorrow is decided while you are calm: what is fixed, what matters, what to start with."),
       card("evening_synthesis", "Evening", "You turn the day into one lens to look through next."),
-      el("p", {}, "King and queen language comes from Jungian ideas (Moore and Gillette, The King Within). It is a way of seeing, not tested science. The play-first planning rules come from Neil Fiore, The Now Habit.")];
+      el("p", {}, "King and queen language comes from Jungian ideas (Moore and Gillette, The King Within). It is a way of seeing, not tested science. The play-first planning rules come from Neil Fiore, The Now Habit."),
+      ...(data.evidence || []).map((c) => el("div", { class: "card" },
+        el("h3", {}, c.title), el("p", {}, c.claim),
+        el("p", { class: "muted" }, c.numbers), el("p", { class: "muted" }, c.caveat),
+        el("p", { class: "muted" }, c.mapsTo), el("p", {}, el("a", { href: c.url }, c.source))))];
   }
 
   function hood() {
@@ -322,7 +326,14 @@
       card("Typed answers", "What you type here is saved word for word, then filed by the program that runs the questions. Until then it says waiting."),
       card("Nothing relies on memory", "The program holds the questions, their order and your place. Your assistant only speaks and listens."),
       card("Privacy", "Answers are yours. Sharing this project shares the empty system, never your words."),
-      el("p", {}, el("a", { href: "https://github.com/enclave402/get-what-you-want" }, "Read the code"))];
+      data.repo_url ? el("p", {}, el("a", { href: data.repo_url }, "Read the code")) : null];
+  }
+
+  function applyCredit(credit) {
+    for (const link of document.querySelectorAll("[data-credit]")) {
+      const url = credit && credit[link.dataset.credit];
+      if (url) link.setAttribute("href", url);
+    }
   }
 
   function render() {
@@ -346,6 +357,7 @@
       document.getElementById("sample").hidden = !TEST;
       host = await (TEST ? testHost() : window.claude ? claudeHost() : localHost());
       data = await host.load();
+      applyCredit(data.credit);
       view = data.today;
       render();
     } catch (err) {

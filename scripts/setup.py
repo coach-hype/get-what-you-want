@@ -5,7 +5,8 @@ What this is: one command that makes a private Python, installs the two
 packages, asks four questions and saves config.json, then checks the setup.
 Why it exists: typing every step by hand is easy to skip or get half right.
 Benefits: the folder ends with a private Python, your own settings and a
-doctor report in one run. If config.json already exists, nothing is changed.
+doctor report in one run. Run it again to repair missing packages. Your saved
+settings are never changed.
 How to use:
   python3 scripts/setup.py
   python3 scripts/setup.py --skip-install   # ask the four questions only (for tests)
@@ -208,7 +209,9 @@ def main(argv=None):
                         help="skip .venv and pip; ask the four questions and save only")
     args = parser.parse_args(argv)
     if has_config(ROOT):
-        print("config.json already exists. Nothing was changed.")
+        if not args.skip_install and not make_env(ROOT):
+            return 1
+        print("config.json already exists. Your settings were not changed.")
         return 0
     if not args.skip_install:
         if not make_env(ROOT):

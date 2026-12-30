@@ -8,6 +8,10 @@
   --void: #060A16; --navy: #0B0F19; --card: #141416; --raised: #1A1A1E;
   --line: #222226; --line-strong: #333338; --gold: #D9A352; --gold-hi: #D4BCA0;
   --white: #F5F0EB; --body: #D4CECA; --muted: #A39C96;
+  /* Pride: six rainbow stripes, then the trans flag. Light enough to read on --void. */
+  --pride-red: #FF6B70; --pride-orange: #FF9F45; --pride-yellow: #FFDD55;
+  --pride-green: #55D187; --pride-blue: #62A8FF; --pride-violet: #BE8CFF;
+  --trans-blue: #5BCEFA; --trans-pink: #F5A9B8;
   --display: "Montserrat", system-ui, sans-serif;
   --text: "Source Sans 3", system-ui, sans-serif;
   --label: "JetBrains Mono", ui-monospace, Menlo, monospace;

@@ -99,7 +99,6 @@ class DocsLayoutTests(StoreCase):
         listed = subprocess.run(["git", "ls-files", "-co", "--exclude-standard", "*.md"],
                                 cwd=ROOT, capture_output=True, text=True).stdout.split("\n")
         broken = [f"{name}: {target}" for name in listed if name and (ROOT / name).exists()
-                  and not name.startswith("runner/packets/")  # old tickets, kept as sent
                   for target in LINK.findall((ROOT / name).read_text("utf-8"))
                   if "://" not in target and not ((ROOT / name).parent / target).exists()]
         self.assertEqual(broken, [])

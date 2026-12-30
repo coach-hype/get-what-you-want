@@ -48,15 +48,22 @@ def face(name, file):
             f'src:url(data:font/woff2;base64,{data}) format("woff2")}}')
 
 
-def wave(color):
-    """Draw a voice: loud and uneven at the left, settled by the time it meets the pillar."""
+PRIDE = [f"pride-{name}" for name in ("red", "orange", "yellow", "green", "blue", "violet")]
+# Five bars of each stripe, then the trans flag, then gold where it meets the crown.
+STRIPES = ([name for name in PRIDE for _ in range(5)]
+           + [name for name in ("trans-blue", "trans-pink", "white", "trans-pink", "trans-blue")
+              for _ in range(2)] + ["gold"] * 3)
+
+
+def wave(colors, left=84, middle=506, gap=18, tall=40):
+    """Draw a voice: loud and uneven at the left, settled by the time it meets the crown."""
     bars = []
-    for step in range(43):
-        x = 84 + step * 18
-        calm = 1 - step / 42
-        tall = 5 + 40 * calm * abs(math.sin(step * 1.9) * math.cos(step * 3 / 5))
-        bars.append(f'<rect x="{x}" y="{506 - tall:.1f}" width="6" height="{2 * tall:.1f}" '
-                    f'rx="3" fill="{color}" opacity="{0.45 + 0.55 * (1 - calm):.2f}"/>')
+    last = len(STRIPES) - 1
+    for step, name in enumerate(STRIPES):
+        calm = 1 - step / last
+        half = 5 + tall * calm * abs(math.sin(step * 1.9) * math.cos(step * 3 / 5))
+        bars.append(f'<rect x="{left + step * gap}" y="{middle - half:.1f}" width="8" '
+                    f'height="{2 * half:.1f}" rx="4" fill="{colors[name]}"/>')
     return "".join(bars)
 
 
@@ -82,7 +89,7 @@ def draw():
 <text x="78" y="154" class="name">{escape(name)}</text>
 {lines}
 <text x="80" y="412" class="second">{escape(launch.second_line)}</text>
-{wave(colors["gold"])}
+{wave(colors)}
 <text x="80" y="594" class="credit">{escape(launch.tagline_new_year_credit, quote=False)}</text>
 </svg>
 '''

@@ -58,12 +58,6 @@ Each page has one right folder. [triADiC Governance](TRIADIC.md) says which.
 - [The unschedule](3-reference/unschedule.md)
 - [Voice endpointing and barge-in handling](3-reference/voice-adapter.md)
 - [Delivery and response watchdogs](3-reference/watchdogs.md)
-- [COA-1406 independent audit verdict](3-reference/audit/COA-1406.md)
-- [COA-1407 independent audit verdict](3-reference/audit/COA-1407.md)
-- [COA-1408 independent audit verdict](3-reference/audit/COA-1408.md)
-- [COA-1409 independent audit verdict](3-reference/audit/COA-1409.md)
-- [COA-1410 independent audit verdict](3-reference/audit/COA-1410.md)
-- [COA-1423: how the one home for values was built](3-reference/audit/COA-1423.md)
 
 ## 2. Docs: understand
 

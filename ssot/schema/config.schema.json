@@ -113,6 +113,34 @@
       "title": "BreakTier",
       "type": "object"
     },
+    "Button": {
+      "additionalProperties": false,
+      "description": "One drawn button on the front page.",
+      "properties": {
+        "file": {
+          "pattern": "^visual/[a-z-]+\\.svg$",
+          "title": "File",
+          "type": "string"
+        },
+        "words": {
+          "minLength": 1,
+          "title": "Words",
+          "type": "string"
+        },
+        "target": {
+          "pattern": "^#[a-z-]+$",
+          "title": "Target",
+          "type": "string"
+        }
+      },
+      "required": [
+        "file",
+        "words",
+        "target"
+      ],
+      "title": "Button",
+      "type": "object"
+    },
     "Capacity": {
       "additionalProperties": false,
       "description": "Capacity modes, their offers, and the step-down map.",
@@ -975,6 +1003,64 @@
       "title": "Endpointing",
       "type": "object"
     },
+    "EvidenceCard": {
+      "additionalProperties": false,
+      "description": "One evidence card shown on public pages, with its limit and source.",
+      "properties": {
+        "title": {
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "claim": {
+          "minLength": 1,
+          "title": "Claim",
+          "type": "string"
+        },
+        "numbers": {
+          "minLength": 1,
+          "title": "Numbers",
+          "type": "string"
+        },
+        "caveat": {
+          "minLength": 1,
+          "title": "Caveat",
+          "type": "string"
+        },
+        "mapsTo": {
+          "minLength": 1,
+          "title": "Mapsto",
+          "type": "string"
+        },
+        "url": {
+          "pattern": "^https://\\S+$",
+          "title": "Url",
+          "type": "string"
+        },
+        "source": {
+          "minLength": 1,
+          "title": "Source",
+          "type": "string"
+        },
+        "checked_on": {
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "title": "Checked On",
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "claim",
+        "numbers",
+        "caveat",
+        "mapsTo",
+        "url",
+        "source",
+        "checked_on"
+      ],
+      "title": "EvidenceCard",
+      "type": "object"
+    },
     "Install": {
       "additionalProperties": false,
       "description": "The skill folders the installer links here, and where old copies go.",
@@ -1320,10 +1406,77 @@
           "title": "Breakdown Url",
           "type": "string"
         },
-        "hosts": {
-          "minLength": 1,
-          "title": "Hosts",
+        "python_url": {
+          "pattern": "^https://\\S+$",
+          "title": "Python Url",
           "type": "string"
+        },
+        "four_rules_url": {
+          "pattern": "^https://\\S+$",
+          "title": "Four Rules Url",
+          "type": "string"
+        },
+        "skillspector_url": {
+          "pattern": "^https://\\S+$",
+          "title": "Skillspector Url",
+          "type": "string"
+        },
+        "setup_minutes": {
+          "minLength": 1,
+          "title": "Setup Minutes",
+          "type": "string"
+        },
+        "crisis_line": {
+          "minLength": 1,
+          "title": "Crisis Line",
+          "type": "string"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/EvidenceCard"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "book_url": {
+          "pattern": "^https://\\S+$",
+          "title": "Book Url",
+          "type": "string"
+        },
+        "book_library_url": {
+          "pattern": "^https://\\S+$",
+          "title": "Book Library Url",
+          "type": "string"
+        },
+        "memory_line": {
+          "minLength": 1,
+          "title": "Memory Line",
+          "type": "string"
+        },
+        "memory": {
+          "items": {
+            "$ref": "#/$defs/MemoryRow"
+          },
+          "minItems": 1,
+          "title": "Memory",
+          "type": "array"
+        },
+        "buttons": {
+          "items": {
+            "$ref": "#/$defs/Button"
+          },
+          "minItems": 1,
+          "title": "Buttons",
+          "type": "array"
+        },
+        "test_workflow": {
+          "pattern": "^[a-z-]+\\.yml$",
+          "title": "Test Workflow",
+          "type": "string"
+        },
+        "simulated_day": {
+          "$ref": "#/$defs/SocialProof"
         },
         "companion": {
           "$ref": "#/$defs/Companion"
@@ -1363,14 +1516,6 @@
           "minLength": 1,
           "title": "Evidence Intro",
           "type": "string"
-        },
-        "evidence": {
-          "items": {
-            "$ref": "#/$defs/SocialProof"
-          },
-          "minItems": 1,
-          "title": "Evidence",
-          "type": "array"
         },
         "day_pictures": {
           "items": {
@@ -1428,7 +1573,19 @@
         "letter_url",
         "x_post_url",
         "breakdown_url",
-        "hosts",
+        "python_url",
+        "four_rules_url",
+        "skillspector_url",
+        "setup_minutes",
+        "crisis_line",
+        "evidence",
+        "book_url",
+        "book_library_url",
+        "memory_line",
+        "memory",
+        "buttons",
+        "test_workflow",
+        "simulated_day",
         "companion",
         "on_ramp",
         "walkthroughs",
@@ -1436,7 +1593,6 @@
         "social_proof",
         "social_proof_closing",
         "evidence_intro",
-        "evidence",
         "day_pictures",
         "license_name",
         "license_holder",
@@ -1480,6 +1636,34 @@
         "space_mirror"
       ],
       "title": "Logging",
+      "type": "object"
+    },
+    "MemoryRow": {
+      "additionalProperties": false,
+      "description": "One thing an AI loses, what the program does about it, and the code.",
+      "properties": {
+        "forgets": {
+          "minLength": 1,
+          "title": "Forgets",
+          "type": "string"
+        },
+        "keeps": {
+          "minLength": 1,
+          "title": "Keeps",
+          "type": "string"
+        },
+        "code": {
+          "pattern": "^\\./[A-Za-z0-9_-]+(?:/[A-Za-z0-9_-]+)*\\.(?:py|json|md)$",
+          "title": "Code",
+          "type": "string"
+        }
+      },
+      "required": [
+        "forgets",
+        "keeps",
+        "code"
+      ],
+      "title": "MemoryRow",
       "type": "object"
     },
     "MicroSequence": {
@@ -2756,6 +2940,19 @@
           "default": null,
           "title": "Url Field"
         },
+        "code": {
+          "anyOf": [
+            {
+              "pattern": "^\\./[A-Za-z0-9_-]+(?:/[A-Za-z0-9_-]+)*\\.(?:py|json|md)$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Code"
+        },
         "checked_on": {
           "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
           "title": "Checked On",
@@ -2829,12 +3026,37 @@
           "minLength": 1,
           "title": "Note",
           "type": "string"
+        },
+        "space_label": {
+          "minLength": 1,
+          "title": "Space Label",
+          "type": "string"
+        },
+        "space_page": {
+          "pattern": "^[a-z]+/SPACE\\.md$",
+          "title": "Space Page",
+          "type": "string"
+        },
+        "tested_on": {
+          "anyOf": [
+            {
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tested On"
         }
       },
       "required": [
         "name",
         "setup_page",
-        "note"
+        "note",
+        "space_label",
+        "space_page"
       ],
       "title": "StartHost",
       "type": "object"

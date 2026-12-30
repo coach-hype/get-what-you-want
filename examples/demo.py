@@ -5,6 +5,7 @@ What this is: a demo that runs the real commands and prints what they say.
 Why it exists: seeing it work beats reading about it.
 Benefits: it takes seconds, and its folder is deleted when it ends.
 How to use it: python3 examples/demo.py
+  Before setup it plays the recording kept in README.md, and says so.
 One next step: open docs/1-tutorials/first-check-in.md and do it yourself.
 """
 import json
@@ -18,10 +19,16 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from ssot import loader  # noqa: E402
-
-SETTINGS = str(loader.ssot_paths()[loader.CONFIG_FILE])
 DAY = "2027-01-01"
+
+
+def recording():
+    """Print the last real run, which README.md keeps and a test compares."""
+    page = (ROOT / "README.md").read_text("utf-8")
+    print(page.split("<summary>Show the text</summary>", 1)[1]
+          .split("```text\n", 1)[1].split("\n```", 1)[0])
+    print("\nThis is a recording. To run it live: python3 scripts/setup.py",
+          file=sys.stderr)
 
 
 def run(folder, script, *args, words=None):
@@ -31,7 +38,7 @@ def run(folder, script, *args, words=None):
         said.write_text(words, "utf-8")
         args += ("--answer-file", str(said))
     env = dict(os.environ, GET_WHAT_YOU_WANT_ANSWERS_DIR=folder,
-               GET_WHAT_YOU_WANT_CONFIG=SETTINGS)
+               GET_WHAT_YOU_WANT_CONFIG=str(loader.ssot_paths()[loader.CONFIG_FILE]))
     done = subprocess.run([sys.executable, str(ROOT / script), *args],
                           env=env, capture_output=True, text=True, check=True)
     return json.loads(done.stdout)
@@ -79,4 +86,11 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        if "--recorded" in sys.argv[1:]:
+            raise SystemExit
+        from ssot import loader
+    except SystemExit:
+        recording()
+    else:
+        main()

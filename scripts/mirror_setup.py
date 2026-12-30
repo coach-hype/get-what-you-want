@@ -74,6 +74,8 @@ PRE_RE = re.compile(
 MANIFEST_RE = re.compile(
     r'<script type="application/json" id="bundle-manifest">(?P<body>.*?)</script>',
     re.S)
+ROOT_TOKENS_RE = re.compile(r":root\s*\{(?P<body>[^}]*)\}", re.S)
+TOKEN_DECL_RE = re.compile(r"(--[\w-]+)\s*:\s*([^;]+);")
 
 
 def refuse(msg):
@@ -109,15 +111,37 @@ def load_config(bundle_dir, config_arg):
     return config, str(path)
 
 
-def manifest_for(files, questions):
+def load_tokens(bundle_dir):
+    """Read the Coach Hype colour and type variables from visual/tokens.css."""
+    path = Path(bundle_dir) / "visual" / "tokens.css"
+    try:
+        text = path.read_text(encoding="utf-8")
+    except OSError as e:
+        refuse(f"cannot read tokens file {path} (error: {e}). Why: the setup "
+               f"page wears the same colours and type as the other pages. "
+               f"Fix: restore visual/tokens.css in {bundle_dir} and re-run.")
+    match = ROOT_TOKENS_RE.search(text)
+    if not match:
+        refuse(f"tokens file {path} has no :root variables. Why: the setup "
+               f"page reads its colours and type from there. "
+               f"Fix: restore the :root block in {path} and re-run.")
+    pairs = TOKEN_DECL_RE.findall(match.group("body"))
+    if not pairs:
+        refuse(f"tokens file {path} has no CSS variables. Why: the setup "
+               f"page reads its colours and type from there. "
+               f"Fix: restore the variables in {path} and re-run.")
+    return "".join(f"{name}:{value.strip()};" for name, value in pairs)
+
+
+def manifest_for(files, questions, launch):
     return {
         "bundle": "get-what-you-want-flow",
         "bundle_version": BUNDLE_VERSION,
         "questions_version": questions.get("version"),
         "logging_model": "one-leg: answers file sole source of truth; "
                          "Space mirror optional/may lag; no Dropbox patch",
-        "attribution": "Adapted from Dan Koe, 'How to fix your entire life "
-                       "in 1 day', via Ariana Pineda's Instagram breakdown. "
+        "attribution": f"Adapted from Dan Koe, '{launch.get('article_title', '')}', "
+                       "via Ariana Pineda's Instagram breakdown. "
                        "Wording is an adaptation, not Dan Koe verbatim.",
         "files": {name: {"sha256": sha256_bytes(data), "bytes": len(data)}
                   for name, data in files.items()},
@@ -134,7 +158,9 @@ def render(bundle_dir, files, config):
         schedule = registry_mod.schedule_config(config, questions)
     except registry_mod.RegistryError as e:
         refuse(str(e))
-    manifest = manifest_for(files, questions)
+    launch = config.get("launch", {})
+    manifest = manifest_for(files, questions, launch)
+    tokens_css = load_tokens(bundle_dir)
     person = config.get("person", {})
     name = person.get("name", "you")
     host = person.get("host")
@@ -184,13 +210,37 @@ def render(bundle_dir, files, config):
     ssot_code_html = ", ".join(f"<code>{esc(n)}</code>" for n in SETUP_EMBED_FILES)
     slug_text = (f" Space mirror <code>{esc(slug)}</code> is optional and may "
                  f"lag; it never blocks logging." if slug else "")
+    attribution_html = (
+        f"adapted from Dan Koe, “{esc(launch.get('article_title', ''))}” "
+        f"(<a href=\"{esc(launch.get('letter_url', ''))}\">letter</a> · "
+        f"<a href=\"{esc(launch.get('x_post_url', ''))}\">X</a>), via "
+        f"Ariana Pineda’s <a href=\"{esc(launch.get('breakdown_url', ''))}\">"
+        "Instagram breakdown</a>. Wording below is an adaptation, not Dan Koe "
+        "verbatim.")
+    style = (
+        f":root{{{tokens_css}}}body{{font-family:var(--text);max-width:760px;"
+        "margin:2rem auto;padding:0 1rem;line-height:1.55;color:var(--body);"
+        "background:var(--void)}"
+        "h1{font-family:var(--display);color:var(--white);font-weight:700}"
+        "a{color:var(--gold)}"
+        "code,pre{font-family:var(--label);font-size:.85em}"
+        "pre{background:var(--card);color:var(--white);border:1px solid var(--line);"
+        "padding:1rem;overflow:auto;border-radius:8px;white-space:pre-wrap;"
+        "word-break:break-word}"
+        "li{margin:.6rem 0}.sched{color:var(--muted)}"
+        "button{font-family:var(--text);padding:.6rem 1rem;border-radius:999px;"
+        "border:1px solid var(--gold);background:var(--raised);color:var(--white);"
+        "cursor:pointer}"
+        "table{border-collapse:collapse;font-size:.8em}"
+        "td{border-top:1px solid var(--line);padding:.35rem .5rem;"
+        "vertical-align:top;word-break:break-all}")
     page = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Get What You Want flow — self-contained setup</title>
-<style>body{{font-family:Georgia,serif;max-width:760px;margin:2rem auto;padding:0 1rem;line-height:1.55;color:#1c1917;background:#faf7f2}}h1{{font-style:italic}}code,pre{{font-family:ui-monospace,monospace;font-size:.85em}}pre{{background:#1c1917;color:#faf7f2;padding:1rem;overflow:auto;border-radius:8px;white-space:pre-wrap;word-break:break-word}}li{{margin:.6rem 0}}.sched{{color:#78716c}}button{{padding:.6rem 1rem;border-radius:999px;border:1px solid #1c1917;background:#fff;cursor:pointer}}table{{border-collapse:collapse;font-size:.8em}}td{{border-top:1px solid #d6d3d1;padding:.35rem .5rem;vertical-align:top;word-break:break-all}}</style></head><body>
+<style>{style}</style></head><body>
 <h1>what you want.</h1>
 <p><strong>What this is:</strong> a self-contained setup page for the Get What You Want daily flow — morning excavation, daytime interrupts, night-before plan, evening synthesis ({total} exact questions, {counts['slots']} slots across {counts['slot_questions']} questions). No external assets; save this one file and it works offline, with any LLM. Bundle version {BUNDLE_VERSION}; questions version {esc(questions.get('version'))}; registry version {esc(questions.get('registry_version'))}. Configured for {esc(name)} in {esc(tz)}.{host_text}</p>
 <p><strong>Why it exists:</strong> LLM turns are stateless and context dilutes, so agents improvise questions. This system holds state in files: one questions single-source-of-truth, an append-only answers file, and a fail-closed runner.</p>
-<p><strong>Attribution:</strong> adapted from Dan Koe, “How to fix your entire life in 1 day” (<a href="https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1">letter</a> · <a href="https://x.com/thedankoe/status/2010751592346030461">X</a>), via Ariana Pineda’s <a href="https://www.instagram.com/share/BAgcXOvWs7">Instagram breakdown</a>. Wording below is an adaptation, not Dan Koe verbatim.</p>
+<p><strong>Attribution:</strong> {attribution_html}</p>
 <p><strong>Logging (one leg):</strong> the answers file written by <code>flow_runner.py</code>, confirmed by its hash receipt, is the sole source of truth.{slug_text} No Dropbox state patch is part of logging.</p>
 <p><strong>How to use it:</strong> 1) Save the {len(SETUP_EMBED_FILES)} blocks at the bottom as {ssot_code_html} in one folder, keeping the <code>ssot/</code> subfolder (keep the bundle's <code>scripts/</code> and <code>INSTALL.md</code> too when sharing the full skill; this page embeds the canonical SSOT files). 2) Install the one dependency, Pydantic, in that folder: <code>python3 -m venv .venv &amp;&amp; . .venv/bin/activate &amp;&amp; pip install -r requirements.txt</code>. 3) Point your agent at <code>SKILL.md</code>. 4) Each session it runs <code>flow_runner.py --date YYYY-MM-DD --next</code>, asks only that exact question, and logs your verbatim answer (multi-part questions: <code>--partial</code> per required slot until all slots fill, then <code>--log</code>; missed question: <code>--nudge</code> once, <code>--skip</code>, backfill with <code>--late</code>). <strong>Next step:</strong> run <code>python3 flow_runner.py --date $(TZ={esc(tz)} date +%F) --next</code> and answer the exact question it prints.</p>
 <p><button onclick="const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([document.documentElement.outerHTML],{{type:'text/html'}}));a.download='get-what-you-want-setup.html';a.click()">Download this setup page</button></p>

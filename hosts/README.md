@@ -8,12 +8,12 @@
 
 | Assistant | Set up | Page you can look at | Tested from start to finish |
 |---|---|---|---|
-| Claude Duet, or Claude | [setup](claude/SETUP.md) | [page](claude/SPACE.md) | Not yet |
+| Claude Duet | [setup](claude/SETUP.md) | [page](claude/SPACE.md) | Not yet |
+| Muse Bot | [setup](muse/SETUP.md) | [page](muse/SPACE.md) | Not yet |
 | ChatGPT Dots | [setup](chatgpt/SETUP.md) | [your computer](other/SPACE.md) | Not yet |
 | Grok Bot | [setup](grok/SETUP.md) | [your computer](other/SPACE.md) | Not yet |
-| Muse Bot | [setup](muse/SETUP.md) | [page](muse/SPACE.md) | Not yet |
-| Any other, by voice or by typing | [setup](SETUP.md) | [your computer](other/SPACE.md) | Not yet |
+| Any other assistant | [setup](SETUP.md) | [your computer](other/SPACE.md) | Not yet |
 
-"Tested" means a person did all of this on a clean account: set it up, had a voice or typed check-in, lost the chat, and came back the next day. When you have done it, change your row to the date and the way you did it.
+"Tested" means a person did all of this on a clean account: set it up, had a voice or typed check-in, lost the chat, and came back the next day. When you have done it, put the date in `tested_on` for that assistant in `ssot/config.example.json`, then run `python3 scripts/render_public.py`.
 
 It was built first for voice assistants you can talk over. It also works by typing, one message at a time.

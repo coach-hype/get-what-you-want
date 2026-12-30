@@ -15,6 +15,15 @@
 5. When someone says "check in" or "start my flow" elsewhere, point them to their "Get What You Want" thread.
 6. Personal touches on the page go through [space/PERSONAL.md](space/PERSONAL.md).
 
-## ADHD retention design standard (owner 2026-12-28)
+## Changing anything a person sees
 
-Oliver 2026-12-28: "These principles must underpin all design for the site." Any change to a screen a person sees follows `~/Documents/Machine-Norms/standards/ADHD-RETENTION-DESIGN-STANDARD.md`. Run `node "$HOME/Documents/Machine-Norms/bin/check-adhd-retention.mjs" .` and put its `ADHD-RETENTION:` proof line in the pull request. That command runs on the owner's machine only. Outside contributors without that folder run `bash scripts/check-all.sh` instead, the public check in [CONTRIBUTING.md](CONTRIBUTING.md), and paste its output in the pull request.
+These are the parts of our ADHD-RETENTION-DESIGN-STANDARD that a change here must pass:
+
+1. **One next step.** Each screen names one thing to do now.
+2. **No dead taps.** Every button changes something you can see.
+3. **Nothing to hold in your head.** Show the place, the state and the choice.
+4. **No shame.** Stopping, skipping and coming back late are all fine.
+5. **Still by default.** Nothing moves or plays until the person asks.
+6. **Readable by everyone.** Pictures have words, and text has strong contrast. See [ACCESSIBILITY.md](ACCESSIBILITY.md).
+
+Then run `bash scripts/check-all.sh` and paste its output in the pull request. The maintainer adds the `ADHD-RETENTION:` line.

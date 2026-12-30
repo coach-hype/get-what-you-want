@@ -1,0 +1,12 @@
+{
+  "name": "get-what-you-want",
+  "owner": { "name": "Coach Hype LLC", "url": "https://coachhype.com" },
+  "metadata": { "description": "Free, open-source, voice-first. Built for ADHD brains." },
+  "plugins": [
+    {
+      "name": "get-what-you-want",
+      "source": "./plugins/claude",
+      "description": "Sets up the Get What You Want daily check-ins on your computer. Free, open-source, voice-first. Built for ADHD brains."
+    }
+  ]
+}
