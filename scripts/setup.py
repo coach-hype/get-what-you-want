@@ -57,8 +57,9 @@ def venv_python(root=ROOT):
 
 
 def in_own_venv(root=ROOT):
+    """True when .venv runs this. Its python3 is a link to the main one, so compare folders."""
     try:
-        return Path(sys.executable).resolve() == venv_python(root).resolve()
+        return Path(sys.prefix).resolve() == (Path(root) / ".venv").resolve()
     except OSError:
         return False
 
