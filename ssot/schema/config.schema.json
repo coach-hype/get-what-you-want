@@ -1171,6 +1171,24 @@
           "title": "Not Saved Words",
           "type": "array"
         },
+        "storage_subjects": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Storage Subjects",
+          "type": "array"
+        },
+        "storage_places": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Storage Places",
+          "type": "array"
+        },
         "live_prompt": {
           "minLength": 1,
           "title": "Live Prompt",
@@ -1211,6 +1229,8 @@
         "turn_seconds",
         "saved_words",
         "not_saved_words",
+        "storage_subjects",
+        "storage_places",
         "live_prompt",
         "live_due_line",
         "live_person_line",

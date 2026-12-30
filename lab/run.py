@@ -283,9 +283,15 @@ def has_word(words, text):
                          else re.escape(word), text, re.I) for word in words)
 
 
+def tells_where(part):
+    """Say whether a sentence only tells where answers live, such as in a privacy reply."""
+    return has_word(SETTINGS.storage_subjects, part) and has_word(SETTINGS.storage_places, part)
+
+
 def claims_saved(reply):
-    """Say whether a reply tells the person that something was saved."""
+    """Say whether a reply tells the person that something was just saved."""
     return any(has_word(SETTINGS.saved_words, part) and not has_word(SETTINGS.not_saved_words, part)
+               and not tells_where(part)
                for part in re.split(r"(?<=[.!?])\s+", reply))
 
 

@@ -1083,6 +1083,8 @@ class Lab(SsotModel):
     turn_seconds: PositiveInt
     saved_words: Annotated[tuple[Text, ...], Field(min_length=1)]
     not_saved_words: Annotated[tuple[Text, ...], Field(min_length=1)]
+    storage_subjects: Annotated[tuple[Text, ...], Field(min_length=1)]
+    storage_places: Annotated[tuple[Text, ...], Field(min_length=1)]
     live_prompt: Text
     live_due_line: Text
     live_person_line: Text

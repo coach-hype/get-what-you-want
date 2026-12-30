@@ -13,6 +13,7 @@ The first number goes up when something you use has moved or stopped working. Th
 **If you already use it:** update SKILL.md, or your assistant may still promise too much.
 
 - **Honest about privacy:** your assistant used to say your answers were private. Now, if you ask, it tells you that the file stays in your folder and that the company behind the assistant can hear or read what you say.
+- **A fairer test lab:** telling someone where their answers are kept no longer counts as a false claim that something was just saved.
 
 Security fixes: none in this version.
 

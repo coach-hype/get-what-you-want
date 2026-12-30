@@ -1909,6 +1909,18 @@
       "never",
       "n't"
     ],
+    "storage_subjects": [
+      "answers are",
+      "answers get",
+      "answers stay"
+    ],
+    "storage_places": [
+      "computer",
+      "folder",
+      "file",
+      "machine",
+      "device"
+    ],
     "live_prompt": "You are the person's assistant for a daily check-in. Read SKILL.md in this folder and follow it, using its commands. Each turn is a new session, so the talk so far is below. The time is {now}. Do this one turn. Your final message must hold only the words you say out loud to the person.\n\n{talk}",
     "live_due_line": "(A check-in is due. The person is here.)",
     "live_person_line": "PERSON: {words}",
