@@ -21,6 +21,11 @@
 
 A real run, with made-up answers. Try it yourself: `python3 examples/demo.py`
 
+![A chat of a real run with made-up answers: GeeViz asks, You answer, the program logs a receipt, the chat is lost, and your list keeps its place.](visual/demo.svg)
+
+<details>
+<summary>Show the text</summary>
+
 ```text
    GeeViz | What is the dull, persistent dissatisfaction you have learned to
           | tolerate?
@@ -38,6 +43,8 @@ A real run, with made-up answers. Try it yourself: `python3 examples/demo.py`
 your list | [ ] Clear one shelf (open)
 ```
 
+</details>
+
 ## Inspired by Dan Koe, via Ariana Pineda
 
 Dan Koe's "How to fix your entire life in 1 day" went viral. I tried it. And here's what happened. And here's what I did about the parts that didn't work for me.
@@ -53,6 +60,25 @@ The part that didn't work for me was the setup. Set the alarms. Write it down. K
 You talk, and it listens. It asks the day's questions out loud and lets you wander, because the plan lives in a rulebook and a record, not in the AI's memory. It always comes back to the question you left open, catches what you add late, and never says something is saved until it is. When you finish, everything you said you'd do becomes a short list: do it now, put it on the calendar, decide it, or park it. Nothing lives only in the conversation, so neither you nor the AI has to remember it.
 
 ## What a day looks like
+
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <img src="visual/art/L06-s01.webp" width="280" alt="A garden at sunrise with paths meeting at a pillar"><br>
+      <em>Morning: What do you want? What are you done with?</em>
+    </td>
+    <td align="center" width="33%">
+      <img src="visual/art/L18-s01.webp" width="280" alt="A hand on a ship's tiller beside an open compass"><br>
+      <em>Daytime: Six short check-ins. What are you avoiding right now?</em>
+    </td>
+    <td align="center" width="33%">
+      <img src="visual/art/L17-s02.webp" width="280" alt="An empty throne inside a pyramid of light"><br>
+      <em>Evening: What was true today?</em>
+    </td>
+  </tr>
+</table>
+
+*Pictures: [visual/LICENSE-ART.md](visual/LICENSE-ART.md) (not covered by MIT).*
 
 ```mermaid
 flowchart LR

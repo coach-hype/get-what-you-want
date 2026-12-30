@@ -53,4 +53,7 @@ python3 "$ROOT/scripts/render_public.py" --check
 echo "[+] The banner matches the words and colors it is drawn from"
 python3 "$ROOT/scripts/hero.py" --check
 
+echo "[+] Demo picture matches examples/demo.py"
+python3 "$ROOT/scripts/demo_svg.py" --check
+
 echo "PASS: COA-1416 cold-boot portability, setup regeneration, and zero-dead-air metrics"
