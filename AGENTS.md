@@ -17,4 +17,4 @@
 
 ## ADHD retention design standard (owner 2026-12-28)
 
-Oliver 2026-12-28: "These principles must underpin all design for the site." Any change to a screen a person sees follows `~/Documents/Machine-Norms/standards/ADHD-RETENTION-DESIGN-STANDARD.md`. Run `node "$HOME/Documents/Machine-Norms/bin/check-adhd-retention.mjs" .` and put its `ADHD-RETENTION:` proof line in the pull request.
+Oliver 2026-12-28: "These principles must underpin all design for the site." Any change to a screen a person sees follows `~/Documents/Machine-Norms/standards/ADHD-RETENTION-DESIGN-STANDARD.md`. Run `node "$HOME/Documents/Machine-Norms/bin/check-adhd-retention.mjs" .` and put its `ADHD-RETENTION:` proof line in the pull request. That command runs on the owner's machine only. Outside contributors without that folder run `bash scripts/check-all.sh` instead, the public check in [CONTRIBUTING.md](CONTRIBUTING.md), and paste its output in the pull request.
