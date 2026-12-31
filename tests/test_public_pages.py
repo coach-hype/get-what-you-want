@@ -29,9 +29,10 @@ PRIVATE_PATHS = (
 )
 
 
-def render_part(launch):
+def credit_line(launch):
     """Return the shared credit line with today's values in it."""
-    words = (ROOT / "templates" / "parts" / "credit-adapts.part").read_text("utf-8").strip()
+    lines = (ROOT / "templates" / "words.txt").read_text("utf-8").splitlines()
+    words = next(line for line in lines if line.startswith("credit-adapts: ")).split(": ", 1)[1]
     return re.sub(r"\{\{launch\.([a-z_]+)\}\}", lambda match: getattr(launch, match[1]), words)
 
 
@@ -67,14 +68,14 @@ class PublicPagesTests(StoreCase):
 
     def test_a_changed_link_reaches_the_marked_words_of_a_page_written_by_hand(self):
         launch = self.launch()
-        root = self.filled_site("marked", "My own words.\n\n<!-- fill {{part:credit-adapts}} -->"
-                                "\nold\n<!-- /fill -->\n\nSee <!-- fill [the code]({{launch.repo_url}}"
-                                "/issues) -->old<!-- /fill -->, and {{this}} stays.\n")
+        root = self.filled_site("marked", "My own words.\n\n<!-- fill credit-adapts -->"
+                                "\nold\n<!-- /fill -->\n\nSee <!-- fill letter-link -->"
+                                "<!-- /fill -->, and {{this}} stays.\n")
         self.assertIn("NOTES.md", self.check_site(root, "--check").stderr)
         self.assertEqual(self.check_site(root).returncode, 0)
         text = (root / "NOTES.md").read_text("utf-8")
-        self.assertIn(f"\n{render_part(launch)}\n<!-- /fill -->", text)
-        self.assertIn(f"-->[the code]({launch.repo_url}/issues)<!-- /fill -->, and {{{{this}}}} stays.", text)
+        self.assertIn(f"\n{credit_line(launch)}\n<!-- /fill -->", text)
+        self.assertIn(f"-->[letter]({launch.letter_url})<!-- /fill -->, and {{{{this}}}} stays.", text)
         self.assertTrue(text.startswith("My own words.\n"))
         self.assertEqual(self.check_site(root, "--check").returncode, 0)
 
@@ -98,7 +99,7 @@ class PublicPagesTests(StoreCase):
             "product link": f"Try {launch.products[0].url}/start.\n",
             "title on two lines": "\"" + launch.article_title.replace(" life", "\nlife") + "\"\n",
             "company": f"(c) {launch.license_holder}\n",
-            "inside a mark": f"<!-- fill {launch.letter_url} -->{launch.letter_url}<!-- /fill -->\n",
+            "beside a mark": f"<!-- fill letter-link --><!-- /fill --> {launch.letter_url}\n",
         }
         for number, (name, page) in enumerate(cases.items()):
             with self.subTest(name):
@@ -115,9 +116,9 @@ class PublicPagesTests(StoreCase):
         self.assertEqual(done.returncode, 1)
         self.assertIn("templates/EXTRA.md.tmpl", done.stderr)
 
-    def test_a_mark_that_never_closes_and_a_missing_part_are_refused(self):
-        for number, page in enumerate(("<!-- fill {{launch.repo_url}} -->\nx\n",
-                                       "<!-- fill {{part:nothing}} -->x<!-- /fill -->\n")):
+    def test_a_mark_that_never_closes_or_names_no_words_is_refused(self):
+        for number, page in enumerate(("<!-- fill letter-link -->\nx\n",
+                                       "<!-- fill nothing-here -->x<!-- /fill -->\n")):
             with self.subTest(page):
                 done = self.check_site(self.filled_site(f"broken{number}", page), "--check")
                 self.assertEqual(done.returncode, 1)

@@ -1,0 +1,33 @@
+# What this is: the words that pages written by hand take from ssot/, one entry to a line.
+# Why it exists: a link or a name typed on each page goes stale on the page you forget.
+# Benefits: change a value in ssot/, or a credit line here, and every page follows.
+# How to use it: put <!-- fill NAME --><!-- /fill --> on a page, where NAME starts a line below.
+# One next step: run python3 scripts/render_public.py.
+ariana-breakdown: [Ariana Pineda's Instagram breakdown]({{launch.breakdown_url}})
+art-copyright: Copyright (c) {{launch.license_year}} {{launch.license_holder}}. All rights reserved, except as given below.
+book-library: [look for a library copy]({{launch.book_library_url}})
+book-shop: [Buy it]({{launch.book_url}})
+breakdown-link: [breakdown]({{launch.breakdown_url}})
+companion-name: {{launch.companion.name}}
+companion-other-name: {{launch.companion.aliases.0}}
+credit-adapts: This project adapts Dan Koe's "{{launch.article_title}}" ([letter]({{launch.letter_url}}), [X post]({{launch.x_post_url}})), via Ariana Pineda's [breakdown]({{launch.breakdown_url}}).
+credit-baseline: Adapted from **Dan Koe**, "{{launch.article_title}}" — [letter version]({{launch.letter_url}}) and [X version]({{launch.x_post_url}}) — via **Ariana Pineda's** Instagram breakdown, [Watch the breakdown]({{launch.breakdown_url}}).
+credit-build: **Attribution — keep on every surface, including the built Space:** adapted from Dan Koe, "{{launch.article_title}}" ({{launch.letter_url}} · {{launch.x_post_url}}), via Ariana Pineda's Instagram breakdown ({{launch.breakdown_url}}). Question wording is an adaptation, not Dan Koe verbatim.
+credit-contract: Attribution (keep everywhere): adapted from **Dan Koe**, "{{launch.article_title}}" (letter: {{launch.letter_url}} ; X: {{launch.x_post_url}}), via **Ariana Pineda's** Instagram breakdown ({{launch.breakdown_url}}). Question wording is an adaptation, not Dan Koe verbatim.
+credit-inspired: This repository was inspired by **Dan Koe**, "{{launch.article_title}}" ([letter]({{launch.letter_url}}), [X post]({{launch.x_post_url}})), via **Ariana Pineda's** [Instagram breakdown]({{launch.breakdown_url}}). The question wording is an adaptation, not verbatim.
+credit-keep: Inspired by **Dan Koe**, "{{launch.article_title}}" ([letter]({{launch.letter_url}}), [X post]({{launch.x_post_url}})), via **Ariana Pineda's** [breakdown]({{launch.breakdown_url}}). The question wording is an adaptation. Keep this credit on every copy.
+credit-lab: **Credit:** the program adapts Dan Koe's "{{launch.article_title}}" ([letter]({{launch.letter_url}}), [X post]({{launch.x_post_url}})), via Ariana Pineda's [breakdown]({{launch.breakdown_url}}).
+credit-ledger: Adapted from Dan Koe, "{{launch.article_title}}" ([letter]({{launch.letter_url}}), [X]({{launch.x_post_url}})), via Ariana Pineda's [Instagram breakdown]({{launch.breakdown_url}}). Wording is an adaptation, not verbatim.
+credit-space: Attribution (keep everywhere): adapted from **Dan Koe**, "{{launch.article_title}}" ({{launch.letter_url}} ; {{launch.x_post_url}}), via **Ariana Pineda's** Instagram breakdown ({{launch.breakdown_url}}). Wording is an adaptation, not Dan Koe verbatim. The Space links all three sources (`SOURCE_REFERENCES` in `data.ts`).
+credit-ssot: **Credit:** adapted from Dan Koe, "{{launch.article_title}}" ([letter]({{launch.letter_url}}), [X]({{launch.x_post_url}})), via [Ariana Pineda's breakdown]({{launch.breakdown_url}}).
+issue-list: [GitHub issues]({{launch.repo_url}}/issues)
+lab-runs: [Test lab runs]({{launch.repo_url}}/actions/workflows/{{launch.test_workflow}})
+letter-link: [letter]({{launch.letter_url}})
+letter-title: "{{launch.article_title}}"
+open-an-issue: [open an issue]({{launch.repo_url}}/issues/new)
+product-names: {{launch.products.0.name}}, {{launch.products.1.name}}, {{launch.products.2.name}} and {{launch.products.3.name}}
+rel8r-site: {{launch.products.rel8r.where}}
+security-tab: [Security tab]({{launch.repo_url}}/security)
+stuck-form: [tell us]({{launch.repo_url}}/issues/new?template=i-got-stuck.md)
+x-link-original: [original X post]({{launch.x_post_url}})
+x-link: [X post]({{launch.x_post_url}})

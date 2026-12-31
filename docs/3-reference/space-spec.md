@@ -14,7 +14,7 @@ folder: `wordCloud.ts` and `analysis.ts` (verbatim source), `data.ts` and
 `data.ts` and the cloud measures text in the theme's typeface), and
 `docs/3-reference/data-contract.md` (schema, actions, canonical keys).
 
-<!-- fill Attribution (keep everywhere): adapted from **Dan Koe**, "{{launch.article_title}}" ({{launch.letter_url}} ; {{launch.x_post_url}}), via **Ariana Pineda's** Instagram breakdown ({{launch.breakdown_url}}). Wording is an adaptation, not Dan Koe verbatim. The Space links all three sources (`SOURCE_REFERENCES` in `data.ts`). -->
+<!-- fill credit-space -->
 Attribution (keep everywhere): adapted from **Dan Koe**, "How to fix your entire life in 1 day" (https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1 ; https://x.com/thedankoe/status/2010751592346030461), via **Ariana Pineda's** Instagram breakdown (https://www.instagram.com/share/BAgcXOvWs7). Wording is an adaptation, not Dan Koe verbatim. The Space links all three sources (`SOURCE_REFERENCES` in `data.ts`).
 <!-- /fill -->
 
@@ -57,7 +57,7 @@ stuff"**; the daily surface keeps one plain sentence plus the attribution line.
   host card, mono-capped nav groups (Today: answer today / your patterns,
   with count badges; You: concepts / evidence / the tech stuff; Archive:
   history, badge = days logged), footer with online dot, last-answer date,
-  REL8R logo + <!-- fill {{launch.products.rel8r.where}} -->rel8r.me<!-- /fill -->.
+  REL8R logo + <!-- fill rel8r-site -->rel8r.me<!-- /fill -->.
 - **Ticker strip** above everything: tagline left ("Your words, kept" on phone;
   "Your life, measured by the words you keep · reviewed daily" wider), today's
   progress right ("N of 27 answered today") — never hidden or truncated.

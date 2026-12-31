@@ -25,13 +25,13 @@ USAGE
   {{scan.whole.score}} is a value from visual/scan.json, the safety scan.
   {{launch.products.rel8r.url}} picks a list item by its name, so a new order
   changes nothing.
-  {{part:credit}} is templates/parts/credit.part, for words many pages share.
 
   A page written by hand has no template. Mark only the words that hold a
   value, and the rest of the page stays yours:
-    <!-- fill [our code]({{launch.repo_url}}) -->[our code](...)<!-- /fill -->
-  Everything between the two marks is written for you. A name or link typed
-  anywhere else is refused, unless the page is in RECORDS below.
+    <!-- fill letter-link --><!-- /fill -->
+  The line that starts with letter-link in templates/words.txt is written
+  between the two marks. A name or link typed anywhere else is refused, unless
+  the page is in RECORDS below.
 
 RECOMMENDED NEXT STEP
   Run: python3 scripts/render_public.py --check
@@ -55,8 +55,8 @@ SCAN = "visual/scan.json"
 START = re.compile(r"\{\{start:([A-Za-z ]+)\}\}")
 ASK = re.compile(r"\{\{ask:([a-z0-9_]+)\}\}")
 RUN = re.compile(r"\{\{run:(examples/[a-z0-9_/-]+\.py)\}\}")
-PART = re.compile(r"\{\{part:([a-z-]+)\}\}")
-MARK = re.compile(r"(<!-- fill (.+?) -->\n?)(.*?)(\n?<!-- /fill -->)", re.S)
+WORDS = "templates/words.txt"
+MARK = re.compile(r"(<!-- fill ([a-z0-9-]+) -->\n?)(.*?)(\n?<!-- /fill -->)", re.S)
 LINK = re.compile(r"https?://[^\s<>)\"'`]+")
 # Pages that say what was true on their date. A changed value must not rewrite them.
 RECORDS = {
@@ -148,8 +148,6 @@ def render(text, config):
         if host is None:
             raise AttributeError(f"launch.start.hosts has no {match[1]!r}")
         return config.launch.start.text_for(host, config.launch.repo_url)
-    text = PART.sub(lambda match: (ROOT / "templates" / "parts" / f"{match[1]}.part")
-                    .read_text("utf-8").rstrip("\n"), text)
     filled = FOR.sub(repeat, text)
     filled = ASK.sub(question_of, FIELD.sub(fill, filled))
     return RUN.sub(output_of, START.sub(start_message, filled))
@@ -174,18 +172,24 @@ def by_hand(root):
     return sorted(page for page in set(found) - made if page.is_file())
 
 
+def shared_words(root):
+    """Return each entry of templates/words.txt by its name."""
+    lines = (root / WORDS).read_text("utf-8").splitlines()
+    return dict(line.split(": ", 1) for line in lines if line and not line.startswith("#"))
+
+
 def pages(root, config):
     """Yield (target, text) for every page that shows an SSOT value."""
     for template, target in templates(root):
         yield target, render(template.read_text("utf-8"), config)
+    words = {name: render(text, config) for name, text in shared_words(root).items()}
     for page in by_hand(root):
         text = page.read_text("utf-8")
         if text.count("<!-- fill ") != len(MARK.findall(text)):
             raise AttributeError(f"{page.relative_to(root)} has a fill mark that "
-                                 "never closes with <!-- /fill -->")
+                                 "is not <!-- fill NAME -->...<!-- /fill -->")
         if MARK.search(text):
-            yield page, MARK.sub(
-                lambda match: match[1] + render(match[2], config) + match[4], text)
+            yield page, MARK.sub(lambda match: match[1] + words[match[2]] + match[4], text)
 
 
 def owned_values(launch):
@@ -225,9 +229,8 @@ def retyped(root, config):
     homes = {home(link): path for link, path in links.items()
              if path.count(".") == 1 or path.startswith("launch.products.")}
     sources = [(path, path.read_text("utf-8")) for path, _ in templates(root)]
-    sources += [(path, path.read_text("utf-8"))
-                for path in sorted((root / "templates").rglob("*.part"))]
-    sources += [(page, MARK.sub(lambda match: match[2], page.read_text("utf-8")))
+    sources += [(root / WORDS, (root / WORDS).read_text("utf-8"))]
+    sources += [(page, MARK.sub(" ", page.read_text("utf-8")))
                 for page in by_hand(root)
                 if page.relative_to(root).as_posix() not in RECORDS]
     found = []
@@ -259,9 +262,9 @@ def main(argv=None) -> int:
         found = list(pages(root, config))
         typed = retyped(root, config)
     except (AttributeError, IndexError, KeyError, OSError, loader.SsotError) as exc:
-        print(f"REFUSED: a template names a value the SSOT does not have ({exc}). "
+        print(f"REFUSED: a page names a value or words that do not exist ({exc}). "
               "Why: public pages show only SSOT values. "
-              "Fix: correct the field name in templates/.", file=sys.stderr)
+              "Fix: correct that name in templates/ or on the page.", file=sys.stderr)
         return 1
     if typed:
         print("REFUSED: typed by hand:\n  " + "\n  ".join(typed) + "\n"

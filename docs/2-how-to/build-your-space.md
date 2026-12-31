@@ -6,7 +6,7 @@
 **How to use it:** give your assistant this folder and the prompt in section 1. It builds the Space, then checks it with section 9.
 **One next step:** copy `ssot/config.example.json` to `config.json`, fill in your values, then paste section 1.
 
-<!-- fill **Attribution — keep on every surface, including the built Space:** adapted from Dan Koe, "{{launch.article_title}}" ({{launch.letter_url}} · {{launch.x_post_url}}), via Ariana Pineda's Instagram breakdown ({{launch.breakdown_url}}). Question wording is an adaptation, not Dan Koe verbatim. -->
+<!-- fill credit-build -->
 **Attribution — keep on every surface, including the built Space:** adapted from Dan Koe, "How to fix your entire life in 1 day" (https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1 · https://x.com/thedankoe/status/2010751592346030461), via Ariana Pineda's Instagram breakdown (https://www.instagram.com/share/BAgcXOvWs7). Question wording is an adaptation, not Dan Koe verbatim.
 <!-- /fill -->
 

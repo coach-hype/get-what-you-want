@@ -8,7 +8,7 @@
 
 ## Attribution — inspired by Dan Koe, via Ariana Pineda
 
-<!-- fill Adapted from **Dan Koe**, "{{launch.article_title}}" — [letter version]({{launch.letter_url}}) and [X version]({{launch.x_post_url}}) — via **Ariana Pineda's** Instagram breakdown, [Watch the breakdown]({{launch.breakdown_url}}). -->
+<!-- fill credit-baseline -->
 Adapted from **Dan Koe**, "How to fix your entire life in 1 day" — [letter version](https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1) and [X version](https://x.com/thedankoe/status/2010751592346030461) — via **Ariana Pineda's** Instagram breakdown, [Watch the breakdown](https://www.instagram.com/share/BAgcXOvWs7).
 <!-- /fill -->
 
