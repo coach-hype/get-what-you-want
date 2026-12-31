@@ -5,6 +5,12 @@
   <img src="visual/hero.png" width="100%" alt="{{launch.tagline|attr}} {{launch.second_line|attr}} A phone shows today's question and a button that says I choose to start.">
 </picture>
 
+**{{launch.page.hook}}**
+
+{{launch.page.hook_story}}
+
+{{launch.page.hook_answer}} *Oliver, [Coach Hype]({{launch.coach_hype_url}})*
+
 **{{launch.second_line}}**<br>
 [![Test lab]({{launch.repo_url}}/actions/workflows/{{launch.test_workflow}}/badge.svg?branch=main)]({{launch.repo_url}}/actions/workflows/{{launch.test_workflow}}) {{launch.license_name}} license. Python {{ssot.lowest_python}} or newer. Mac and Linux.
 
@@ -14,7 +20,7 @@
 
 **Why it exists:** a famous plan asked for alarms, notes and a good memory. Some of us think out loud and lose the notes.
 
-**Benefits:** you talk, it keeps your place. Vanish for three days, and it picks up at the same question.
+**Benefits:** {{launch.page.benefits}}
 
 **How to use it:** paste one message into an AI assistant you can talk to. It sets this up and asks the first question.
 
@@ -23,6 +29,8 @@
 **Credit:** inspired by Dan Koe's "{{launch.article_title}}" ([letter]({{launch.letter_url}}), [X post]({{launch.x_post_url}})), via Ariana Pineda ([breakdown]({{launch.breakdown_url}})). This is an adaptation, not his product.
 
 ## See it work
+
+**{{launch.page.see}}**
 
 <picture>
   <source media="(max-width: 600px)" srcset="visual/show/tour-phone.webp">
@@ -49,12 +57,14 @@ Play it back with `python3 examples/demo.py`. It needs Python and nothing else. 
 
 ## How a day goes
 
+**{{launch.page.day}}**
+
 <picture>
   <source media="(max-width: 600px)" srcset="visual/show/day-phone.webp">
   <img src="visual/show/day.webp" width="100%" alt="{{for:launch.day_pictures}}{{caption|attr}} {{alt|attr}}. {{end}}">
 </picture>
 
-You can wander. You can stop. You can say "skip." The question waits, and tomorrow starts clean.
+{{launch.page.day_why}}
 
 <details>
 <summary><b>The whole thing in one paragraph</b></summary>
@@ -89,6 +99,8 @@ The six names are Robert Moore and Douglas Gillette's, from *King, Warrior, Magi
 
 ## {{launch.year_title}}
 
+**{{launch.page.year}}** {{launch.page.year_why}}
+
 <picture>
   <source media="(max-width: 600px)" srcset="visual/show/year-phone.webp">
   <img src="visual/show/year.webp" width="100%" alt="{{for:launch.year}}{{when|attr}}: {{what|attr}} {{why|attr}} {{end}}">
@@ -100,7 +112,7 @@ The six names are Robert Moore and Douglas Gillette's, from *King, Warrior, Magi
 
 ## Start here
 
-Pick your assistant. Copy its message. Paste it in. That's your whole first step.
+**{{launch.page.start}}** {{launch.page.start_how}}
 
 On your phone? This runs on a computer. Send yourself the link.
 
@@ -173,9 +185,9 @@ Its name is {{launch.companion.name}}, as in Grand Vizier. "{{launch.companion.a
 
 ## Queer on purpose, built for everybody
 
-We're queer, and we put the rainbow on the front door. It's a welcome mat. Wipe your feet and come in, whoever you are.
+**{{launch.page.queer}}** {{launch.page.queer_door}}
 
-If the life you want has two boyfriends and a garden, it saves those exact words. A wife, three kids and a bass boat? Same. Married, single, trans, straight, a parent of four, or back in your mom's spare room at 41: you get the same questions, and you get to be the one who answers them.
+{{launch.page.queer_same}}
 
 You show up loud and uneven, and you still get to rule your own day.
 
@@ -183,14 +195,16 @@ Setup asks four things: a name, a time zone, your check-in times and a folder. U
 
 ## Is it safe?
 
+**{{launch.page.safe}}**
+
 <picture>
   <source media="(max-width: 600px)" srcset="visual/show/scan-phone.webp">
   <img src="visual/show/scan.webp" width="100%" alt="NVIDIA SkillSpector {{launch.skillspector_version|attr}}: the {{launch.skillspector_files|attr}} instruction files score {{launch.skillspector_score|attr}} out of 100, and the whole folder scores {{scan.whole.score|attr}} out of 100. Lower is safer.">
 </picture>
 
-An AI skill is a page of instructions your assistant will follow. A bad one is a real problem, so NVIDIA makes a free scanner for them. Each `SKILL.md` here scores {{launch.skillspector_score}} on NVIDIA's [SkillSpector]({{launch.skillspector_url}}), version {{launch.skillspector_version}}, checked {{launch.skillspector_date}}. It found no security issues in any of them. Two still say "caution": they point to other files, and the scanner marked that part of the check as incomplete.
+{{launch.page.safe_why}} Each `SKILL.md` here scores {{launch.skillspector_score}} on NVIDIA's [SkillSpector]({{launch.skillspector_url}}), version {{launch.skillspector_version}}, checked {{launch.skillspector_date}}. It found no security issues in any of them. Two still say "caution": they point to other files, and the scanner marked that part of the check as incomplete.
 
-**Now the ugly number.** Point the same scanner at the whole folder, with the program and its tests, and it says {{scan.whole.score}} out of 100: don't install. We read all {{scan.whole.high}} of its high-risk flags. They're ordinary parts of a program that saves files, and tests that check it. [See what it flagged and what we found](docs/3-reference/safety-scan.md), then decide for yourself.
+**Point the same scanner at the whole folder,** with the program and its tests, and it says {{scan.whole.score}} out of 100: don't install. That's the bad end. We read all {{scan.whole.high}} of its high-risk flags. They're ordinary parts of a program that saves files, and tests that check it. [See what it flagged and what we found](docs/3-reference/safety-scan.md), then decide for yourself.
 
 It's NVIDIA's tool and our result. NVIDIA hasn't reviewed this project and doesn't endorse it.
 
@@ -228,17 +242,31 @@ It's NVIDIA's tool and our result. NVIDIA hasn't reviewed this project and doesn
 
 Dan Koe's "{{launch.article_title}}" went viral. {{launch.origin_hook}}
 
+{{launch.page.story_1}}
+
+{{launch.page.story_2}}
+
+{{launch.page.story_3}}
+
+{{launch.page.story_4}}
+
+{{launch.page.story_5}}
+
+{{launch.page.story_6}}
+
+{{launch.tagline_new_year}} *Oliver, [Coach Hype]({{launch.coach_hype_url}})*
+
 Read his letter. Then watch Ariana Pineda's breakdown, the one that got me started. Give them the like before you give us the star. Both are linked at the top of this page.
 
 **Get the book, too.** Neil Fiore's *The Now Habit* is where play comes first and "I have to" becomes "I choose to." The first edition is older than some of the people reading this. It still works. [Buy it new]({{launch.book_url}}), or [find a library copy]({{launch.book_library_url}}).
 
 The six daytime check-in times are Dan Koe's own. The question wording here is an adaptation, not his text, and this is not his product. Please keep both names on every copy.
 
-The part that didn't work for me was the setup. Set the alarms. Write it down. Keep it all in order. I have ADHD, I'm autistic, and I think by talking. So I built one that listens. *Oliver, [Coach Hype]({{launch.coach_hype_url}})*
-
 ## Who it is for
 
-Adults who want a daily ritual, help with planning, and a plan that bends on a hard day. It was built for ADHD brains first. It is a New Year's resolution tool that still works in March. First release: January 1, 2027.
+**{{launch.page.who}}**
+
+Adults who want a daily ritual, help with planning, and a plan that bends on a hard day. It was built for ADHD brains first. First release: January 1, 2027.
 
 It is not therapy, and it is not for a crisis. {{launch.crisis_line}}
 
@@ -255,13 +283,17 @@ It is not therapy, and it is not for a crisis. {{launch.crisis_line}}
 
 ## Made to be easy on your brain
 
-**Come back three days late, and it picks up at the same question.** You can skip, or stop. Talk or type, whichever is easier today.
+**{{launch.page.easy}}**
 
-Nothing on this page moves. Every picture has its words written out for a screen reader.
+**{{launch.page.easy_late}}** You can skip, or stop. Talk or type, whichever is easier today.
+
+Every picture has its words written out for a screen reader.
 
 We measured the contrast, and a test fails if it drops. [What we checked, and what we haven't](ACCESSIBILITY.md).
 
 ## Privacy
+
+**{{launch.page.privacy}}**
 
 Your answers stay on your computer, in a folder you choose. This project sends them nowhere. The AI assistant you pick will hear them, so check its own privacy page. What we share here is the empty system: the questions and the program, never anyone's answers.
 
@@ -293,6 +325,8 @@ This is an achievement framework, not a model wrapper. It makes no model calls a
 Start with a picture: [who uses it](docs/c4/context.md), [the parts](docs/c4/parts.md), or [one turn](docs/c4/one-turn.md). Then [the map of the code](docs/3-reference/repository-map.md), [the one home for every value](ssot/README.md), and [what was decided and why](docs/arc42/decisions.md).
 
 ## Copy one good idea
+
+**{{launch.page.copy}}**
 
 You don't have to use the whole thing. Each of these is one short file. It runs by itself, and you may take it.
 

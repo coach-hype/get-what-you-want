@@ -715,6 +715,7 @@ class Launch(SsotModel):
     companion: Companion
     tour: Annotated[tuple[DayPicture, ...], Field(min_length=1)]
     journey_title: Text
+    page: Annotated[dict[str, Text], Field(min_length=1)]
     journey_opening: Text
     patterns: Annotated[tuple[Pattern, ...], Field(min_length=1)]
     catch_label: Text

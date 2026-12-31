@@ -7,7 +7,7 @@
     "what_this_is": "Example configuration for the Get What You Want flow bundle. Copy to config.json at the repo root and edit every value for the person who will use it.",
     "why_it_exists": "Name, timezone, schedule, host, paths, and Space slug differ per person and per assistant. They live here, in one file, instead of being guessed from memory or scattered through prompts."
   },
-  "bundle_version": "3.14.3",
+  "bundle_version": "3.14.4",
   "logging": {
     "dropbox_state_patch": "not part of logging; never required",
     "model": "one-leg",
@@ -546,7 +546,7 @@
     "memory": [
       {
         "forgets": "Which question you were on",
-        "keeps": "It stays open until you answer",
+        "keeps": "It stays open all day, until you answer",
         "code": "./flow/reply_obligations.py"
       },
       {
@@ -600,7 +600,36 @@
       }
     ],
     "journey_title": "Who ran your last New Year's resolution?",
-    "journey_opening": "It's January 14. The $35 planner is blank after the 6th, and the new running shoes have only met the front door. So who was driving?",
+    "page": {
+      "hook": "My phone hates me. Six alarms. Write it all by hand. No AI.",
+      "hook_story": "I read about the Dan Koe system through that Ariana Pineda post, and hers made it seem very simple. The 6 additional pings were so prohibitive, there's no way I would want to sit down and write anything. I decided I never wanted to do this again.",
+      "hook_answer": "So I built one that listens. You talk. It asks one question at a time. It keeps your place.",
+      "benefits": "you talk, it keeps your place. The chat dies, and it picks up at the same question. Vanish for three days, and you come back to a fresh day, with every word you said still saved.",
+      "see": "The chat died. The list kept its place.",
+      "day": "At 11 a.m. it asks what you're avoiding right now by doing what you're doing.",
+      "day_why": "Same six times as Dan Koe's plan, minus the handwriting. You say it out loud, and it writes it down. You can wander. You can stop. You can say \"skip.\" The question waits all day, and tomorrow starts clean.",
+      "year": "You'll vanish in week three.",
+      "year_why": "You come back to a fresh day, and nothing you said gets taken away.",
+      "start": "Copy one message. Paste it in. Answer four short questions.",
+      "start_how": "Pick your assistant below and take the message under its name.",
+      "queer": "We're queer, and we put the rainbow on the front door.",
+      "queer_door": "It's a welcome mat. Wipe your feet and come in, whoever you are.",
+      "queer_same": "Say you want two boyfriends and a garden, and it saves those exact words. A wife, three kids and a bass boat? Same. Married, single, trans, straight, a parent of four, or back in your mom's spare room: you get the same questions, and you get to be the one who answers them.",
+      "safe": "An AI skill is a stranger's page of orders, and your assistant will follow them.",
+      "safe_why": "So NVIDIA makes a free scanner for them, and we ran it on ours.",
+      "story_1": "My brain is just doing something different than the average person's would be doing at all points in time, even as my hands are doing something else.",
+      "story_2": "Like eating an entire box of Oreos in a 15-minute period between client meetings. By the time I realize that it's happened, it's already happened.",
+      "story_3": "I'm autistic, and I have ADHD, and I'm hyperverbal, meaning I don't think until I say things out loud.",
+      "story_4": "Then all of the punishment of the alarms. Then the reminders that I hadn't done the things that the alarms did.",
+      "story_5": "I literally on day 1 was like, my phone, it hates me.",
+      "story_6": "So I built one that listens.",
+      "who": "A New Year's resolution tool built with March in mind.",
+      "easy": "Nothing on this page moves.",
+      "easy_late": "Come back three days late, and you get a fresh day.",
+      "privacy": "We never see your answers.",
+      "copy": "It said \"saved,\" and it wasn't. There's a short file for that."
+    },
+    "journey_opening": "It's January 14. The new planner is blank after the 6th, and the new running shoes have only met the front door. So who was driving?",
     "patterns": [
       {
         "name": "The High Chair Tyrant",
@@ -629,13 +658,13 @@
       {
         "name": "The Know-It-All Trickster",
         "says": "I already know all this.",
-        "does": "Forty videos on habits. Could teach the class. Hasn't done day one.",
+        "does": "Watched every video on habits. Could teach the class. Hasn't done day one.",
         "ask": "day_1700"
       },
       {
         "name": "The Dreamer",
         "says": "Once I can picture it, it'll happen.",
-        "does": "Nine notebooks. One gorgeous vision board. No Tuesday.",
+        "does": "A drawer of planners. One gorgeous vision board. No Tuesday.",
         "ask": "nb_blocks"
       }
     ],
@@ -676,7 +705,7 @@
       {
         "when": "Week 3",
         "what": "You vanish.",
-        "why": "Three days, no excuse. It picks up at the same question, and nothing you did gets taken away."
+        "why": "You come back to a fresh day, and nothing you said gets taken away."
       },
       {
         "when": "Every 90 days",
@@ -711,7 +740,7 @@
     "lineage": [
       {
         "claim": "Carl Jung was elected the first president of the International Psychoanalytical Association when it was founded in 1910. He is one of the people psychoanalysis starts with.",
-        "url": "https://ipa.world/IPA/en/IPA1/ipa_history/history_of_the_ipa.aspx",
+        "url": "https://en.wikipedia.org/wiki/International_Psychoanalytical_Association",
         "checked_on": "2026-12-31"
       },
       {
@@ -745,7 +774,7 @@
         "checked_on": "2026-12-31"
       }
     ],
-    "lineage_closing": "Those studies tested the therapy. Nobody has tested the characters as a New Year's tool, or this program. Use them as a mirror, and pick the one that makes you laugh a little too hard."
+    "lineage_closing": "Those studies tested the therapy. No study has tested the characters as a New Year's tool, or this program. Use them as a mirror, and pick the one that makes you laugh a little too hard."
   },
   "store": {
     "file_name": "store.db",
