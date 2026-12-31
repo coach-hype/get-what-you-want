@@ -1,0 +1,39 @@
+{
+  "version": "2.14.0",
+  "date": "2026-12-31",
+  "skills": [
+    {
+      "name": "SKILL.md",
+      "score": 0,
+      "severity": "LOW",
+      "recommendation": "CAUTION"
+    },
+    {
+      "name": "skills/dry-run/SKILL.md",
+      "score": 0,
+      "severity": "LOW",
+      "recommendation": "CAUTION"
+    },
+    {
+      "name": "skills/template/SKILL.md",
+      "score": 0,
+      "severity": "LOW",
+      "recommendation": "SAFE"
+    },
+    {
+      "name": "plugins/claude/skills/set-up/SKILL.md",
+      "score": 0,
+      "severity": "LOW",
+      "recommendation": "SAFE"
+    }
+  ],
+  "whole": {
+    "name": "The whole folder, tests and all",
+    "score": 100,
+    "severity": "CRITICAL",
+    "recommendation": "DO_NOT_INSTALL",
+    "findings": 223,
+    "high": 46,
+    "coverage_percent": 92
+  }
+}

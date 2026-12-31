@@ -1,15 +1,20 @@
 # {{launch.tagline}}
 
-![{{launch.tagline}} {{launch.second_line}}](visual/hero.png)
+<picture>
+  <source media="(max-width: 600px)" srcset="visual/show/hero-phone.webp">
+  <img src="visual/hero.png" width="100%" alt="{{launch.tagline|attr}} {{launch.second_line|attr}} A phone shows today's question and a button that says I choose to start.">
+</picture>
 
 **{{launch.second_line}}**<br>
 [![Test lab]({{launch.repo_url}}/actions/workflows/{{launch.test_workflow}}/badge.svg?branch=main)]({{launch.repo_url}}/actions/workflows/{{launch.test_workflow}}) {{launch.license_name}} license. Python {{ssot.lowest_python}} or newer. Mac and Linux.
 
-**What this is:** a daily check-in you talk to. It asks short questions, keeps your words, and turns what you say you'll do into a small list.
+{{for:launch.buttons}}[![{{words}}]({{file}})]({{target}})
+{{end}}
+**What this is:** a New Year's resolution that talks back. It asks one short question at a time, keeps your exact words, and turns them into a list you can finish.
 
 **Why it exists:** a famous plan asked for alarms, notes and a good memory. Some of us think out loud and lose the notes.
 
-**Benefits:** you talk, it keeps your place, and nothing depends on you or the AI remembering.
+**Benefits:** you talk, it keeps your place. Vanish for three days, and it picks up at the same question.
 
 **How to use it:** paste one message into an AI assistant you can talk to. It sets this up and asks the first question.
 
@@ -17,23 +22,77 @@
 
 **Credit:** inspired by Dan Koe's "{{launch.article_title}}" ([letter]({{launch.letter_url}}), [X post]({{launch.x_post_url}})), via Ariana Pineda ([breakdown]({{launch.breakdown_url}})). This is an adaptation, not his product.
 
-{{for:launch.buttons}}[![{{words}}]({{file}})]({{target}})
-{{end}}
-
 ## See it work
 
-A real run, with made-up answers. Play it back with `python3 examples/demo.py`. It needs Python and nothing else. After setup, the same command runs it live.
+<picture>
+  <source media="(max-width: 600px)" srcset="visual/show/tour-phone.webp">
+  <img src="visual/show/tour.webp" width="100%" alt="{{for:launch.tour}}{{caption|attr}} {{alt|attr}}. {{end}}">
+</picture>
 
-![A chat of a real run with made-up answers: GeeViz asks, You answer, the program logs a receipt, the chat is lost, and your list keeps its place.](visual/demo.svg)
+Those are the real screens, with made-up answers in them.
+
+<picture>
+  <source media="(max-width: 600px)" srcset="visual/show/trust-phone.webp">
+  <img src="visual/show/trust.webp" width="100%" alt="{{for:launch.trust_tiles}}{{big|attr}}, {{small|attr}}: {{detail|attr}} {{end}}">
+</picture>
 
 <details>
-<summary>Show the text</summary>
+<summary><b>Read the chat in that picture</b></summary>
+
+Play it back with `python3 examples/demo.py`. It needs Python and nothing else. After setup, the same command runs it live.
 
 ```text
 {{run:examples/demo.py}}
 ```
 
 </details>
+
+## How a day goes
+
+<picture>
+  <source media="(max-width: 600px)" srcset="visual/show/day-phone.webp">
+  <img src="visual/show/day.webp" width="100%" alt="{{for:launch.day_pictures}}{{caption|attr}} {{alt|attr}}. {{end}}">
+</picture>
+
+You can wander. You can stop. You can say "skip." The question waits, and tomorrow starts clean.
+
+<details>
+<summary><b>The whole thing in one paragraph</b></summary>
+
+{{launch.plain_statement}}
+
+</details>
+
+## {{launch.journey_title}}
+
+{{launch.journey_opening}}
+
+Everybody has all six of these. This is about which one grabs the wheel.
+
+**2027 is your journey.** {{for:launch.crossings}}From {{name}} to {{crown}}. {{end}}You say which crown fits, and you can change it.
+
+<picture>
+  <source media="(max-width: 600px)" srcset="visual/show/journey-phone.webp">
+  <img src="visual/show/journey.webp" width="100%" alt="{{for:launch.patterns}}{{name|attr}} says: {{says|attr}} {{end}}Then you pick your crown: {{launch.crown_names|attr}}.">
+</picture>
+
+The six names are Robert Moore and Douglas Gillette's, from *King, Warrior, Magician, Lover*. They're the immature versions, the kid in the costume. The New Year's examples are ours. Their books were written for men. The crown here is for whoever picks it up.
+
+<details>
+<summary><b>The same thing in words</b></summary>
+
+| Who has the wheel | What it says | What you do | The question that catches it |
+|---|---|---|---|
+{{for:launch.patterns}}| {{name}} | "{{says}}" | {{does}} | {{ask:{{ask}}}} |
+{{end}}
+</details>
+
+## {{launch.year_title}}
+
+<picture>
+  <source media="(max-width: 600px)" srcset="visual/show/year-phone.webp">
+  <img src="visual/show/year.webp" width="100%" alt="{{for:launch.year}}{{when|attr}}: {{what|attr}} {{why|attr}} {{end}}">
+</picture>
 
 **You will forget this page exists.** So will we. A star is a bookmark: press **Star** at the top, and this waits in [your stars](https://github.com/stars) for the day you need it.
 
@@ -112,6 +171,31 @@ You need [Python]({{launch.python_url}}) {{ssot.lowest_python}} or newer.
 
 Its name is {{launch.companion.name}}, as in Grand Vizier. "{{launch.companion.aliases.0}}" works too.
 
+## Queer on purpose, built for everybody
+
+We're queer, and we put the rainbow on the front door. It's a welcome mat. Wipe your feet and come in, whoever you are.
+
+If the life you want has two boyfriends and a garden, it saves those exact words. A wife, three kids and a bass boat? Same. Married, single, trans, straight, a parent of four, or back in your mom's spare room at 41: you get the same questions, and you get to be the one who answers them.
+
+You show up loud and uneven, and you still get to rule your own day.
+
+Setup asks four things: a name, a time zone, your check-in times and a folder. Use the name you want. None of the questions asks your gender, and none assumes a husband or a wife.
+
+## Is it safe?
+
+<picture>
+  <source media="(max-width: 600px)" srcset="visual/show/scan-phone.webp">
+  <img src="visual/show/scan.webp" width="100%" alt="NVIDIA SkillSpector {{launch.skillspector_version|attr}}: the {{launch.skillspector_files|attr}} instruction files score {{launch.skillspector_score|attr}} out of 100, and the whole folder scores {{scan.whole.score|attr}} out of 100. Lower is safer.">
+</picture>
+
+An AI skill is a page of instructions your assistant will follow. A bad one is a real problem, so NVIDIA makes a free scanner for them. Each `SKILL.md` here scores {{launch.skillspector_score}} on NVIDIA's [SkillSpector]({{launch.skillspector_url}}), version {{launch.skillspector_version}}, checked {{launch.skillspector_date}}. It found no security issues in any of them. Two still say "caution": they point to other files, and the scanner marked that part of the check as incomplete.
+
+**Now the ugly number.** Point the same scanner at the whole folder, with the program and its tests, and it says {{scan.whole.score}} out of 100: don't install. We read all {{scan.whole.high}} of its high-risk flags. They're ordinary parts of a program that saves files, and tests that check it. [See what it flagged and what we found](docs/3-reference/safety-scan.md), then decide for yourself.
+
+It's NVIDIA's tool and our result. NVIDIA hasn't reviewed this project and doesn't endorse it.
+
+**It's yours.** The license is {{launch.license_name}}: free to use, copy and change, as long as you keep the credits. The pictures have [their own terms](visual/LICENSE-ART.md).
+
 ## What it's built on
 
 {{launch.social_proof_intro}}
@@ -129,6 +213,17 @@ Its name is {{launch.companion.name}}, as in Grand Vizier. "{{launch.companion.a
 {{end}}
 </details>
 
+<details>
+<summary><b>Where the crowns come from: Jung, Moore and Gillette</b></summary>
+
+{{launch.lineage_intro}}
+
+{{for:launch.lineage}}- {{claim}} ([source]({{url}}))
+{{end}}
+{{launch.lineage_closing}}
+
+</details>
+
 ## Inspired by Dan Koe, via Ariana Pineda
 
 Dan Koe's "{{launch.article_title}}" went viral. {{launch.origin_hook}}
@@ -141,80 +236,22 @@ The six daytime check-in times are Dan Koe's own. The question wording here is a
 
 The part that didn't work for me was the setup. Set the alarms. Write it down. Keep it all in order. I have ADHD, I'm autistic, and I think by talking. So I built one that listens. *Oliver, [Coach Hype]({{launch.coach_hype_url}})*
 
-## In plain words
-
-{{launch.plain_statement}}
-
-## What a day looks like
-
-<table>
-  <tr>
-{{for:launch.day_pictures}}    <td align="center" width="33%">
-      <img src="{{file}}" width="280" alt="{{alt}}"><br>
-      <em>{{caption}}</em>
-    </td>
-{{end}}  </tr>
-</table>
-
-*Pictures: [visual/LICENSE-ART.md](visual/LICENSE-ART.md) (not covered by MIT).*
-
-```mermaid
-flowchart LR
-    A["Morning<br/>What do you want?<br/>What are you done with?"] --> B["Six short check-ins<br/>What are you avoiding<br/>right now?"]
-    B --> C["Night before<br/>What is fixed<br/>tomorrow?"]
-    C --> D["Evening<br/>What was true today?"]
-    D --> E["Your list<br/>do it, date it,<br/>decide it, or park it"]
-```
-
-You can wander. You can stop. You can say "skip." The question waits, and tomorrow starts clean.
-
-## Queer on purpose
-
-If the life you want has two boyfriends and a garden, it saves those exact words.
-
-The voice in our banner starts as a rainbow, passes through the trans flag, and ends at a crown. That's the whole idea. You show up loud and uneven, and you still get to rule your own day.
-
-Setup asks four things: a name, a time zone, your check-in times and a folder. Use the name you want. None of the questions asks your gender, and none assumes a husband or a wife.
-
-## Your page
-
-![The space page on sample data: today's next check-in question and the Test data label](visual/space-sample.png)
-
-*Sample data only: the page shows made-up answers and the "Test data" label.*
-
 ## Who it is for
 
 Adults who want a daily ritual, help with planning, and a plan that bends on a hard day. It was built for ADHD brains first. It is a New Year's resolution tool that still works in March. First release: January 1, 2027.
 
 It is not therapy, and it is not for a crisis. {{launch.crisis_line}}
 
-## Copy one good idea
+## {{launch.products_title}}
 
-You don't have to use the whole thing. Each of these is one short file. It runs by itself, and you may take it.
+{{launch.products_intro}}
 
-| Your problem | Copy this |
-|---|---|
-| The same value is typed in two places | [one_home.py](examples/good-habits/one_home.py) |
-| It said "saved," and it wasn't | [receipt_first.py](examples/good-habits/receipt_first.py) |
-| A fix wiped out what was there before | [add_never_erase.py](examples/good-habits/add_never_erase.py) |
-| It loses its place after a restart | [ask_the_file.py](examples/good-habits/ask_the_file.py) |
-| The error message doesn't help | [refuse_with_a_fix.py](examples/good-habits/refuse_with_a_fix.py) |
-| Running it twice makes a mess | [safe_twice.py](examples/good-habits/safe_twice.py) |
-| I want to write an AI skill | [a blank skill](skills/template/SKILL.md) and [a lesson](docs/1-tutorials/make-your-first-skill.md) |
-| Nobody can find anything in our docs | [triADiC](docs/TRIADIC.md), a layout that checks itself |
-
-[See what each one prints](examples/good-habits/README.md).
-
-## {{launch.on_ramp}}
-
-This project is one door into the same house. Pick the one that fits the problem you have today. Each page takes one small problem and fixes it.
-
-| If this is you | Try | See it work |
-|---|---|---|
-| "I have nine things to do and can't start one." | [{{launch.products.0.name}}]({{launch.products.0.url}}) | [Walkthrough](docs/2-how-to/flourishing-engine.md) |
-| "My AI coder keeps forgetting my rules." | [{{launch.products.1.name}}]({{launch.products.1.url}}) | [Walkthrough](docs/2-how-to/the-antidote.md) |
-| "They read my text and said nothing." | [{{launch.products.2.name}}]({{launch.products.2.url}}) | [Walkthrough](docs/2-how-to/rel8r.md) |
-| "My character's face changes in each picture." | [{{launch.products.3.name}}]({{launch.products.3.url}}) | [Walkthrough](docs/2-how-to/continuity-bible.md) |
+<table>
+{{for:launch.product_rows}}  <tr>
+    <td width="50%" valign="top"><a href="{{left.url}}"><img src="{{left.file}}" width="100%" alt="{{left.alt|attr}}"></a><br><b><a href="{{left.url}}">{{left.name}}</a></b><br>{{left.line}}<br><sub>{{left.where}}</sub></td>
+    <td width="50%" valign="top"><a href="{{right.url}}"><img src="{{right.file}}" width="100%" alt="{{right.alt|attr}}"></a><br><b><a href="{{right.url}}">{{right.name}}</a></b><br>{{right.line}}<br><sub>{{right.where}}</sub></td>
+  </tr>
+{{end}}</table>
 
 ## Made to be easy on your brain
 
@@ -238,9 +275,12 @@ Your answers stay on your computer, in a folder you choose. This project sends t
 |---|---|---|
 {{for:launch.memory}}| {{forgets}} | {{keeps}} | [{{code_name}}]({{code}}) |
 {{end}}
-The longer version:
+<details>
+<summary><b>The longer version, in the words of the trade</b></summary>
 
 {{launch.technical_statement}}
+
+</details>
 
 This is an achievement framework, not a model wrapper. It makes no model calls and is tied to no vendor. It works best with full-duplex voice hosts, the kind you can talk over: {{launch.voice_hosts}}. Hosts that take turns work too. [See the steps for yours, and what has been tested](hosts/README.md).
 
@@ -252,6 +292,23 @@ This is an achievement framework, not a model wrapper. It makes no model calls a
 
 Start with a picture: [who uses it](docs/c4/context.md), [the parts](docs/c4/parts.md), or [one turn](docs/c4/one-turn.md). Then [the map of the code](docs/3-reference/repository-map.md), [the one home for every value](ssot/README.md), and [what was decided and why](docs/arc42/decisions.md).
 
+## Copy one good idea
+
+You don't have to use the whole thing. Each of these is one short file. It runs by itself, and you may take it.
+
+| Your problem | Copy this |
+|---|---|
+| The same value is typed in two places | [one_home.py](examples/good-habits/one_home.py) |
+| It said "saved," and it wasn't | [receipt_first.py](examples/good-habits/receipt_first.py) |
+| A fix wiped out what was there before | [add_never_erase.py](examples/good-habits/add_never_erase.py) |
+| It loses its place after a restart | [ask_the_file.py](examples/good-habits/ask_the_file.py) |
+| The error message doesn't help | [refuse_with_a_fix.py](examples/good-habits/refuse_with_a_fix.py) |
+| Running it twice makes a mess | [safe_twice.py](examples/good-habits/safe_twice.py) |
+| I want to write an AI skill | [a blank skill](skills/template/SKILL.md) and [a lesson](docs/1-tutorials/make-your-first-skill.md) |
+| Nobody can find anything in our docs | [triADiC](docs/TRIADIC.md), a layout that checks itself |
+
+[See what each one prints](examples/good-habits/README.md).
+
 ## How this repo is built
 
 We assume nobody knows anything, and we have no ego about it. We also hold a high bar. Both are on purpose.
@@ -259,7 +316,7 @@ We assume nobody knows anything, and we have no ego about it. We also hold a hig
 - **Four plain rules.** Say what you assume. Keep it simple. Change only what you came to change. Set a goal you can check. The rules come from [Forrest Chang's repo]({{launch.four_rules_url}}), which is based on Andrej Karpathy's posts about where AI coders go wrong. Karpathy did not write them and has no link to this project.
 - **Docs with one place for each page.** The layout is called triADiC: Agreed, Docs, Charts. [How it works](docs/TRIADIC.md).
 - **Free to use.** The license is {{launch.license_name}}, held by {{launch.license_holder}}, {{launch.license_year}}. See [LICENSE](LICENSE). The pictures in `visual/art/` have their own terms: [visual/LICENSE-ART.md](visual/LICENSE-ART.md).
-- **Scanned skills.** Each `SKILL.md` here scores {{launch.skillspector_score}} on NVIDIA's [SkillSpector]({{launch.skillspector_url}}), version {{launch.skillspector_version}}, checked {{launch.skillspector_date}}. Zero means it found nothing risky.
+- **Scanned skills.** `python3 scripts/check_skill_safety.py` runs the scan again and compares it with [the score above](#is-it-safe).
 - **Checks you can watch.** GitHub runs the unit tests and the [test lab](lab/README.md) on each change, on Linux and Mac. [See the runs]({{launch.repo_url}}/actions/workflows/{{launch.test_workflow}}). [CONTRIBUTING.md](CONTRIBUTING.md) has the commands to run them yourself.
 - **Scored in the open.** We checked this repo against five projects we admire, and wrote down where it still falls short. [The scorecard](docs/3-reference/repo-scorecard.md).
 

@@ -89,14 +89,16 @@ This repository was inspired by **Dan Koe**, "How to fix your entire life in 1 d
 - `SECURITY.md` — how to report a security problem in private.
 - `CHANGELOG.md` — what changed in each version, and what you have to do.
 - `LICENSE` — the MIT license, generated from `templates/LICENSE.tmpl` and the SSOT.
-- `templates/` — templates for `LICENSE`, `CONTRIBUTING.md`, `README.md`, `docs/walkthroughs/` and `examples/`.
+- `templates/` — templates for `LICENSE`, `CONTRIBUTING.md`, `README.md`, `INSTALL.md`, `hosts/` and the safety scan page.
 - `scripts/render_public.py` — writes the public pages from `templates/` and the SSOT, with a `--check` mode.
 - `scripts/triadic.py` — checks that each doc is in its folder and writes the list of docs.
 - `scripts/check-private.mjs` — the privacy gate: no personal paths, keys or emails in public files.
-- `scripts/hero.py`, `scripts/demo_svg.py`, `scripts/art.py` — draw the pictures from the shared words and colors. `--check` finds a stale one.
+- `scripts/hero.py`, `scripts/showcase.py`, `scripts/demo_svg.py`, `scripts/art.py` — draw the pictures from the shared words and colors. `--check` finds a stale one.
 - `scripts/github_about.py` — sets the line GitHub shows beside the repo name.
 - `plugins/claude/`, `.claude-plugin/` — a small Claude Code plugin that sets the program up in its own folder.
+- `scripts/space_screenshot.py` — a phone-width picture of your page on sample data. `visual/screens/` holds the two the front page uses.
 - `scripts/check_skill_safety.py` — scans every `SKILL.md` with the pinned SkillSpector version.
+- `visual/scan.json` — what SkillSpector said about each skill file and the whole folder. The front page and [the safety scan](safety-scan.md) read it.
 - `scripts/check_skill_evals.py` — checks the eval file shape, duplicate prompts, and replays the sample session against real receipts.
 - `scripts/check_triadic_copy.py` — notices when the published triADiC rule differs from the original.
 - `scripts/pre-commit.sh` — the quick checks a commit must pass. `scripts/install_hook.sh` turns them on.
@@ -111,6 +113,5 @@ This repository was inspired by **Dan Koe**, "How to fix your entire life in 1 d
 ## More examples
 
 - `docs/4-explanation/evidence/adhd-dry-run/` — seven simulated ADHD users play one full day: profiles, sources, turn logs and ranked sticking points.
-- `examples/*-example.md` — made-up filled-in pages that go with the four product walkthroughs in `docs/2-how-to/`.
 
 What was built, and why, is in [the decisions](../arc42/decisions.md).

@@ -73,7 +73,7 @@ RULES_FILE = "ssot/language_rules.json"
 PERSONAL = ("paths", "person", "schedule", "space", "timezone", "timezone_label")
 # Settings an earlier version had. An own config.json that still has them works.
 # Add a name here when you remove a setting from ssot/models.py.
-RETIRED = {"launch": ("hosts",), "endpointing": (
+RETIRED = {"launch": ("hosts", "on_ramp", "walkthroughs"), "endpointing": (
     "base_ms", "min_ms", "max_ms", "reflection_multiplier", "low_capacity_multiplier",
     "assent_multiplier", "dysfluency_extension_ms", "turn_type_by_phase")}
 LOCAL_CONFIG_NAME = "config.json"

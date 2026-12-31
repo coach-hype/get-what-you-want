@@ -315,6 +315,23 @@ COA-1429, 2026-12-27:
 >
 > No GitHub Actions minutes: every check runs locally (CI is local).
 
+## The front page reads like a product (Oliver, 2026-12-31)
+
+> "It still needs to be more graphical and demonstrative, showcasing photos initially where the user sees them."
+
+> "when people click those other repos, it takes them back, links them into other pages in the GitHub, and it's confusing"
+
+> "completely inclusive but not exclusive"
+
+What changed, and how to undo it:
+
+- **Pictures first.** The page opens on the real screens with made-up answers. `scripts/showcase.py` draws the rest from `ssot/`, one wide and one for a phone.
+- **Other products are separate.** The four walkthrough pages and their four example pages are gone. "More from Coach Hype" links each product's own site. This replaces the on-ramp and walkthrough decisions of 2026-12-27 further down. To bring a page back: `git show bccc3c1:docs/2-how-to/rel8r.md`, and the same for the others.
+- **Queer on purpose, built for everybody.** The section stays, and names more people. The banner's colors did not change. The line that said it passes through one flag is gone, because it read as if the product were for one group.
+- **From a character to a crown.** The six characters are Robert Moore and Douglas Gillette's names for immature patterns. The New Year's examples are ours. The reader picks King, Queen or Sovereign.
+- **Fair to Jung, Moore and Gillette.** "Not tested research" was too broad. The page now says who they are, what has been tested (Jungian therapy, in studies without a control group), what is still argued about (archetypes), and what nobody has tested (this use of them).
+- **The scan is shown whole.** The four files an AI reads score 0. The whole folder scores 100, the worst. The page shows both, and [the safety scan](../3-reference/safety-scan.md) says what we found.
+
 ## What was left out on purpose
 
 Each item was in the research or an earlier draft and was not built. The research files keep it as written.

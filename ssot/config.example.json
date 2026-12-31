@@ -389,20 +389,36 @@
     },
     "products": [
       {
-        "name": "Flourishing Engine",
-        "url": "https://www.coachhype.com"
+        "name": "Coach Hype",
+        "url": "https://coachhype.com",
+        "where": "coachhype.com",
+        "line": "ADHD coaching, a free four-minute readout, and a focus tool you keep.",
+        "file": "visual/more/coach-hype.webp",
+        "alt": "Coach Hype's site: a coach in a gold-trimmed black robe floats in a golden observatory"
       },
       {
-        "name": "The Antidote",
-        "url": "https://sloppyxbaby.com"
+        "name": "Antidote Kit",
+        "url": "https://sloppyxbaby.com",
+        "where": "sloppyxbaby.com",
+        "line": "Your AI coder forgets your rules. This keeps them in the project.",
+        "file": "visual/more/antidote-kit.webp",
+        "alt": "Antidote Kit's site: Stop pasting your rules into every chat"
       },
       {
         "name": "Rel8r",
-        "url": "https://rel8r.me"
+        "url": "https://rel8r.me",
+        "where": "rel8r.me",
+        "line": "Left on read at 2 AM? Find your pattern and get one clear move.",
+        "file": "visual/more/rel8r.webp",
+        "alt": "Rel8r's site: two dolls in a hot-pink convertible under a neon sign that says Triggered"
       },
       {
         "name": "Continuity Bible",
-        "url": "https://github.com/coach-hype/continuity-bible"
+        "url": "https://github.com/coach-hype/continuity-bible",
+        "where": "free, on GitHub",
+        "line": "Keeps your character's face the same in every AI picture.",
+        "file": "visual/more/continuity-bible.webp",
+        "alt": "Continuity Bible: the same character, the same coat, in every picture"
       }
     ],
     "license_name": "MIT",
@@ -410,7 +426,7 @@
     "license_year": 2026,
     "skillspector_version": "2.14.0",
     "skillspector_score": 0,
-    "skillspector_date": "2026-12-28",
+    "skillspector_date": "2026-12-31",
     "tagline": "Get What You Want: Dan Koe's \"fix your life in 1 day,\" rebuilt to stick.",
     "tagline_new_year": "Fix your life in one day. Get what you want all year.",
     "tagline_new_year_credit": "Built on Dan Koe's framework, via Ariana Pineda.",
@@ -462,54 +478,6 @@
         "Gee whiz"
       ]
     },
-    "on_ramp": "Need help with something smaller first?",
-    "walkthroughs": [
-      {
-        "product": "Flourishing Engine",
-        "problem": "You have nine things to do. Each one is small. You look at the whole pile, feel sick, and pick up your phone. An hour goes by and the pile is the same size.",
-        "steps": [
-          "Open the link above. It runs in your browser. You need no account and no download to try it.",
-          "Stay on the **Today** tab. It asks for one next action.",
-          "Type the smallest first move you can think of. \"Open the form\" is better than \"do my taxes.\"",
-          "Press start and work until the timer ends.",
-          "Like it? Get your own copy from the same page. It is one file. Open it in any browser, and your notes stay on your computer. The page shows the price."
-        ]
-      },
-      {
-        "product": "The Antidote",
-        "problem": "You build things with an AI coder. Yesterday you told it what not to touch. Today it is a new chat, and it touched it. You are tired of saying the same rules each morning.",
-        "steps": [
-          "Get the [free starter](https://github.com/coach-hype/antidote-kit-starter). Press **Code**, then **Download ZIP**, and open the ZIP.",
-          "Copy the files into your project folder. There is nothing to install.",
-          "Tell your AI coder: **\"Read DAY1.md and start.\"**",
-          "Fill in `AGENTS.md` together. Say what the project is and what it may never touch.",
-          "Do one small real task. When it works, add one line about what you did and what comes next.",
-          "Want the full set? The Antidote's page has it. It is a one-time price."
-        ]
-      },
-      {
-        "product": "Rel8r",
-        "problem": "They read your text two hours ago. No reply. You have typed three answers and deleted them. You know a third text will not help, and your thumb is on the button.",
-        "steps": [
-          "Open the link above on your phone. There is nothing to install.",
-          "In the search box, type what is going on. \"Left on read\" works.",
-          "Read the page it gives you. It says what the silence can mean and what it does not prove.",
-          "Pick one move from the page and do that one. Leave the text unsent until you have.",
-          "Save the page to your home screen, so it is there next time."
-        ]
-      },
-      {
-        "product": "Continuity Bible",
-        "problem": "You are making a picture story with AI. Your hero has green eyes on page one and brown eyes on page four. Her scarf is gone. You fix one picture and the next one slips.",
-        "steps": [
-          "Open the link above. Press **Code**, then **Download ZIP**, and open the ZIP. It is free.",
-          "Open its **Start here** page. It walks you through one scene and takes about an hour.",
-          "Write your hero down once: eyes, hair, clothes, and what she never has.",
-          "Make your next picture from those facts, not from memory.",
-          "Run the check it gives you before you ask for each new picture."
-        ]
-      }
-    ],
     "social_proof_intro": "A little help, kept up, beats a big plan you can't hold. That's the idea here, and nothing depends on you remembering. This is where the pieces come from.",
     "social_proof": [
       {
@@ -535,9 +503,9 @@
         "url_field": "book_url"
       },
       {
-        "claim": "King and queen language comes from Moore and Gillette's The King Within. That is Jungian theory, not tested research.",
-        "url": "https://openlibrary.org/works/OL15410800W",
-        "checked_on": "2026-12-30"
+        "claim": "The King, the Queen and the characters above come from Robert Moore and Douglas Gillette. Start with King, Warrior, Magician, Lover, then The King Within.",
+        "url": "https://bookshop.org/book/9780062322982",
+        "checked_on": "2026-12-31"
       }
     ],
     "social_proof_closing": "This is an adaptation of Dan Koe's work, not his product.",
@@ -551,12 +519,22 @@
       {
         "file": "visual/art/L18-s01.webp",
         "alt": "A hand on a ship's tiller beside an open compass",
-        "caption": "Daytime: Six short check-ins. What are you avoiding right now?"
+        "caption": "Six times a day: What are you avoiding right now?"
+      },
+      {
+        "file": "visual/art/L20-s01.webp",
+        "alt": "An open planner on a terrace at sunrise, with coffee and fruit",
+        "caption": "Night plan: What's fixed tomorrow? Rest and play go in first."
       },
       {
         "file": "visual/art/L17-s02.webp",
         "alt": "An empty throne inside a pyramid of light",
         "caption": "Evening: What was true today?"
+      },
+      {
+        "file": "visual/art/L19-s01.webp",
+        "alt": "A crown, a shield, a compass and a rose on a stone floor split in four",
+        "caption": "Your list: Do it, date it, decide it, or park it."
       }
     ],
     "simulated_day": {
@@ -601,7 +579,173 @@
       }
     ],
     "book_url": "https://www.penguinrandomhouse.com/books/300389/the-now-habit-by-fiore-neil/9781585425525",
-    "book_library_url": "https://openlibrary.org/works/OL4439701W"
+    "book_library_url": "https://openlibrary.org/works/OL4439701W",
+    "products_title": "More from Coach Hype",
+    "products_intro": "Four other things from the same maker. Each one is separate. None of them is a part of Get What You Want, and you don't need any of them to use it.",
+    "tour": [
+      {
+        "file": "visual/screens/today.webp",
+        "alt": "Your page today: the next question, how far along you are, and a button that says I choose to start",
+        "caption": "It asks: One question at a time."
+      },
+      {
+        "file": "visual/demo.svg",
+        "alt": "A chat with made-up answers. The chat is lost, and the list keeps its place",
+        "caption": "You talk: It keeps your exact words, even if the chat dies."
+      },
+      {
+        "file": "visual/screens/list.webp",
+        "alt": "Your list in four piles: do now, calendar, decide and park",
+        "caption": "You get a list: Four short piles. Nothing left in your head."
+      }
+    ],
+    "journey_title": "Who ran your last New Year's resolution?",
+    "journey_opening": "It's January 14. The $35 planner is blank after the 6th, and the new running shoes have only met the front door. So who was driving?",
+    "patterns": [
+      {
+        "name": "The High Chair Tyrant",
+        "says": "I missed Tuesday, so the month is ruined.",
+        "does": "Gym at 5. No sugar. A novel by March. One slip, and the whole year is cancelled.",
+        "ask": "nb_nonnegotiables"
+      },
+      {
+        "name": "The Grandstander Bully",
+        "says": "Watch me.",
+        "does": "Posts the plan. Buys the shoes. Books every hour of January, loudly.",
+        "ask": "day_1330"
+      },
+      {
+        "name": "The Coward",
+        "says": "I work best under pressure.",
+        "does": "Sees the email. Closes the tab. Waits until the three-week job has three hours left.",
+        "ask": "day_1100"
+      },
+      {
+        "name": "The Weakling Prince",
+        "says": "I can't start until things calm down.",
+        "does": "Waits for a better week, a better mood, or somebody to come and fix it.",
+        "ask": "eve_lens_daily"
+      },
+      {
+        "name": "The Know-It-All Trickster",
+        "says": "I already know all this.",
+        "does": "Forty videos on habits. Could teach the class. Hasn't done day one.",
+        "ask": "day_1700"
+      },
+      {
+        "name": "The Dreamer",
+        "says": "Once I can picture it, it'll happen.",
+        "does": "Nine notebooks. One gorgeous vision board. No Tuesday.",
+        "ask": "nb_blocks"
+      }
+    ],
+    "catch_label": "The question that catches it",
+    "crowns": [
+      "King",
+      "Queen",
+      "Sovereign"
+    ],
+    "crown_title": "Then you pick your crown.",
+    "crown_line": "You pick what matters. You do the next small thing. You miss a day, and you come back.",
+    "crossings": [
+      {
+        "name": "High Chair Tyrant",
+        "crown": "Queen"
+      },
+      {
+        "name": "Coward",
+        "crown": "King"
+      },
+      {
+        "name": "Weakling Prince",
+        "crown": "Sovereign"
+      }
+    ],
+    "year_title": "Where you are by next December",
+    "year": [
+      {
+        "when": "Day 1",
+        "what": "You dig.",
+        "why": "Thirteen questions. What you're done putting up with, and what you want instead."
+      },
+      {
+        "when": "Week 1",
+        "what": "You catch it in the act.",
+        "why": "Six short check-ins while the day is still going. You hear the dodge at 11 a.m., before it eats the day."
+      },
+      {
+        "when": "Week 3",
+        "what": "You vanish.",
+        "why": "Three days, no excuse. It picks up at the same question, and nothing you did gets taken away."
+      },
+      {
+        "when": "Every 90 days",
+        "what": "You start a new season.",
+        "why": "Old plans go in the archive. Nobody reads you a list of what you missed."
+      },
+      {
+        "when": "December 31",
+        "what": "You read it back.",
+        "why": "A year of your own words, in your own folder. What you wanted, how you dodged, and what you did anyway."
+      }
+    ],
+    "trust": [
+      {
+        "big": "{skillspector_score}/100 risk",
+        "small": "NVIDIA SkillSpector",
+        "detail": "on the {skillspector_files} instruction files your AI reads. Lower is safer."
+      },
+      {
+        "big": "{license_name} license",
+        "small": "Free and open",
+        "detail": "Use it. Copy it. Change it. Keep the credits."
+      },
+      {
+        "big": "Your folder",
+        "small": "Your answers stay home",
+        "detail": "They live on your computer, where you put them."
+      }
+    ],
+    "skillspector_files": 4,
+    "lineage_intro": "Moore and Gillette built on Carl Jung. Here's who they are, and what has been tested.",
+    "lineage": [
+      {
+        "claim": "Carl Jung was elected the first president of the International Psychoanalytical Association when it was founded in 1910. He is one of the people psychoanalysis starts with.",
+        "url": "https://ipa.world/IPA/en/IPA1/ipa_history/history_of_the_ipa.aspx",
+        "checked_on": "2026-12-31"
+      },
+      {
+        "claim": "The Myers-Briggs, the one with the four letters, grew out of his 1921 book, Psychological Types.",
+        "url": "https://www.themyersbriggs.com/en-US/About-Us/Our-Story",
+        "checked_on": "2026-12-31"
+      },
+      {
+        "claim": "Robert Moore, PhD, was a psychoanalyst in Chicago. He was a professor at Chicago Theological Seminary, and he trained analysts at the C.G. Jung Institute of Chicago.",
+        "url": "https://jungchicago.org/category/speakers-authors/moore-robert/",
+        "checked_on": "2026-12-31"
+      },
+      {
+        "claim": "Douglas Gillette has master's degrees in religious studies and divinity. He has worked as a pastor and a pastoral counselor, and he taught for nearly twenty years.",
+        "url": "https://www.simonandschuster.com/authors/Douglas-M-Gillette/224859429",
+        "checked_on": "2026-12-31"
+      },
+      {
+        "claim": "Jungian therapy has outcome studies behind it. A 2013 review found that patients' symptoms and relationships got better, and stayed better for up to six years.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4217606",
+        "checked_on": "2026-12-31"
+      },
+      {
+        "claim": "In 2025, a study of 104 patients in Jungian therapy found large drops in symptoms by the end of treatment. Both papers say the next step is a randomized trial, the strictest kind of test.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12522562/",
+        "checked_on": "2026-12-31"
+      },
+      {
+        "claim": "Archetypes are the theory underneath. Jungian researchers still argue about where they come from.",
+        "url": "https://taylorfrancis.com/books/9781032390499",
+        "checked_on": "2026-12-31"
+      }
+    ],
+    "lineage_closing": "Those studies tested the therapy. Nobody has tested the characters as a New Year's tool, or this program. Use them as a mirror, and pick the one that makes you laugh a little too hard."
   },
   "store": {
     "file_name": "store.db",

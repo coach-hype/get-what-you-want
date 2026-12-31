@@ -25,11 +25,7 @@ Each page has one right folder. [triADiC Governance](TRIADIC.md) says which.
 ## 2. Docs: do
 
 - [Build your Space — Get What You Want](2-how-to/build-your-space.md)
-- [Green eyes on page one, brown on page four](2-how-to/continuity-bible.md)
 - [Copy a good habit into your project](2-how-to/copy-a-good-habit.md)
-- [Nine things to do, and none of them started](2-how-to/flourishing-engine.md)
-- [They read it and said nothing](2-how-to/rel8r.md)
-- [The AI coder that forgets your rules](2-how-to/the-antidote.md)
 - [Use triADiC Governance in your project](2-how-to/use-triadic-in-your-project.md)
 - [Keep real answers away from test runs](2-how-to/worker-isolation.md)
 
@@ -51,6 +47,7 @@ Each page has one right folder. [triADiC Governance](TRIADIC.md) says which.
 - [Durable reply obligations and reconciliation](3-reference/reply-obligations.md)
 - [Scorecard: this repo against five we admire](3-reference/repo-scorecard.md)
 - [Map of the code](3-reference/repository-map.md)
+- [The safety scan, all of it](3-reference/safety-scan.md)
 - [Space mirror contract](3-reference/space-mirror-contract.md)
 - [Space design (draft)](3-reference/space-spec.md)
 - [Local store](3-reference/store.md)

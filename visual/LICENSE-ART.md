@@ -33,6 +33,14 @@ Copyright (c) 2026 Coach Hype LLC. All rights reserved, except as given below.
 | `art/L19-s01.webp` | your list |
 | `art/L04-s01.webp` | patterns (later) |
 
+## Pictures made from these
+
+These show one or more of the pictures above, so the same terms cover them: `hero.svg`, `hero.png`, everything in `screens/`, and `hero-phone`, `tour`, `day` and `journey` in `show/`.
+
+## Pictures of our other products
+
+The four in `more/` show Coach Hype, Antidote Kit, Rel8r and Continuity Bible. They belong to those products. Keep them in a fork to point people there, and use them nowhere else.
+
 ## Everything else in `visual/`
 
-The banner, buttons, line, mark and demo pictures are MIT, like the code. The fonts in `visual/fonts/` are under the SIL Open Font License, and each has its license file there.
+The buttons, line, mark, demo and memory pictures are MIT, like the code, and so are `trust`, `year` and `scan` in `show/`. The fonts in `visual/fonts/` are under the SIL Open Font License, and each has its license file there.
