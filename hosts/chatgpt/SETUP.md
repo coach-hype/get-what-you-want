@@ -8,7 +8,7 @@
 
 ```text
 Set up Get What You Want for me.
-It is here: https://github.com/enclave402/get-what-you-want
+It is here: https://github.com/coach-hype/get-what-you-want
 Read hosts/chatgpt/SETUP.md, INSTALL.md and SKILL.md first.
 Then run python3 scripts/setup.py for me.
 Ask me its questions one at a time.

@@ -7,7 +7,7 @@
     "what_this_is": "Example configuration for the Get What You Want flow bundle. Copy to config.json at the repo root and edit every value for the person who will use it.",
     "why_it_exists": "Name, timezone, schedule, host, paths, and Space slug differ per person and per assistant. They live here, in one file, instead of being guessed from memory or scattered through prompts."
   },
-  "bundle_version": "3.14.1",
+  "bundle_version": "3.14.2",
   "logging": {
     "dropbox_state_patch": "not part of logging; never required",
     "model": "one-leg",
@@ -332,7 +332,7 @@
     "plain_statement": "You talk, and it listens. It asks the day's questions out loud and lets you wander, because the plan lives in a rulebook and a record, not in the AI's memory. It always comes back to the question you left open, catches what you add late, and never says something is saved until it is. When you finish, everything you said you'd do becomes a short list: do it now, put it on the calendar, decide it, or park it. Nothing lives only in the conversation, so neither you nor the AI has to remember it.",
     "origin_hook": "I tried it. And here's what happened. And here's what I did about the parts that didn't work for me.",
     "coach_hype_url": "https://coachhype.com",
-    "repo_url": "https://github.com/enclave402/get-what-you-want",
+    "repo_url": "https://github.com/coach-hype/get-what-you-want",
     "start": {
       "lines": [
         "Set up Get What You Want for me.",
@@ -402,7 +402,7 @@
       },
       {
         "name": "Continuity Bible",
-        "url": "https://github.com/enclave402/continuity-bible"
+        "url": "https://github.com/coach-hype/continuity-bible"
       }
     ],
     "license_name": "MIT",
@@ -479,7 +479,7 @@
         "product": "The Antidote",
         "problem": "You build things with an AI coder. Yesterday you told it what not to touch. Today it is a new chat, and it touched it. You are tired of saying the same rules each morning.",
         "steps": [
-          "Get the [free starter](https://github.com/enclave402/antidote-kit-starter). Press **Code**, then **Download ZIP**, and open the ZIP.",
+          "Get the [free starter](https://github.com/coach-hype/antidote-kit-starter). Press **Code**, then **Download ZIP**, and open the ZIP.",
           "Copy the files into your project folder. There is nothing to install.",
           "Tell your AI coder: **\"Read DAY1.md and start.\"**",
           "Fill in `AGENTS.md` together. Say what the project is and what it may never touch.",

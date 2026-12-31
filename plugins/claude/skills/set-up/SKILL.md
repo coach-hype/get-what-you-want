@@ -13,7 +13,7 @@ description: "Sets up Get What You Want, a daily check-in by voice or text, on t
 
 1. Ask where they want the folder. Offer `get-what-you-want` in their home folder.
 2. If that folder is already there, open it and go to step 4. Never overwrite it.
-3. Tell them you will download https://github.com/enclave402/get-what-you-want into that folder. When they say yes, clone it with git.
+3. Tell them you will download https://github.com/coach-hype/get-what-you-want into that folder. When they say yes, clone it with git.
 4. In that folder, read `hosts/claude/SETUP.md`, `INSTALL.md` and `SKILL.md`.
 5. Run `python3 scripts/setup.py` with them. Ask its questions one at a time, and use their answers as they said them.
 6. Follow `SKILL.md` to ask the first check-in question.
