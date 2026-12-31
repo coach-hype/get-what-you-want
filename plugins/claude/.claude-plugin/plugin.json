@@ -1,9 +1,9 @@
 {
   "name": "get-what-you-want",
   "description": "Sets up the Get What You Want daily check-ins on your computer. Free, open-source, voice-first. Built for ADHD brains.",
-  "version": "3.14.1",
+  "version": "3.14.2",
   "author": { "name": "Coach Hype LLC", "url": "https://coachhype.com" },
-  "homepage": "https://github.com/enclave402/get-what-you-want",
-  "repository": "https://github.com/enclave402/get-what-you-want",
+  "homepage": "https://github.com/coach-hype/get-what-you-want",
+  "repository": "https://github.com/coach-hype/get-what-you-want",
   "license": "MIT"
 }

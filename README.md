@@ -3,7 +3,7 @@
 ![Get What You Want: Dan Koe's "fix your life in 1 day," rebuilt to stick. Free, open-source, voice-first. Built for ADHD brains.](visual/hero.png)
 
 **Free, open-source, voice-first. Built for ADHD brains.**<br>
-[![Test lab](https://github.com/enclave402/get-what-you-want/actions/workflows/lab.yml/badge.svg?branch=main)](https://github.com/enclave402/get-what-you-want/actions/workflows/lab.yml) MIT license. Python 3.11 or newer. Mac and Linux.
+[![Test lab](https://github.com/coach-hype/get-what-you-want/actions/workflows/lab.yml/badge.svg?branch=main)](https://github.com/coach-hype/get-what-you-want/actions/workflows/lab.yml) MIT license. Python 3.11 or newer. Mac and Linux.
 
 **What this is:** a daily check-in you talk to. It asks short questions, keeps your words, and turns what you say you'll do into a small list.
 
@@ -63,7 +63,7 @@ On your phone? This runs on a computer. Send yourself the link.
 
 ```text
 Set up Get What You Want for me.
-It is here: https://github.com/enclave402/get-what-you-want
+It is here: https://github.com/coach-hype/get-what-you-want
 Read hosts/claude/SETUP.md, INSTALL.md and SKILL.md first.
 Then run python3 scripts/setup.py for me.
 Ask me its questions one at a time.
@@ -76,7 +76,7 @@ If you can't run programs or keep files, tell me and stop.
 
 ```text
 Set up Get What You Want for me.
-It is here: https://github.com/enclave402/get-what-you-want
+It is here: https://github.com/coach-hype/get-what-you-want
 Read hosts/muse/SETUP.md, INSTALL.md and SKILL.md first.
 Then run python3 scripts/setup.py for me.
 Ask me its questions one at a time.
@@ -92,7 +92,7 @@ If you can't run programs or keep files, tell me and stop.
 
 ```text
 Set up Get What You Want for me.
-It is here: https://github.com/enclave402/get-what-you-want
+It is here: https://github.com/coach-hype/get-what-you-want
 Read hosts/chatgpt/SETUP.md, INSTALL.md and SKILL.md first.
 Then run python3 scripts/setup.py for me.
 Ask me its questions one at a time.
@@ -105,7 +105,7 @@ If you can't run programs or keep files, tell me and stop.
 
 ```text
 Set up Get What You Want for me.
-It is here: https://github.com/enclave402/get-what-you-want
+It is here: https://github.com/coach-hype/get-what-you-want
 Read hosts/grok/SETUP.md, INSTALL.md and SKILL.md first.
 Then run python3 scripts/setup.py for me.
 Ask me its questions one at a time.
@@ -118,7 +118,7 @@ If you can't run programs or keep files, tell me and stop.
 
 ```text
 Set up Get What You Want for me.
-It is here: https://github.com/enclave402/get-what-you-want
+It is here: https://github.com/coach-hype/get-what-you-want
 Read hosts/SETUP.md, INSTALL.md and SKILL.md first.
 Then run python3 scripts/setup.py for me.
 Ask me its questions one at a time.
@@ -139,7 +139,7 @@ If you can't run programs or keep files, tell me and stop.
 - **"Python not found."** Install [Python](https://www.python.org/downloads/) 3.11 or newer. Close the terminal, open a new one, and try again.
 - **You're on Windows.** It doesn't run there yet. Use a Mac or Linux computer for now.
 - **Setup says a package is missing.** Run `python3 scripts/setup.py` again. It repairs itself.
-- **Something else?** [Tell us where you got stuck](https://github.com/enclave402/get-what-you-want/issues/new?template=i-got-stuck.md). One sentence is enough.
+- **Something else?** [Tell us where you got stuck](https://github.com/coach-hype/get-what-you-want/issues/new?template=i-got-stuck.md). One sentence is enough.
 
 <details>
 <summary><b>Use Claude Code? There's a plugin</b></summary>
@@ -147,7 +147,7 @@ If you can't run programs or keep files, tell me and stop.
 Type these two lines in Claude Code, one at a time. The plugin holds one short skill that sets this up for you. The program stays in its own folder, where updates can't touch your settings.
 
 ```text
-/plugin marketplace add enclave402/get-what-you-want
+/plugin marketplace add coach-hype/get-what-you-want
 /plugin install get-what-you-want@get-what-you-want
 ```
 
@@ -295,7 +295,7 @@ This project is one door into the same house. Pick the one that fits the problem
 | "I have nine things to do and can't start one." | [Flourishing Engine](https://www.coachhype.com) | [Walkthrough](docs/2-how-to/flourishing-engine.md) |
 | "My AI coder keeps forgetting my rules." | [The Antidote](https://sloppyxbaby.com) | [Walkthrough](docs/2-how-to/the-antidote.md) |
 | "They read my text and said nothing." | [Rel8r](https://rel8r.me) | [Walkthrough](docs/2-how-to/rel8r.md) |
-| "My character's face changes in each picture." | [Continuity Bible](https://github.com/enclave402/continuity-bible) | [Walkthrough](docs/2-how-to/continuity-bible.md) |
+| "My character's face changes in each picture." | [Continuity Bible](https://github.com/coach-hype/continuity-bible) | [Walkthrough](docs/2-how-to/continuity-bible.md) |
 
 ## Made to be easy on your brain
 
@@ -344,7 +344,7 @@ We assume nobody knows anything, and we have no ego about it. We also hold a hig
 - **Docs with one place for each page.** The layout is called triADiC: Agreed, Docs, Charts. [How it works](docs/TRIADIC.md).
 - **Free to use.** The license is MIT, held by Coach Hype LLC, 2026. See [LICENSE](LICENSE). The pictures in `visual/art/` have their own terms: [visual/LICENSE-ART.md](visual/LICENSE-ART.md).
 - **Scanned skills.** Each `SKILL.md` here scores 0 on NVIDIA's [SkillSpector](https://github.com/NVIDIA/skillspector), version 2.14.0, checked 2026-12-28. Zero means it found nothing risky.
-- **Checks you can watch.** GitHub runs the unit tests and the [test lab](lab/README.md) on each change, on Linux and Mac. [See the runs](https://github.com/enclave402/get-what-you-want/actions/workflows/lab.yml). [CONTRIBUTING.md](CONTRIBUTING.md) has the commands to run them yourself.
+- **Checks you can watch.** GitHub runs the unit tests and the [test lab](lab/README.md) on each change, on Linux and Mac. [See the runs](https://github.com/coach-hype/get-what-you-want/actions/workflows/lab.yml). [CONTRIBUTING.md](CONTRIBUTING.md) has the commands to run them yourself.
 - **Scored in the open.** We checked this repo against five projects we admire, and wrote down where it still falls short. [The scorecard](docs/3-reference/repo-scorecard.md).
 
 <a href="docs/TRIADIC.md"><img src="docs/triadic.svg" width="600" alt="triADiC: A is Agreed, the choices and why. D is Docs, help for a reader. C is Charts, the pictures."></a>

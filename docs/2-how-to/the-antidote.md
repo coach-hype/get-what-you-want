@@ -12,7 +12,7 @@ You build things with an AI coder. Yesterday you told it what not to touch. Toda
 
 ## The fix
 
-1. Get the [free starter](https://github.com/enclave402/antidote-kit-starter). Press **Code**, then **Download ZIP**, and open the ZIP.
+1. Get the [free starter](https://github.com/coach-hype/antidote-kit-starter). Press **Code**, then **Download ZIP**, and open the ZIP.
 2. Copy the files into your project folder. There is nothing to install.
 3. Tell your AI coder: **"Read DAY1.md and start."**
 4. Fill in `AGENTS.md` together. Say what the project is and what it may never touch.

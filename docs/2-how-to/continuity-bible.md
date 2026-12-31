@@ -4,7 +4,7 @@
 **Why it exists:** it is easier to see what a tool does on one real snag than in a long list.
 **Benefits:** each person in your story looks the same from start to end.
 **How to use it:** read the problem, then do the steps in order.
-**One next step:** open [Continuity Bible](https://github.com/enclave402/continuity-bible).
+**One next step:** open [Continuity Bible](https://github.com/coach-hype/continuity-bible).
 
 ## The problem
 
