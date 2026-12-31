@@ -17,7 +17,6 @@ Next step: do the first FIX, then run it again.
 import argparse
 import json
 import os
-import re
 import shlex
 import stat
 import subprocess
@@ -29,7 +28,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
-from ssot import LOWEST_PYTHON  # noqa: E402
+from ssot import LOWEST_PYTHON, pinned_packages  # noqa: E402
 
 OK, CHECK, FIX, LATER = "OK", "CHECK", "FIX", "Later"
 LOOK_BACK_DAYS = 2
@@ -86,7 +85,7 @@ def check_python(python, wording=None):
 
 def check_packages(python, wording=None):
     label = wording.labels.packages if wording else "Packages"
-    pins = re.findall(r"^([\w-]+)==(\S+)", (ROOT / "requirements.txt").read_text(encoding="utf-8"), re.M)
+    pins = pinned_packages(ROOT)
     code = ("import importlib.metadata as m, sys\n"
             "for name in sys.argv[1:]:\n"
             "    try: print(m.version(name))\n"
@@ -94,7 +93,7 @@ def check_packages(python, wording=None):
     got = run(python, "-c", code, *[name for name, _version in pins]).stdout.split()
     wrong = [name + " is " + (have if have == "missing" else have + ", not " + want)
              for (name, want), have in zip(pins, got) if have != want]
-    if wrong or len(got) != len(pins):
+    if wrong or not pins or len(got) != len(pins):
         found = "; ".join(wrong) or (
             wording.lines.packages_unread if wording else "they could not be read")  # ssot-ok: before packages load
         if not (ROOT / ".venv").exists():

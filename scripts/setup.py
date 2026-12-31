@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Set up this folder with one command.
 
-What this is: one command that makes a private Python, installs the two
+What this is: one command that makes a private Python, installs the
 packages, asks four questions and saves config.json, then checks the setup.
 Why it exists: typing every step by hand is easy to skip or get half right.
 Benefits: the folder ends with a private Python, your own settings and a

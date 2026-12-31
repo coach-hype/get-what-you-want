@@ -8,6 +8,15 @@
 
 The first number goes up when something you use has moved or stopped working. The second goes up for something new, and the third for a fix.
 
+## 3.14.5 (2026-12-31)
+
+**If you already use it:** nothing to do.
+
+- **One list of packages:** the install page and the setup page said there was only one package. Now they point to `requirements.txt`, and the program reads its list from there too.
+- **Updating in Muse:** the steps now run `setup.py` first, which adds any missing package. Before, they only ran the check.
+
+Security fixes: none in this version.
+
 ## 3.14.4 (2026-12-31)
 
 **If you already use it:** nothing to do.

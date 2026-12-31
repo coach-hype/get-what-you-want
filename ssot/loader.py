@@ -20,7 +20,7 @@ from functools import partial
 from importlib.util import find_spec
 from pathlib import Path
 
-from ssot import LOWEST_PYTHON
+from ssot import LOWEST_PYTHON, pinned_packages
 
 if sys.version_info < LOWEST_PYTHON:
     raise SystemExit(
@@ -56,7 +56,7 @@ def _use_private_python():
 
 # Setup's own Python always wins: it has every package, at the version we tested.
 _use_private_python()
-if any(find_spec(package) is None for package in ("pydantic", "rapidfuzz")):
+if any(find_spec(name.replace("-", "_")) is None for name, _version in pinned_packages()):
     raise SystemExit(
         "REFUSED: this folder is not set up yet. Why: the packages that check "
         "every question and setting are missing. Fix: python3 scripts/setup.py")
