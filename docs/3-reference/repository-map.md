@@ -8,7 +8,9 @@
 
 ## Attribution
 
+<!-- fill credit-inspired -->
 This repository was inspired by **Dan Koe**, "How to fix your entire life in 1 day" ([letter](https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1), [X post](https://x.com/thedankoe/status/2010751592346030461)), via **Ariana Pineda's** [Instagram breakdown](https://www.instagram.com/share/BAgcXOvWs7). The question wording is an adaptation, not verbatim.
+<!-- /fill -->
 
 ## Start here
 

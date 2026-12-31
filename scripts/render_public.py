@@ -23,6 +23,15 @@ USAGE
   {{start:Muse Bot}} is the message a person pastes into that assistant.
   {{ask:day_1100}} is that question's words from ssot/registry.json.
   {{scan.whole.score}} is a value from visual/scan.json, the safety scan.
+  {{launch.products.rel8r.url}} picks a list item by its name, so a new order
+  changes nothing.
+
+  A page written by hand has no template. Mark only the words that hold a
+  value, and the rest of the page stays yours:
+    <!-- fill letter-link --><!-- /fill -->
+  The line that starts with letter-link in templates/words.txt is written
+  between the two marks. A name or link typed anywhere else is refused, unless
+  the page is in RECORDS below.
 
 RECOMMENDED NEXT STEP
   Run: python3 scripts/render_public.py --check
@@ -46,6 +55,15 @@ SCAN = "visual/scan.json"
 START = re.compile(r"\{\{start:([A-Za-z ]+)\}\}")
 ASK = re.compile(r"\{\{ask:([a-z0-9_]+)\}\}")
 RUN = re.compile(r"\{\{run:(examples/[a-z0-9_/-]+\.py)\}\}")
+WORDS = "templates/words.txt"
+MARK = re.compile(r"(<!-- fill ([a-z0-9-]+) -->\n?)(.*?)(\n?<!-- /fill -->)", re.S)
+LINK = re.compile(r"https?://[^\s<>)\"'`]+")
+# Pages that say what was true on their date. A changed value must not rewrite them.
+RECORDS = {
+    "CHANGELOG.md": "what each version was like when it came out",
+    "docs/arc42/decisions.md": "each decision in the words of its day",
+    "docs/4-explanation/evidence/tagline-tests.md": "the taglines as they were tested",
+}
 
 
 def shown(value, how):
@@ -53,6 +71,11 @@ def shown(value, how):
     if how == "|numbered":
         return "\n".join(f"{n}. {entry}" for n, entry in enumerate(value, 1))
     return escape(str(value), False).replace('"', "&quot;") if how == "|attr" else str(value)
+
+
+def slug(name):
+    """Return the name a field uses for a list item: Muse Bot is muse_bot."""
+    return re.sub(r"[^a-z0-9]+", "_", name.lower())
 
 
 def value_at(config, path):
@@ -65,6 +88,8 @@ def value_at(config, path):
     for part in path.split("."):
         if part.isdigit():
             value = value[int(part)]
+        elif isinstance(value, (list, tuple)):
+            value = {slug(item.name): item for item in value}[part]
         elif isinstance(value, dict):
             value = value[part]
         else:
@@ -128,13 +153,100 @@ def render(text, config):
     return RUN.sub(output_of, START.sub(start_message, filled))
 
 
-def pages(root):
-    """Yield (target, text) for every template under a repository root."""
-    config = loader.load_config(root / loader.CONFIG_FILE, root)
+def templates(root):
+    """Yield (template, target) for every page made whole from a template."""
     folder = root / "templates"
     for template in sorted(folder.rglob("*.tmpl")):
-        target = root / template.relative_to(folder).with_suffix("")
+        yield template, root / template.relative_to(folder).with_suffix("")
+
+
+def by_hand(root):
+    """Return every Markdown page that has no template."""
+    listed = subprocess.run(["git", "ls-files", "--cached", "--others",
+                             "--exclude-standard", "*.md"], cwd=root,
+                            capture_output=True, text=True)
+    found = ([root / name for name in listed.stdout.splitlines()]
+             if listed.returncode == 0 else
+             (page for page in root.rglob("*.md") if ".venv" not in page.parts))
+    made = {target for _, target in templates(root)}
+    return sorted(page for page in set(found) - made if page.is_file())
+
+
+def shared_words(root):
+    """Return each entry of templates/words.txt by its name."""
+    lines = (root / WORDS).read_text("utf-8").splitlines()
+    return dict(line.split(": ", 1) for line in lines if line and not line.startswith("#"))
+
+
+def pages(root, config):
+    """Yield (target, text) for every page that shows an SSOT value."""
+    for template, target in templates(root):
         yield target, render(template.read_text("utf-8"), config)
+    words = {name: render(text, config) for name, text in shared_words(root).items()}
+    for page in by_hand(root):
+        text = page.read_text("utf-8")
+        if text.count("<!-- fill ") != len(MARK.findall(text)):
+            raise AttributeError(f"{page.relative_to(root)} has a fill mark that "
+                                 "is not <!-- fill NAME -->...<!-- /fill -->")
+        if MARK.search(text):
+            yield page, MARK.sub(lambda match: match[1] + words[match[2]] + match[4], text)
+
+
+def owned_values(launch):
+    """Return the links and names that only ssot/ may spell out."""
+    links, names = {}, {}
+    def walk(value, path):
+        if isinstance(value, str):
+            if value.startswith("https://"):
+                links.setdefault(value, path)
+        elif isinstance(value, dict):
+            for key, item in value.items():
+                walk(item, f"{path}.{key}")
+        elif isinstance(value, (list, tuple)):
+            for number, item in enumerate(value):
+                walk(item, f"{path}.{slug(item['name'])}"
+                     if isinstance(item, dict) and "name" in item else f"{path}.{number}")
+    walk(launch.model_dump(), "launch")
+    for field in ("article_title", "tagline", "tagline_new_year", "second_line",
+                  "technical_statement", "plain_statement", "license_holder"):
+        names[getattr(launch, field)] = f"launch.{field}"
+    for product in launch.products:
+        if product.where in product.url:
+            names[product.where] = f"launch.products.{slug(product.name)}.where"
+    names[launch.companion.name] = "launch.companion.name"
+    return links, names
+
+
+def home(link):
+    """Return the part of a link that still names its target if the rest is old."""
+    host, _, path = link.removeprefix("https://").strip("/").partition("/")
+    return path.rsplit("/", 1)[-1] or host
+
+
+def retyped(root, config):
+    """Return one line for each SSOT value typed by hand, right or out of date."""
+    links, names = owned_values(config.launch)
+    homes = {home(link): path for link, path in links.items()
+             if path.count(".") == 1 or path.startswith("launch.products.")}
+    sources = [(path, path.read_text("utf-8")) for path, _ in templates(root)]
+    sources += [(root / WORDS, (root / WORDS).read_text("utf-8"))]
+    sources += [(page, MARK.sub(" ", page.read_text("utf-8")))
+                for page in by_hand(root)
+                if page.relative_to(root).as_posix() not in RECORDS]
+    found = []
+    for path, text in sources:
+        hits = set()
+        for link in LINK.findall(text):
+            parts = re.split(r"[/?#]", link.split("://", 1)[1].rstrip(".,;:"))
+            parts[-1] = parts[-1].removesuffix(".git")
+            hits |= {(link, homes[part]) for part in parts if part in homes}
+            hits |= {(link, links[link])} if link in links else set()
+        plain = " ".join(LINK.sub(" ", text).split())
+        hits |= {(name, field) for name, field in names.items()
+                 if re.search(rf"(?<![\w@-]){re.escape(name)}(?![\w-])", plain)}
+        found += [f"{path.relative_to(root)}: {value} ({{{{{field}}}}})"
+                  for value, field in sorted(hits)]
+    return found
 
 
 def main(argv=None) -> int:
@@ -146,18 +258,26 @@ def main(argv=None) -> int:
     args = parser.parse_args(argv)
     root = args.root.resolve()
     try:
-        found = list(pages(root))
-    except (AttributeError, IndexError, KeyError, loader.SsotError) as exc:
-        print(f"REFUSED: a template names a value the SSOT does not have ({exc}). "
+        config = loader.load_config(root / loader.CONFIG_FILE, root)
+        found = list(pages(root, config))
+        typed = retyped(root, config)
+    except (AttributeError, IndexError, KeyError, OSError, loader.SsotError) as exc:
+        print(f"REFUSED: a page names a value or words that do not exist ({exc}). "
               "Why: public pages show only SSOT values. "
-              "Fix: correct the field name in templates/.", file=sys.stderr)
+              "Fix: correct that name in templates/ or on the page.", file=sys.stderr)
+        return 1
+    if typed:
+        print("REFUSED: typed by hand:\n  " + "\n  ".join(typed) + "\n"
+              "Why: a copy goes stale when the value in ssot/ changes. "
+              "Fix: put each one between fill marks, as python3 "
+              "scripts/render_public.py --help shows", file=sys.stderr)
         return 1
     changed = [target for target, text in found
                if not target.exists() or target.read_text("utf-8") != text]
     names = [str(target.relative_to(root)) for target in changed]
     if args.check and changed:
         print(f"REFUSED: out of date: {', '.join(names)}. "
-              "Why: these pages are made from templates/ and ssot/. "
+              "Why: these pages are filled from templates/ and ssot/. "
               "Fix: python3 scripts/render_public.py", file=sys.stderr)
         return 1
     if not args.check:

@@ -4,12 +4,12 @@
 **Why it exists:** people keep private answers in this program, so a leak matters more than a crash.
 **Benefits:** you can report it without showing the hole to everyone.
 **How to use it:** follow the steps under "Report a problem".
-**One next step:** open the [Security tab](https://github.com/coach-hype/get-what-you-want/security).
+**One next step:** open the <!-- fill security-tab -->[Security tab](https://github.com/coach-hype/get-what-you-want/security)<!-- /fill -->.
 
 ## Report a problem
 
 1. On the Security tab, press **Report a vulnerability**. Only the maintainer sees it.
-2. If that button isn't there, [open an issue](https://github.com/coach-hype/get-what-you-want/issues/new) that says only "I have a security report." Leave out the details. The maintainer will give you a private way to send them.
+2. If that button isn't there, <!-- fill open-an-issue -->[open an issue](https://github.com/coach-hype/get-what-you-want/issues/new)<!-- /fill --> that says only "I have a security report." Leave out the details. The maintainer will give you a private way to send them.
 3. Say what you did, what happened, and which version you have. The version is `bundle_version` in `ssot/config.example.json`.
 
 Never send your real answers. Made-up ones show the problem just as well.

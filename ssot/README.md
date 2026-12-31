@@ -35,4 +35,6 @@ Upgrading Pydantic is its own change: bump the pin in `requirements.txt`, then r
 
 **One next step:** run `python3 flow/registry.py` from the repo root to see that both files load.
 
+<!-- fill credit-ssot -->
 **Credit:** adapted from Dan Koe, "How to fix your entire life in 1 day" ([letter](https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1), [X](https://x.com/thedankoe/status/2010751592346030461)), via [Ariana Pineda's breakdown](https://www.instagram.com/share/BAgcXOvWs7).
+<!-- /fill -->

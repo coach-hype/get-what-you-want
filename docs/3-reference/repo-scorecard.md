@@ -29,7 +29,7 @@ We chose the checks ourselves on 2026-12-28, after reading each source. The five
 | The examples are real files that tests run | no | yes | [test_show_and_tell.py](../../tests/test_show_and_tell.py) |
 | Each version lists what changed | no | yes | [CHANGELOG](../../CHANGELOG.md) |
 | The docs have their own website | no | no | |
-| Anyone can see the tests passing in public | no | yes | [Test lab runs](https://github.com/coach-hype/get-what-you-want/actions/workflows/lab.yml) |
+| Anyone can see the tests passing in public | no | yes | <!-- fill lab-runs -->[Test lab runs](https://github.com/coach-hype/get-what-you-want/actions/workflows/lab.yml)<!-- /fill --> |
 | One command installs it as a package | no | no | You download the folder |
 
 ## Anthropic's skills
@@ -86,7 +86,7 @@ These ten come from the passing level, which has many more. No badge has been ap
 | An open license in the usual place | yes | yes | [LICENSE](../../LICENSE) |
 | How to contribute, and what is expected | yes | yes | [CONTRIBUTING](../../CONTRIBUTING.md) |
 | Reference docs for the commands | yes | yes | [3-reference](../README.md) |
-| A public place to report bugs | yes | yes | [GitHub issues](https://github.com/coach-hype/get-what-you-want/issues) |
+| A public place to report bugs | yes | yes | <!-- fill issue-list -->[GitHub issues](https://github.com/coach-hype/get-what-you-want/issues)<!-- /fill --> |
 | Tests that one command runs | yes | yes | [CONTRIBUTING](../../CONTRIBUTING.md) |
 | How to report a security problem in private | no | yes | [SECURITY](../../SECURITY.md) |
 | Notes for each version | no | yes | [CHANGELOG](../../CHANGELOG.md) |

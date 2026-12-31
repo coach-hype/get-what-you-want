@@ -8,7 +8,7 @@
 
 ## Attribution
 
-The text below is the owner's research, copied word for word, as the Low-Dopamine Intervention Playbook for "Get What You Want". The wider repository is inspired by Dan Koe's [original X post](https://x.com/thedankoe/status/2010751592346030461), via [Ariana Pineda's Instagram breakdown](https://www.instagram.com/share/BAgcXOvWs7).
+The text below is the owner's research, copied word for word, as the Low-Dopamine Intervention Playbook for "Get What You Want". The wider repository is inspired by Dan Koe's <!-- fill x-link-original -->[original X post](https://x.com/thedankoe/status/2010751592346030461)<!-- /fill -->, via <!-- fill ariana-breakdown -->[Ariana Pineda's Instagram breakdown](https://www.instagram.com/share/BAgcXOvWs7)<!-- /fill -->.
 ---
 # Low-Dopamine Intervention Playbook: "Get What You Want"
 
