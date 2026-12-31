@@ -25,7 +25,7 @@ DAY = "2027-01-01"
 def recording():
     """Print the last real run, which README.md keeps and a test compares."""
     page = (ROOT / "README.md").read_text("utf-8")
-    print(page.split("<summary>Show the text</summary>", 1)[1]
+    print(page.split("<summary><b>Read the chat in that picture</b></summary>", 1)[1]
           .split("```text\n", 1)[1].split("\n```", 1)[0])
     print("\nThis is a recording. To run it live: python3 scripts/setup.py",
           file=sys.stderr)

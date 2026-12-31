@@ -492,19 +492,19 @@ class Companion(SsotModel):
     aliases: tuple[Text, ...] = ()
 
 
+# A picture the front page shows.
+PictureFile = Annotated[str, StringConstraints(pattern=r"^visual/[A-Za-z0-9/_-]+\.(?:webp|png|svg)$")]
+
+
 class Product(SsotModel):
-    """One product named in the public on-ramp."""
+    """One of our other products: its own site, its own picture, one line."""
 
     name: Text
     url: Url
-
-
-class Walkthrough(SsotModel):
-    """One small real problem solved by setting up one product."""
-
-    product: Text
-    problem: Text
-    steps: Annotated[tuple[Text, ...], Field(min_length=1)]
+    line: Text
+    where: Text
+    file: PictureFile
+    alt: Text
 
 
 # A link to a file in this repo, written the way a page links to it.
@@ -616,11 +616,56 @@ class SocialProof(SsotModel):
 
 
 class DayPicture(SsotModel):
-    """One picture in the README day strip, with its alt text and caption."""
+    """One picture on the front page, with its alt text and caption."""
 
-    file: Text
+    file: PictureFile
     alt: Text
     caption: Text
+
+    @property
+    def when(self) -> str:
+        """The part before the colon, such as "Morning"."""
+        return self.caption.split(": ", 1)[0]
+
+    @property
+    def said(self) -> str:
+        """The part after the colon."""
+        return self.caption.split(": ", 1)[-1]
+
+
+class Pattern(SsotModel):
+    """One half-grown character from Moore and Gillette, and the question that catches it.
+
+    The names and what each one does are theirs. The New Year's examples are ours.
+    """
+
+    name: Text
+    says: Text
+    does: Text
+    ask: Annotated[str, StringConstraints(pattern=r"^[a-z0-9_]+$")]
+
+
+class Crossing(SsotModel):
+    """One example of the year's journey: from a character to a crown."""
+
+    name: Text
+    crown: Text
+
+
+class TrustTile(SsotModel):
+    """One tile in the row of plain facts near the top of the front page."""
+
+    big: Text
+    small: Text
+    detail: Text
+
+
+class YearStep(SsotModel):
+    """One point in the year, and what you do there."""
+
+    when: Text
+    what: Text
+    why: Text
 
 
 class EvidenceCard(SsotModel):
@@ -668,8 +713,22 @@ class Launch(SsotModel):
     test_workflow: Annotated[str, StringConstraints(pattern=r"^[a-z-]+\.yml$")]
     simulated_day: SocialProof
     companion: Companion
-    on_ramp: Text
-    walkthroughs: Annotated[tuple[Walkthrough, ...], Field(min_length=1)]
+    tour: Annotated[tuple[DayPicture, ...], Field(min_length=1)]
+    journey_title: Text
+    journey_opening: Text
+    patterns: Annotated[tuple[Pattern, ...], Field(min_length=1)]
+    catch_label: Text
+    crowns: Annotated[tuple[Text, ...], Field(min_length=1)]
+    crown_title: Text
+    crown_line: Text
+    crossings: Annotated[tuple[Crossing, ...], Field(min_length=1)]
+    year_title: Text
+    year: Annotated[tuple[YearStep, ...], Field(min_length=1)]
+    lineage_intro: Text
+    lineage: Annotated[tuple[SocialProof, ...], Field(min_length=1)]
+    lineage_closing: Text
+    products_title: Text
+    products_intro: Text
     social_proof_intro: Text
     social_proof: Annotated[tuple[SocialProof, ...], Field(min_length=1)]
     social_proof_closing: Text
@@ -681,6 +740,36 @@ class Launch(SsotModel):
     skillspector_version: Text
     skillspector_score: Annotated[int, Field(ge=0, le=100)]
     skillspector_date: IsoDate
+    skillspector_files: PositiveInt
+    trust: Annotated[tuple[TrustTile, ...], Field(min_length=1)]
+
+    @model_validator(mode="after")
+    def _crossings_name_real_characters_and_crowns(self):
+        names = {pattern.name for pattern in self.patterns}
+        for step in self.crossings:
+            if f"The {step.name}" not in names or step.crown not in self.crowns:
+                raise ValueError(f"launch.crossings names {step.name!r} to {step.crown!r}, "
+                                 "and both must be in launch.patterns and launch.crowns")
+        return self
+
+    @property
+    def product_rows(self) -> tuple[dict, ...]:
+        """The other products two by two, the way the front page lays them out."""
+        pairs = zip(self.products[::2], self.products[1::2], strict=True)
+        return tuple({"left": left, "right": right} for left, right in pairs)
+
+    @property
+    def trust_tiles(self) -> tuple[TrustTile, ...]:
+        """The plain facts, with the score, count and license filled in."""
+        facts = {"skillspector_score": self.skillspector_score,
+                 "skillspector_files": self.skillspector_files, "license_name": self.license_name}
+        return tuple(TrustTile(big=tile.big.format(**facts), small=tile.small,
+                               detail=tile.detail.format(**facts)) for tile in self.trust)
+
+    @property
+    def crown_names(self) -> str:
+        """The crowns as words: King, Queen or Sovereign."""
+        return f"{', '.join(self.crowns[:-1])} or {self.crowns[-1]}"
 
     @property
     def voice_hosts(self) -> str:
@@ -697,16 +786,6 @@ class Launch(SsotModel):
     def about(self) -> str:
         """The line GitHub shows beside the repo name."""
         return f"{self.tagline} {self.second_line}"
-
-    @model_validator(mode="after")
-    def _walkthroughs_match_products(self) -> "Launch":
-        product_names = [product.name for product in self.products]
-        walkthrough_names = [item.product for item in self.walkthroughs]
-        if walkthrough_names != product_names:
-            raise ValueError(
-                "walkthrough products must equal product names in order: "
-                f"{walkthrough_names!r} != {product_names!r}")
-        return self
 
     @model_validator(mode="after")
     def _social_proof_links_resolve(self) -> "Launch":

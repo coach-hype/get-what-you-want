@@ -19,18 +19,6 @@ from ssot import LOWEST_PYTHON, loader  # noqa: E402
 from tests.test_store import StoreCase  # noqa: E402
 
 
-WALKTHROUGH_FILES = (
-    "flourishing-engine.md",
-    "the-antidote.md",
-    "rel8r.md",
-    "continuity-bible.md",
-)
-EXAMPLE_FILES = (
-    "flourishing-engine-example.md",
-    "the-antidote-example.md",
-    "rel8r-example.md",
-    "continuity-bible-example.md",
-)
 PRIVATE_PATHS = (
     (r"(^|/)answers-[^/]*\.md$", ("tests/", "baseline/")),
     (r"(^|/)\.reply-obligations/", ()),
@@ -179,11 +167,17 @@ class PublicPagesTests(StoreCase):
         readme = (ROOT / "README.md").read_text("utf-8")
         shown = re.findall(r"!\[([^\]]*)\]\((visual/[^)]+)\)", readme)
         shown += [(alt, src) for src, alt in
-                  re.findall(r'<img src="(visual/[^"]+)"[^>]*alt="([^"]*)"', readme)]
+                  re.findall(r'<img src="(visual/[^"]+)"[^>]*alt="([^"]*)">', readme)]
+        whole = re.findall(r'<img src="[^"]+" width="[^"]+" alt="[^"]+">', readme)
+        self.assertEqual(len(whole), readme.count("<img "),
+                         "a picture has no words, or a quote mark broke them")
         self.assertIn("visual/hero.png", [src for _, src in shown])
         for alt, src in shown:
             with self.subTest(picture=src):
                 self.assertTrue(alt.strip())
+                self.assertTrue((ROOT / src).is_file())
+        for src in re.findall(r'srcset="([^"]+)"', readme):
+            with self.subTest(phone_picture=src):
                 self.assertTrue((ROOT / src).is_file())
 
     def test_a_stale_banner_or_demo_picture_is_refused(self):
@@ -192,9 +186,13 @@ class PublicPagesTests(StoreCase):
             sys.path.insert(0, scripts)
         import demo_svg
         import hero
+        import showcase
         with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
             self.assertEqual(hero.main(["--check"]), 0)
             self.assertEqual(demo_svg.main(["--check"]), 0)
+            self.assertEqual(showcase.main(["--check"]), 0)
+            with mock.patch.object(showcase, "year", return_value="<svg/>"):
+                self.assertEqual(showcase.main(["--check"]), 1)
             with mock.patch.object(hero, "draw", return_value="<svg/>"):
                 self.assertEqual(hero.main(["--check"]), 1)
             with mock.patch.object(demo_svg, "demo_output", return_value="You | Something new"):
@@ -229,57 +227,39 @@ class PublicPagesTests(StoreCase):
         self.assertIn(f"{new_license} license", readme)
         self.assertNotIn(f"{old_license} license", readme)
 
-    def test_on_ramp_lists_products_in_order_with_links_and_pages(self):
+    def test_other_products_are_a_separate_block_that_links_straight_to_their_own_sites(self):
         launch = loader.load_config(
             loader.ssot_paths(ROOT)[loader.CONFIG_FILE], ROOT).launch
         readme = (ROOT / "README.md").read_text("utf-8")
-        section = readme.split(f"## {launch.on_ramp}", 1)[1]
+        before, section = readme.split(f"## {launch.products_title}\n", 1)
         section = section.split("\n## ", 1)[0]
-        table = "\n".join(line for line in section.splitlines()
-                          if line.startswith("|"))
+        self.assertIn(launch.products_intro, section)
+        self.assertIn("Each one is separate", launch.products_intro)
         positions = []
         for product in launch.products:
-            link = f"[{product.name}]({product.url})"
-            self.assertIn(link, table)
-            positions.append(table.index(link))
+            with self.subTest(product=product.name):
+                link = f'<a href="{product.url}">{product.name}</a>'
+                self.assertIn(link, section)
+                positions.append(section.index(link))
+                self.assertIn(f'<a href="{product.url}"><img src="{product.file}"', section)
+                self.assertIn(product.line, section)
+                self.assertNotIn(f'"{product.url}"', before)
+                self.assertTrue((ROOT / product.file).is_file())
         self.assertEqual(positions, sorted(positions))
-        self.assertEqual(len(launch.walkthroughs), len(WALKTHROUGH_FILES))
-        for item, walkthrough_name, example_name in zip(
-                launch.walkthroughs, WALKTHROUGH_FILES, EXAMPLE_FILES):
-            walkthrough_rel = f"docs/2-how-to/{walkthrough_name}"
-            example_rel = f"examples/{example_name}"
-            walkthrough = ROOT / walkthrough_rel
-            example = ROOT / example_rel
-            self.assertTrue(walkthrough.exists(), walkthrough_rel)
-            self.assertTrue(example.exists(), example_rel)
-            self.assertIn(f"({walkthrough_rel})", table)
-            text = walkthrough.read_text("utf-8")
-            self.assertIn(f"(../../{example_rel})", text)
+        links = set(re.findall(r'(?:href="|\]\()([^")]+)', section))
+        self.assertEqual(links, {product.url for product in launch.products},
+                         "this block sends people to the products and nowhere else")
 
-    def test_walkthroughs_show_problem_and_steps(self):
-        launch = loader.load_config(
-            loader.ssot_paths(ROOT)[loader.CONFIG_FILE], ROOT).launch
-        for item, walkthrough_name in zip(launch.walkthroughs,
-                                          WALKTHROUGH_FILES):
-            text = (ROOT / "docs" / "2-how-to" /
-                    walkthrough_name).read_text("utf-8")
-            self.assertIn(item.problem, text)
-            for step in item.steps:
-                self.assertIn(step, text)
-
-    def test_changed_ssot_values_change_readme_and_walkthrough(self):
+    def test_changed_ssot_values_change_the_readme_copy(self):
         root = self.copy_site()
         config_path = loader.ssot_paths(root)[loader.CONFIG_FILE]
         data = loader.spoken_view(json.loads(config_path.read_text("utf-8")))
-        old_url = data["launch"]["products"][0]["url"]
+        old_url = data["launch"]["products"][1]["url"]
         new_url = "https://changed.example/item"
         old_plain = data["launch"]["plain_statement"]
         new_plain = "A changed plain statement for the copy test."
-        old_step = data["launch"]["walkthroughs"][0]["steps"][0]
-        new_step = "A changed first step for the copy test."
-        data["launch"]["products"][0]["url"] = new_url
+        data["launch"]["products"][1]["url"] = new_url
         data["launch"]["plain_statement"] = new_plain
-        data["launch"]["walkthroughs"][0]["steps"][0] = new_step
         config_path.write_text(json.dumps(data), encoding="utf-8")
 
         rendered = self.run_tool("scripts/render_public.py", "--root", str(root))
@@ -289,12 +269,60 @@ class PublicPagesTests(StoreCase):
         self.assertNotIn(old_plain, readme)
         self.assertIn(new_url, readme)
         self.assertNotIn(old_url, readme)
-        walkthrough = (root / "docs" / "2-how-to" /
-                       WALKTHROUGH_FILES[0]).read_text("utf-8")
-        self.assertIn(new_step, walkthrough)
-        self.assertNotIn(old_step, walkthrough)
-        self.assertIn(new_url, walkthrough)
-        self.assertNotIn(old_url, walkthrough)
+
+    def test_the_journey_names_each_character_with_a_real_question(self):
+        launch = loader.load_config(
+            loader.ssot_paths(ROOT)[loader.CONFIG_FILE], ROOT).launch
+        readme = (ROOT / "README.md").read_text("utf-8")
+        section = readme.split(f"## {launch.journey_title}\n", 1)[1].split("\n## ", 1)[0]
+        asked = {q.key: q.question for phase in loader.load_registry(ROOT).phases
+                 for q in phase.questions}
+        for pattern in launch.patterns:
+            with self.subTest(pattern=pattern.name):
+                self.assertIn(f'| {pattern.name} | "{pattern.says}" | {pattern.does} | '
+                              f"{asked[pattern.ask]} |", section)
+        for crown in launch.crowns:
+            self.assertIn(crown, section)
+        self.assertIn("Robert Moore and Douglas Gillette", section)
+        self.assertIn("examples are ours", section)
+
+    def test_jung_moore_and_gillette_are_described_from_sources_with_the_limits_said(self):
+        launch = loader.load_config(
+            loader.ssot_paths(ROOT)[loader.CONFIG_FILE], ROOT).launch
+        readme = (ROOT / "README.md").read_text("utf-8")
+        for entry in launch.lineage:
+            with self.subTest(claim=entry.claim):
+                self.assertIn(f"- {entry.claim} ([source]({entry.url}))", readme)
+                self.assertTrue(entry.url.startswith("https://"))
+        self.assertIn(launch.lineage_closing, readme)
+        for page in ("README.md", "CREDITS.md"):
+            self.assertNotIn("not tested research", (ROOT / page).read_text("utf-8"))
+
+    def test_the_numbers_in_the_copy_match_the_questions(self):
+        launch = loader.load_config(
+            loader.ssot_paths(ROOT)[loader.CONFIG_FILE], ROOT).launch
+        count = {phase.phase: len(phase.questions) for phase in loader.load_registry(ROOT).phases}
+        self.assertEqual(count["morning_excavation"], 13)
+        self.assertIn("Thirteen questions", launch.year[0].why)
+        self.assertEqual(count["daytime"], 6)
+        self.assertIn("Six short check-ins", launch.year[1].why)
+
+    def test_the_scan_result_is_shown_whole(self):
+        launch = loader.load_config(
+            loader.ssot_paths(ROOT)[loader.CONFIG_FILE], ROOT).launch
+        report = json.loads((ROOT / "visual" / "scan.json").read_text("utf-8"))
+        listed = subprocess.run(["git", "ls-files", "SKILL.md", "*/SKILL.md"], cwd=ROOT,
+                                capture_output=True, text=True).stdout.split()
+        if listed:
+            self.assertEqual({item["name"] for item in report["skills"]}, set(listed))
+        self.assertEqual(launch.skillspector_files, len(report["skills"]))
+        self.assertEqual({item["score"] for item in report["skills"]}, {launch.skillspector_score})
+        self.assertEqual((report["version"], report["date"]),
+                         (launch.skillspector_version, launch.skillspector_date))
+        section = (ROOT / "README.md").read_text("utf-8").split("## Is it safe?\n", 1)[1]
+        section = section.split("\n## ", 1)[0]
+        self.assertIn(f"it says {report['whole']['score']} out of 100: don't install", section)
+        self.assertIn("doesn't endorse it", section)
 
     def test_readme_shows_social_proof_block_after_see_it_work(self):
         launch = loader.load_config(
@@ -388,10 +416,10 @@ class PublicPagesTests(StoreCase):
             loader.ssot_paths(ROOT)[loader.CONFIG_FILE], ROOT).launch
         readme = (ROOT / "README.md").read_text("utf-8")
         license_text = (ROOT / "visual" / "LICENSE-ART.md").read_text("utf-8")
-        self.assertEqual(len(launch.day_pictures), 3)
+        self.assertGreaterEqual(len(launch.day_pictures), 3)
+        self.assertIn("visual/show/day.webp", readme)
         for picture in launch.day_pictures:
             with self.subTest(picture.file):
-                self.assertIn(picture.file, readme)
                 self.assertIn(picture.alt, readme)
                 self.assertIn(picture.caption, readme)
                 self.assertTrue((ROOT / picture.file).is_file(), picture.file)

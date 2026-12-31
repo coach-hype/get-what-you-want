@@ -1,15 +1,21 @@
 # Get What You Want: Dan Koe's "fix your life in 1 day," rebuilt to stick.
 
-![Get What You Want: Dan Koe's "fix your life in 1 day," rebuilt to stick. Free, open-source, voice-first. Built for ADHD brains.](visual/hero.png)
+<picture>
+  <source media="(max-width: 600px)" srcset="visual/show/hero-phone.webp">
+  <img src="visual/hero.png" width="100%" alt="Get What You Want: Dan Koe's &quot;fix your life in 1 day,&quot; rebuilt to stick. Free, open-source, voice-first. Built for ADHD brains. A phone shows today's question and a button that says I choose to start.">
+</picture>
 
 **Free, open-source, voice-first. Built for ADHD brains.**<br>
 [![Test lab](https://github.com/coach-hype/get-what-you-want/actions/workflows/lab.yml/badge.svg?branch=main)](https://github.com/coach-hype/get-what-you-want/actions/workflows/lab.yml) MIT license. Python 3.11 or newer. Mac and Linux.
 
-**What this is:** a daily check-in you talk to. It asks short questions, keeps your words, and turns what you say you'll do into a small list.
+[![Start here](visual/button-start.svg)](#start-here)
+[![Show me the code](visual/button-code.svg)](#for-developers)
+
+**What this is:** a New Year's resolution that talks back. It asks one short question at a time, keeps your exact words, and turns them into a list you can finish.
 
 **Why it exists:** a famous plan asked for alarms, notes and a good memory. Some of us think out loud and lose the notes.
 
-**Benefits:** you talk, it keeps your place, and nothing depends on you or the AI remembering.
+**Benefits:** you talk, it keeps your place. Vanish for three days, and it picks up at the same question.
 
 **How to use it:** paste one message into an AI assistant you can talk to. It sets this up and asks the first question.
 
@@ -17,18 +23,24 @@
 
 **Credit:** inspired by Dan Koe's "How to fix your entire life in 1 day" ([letter](https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1), [X post](https://x.com/thedankoe/status/2010751592346030461)), via Ariana Pineda ([breakdown](https://www.instagram.com/share/BAgcXOvWs7)). This is an adaptation, not his product.
 
-[![Start here](visual/button-start.svg)](#start-here)
-[![Show me the code](visual/button-code.svg)](#for-developers)
-
-
 ## See it work
 
-A real run, with made-up answers. Play it back with `python3 examples/demo.py`. It needs Python and nothing else. After setup, the same command runs it live.
+<picture>
+  <source media="(max-width: 600px)" srcset="visual/show/tour-phone.webp">
+  <img src="visual/show/tour.webp" width="100%" alt="It asks: One question at a time. Your page today: the next question, how far along you are, and a button that says I choose to start. You talk: It keeps your exact words, even if the chat dies. A chat with made-up answers. The chat is lost, and the list keeps its place. You get a list: Four short piles. Nothing left in your head. Your list in four piles: do now, calendar, decide and park. ">
+</picture>
 
-![A chat of a real run with made-up answers: GeeViz asks, You answer, the program logs a receipt, the chat is lost, and your list keeps its place.](visual/demo.svg)
+Those are the real screens, with made-up answers in them.
+
+<picture>
+  <source media="(max-width: 600px)" srcset="visual/show/trust-phone.webp">
+  <img src="visual/show/trust.webp" width="100%" alt="0/100 risk, NVIDIA SkillSpector: on the 4 instruction files your AI reads. Lower is safer. MIT license, Free and open: Use it. Copy it. Change it. Keep the credits. Your folder, Your answers stay home: They live on your computer, where you put them. ">
+</picture>
 
 <details>
-<summary>Show the text</summary>
+<summary><b>Read the chat in that picture</b></summary>
+
+Play it back with `python3 examples/demo.py`. It needs Python and nothing else. After setup, the same command runs it live.
 
 ```text
    GeeViz | What is the dull, persistent dissatisfaction you have learned to
@@ -48,6 +60,58 @@ your list | [ ] Clear one shelf (open)
 ```
 
 </details>
+
+## How a day goes
+
+<picture>
+  <source media="(max-width: 600px)" srcset="visual/show/day-phone.webp">
+  <img src="visual/show/day.webp" width="100%" alt="Morning: What do you want? What are you done with? A garden at sunrise with paths meeting at a pillar. Six times a day: What are you avoiding right now? A hand on a ship's tiller beside an open compass. Night plan: What's fixed tomorrow? Rest and play go in first. An open planner on a terrace at sunrise, with coffee and fruit. Evening: What was true today? An empty throne inside a pyramid of light. Your list: Do it, date it, decide it, or park it. A crown, a shield, a compass and a rose on a stone floor split in four. ">
+</picture>
+
+You can wander. You can stop. You can say "skip." The question waits, and tomorrow starts clean.
+
+<details>
+<summary><b>The whole thing in one paragraph</b></summary>
+
+You talk, and it listens. It asks the day's questions out loud and lets you wander, because the plan lives in a rulebook and a record, not in the AI's memory. It always comes back to the question you left open, catches what you add late, and never says something is saved until it is. When you finish, everything you said you'd do becomes a short list: do it now, put it on the calendar, decide it, or park it. Nothing lives only in the conversation, so neither you nor the AI has to remember it.
+
+</details>
+
+## Who ran your last New Year's resolution?
+
+It's January 14. The $35 planner is blank after the 6th, and the new running shoes have only met the front door. So who was driving?
+
+Everybody has all six of these. This is about which one grabs the wheel.
+
+**2027 is your journey.** From High Chair Tyrant to Queen. From Coward to King. From Weakling Prince to Sovereign. You say which crown fits, and you can change it.
+
+<picture>
+  <source media="(max-width: 600px)" srcset="visual/show/journey-phone.webp">
+  <img src="visual/show/journey.webp" width="100%" alt="The High Chair Tyrant says: I missed Tuesday, so the month is ruined. The Grandstander Bully says: Watch me. The Coward says: I work best under pressure. The Weakling Prince says: I can't start until things calm down. The Know-It-All Trickster says: I already know all this. The Dreamer says: Once I can picture it, it'll happen. Then you pick your crown: King, Queen or Sovereign.">
+</picture>
+
+The six names are Robert Moore and Douglas Gillette's, from *King, Warrior, Magician, Lover*. They're the immature versions, the kid in the costume. The New Year's examples are ours. Their books were written for men. The crown here is for whoever picks it up.
+
+<details>
+<summary><b>The same thing in words</b></summary>
+
+| Who has the wheel | What it says | What you do | The question that catches it |
+|---|---|---|---|
+| The High Chair Tyrant | "I missed Tuesday, so the month is ruined." | Gym at 5. No sugar. A novel by March. One slip, and the whole year is cancelled. | What are tomorrow's non-negotiables? Pick up to three. |
+| The Grandstander Bully | "Watch me." | Posts the plan. Buys the shoes. Books every hour of January, loudly. | If someone filmed the last two hours, what would they conclude I want from my life? |
+| The Coward | "I work best under pressure." | Sees the email. Closes the tab. Waits until the three-week job has three hours left. | What am I avoiding right now by doing what I'm doing? |
+| The Weakling Prince | "I can't start until things calm down." | Waits for a better week, a better mood, or somebody to come and fix it. | What are the two or three actions tomorrow that the emerging version of you would do? |
+| The Know-It-All Trickster | "I already know all this." | Forty videos on habits. Could teach the class. Hasn't done day one. | What's the most important thing I'm pretending isn't important? |
+| The Dreamer | "Once I can picture it, it'll happen." | Nine notebooks. One gorgeous vision board. No Tuesday. | Where does each non-negotiable go in tomorrow's blocks? |
+
+</details>
+
+## Where you are by next December
+
+<picture>
+  <source media="(max-width: 600px)" srcset="visual/show/year-phone.webp">
+  <img src="visual/show/year.webp" width="100%" alt="Day 1: You dig. Thirteen questions. What you're done putting up with, and what you want instead. Week 1: You catch it in the act. Six short check-ins while the day is still going. You hear the dodge at 11 a.m., before it eats the day. Week 3: You vanish. Three days, no excuse. It picks up at the same question, and nothing you did gets taken away. Every 90 days: You start a new season. Old plans go in the archive. Nobody reads you a list of what you missed. December 31: You read it back. A year of your own words, in your own folder. What you wanted, how you dodged, and what you did anyway. ">
+</picture>
 
 **You will forget this page exists.** So will we. A star is a bookmark: press **Star** at the top, and this waits in [your stars](https://github.com/stars) for the day you need it.
 
@@ -179,6 +243,31 @@ You need [Python](https://www.python.org/downloads/) 3.11 or newer.
 
 Its name is GeeViz, as in Grand Vizier. "Gee whiz" works too.
 
+## Queer on purpose, built for everybody
+
+We're queer, and we put the rainbow on the front door. It's a welcome mat. Wipe your feet and come in, whoever you are.
+
+If the life you want has two boyfriends and a garden, it saves those exact words. A wife, three kids and a bass boat? Same. Married, single, trans, straight, a parent of four, or back in your mom's spare room at 41: you get the same questions, and you get to be the one who answers them.
+
+You show up loud and uneven, and you still get to rule your own day.
+
+Setup asks four things: a name, a time zone, your check-in times and a folder. Use the name you want. None of the questions asks your gender, and none assumes a husband or a wife.
+
+## Is it safe?
+
+<picture>
+  <source media="(max-width: 600px)" srcset="visual/show/scan-phone.webp">
+  <img src="visual/show/scan.webp" width="100%" alt="NVIDIA SkillSpector 2.14.0: the 4 instruction files score 0 out of 100, and the whole folder scores 100 out of 100. Lower is safer.">
+</picture>
+
+An AI skill is a page of instructions your assistant will follow. A bad one is a real problem, so NVIDIA makes a free scanner for them. Each `SKILL.md` here scores 0 on NVIDIA's [SkillSpector](https://github.com/NVIDIA/skillspector), version 2.14.0, checked 2026-12-31. It found no security issues in any of them. Two still say "caution": they point to other files, and the scanner marked that part of the check as incomplete.
+
+**Now the ugly number.** Point the same scanner at the whole folder, with the program and its tests, and it says 100 out of 100: don't install. We read all 46 of its high-risk flags. They're ordinary parts of a program that saves files, and tests that check it. [See what it flagged and what we found](docs/3-reference/safety-scan.md), then decide for yourself.
+
+It's NVIDIA's tool and our result. NVIDIA hasn't reviewed this project and doesn't endorse it.
+
+**It's yours.** The license is MIT: free to use, copy and change, as long as you keep the credits. The pictures have [their own terms](visual/LICENSE-ART.md).
+
 ## What it's built on
 
 A little help, kept up, beats a big plan you can't hold. That's the idea here, and nothing depends on you remembering. This is where the pieces come from.
@@ -187,7 +276,7 @@ A little help, kept up, beats a big plan you can't hold. That's the idea here, a
 - One news site reported 150 million views for his X article. ([see it](https://www.kucoin.com/news/flash/dan-koe-s-article-on-x-hits-150m-views-sparks-discussion-on-solo-creator-earnings))
 - Ariana Pineda's video is how it reached us. It had 89.9K likes and 642 comments on Dec 30, 2026. ([see it](https://www.instagram.com/reel/DfWYlogK5mS/))
 - Putting play first, and saying "I choose to start," come from Neil Fiore's The Now Habit. The 2007 edition is still sold new. ([see it](https://www.penguinrandomhouse.com/books/300389/the-now-habit-by-fiore-neil/9781585425525), [the code](./flow/unschedule.py))
-- King and queen language comes from Moore and Gillette's The King Within. That is Jungian theory, not tested research. ([see it](https://openlibrary.org/works/OL15410800W))
+- The King, the Queen and the characters above come from Robert Moore and Douglas Gillette. Start with King, Warrior, Magician, Lover, then The King Within. ([see it](https://bookshop.org/book/9780062322982))
 
 This is an adaptation of Dan Koe's work, not his product.
 
@@ -199,6 +288,23 @@ These studies tested the ideas, not this tool.
 - Picture what you want, then what's in your way. A review of 21 papers found a small to medium gain. The real gain may be smaller, because studies that work get published more. ([study](https://pmc.ncbi.nlm.nih.gov/articles/PMC8149892/))
 - Make an if-then plan, such as "If it's 5:00, then I walk." One review pooled 642 tests of plans like that. It asked when they work best. ([study](https://doi.org/10.1080/10463283.2024.2334563))
 - Keep track of what you do. Across 122 tests of diet and exercise programs, tracking explained more of the difference in results than any other step. That review didn't look at life goals. ([study](https://pubmed.ncbi.nlm.nih.gov/19916637/))
+
+</details>
+
+<details>
+<summary><b>Where the crowns come from: Jung, Moore and Gillette</b></summary>
+
+Moore and Gillette built on Carl Jung. Here's who they are, and what has been tested.
+
+- Carl Jung was elected the first president of the International Psychoanalytical Association when it was founded in 1910. He is one of the people psychoanalysis starts with. ([source](https://ipa.world/IPA/en/IPA1/ipa_history/history_of_the_ipa.aspx))
+- The Myers-Briggs, the one with the four letters, grew out of his 1921 book, Psychological Types. ([source](https://www.themyersbriggs.com/en-US/About-Us/Our-Story))
+- Robert Moore, PhD, was a psychoanalyst in Chicago. He was a professor at Chicago Theological Seminary, and he trained analysts at the C.G. Jung Institute of Chicago. ([source](https://jungchicago.org/category/speakers-authors/moore-robert/))
+- Douglas Gillette has master's degrees in religious studies and divinity. He has worked as a pastor and a pastoral counselor, and he taught for nearly twenty years. ([source](https://www.simonandschuster.com/authors/Douglas-M-Gillette/224859429))
+- Jungian therapy has outcome studies behind it. A 2013 review found that patients' symptoms and relationships got better, and stayed better for up to six years. ([source](https://pmc.ncbi.nlm.nih.gov/articles/PMC4217606))
+- In 2025, a study of 104 patients in Jungian therapy found large drops in symptoms by the end of treatment. Both papers say the next step is a randomized trial, the strictest kind of test. ([source](https://pmc.ncbi.nlm.nih.gov/articles/PMC12522562/))
+- Archetypes are the theory underneath. Jungian researchers still argue about where they come from. ([source](https://taylorfrancis.com/books/9781032390499))
+
+Those studies tested the therapy. Nobody has tested the characters as a New Year's tool, or this program. Use them as a mirror, and pick the one that makes you laugh a little too hard.
 
 </details>
 
@@ -214,88 +320,26 @@ The six daytime check-in times are Dan Koe's own. The question wording here is a
 
 The part that didn't work for me was the setup. Set the alarms. Write it down. Keep it all in order. I have ADHD, I'm autistic, and I think by talking. So I built one that listens. *Oliver, [Coach Hype](https://coachhype.com)*
 
-## In plain words
-
-You talk, and it listens. It asks the day's questions out loud and lets you wander, because the plan lives in a rulebook and a record, not in the AI's memory. It always comes back to the question you left open, catches what you add late, and never says something is saved until it is. When you finish, everything you said you'd do becomes a short list: do it now, put it on the calendar, decide it, or park it. Nothing lives only in the conversation, so neither you nor the AI has to remember it.
-
-## What a day looks like
-
-<table>
-  <tr>
-    <td align="center" width="33%">
-      <img src="visual/art/L06-s01.webp" width="280" alt="A garden at sunrise with paths meeting at a pillar"><br>
-      <em>Morning: What do you want? What are you done with?</em>
-    </td>
-    <td align="center" width="33%">
-      <img src="visual/art/L18-s01.webp" width="280" alt="A hand on a ship's tiller beside an open compass"><br>
-      <em>Daytime: Six short check-ins. What are you avoiding right now?</em>
-    </td>
-    <td align="center" width="33%">
-      <img src="visual/art/L17-s02.webp" width="280" alt="An empty throne inside a pyramid of light"><br>
-      <em>Evening: What was true today?</em>
-    </td>
-  </tr>
-</table>
-
-*Pictures: [visual/LICENSE-ART.md](visual/LICENSE-ART.md) (not covered by MIT).*
-
-```mermaid
-flowchart LR
-    A["Morning<br/>What do you want?<br/>What are you done with?"] --> B["Six short check-ins<br/>What are you avoiding<br/>right now?"]
-    B --> C["Night before<br/>What is fixed<br/>tomorrow?"]
-    C --> D["Evening<br/>What was true today?"]
-    D --> E["Your list<br/>do it, date it,<br/>decide it, or park it"]
-```
-
-You can wander. You can stop. You can say "skip." The question waits, and tomorrow starts clean.
-
-## Queer on purpose
-
-If the life you want has two boyfriends and a garden, it saves those exact words.
-
-The voice in our banner starts as a rainbow, passes through the trans flag, and ends at a crown. That's the whole idea. You show up loud and uneven, and you still get to rule your own day.
-
-Setup asks four things: a name, a time zone, your check-in times and a folder. Use the name you want. None of the questions asks your gender, and none assumes a husband or a wife.
-
-## Your page
-
-![The space page on sample data: today's next check-in question and the Test data label](visual/space-sample.png)
-
-*Sample data only: the page shows made-up answers and the "Test data" label.*
-
 ## Who it is for
 
 Adults who want a daily ritual, help with planning, and a plan that bends on a hard day. It was built for ADHD brains first. It is a New Year's resolution tool that still works in March. First release: January 1, 2027.
 
 It is not therapy, and it is not for a crisis. If you are in danger or thinking about hurting yourself in the US, call or text 988.
 
-## Copy one good idea
+## More from Coach Hype
 
-You don't have to use the whole thing. Each of these is one short file. It runs by itself, and you may take it.
+Four other things from the same maker. Each one is separate. None of them is a part of Get What You Want, and you don't need any of them to use it.
 
-| Your problem | Copy this |
-|---|---|
-| The same value is typed in two places | [one_home.py](examples/good-habits/one_home.py) |
-| It said "saved," and it wasn't | [receipt_first.py](examples/good-habits/receipt_first.py) |
-| A fix wiped out what was there before | [add_never_erase.py](examples/good-habits/add_never_erase.py) |
-| It loses its place after a restart | [ask_the_file.py](examples/good-habits/ask_the_file.py) |
-| The error message doesn't help | [refuse_with_a_fix.py](examples/good-habits/refuse_with_a_fix.py) |
-| Running it twice makes a mess | [safe_twice.py](examples/good-habits/safe_twice.py) |
-| I want to write an AI skill | [a blank skill](skills/template/SKILL.md) and [a lesson](docs/1-tutorials/make-your-first-skill.md) |
-| Nobody can find anything in our docs | [triADiC](docs/TRIADIC.md), a layout that checks itself |
-
-[See what each one prints](examples/good-habits/README.md).
-
-## Need help with something smaller first?
-
-This project is one door into the same house. Pick the one that fits the problem you have today. Each page takes one small problem and fixes it.
-
-| If this is you | Try | See it work |
-|---|---|---|
-| "I have nine things to do and can't start one." | [Flourishing Engine](https://www.coachhype.com) | [Walkthrough](docs/2-how-to/flourishing-engine.md) |
-| "My AI coder keeps forgetting my rules." | [The Antidote](https://sloppyxbaby.com) | [Walkthrough](docs/2-how-to/the-antidote.md) |
-| "They read my text and said nothing." | [Rel8r](https://rel8r.me) | [Walkthrough](docs/2-how-to/rel8r.md) |
-| "My character's face changes in each picture." | [Continuity Bible](https://github.com/coach-hype/continuity-bible) | [Walkthrough](docs/2-how-to/continuity-bible.md) |
+<table>
+  <tr>
+    <td width="50%" valign="top"><a href="https://coachhype.com"><img src="visual/more/coach-hype.webp" width="100%" alt="Coach Hype's site: a coach in a gold-trimmed black robe floats in a golden observatory"></a><br><b><a href="https://coachhype.com">Coach Hype</a></b><br>ADHD coaching, a free four-minute readout, and a focus tool you keep.<br><sub>coachhype.com</sub></td>
+    <td width="50%" valign="top"><a href="https://sloppyxbaby.com"><img src="visual/more/antidote-kit.webp" width="100%" alt="Antidote Kit's site: Stop pasting your rules into every chat"></a><br><b><a href="https://sloppyxbaby.com">Antidote Kit</a></b><br>Your AI coder forgets your rules. This keeps them in the project.<br><sub>sloppyxbaby.com</sub></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="https://rel8r.me"><img src="visual/more/rel8r.webp" width="100%" alt="Rel8r's site: two dolls in a hot-pink convertible under a neon sign that says Triggered"></a><br><b><a href="https://rel8r.me">Rel8r</a></b><br>Left on read at 2 AM? Find your pattern and get one clear move.<br><sub>rel8r.me</sub></td>
+    <td width="50%" valign="top"><a href="https://github.com/coach-hype/continuity-bible"><img src="visual/more/continuity-bible.webp" width="100%" alt="Continuity Bible: the same character, the same coat, in every picture"></a><br><b><a href="https://github.com/coach-hype/continuity-bible">Continuity Bible</a></b><br>Keeps your character's face the same in every AI picture.<br><sub>free, on GitHub</sub></td>
+  </tr>
+</table>
 
 ## Made to be easy on your brain
 
@@ -322,9 +366,12 @@ Your answers stay on your computer, in a folder you choose. This project sends t
 | What you said you'd do | One list, one line for each thing | [flow/commitment_ledger.py](./flow/commitment_ledger.py) |
 | What you changed | Both versions are kept | [flow/repair_amend.py](./flow/repair_amend.py) |
 
-The longer version:
+<details>
+<summary><b>The longer version, in the words of the trade</b></summary>
 
 Get What You Want is a voice-first, task-oriented dialogue system that runs a daily identity practice adapted from Dan Koe's framework, by way of Ariana Pineda. A deterministic state machine owns the dialogue policy, not the language model. It tracks dialogue state against a canonical question registry, picks the next action, and hands the model a turn envelope to say. Each question becomes a durable reply obligation held in an outbox until it's answered or repaired, so an open slot survives branching answers, meta-talk and interruptions. The voice layer handles endpointing and barge-in, confirms playback, and falls back to another channel, with watchdogs on delivery and response. Late additions are amendment records against the right slot, never silent edits. Each turn carries provenance marking that separates framework from conversation, and a conformance check verifies the session log against the registry. The runner's next step is injected into context by construction, so nothing relies on the model's memory. After each check-in, commitment-to-action closure pulls out action items, reconciles them against one outstanding-items ledger, and binds each one to do now, calendar, decide or park, with approval gating, and closes it only with a receipt. Idempotent operations and cold-boot portability let any fresh agent resume from saved state alone.
+
+</details>
 
 This is an achievement framework, not a model wrapper. It makes no model calls and is tied to no vendor. It works best with full-duplex voice hosts, the kind you can talk over: Claude Duet, Muse Bot, ChatGPT Dots and Grok Bot. Hosts that take turns work too. [See the steps for yours, and what has been tested](hosts/README.md).
 
@@ -336,6 +383,23 @@ This is an achievement framework, not a model wrapper. It makes no model calls a
 
 Start with a picture: [who uses it](docs/c4/context.md), [the parts](docs/c4/parts.md), or [one turn](docs/c4/one-turn.md). Then [the map of the code](docs/3-reference/repository-map.md), [the one home for every value](ssot/README.md), and [what was decided and why](docs/arc42/decisions.md).
 
+## Copy one good idea
+
+You don't have to use the whole thing. Each of these is one short file. It runs by itself, and you may take it.
+
+| Your problem | Copy this |
+|---|---|
+| The same value is typed in two places | [one_home.py](examples/good-habits/one_home.py) |
+| It said "saved," and it wasn't | [receipt_first.py](examples/good-habits/receipt_first.py) |
+| A fix wiped out what was there before | [add_never_erase.py](examples/good-habits/add_never_erase.py) |
+| It loses its place after a restart | [ask_the_file.py](examples/good-habits/ask_the_file.py) |
+| The error message doesn't help | [refuse_with_a_fix.py](examples/good-habits/refuse_with_a_fix.py) |
+| Running it twice makes a mess | [safe_twice.py](examples/good-habits/safe_twice.py) |
+| I want to write an AI skill | [a blank skill](skills/template/SKILL.md) and [a lesson](docs/1-tutorials/make-your-first-skill.md) |
+| Nobody can find anything in our docs | [triADiC](docs/TRIADIC.md), a layout that checks itself |
+
+[See what each one prints](examples/good-habits/README.md).
+
 ## How this repo is built
 
 We assume nobody knows anything, and we have no ego about it. We also hold a high bar. Both are on purpose.
@@ -343,7 +407,7 @@ We assume nobody knows anything, and we have no ego about it. We also hold a hig
 - **Four plain rules.** Say what you assume. Keep it simple. Change only what you came to change. Set a goal you can check. The rules come from [Forrest Chang's repo](https://github.com/forrestchang/andrej-karpathy-skills), which is based on Andrej Karpathy's posts about where AI coders go wrong. Karpathy did not write them and has no link to this project.
 - **Docs with one place for each page.** The layout is called triADiC: Agreed, Docs, Charts. [How it works](docs/TRIADIC.md).
 - **Free to use.** The license is MIT, held by Coach Hype LLC, 2026. See [LICENSE](LICENSE). The pictures in `visual/art/` have their own terms: [visual/LICENSE-ART.md](visual/LICENSE-ART.md).
-- **Scanned skills.** Each `SKILL.md` here scores 0 on NVIDIA's [SkillSpector](https://github.com/NVIDIA/skillspector), version 2.14.0, checked 2026-12-28. Zero means it found nothing risky.
+- **Scanned skills.** `python3 scripts/check_skill_safety.py` runs the scan again and compares it with [the score above](#is-it-safe).
 - **Checks you can watch.** GitHub runs the unit tests and the [test lab](lab/README.md) on each change, on Linux and Mac. [See the runs](https://github.com/coach-hype/get-what-you-want/actions/workflows/lab.yml). [CONTRIBUTING.md](CONTRIBUTING.md) has the commands to run them yourself.
 - **Scored in the open.** We checked this repo against five projects we admire, and wrote down where it still falls short. [The scorecard](docs/3-reference/repo-scorecard.md).
 

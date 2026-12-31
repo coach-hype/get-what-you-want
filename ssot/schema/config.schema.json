@@ -427,6 +427,28 @@
       "title": "CrisisContact",
       "type": "object"
     },
+    "Crossing": {
+      "additionalProperties": false,
+      "description": "One example of the year's journey: from a character to a crown.",
+      "properties": {
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "crown": {
+          "minLength": 1,
+          "title": "Crown",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "crown"
+      ],
+      "title": "Crossing",
+      "type": "object"
+    },
     "DayOff": {
       "additionalProperties": false,
       "description": "The weekly day off status line.",
@@ -457,10 +479,10 @@
     },
     "DayPicture": {
       "additionalProperties": false,
-      "description": "One picture in the README day strip, with its alt text and caption.",
+      "description": "One picture on the front page, with its alt text and caption.",
       "properties": {
         "file": {
-          "minLength": 1,
+          "pattern": "^visual/[A-Za-z0-9/_-]+\\.(?:webp|png|svg)$",
           "title": "File",
           "type": "string"
         },
@@ -1491,18 +1513,104 @@
         "companion": {
           "$ref": "#/$defs/Companion"
         },
-        "on_ramp": {
-          "minLength": 1,
-          "title": "On Ramp",
-          "type": "string"
-        },
-        "walkthroughs": {
+        "tour": {
           "items": {
-            "$ref": "#/$defs/Walkthrough"
+            "$ref": "#/$defs/DayPicture"
           },
           "minItems": 1,
-          "title": "Walkthroughs",
+          "title": "Tour",
           "type": "array"
+        },
+        "journey_title": {
+          "minLength": 1,
+          "title": "Journey Title",
+          "type": "string"
+        },
+        "journey_opening": {
+          "minLength": 1,
+          "title": "Journey Opening",
+          "type": "string"
+        },
+        "patterns": {
+          "items": {
+            "$ref": "#/$defs/Pattern"
+          },
+          "minItems": 1,
+          "title": "Patterns",
+          "type": "array"
+        },
+        "catch_label": {
+          "minLength": 1,
+          "title": "Catch Label",
+          "type": "string"
+        },
+        "crowns": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Crowns",
+          "type": "array"
+        },
+        "crown_title": {
+          "minLength": 1,
+          "title": "Crown Title",
+          "type": "string"
+        },
+        "crown_line": {
+          "minLength": 1,
+          "title": "Crown Line",
+          "type": "string"
+        },
+        "crossings": {
+          "items": {
+            "$ref": "#/$defs/Crossing"
+          },
+          "minItems": 1,
+          "title": "Crossings",
+          "type": "array"
+        },
+        "year_title": {
+          "minLength": 1,
+          "title": "Year Title",
+          "type": "string"
+        },
+        "year": {
+          "items": {
+            "$ref": "#/$defs/YearStep"
+          },
+          "minItems": 1,
+          "title": "Year",
+          "type": "array"
+        },
+        "lineage_intro": {
+          "minLength": 1,
+          "title": "Lineage Intro",
+          "type": "string"
+        },
+        "lineage": {
+          "items": {
+            "$ref": "#/$defs/SocialProof"
+          },
+          "minItems": 1,
+          "title": "Lineage",
+          "type": "array"
+        },
+        "lineage_closing": {
+          "minLength": 1,
+          "title": "Lineage Closing",
+          "type": "string"
+        },
+        "products_title": {
+          "minLength": 1,
+          "title": "Products Title",
+          "type": "string"
+        },
+        "products_intro": {
+          "minLength": 1,
+          "title": "Products Intro",
+          "type": "string"
         },
         "social_proof_intro": {
           "minLength": 1,
@@ -1565,6 +1673,19 @@
           "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
           "title": "Skillspector Date",
           "type": "string"
+        },
+        "skillspector_files": {
+          "exclusiveMinimum": 0,
+          "title": "Skillspector Files",
+          "type": "integer"
+        },
+        "trust": {
+          "items": {
+            "$ref": "#/$defs/TrustTile"
+          },
+          "minItems": 1,
+          "title": "Trust",
+          "type": "array"
         }
       },
       "required": [
@@ -1597,8 +1718,22 @@
         "test_workflow",
         "simulated_day",
         "companion",
-        "on_ramp",
-        "walkthroughs",
+        "tour",
+        "journey_title",
+        "journey_opening",
+        "patterns",
+        "catch_label",
+        "crowns",
+        "crown_title",
+        "crown_line",
+        "crossings",
+        "year_title",
+        "year",
+        "lineage_intro",
+        "lineage",
+        "lineage_closing",
+        "products_title",
+        "products_intro",
         "social_proof_intro",
         "social_proof",
         "social_proof_closing",
@@ -1609,7 +1744,9 @@
         "license_year",
         "skillspector_version",
         "skillspector_score",
-        "skillspector_date"
+        "skillspector_date",
+        "skillspector_files",
+        "trust"
       ],
       "title": "Launch",
       "type": "object"
@@ -1898,6 +2035,40 @@
         "answers_dir"
       ],
       "title": "Paths",
+      "type": "object"
+    },
+    "Pattern": {
+      "additionalProperties": false,
+      "description": "One half-grown character from Moore and Gillette, and the question that catches it.\n\nThe names and what each one does are theirs. The New Year's examples are ours.",
+      "properties": {
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "says": {
+          "minLength": 1,
+          "title": "Says",
+          "type": "string"
+        },
+        "does": {
+          "minLength": 1,
+          "title": "Does",
+          "type": "string"
+        },
+        "ask": {
+          "pattern": "^[a-z0-9_]+$",
+          "title": "Ask",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "says",
+        "does",
+        "ask"
+      ],
+      "title": "Pattern",
       "type": "object"
     },
     "Person": {
@@ -2268,7 +2439,7 @@
     },
     "Product": {
       "additionalProperties": false,
-      "description": "One product named in the public on-ramp.",
+      "description": "One of our other products: its own site, its own picture, one line.",
       "properties": {
         "name": {
           "minLength": 1,
@@ -2279,11 +2450,35 @@
           "pattern": "^https://\\S+$",
           "title": "Url",
           "type": "string"
+        },
+        "line": {
+          "minLength": 1,
+          "title": "Line",
+          "type": "string"
+        },
+        "where": {
+          "minLength": 1,
+          "title": "Where",
+          "type": "string"
+        },
+        "file": {
+          "pattern": "^visual/[A-Za-z0-9/_-]+\\.(?:webp|png|svg)$",
+          "title": "File",
+          "type": "string"
+        },
+        "alt": {
+          "minLength": 1,
+          "title": "Alt",
+          "type": "string"
         }
       },
       "required": [
         "name",
-        "url"
+        "url",
+        "line",
+        "where",
+        "file",
+        "alt"
       ],
       "title": "Product",
       "type": "object"
@@ -3380,6 +3575,34 @@
       "title": "TaskTypes",
       "type": "object"
     },
+    "TrustTile": {
+      "additionalProperties": false,
+      "description": "One tile in the row of plain facts near the top of the front page.",
+      "properties": {
+        "big": {
+          "minLength": 1,
+          "title": "Big",
+          "type": "string"
+        },
+        "small": {
+          "minLength": 1,
+          "title": "Small",
+          "type": "string"
+        },
+        "detail": {
+          "minLength": 1,
+          "title": "Detail",
+          "type": "string"
+        }
+      },
+      "required": [
+        "big",
+        "small",
+        "detail"
+      ],
+      "title": "TrustTile",
+      "type": "object"
+    },
     "Unschedule": {
       "additionalProperties": false,
       "description": "The unschedule minimums, break tiers, lines and example season.",
@@ -3487,38 +3710,6 @@
         "example_season"
       ],
       "title": "Unschedule",
-      "type": "object"
-    },
-    "Walkthrough": {
-      "additionalProperties": false,
-      "description": "One small real problem solved by setting up one product.",
-      "properties": {
-        "product": {
-          "minLength": 1,
-          "title": "Product",
-          "type": "string"
-        },
-        "problem": {
-          "minLength": 1,
-          "title": "Problem",
-          "type": "string"
-        },
-        "steps": {
-          "items": {
-            "minLength": 1,
-            "type": "string"
-          },
-          "minItems": 1,
-          "title": "Steps",
-          "type": "array"
-        }
-      },
-      "required": [
-        "product",
-        "problem",
-        "steps"
-      ],
-      "title": "Walkthrough",
       "type": "object"
     },
     "Watchdog": {
@@ -3780,6 +3971,34 @@
         "break_tiers"
       ],
       "title": "WorkVoidRules",
+      "type": "object"
+    },
+    "YearStep": {
+      "additionalProperties": false,
+      "description": "One point in the year, and what you do there.",
+      "properties": {
+        "when": {
+          "minLength": 1,
+          "title": "When",
+          "type": "string"
+        },
+        "what": {
+          "minLength": 1,
+          "title": "What",
+          "type": "string"
+        },
+        "why": {
+          "minLength": 1,
+          "title": "Why",
+          "type": "string"
+        }
+      },
+      "required": [
+        "when",
+        "what",
+        "why"
+      ],
+      "title": "YearStep",
       "type": "object"
     }
   },

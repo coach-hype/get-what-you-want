@@ -49,7 +49,7 @@ def face(name, file):
 
 
 PRIDE = [f"pride-{name}" for name in ("red", "orange", "yellow", "green", "blue", "violet")]
-# Five bars of each stripe, then the trans flag, then gold where it meets the crown.
+# Every color gets its turn, then gold where it meets the crown.
 STRIPES = ([name for name in PRIDE for _ in range(5)]
            + [name for name in ("trans-blue", "trans-pink", "white", "trans-pink", "trans-blue")
               for _ in range(2)] + ["gold"] * 3)
@@ -67,47 +67,74 @@ def wave(colors, left=84, middle=506, gap=18, tall=40):
     return "".join(bars)
 
 
-def draw():
-    """Return the whole banner as SVG text."""
+def screen(x, y, width, top, height, colors):
+    """Draw a phone with the real page in it, on made-up data."""
+    data = base64.b64encode((VISUAL / "screens" / "today.webp").read_bytes()).decode()
+    scale = width / 390
+    return (f'<rect x="{x - 12}" y="{y - 12}" width="{width + 24}" height="{height + 24}" rx="44" '
+            f'fill="{colors["void"]}" stroke="{colors["gold"]}" stroke-width="4"/>'
+            f'<clipPath id="glass"><rect x="{x}" y="{y}" width="{width}" height="{height}" rx="32"/></clipPath>'
+            f'<image x="{x}" y="{y - top * scale:.1f}" width="{width}" height="{844 * scale:.1f}" '
+            f'clip-path="url(#glass)" href="data:image/webp;base64,{data}"/>')
+
+
+def draw(phone=False):
+    """Return the whole banner as SVG text: words on one side, the product on the other."""
     launch = loader.load_config(ROOT / loader.CONFIG_FILE, ROOT).launch
     colors, fonts = tokens()
     name, promise = launch.tagline.split(": ", 1)
-    mark = re.search(r"<svg[^>]*>(.*)</svg>", (VISUAL / "mark.svg").read_text("utf-8"), re.S)[1]
+    mark = re.search(r"<svg[^>]*>(.*)</svg>", (VISUAL / "mark.svg").read_text("utf-8"), re.S)[1].strip()
     # The quoted title keeps a line to itself, so it never breaks in the middle.
-    lines = "".join(f'<text x="80" y="{236 + 54 * n}" class="promise">{escape(line.strip(), quote=False)}</text>'
-                    for n, line in enumerate(filter(str.strip, re.split(r'("[^"]+")', promise))))
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WIDTH} {HEIGHT}" role="img" aria-label="{escape(launch.tagline)} {escape(launch.second_line)}">
+    rows = [line.strip() for line in re.split(r'("[^"]+")', promise) if line.strip()]
+
+    def say(kind, x, y, step, lines):
+        return "".join(f'<text x="{x}" y="{y + step * n}" class="{kind}">{escape(line, quote=False)}</text>'
+                       for n, line in enumerate(lines))
+    if phone:
+        width, height, sizes = 780, 1420, (104, 54, 36, 27)
+        head = name.rsplit(" ", 2)
+        first, second = launch.second_line.split(". ", 1)
+        body = (f'<circle cx="390" cy="1060" r="480" fill="url(#glow)"/>'
+                f'<g transform="translate(30 30) scale(2)">{mark}</g>'
+                + say("name", 46, 248, 104, [head[0], " ".join(head[1:])])
+                + say("promise", 48, 436, 64, rows) + say("second", 48, 634, 46, [f"{first}.", second])
+                + wave(colors, left=48, middle=744, gap=16) + screen(110, 828, 560, 290, 700, colors)
+                )
+    else:
+        width, height, sizes = WIDTH, HEIGHT, (74, 44, 31, 24)
+        body = (f'<circle cx="1050" cy="330" r="420" fill="url(#glow)"/>'
+                f'<g transform="translate(62 30) scale(1.5)">{mark}</g>'
+                + say("name", 76, 184, 0, [name]) + say("promise", 78, 258, 54, rows)
+                + say("second", 78, 424, 0, [launch.second_line]) + wave(colors)
+                + say("credit", 78, 596, 0, [launch.tagline_new_year_credit])
+                + screen(890, 44, 330, 176, 640, colors))
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" role="img" aria-label="{escape(launch.tagline)} {escape(launch.second_line)}">
 <style>{face("Montserrat", fonts["Montserrat"])}{face("Source Sans 3", fonts["Source Sans 3"])}
-.name{{font:700 78px Montserrat,sans-serif;fill:{colors["white"]};letter-spacing:-1.5px}}
-.promise{{font:700 44px Montserrat,sans-serif;fill:{colors["gold"]}}}
-.second{{font:400 32px "Source Sans 3",sans-serif;fill:{colors["body"]}}}
-.credit{{font:400 24px "Source Sans 3",sans-serif;fill:{colors["muted"]}}}</style>
+.name{{font-family:Montserrat,sans-serif;font-weight:700;font-size:{sizes[0]}px;fill:{colors["white"]};letter-spacing:-1.5px}}
+.promise{{font-family:Montserrat,sans-serif;font-weight:700;font-size:{sizes[1]}px;fill:{colors["gold"]}}}
+.second{{font-family:"Source Sans 3",sans-serif;font-weight:400;font-size:{sizes[2]}px;fill:{colors["body"]}}}
+.credit{{font-family:"Source Sans 3",sans-serif;font-weight:400;font-size:{sizes[3]}px;fill:{colors["muted"]}}}</style>
 <defs><radialGradient id="glow"><stop offset="0" stop-color="{colors["gold"]}" stop-opacity=".30"/><stop offset="1" stop-color="{colors["gold"]}" stop-opacity="0"/></radialGradient></defs>
-<rect width="{WIDTH}" height="{HEIGHT}" fill="{colors["void"]}"/>
-<circle cx="1040" cy="300" r="330" fill="url(#glow)"/>
-<g transform="translate(860 118) scale(7.5)">{mark.strip()}</g>
-<text x="78" y="154" class="name">{escape(name)}</text>
-{lines}
-<text x="80" y="412" class="second">{escape(launch.second_line)}</text>
-{wave(colors)}
-<text x="80" y="594" class="credit">{escape(launch.tagline_new_year_credit, quote=False)}</text>
+<rect width="{width}" height="{height}" fill="{colors["void"]}"/>
+{body}
 </svg>
 '''
 
 
-def photograph():
-    """Save the SVG as a PNG with a browser that is already on this computer."""
+def photograph(svg, target):
+    """Save a drawing as a picture with a browser that is already on this computer."""
     chrome = next((found for found in map(shutil.which, CHROMES) if found), None)
     if chrome is None:
-        print("REFUSED: no Chrome was found. Why: the PNG is a photo of the SVG. "
+        print("REFUSED: no Chrome was found. Why: the picture is a photo of the drawing. "
               "Fix: install Chrome, then run this again.", file=sys.stderr)
         return 1
+    width, height = re.search(r'viewBox="0 0 (\d+) (\d+)"', svg).groups()
     with tempfile.TemporaryDirectory() as folder:
-        page = Path(folder) / "hero.html"
-        page.write_text("<style>body{margin:0}svg{display:block}</style>" + draw(), "utf-8")
+        page = Path(folder) / "picture.html"
+        page.write_text("<meta charset=utf-8><style>body{margin:0}svg{display:block}</style>" + svg, "utf-8")
         subprocess.run([chrome, "--headless", "--disable-gpu", "--hide-scrollbars",
                         f"--user-data-dir={folder}/profile", "--force-device-scale-factor=1",
-                        f"--window-size={WIDTH},{HEIGHT}", f"--screenshot={PNG}",
+                        f"--window-size={width},{height}", f"--screenshot={target}",
                         page.as_uri()], check=True, capture_output=True, timeout=60)
     return 0
 
@@ -125,7 +152,7 @@ def main(argv=None) -> int:
         print("The banner matches its words and colors.")
         return 0
     SVG.write_text(draw(), "utf-8")
-    return photograph()
+    return photograph(SVG.read_text("utf-8"), PNG)
 
 
 if __name__ == "__main__":

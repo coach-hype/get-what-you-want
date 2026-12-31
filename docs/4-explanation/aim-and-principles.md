@@ -30,7 +30,7 @@ Oliver, 17:56: "this is like a New Year's resolution machine... a way of connect
 
 Very easy to read and visual, for people who do not program. Held to a high bar, openly following Karpathy-style principles, MIT licensed, with the SkillSpector score shown. Every page opens so that a reader with no memory can use it. Contributors get a toolkit (the dry-run skill, testing on their own model, SkillSpector) to use before a pull request. No ego, and nobody is assumed to know anything (23:32).
 
-The walkthroughs show each sample problem solved with one of the owner's own products and a short way in. "The framework is something that people can use, and it also is a funnel to my products." (20:23)
+The front page ends with the owner's other products, each with its own picture and a link straight to its own site, and says that each is a separate thing. "The framework is something that people can use, and it also is a funnel to my products." (20:23) Until 2026-12-31 four walkthrough pages did this job, and readers could not tell if they were a website, a page or a feature. [What changed](../arc42/decisions.md#the-front-page-reads-like-a-product-oliver-2026-12-31).
 
 ## How it runs
 
