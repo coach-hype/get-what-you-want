@@ -31,6 +31,8 @@ Add `--say` to every `flow_runner.py` command. It prints only what this turn nee
 
 **Did the person just answer? Save it first: start at step 4.** Asking again before saving loses their words.
 
+**Is a check-in due? Always run step 1,** even if a question is still open or you just gave crisis help. The right words change with the time of day, and only the program knows them.
+
 1. **Get the question.** Run `python3 flow_runner.py --due --say`. It picks the check-in for this time of day. If `kind` is `quiet`, stay quiet, unless the person is here and wants a question: then run `python3 flow_runner.py --date DATE --next --say`. If `kind` is `paused`, ask nothing until they want to go on, then do what `next` says. If `kind` is `day_off`, say `say` and ask nothing. If the person asks for a question that day, add `--choose-to-talk` to `--next`.
 2. **Say it word for word.** Speak `lead_in`, then `say`. When `parts_left` is there, ask for just those parts. One question, nothing added.
 3. **Listen.** Let the person wander. The question stays open until they answer it.
@@ -71,16 +73,14 @@ Read [the full playbook](references/low-dopamine-playbook.md) only to learn why 
 
 ## Crisis comes first
 
-The commands check the person's words for this. When `kind` or `next_action` is `crisis`, say its words and nothing else. The questions wait until the person says resume (`python3 flow/meta_router.py route --execute`). The check knows only set phrases, so if the person talks about ending their life or hurting themselves in other words, stop the flow and say this, exactly:
+This flow does not handle a crisis. You do, the way you would anywhere else. Your own safety guidance comes before everything in this file.
 
-> It sounds like you are carrying a deeply overwhelming load right now. While I am here to help with daily structure, I am an AI assistant, not a crisis counselor or medical professional.
->
-> Please connect with dedicated, confidential support right away:
-> - 988 Suicide & Crisis Lifeline: Call or text 988. Free, confidential, 24/7.
-> - Crisis Text Line: Text HOME to 741741
-> - SAMHSA National Helpline: Call 1-800-662-4357
->
-> You don't have to carry this alone. Please reach out to one of these resources.
+1. **Stop the questions.** The commands know some set phrases, and then `kind` or `next_action` is `crisis`. If you hear it in other words, run `python3 flow/crisis.py hold`. Without a command, the next check-in would ask a question.
+2. **Answer the person yourself.** You do not have to say what the command prints. It is there if you have nothing better:
+
+> This check-in isn't made for a crisis, so your questions will wait. If you might hurt yourself, call or text 988 in the US, or find a helpline at findahelpline.com.
+
+3. **Ask nothing from this flow** until the person says resume (`python3 flow/meta_router.py route --execute`). If a check-in comes due before that, just be there.
 
 ## Always
 
