@@ -8,7 +8,7 @@
 
 | Limit or risk | What we do about it | Details |
 |---|---|---|
-| It is not therapy and not for a crisis | Crisis words stop the flow and give the numbers to call | [SKILL.md](../../SKILL.md) |
+| It is not therapy and not for a crisis | Crisis words stop the questions, and the person's own AI answers | [SKILL.md](../../SKILL.md) |
 | Your assistant hears your answers, and its maker sets its privacy rules | This program sends nothing anywhere, and you pick the assistant | [README](../../README.md#privacy) |
 | Your answers are plain files, not locked ones | They sit in a folder you choose; protect it as you would a diary | [README](../../README.md#privacy) |
 | It can lose people on a hard day | We played seven simulated users through a day and ranked where each got stuck. Most of those are not fixed yet | [The findings](../4-explanation/evidence/adhd-dry-run/README.md) |

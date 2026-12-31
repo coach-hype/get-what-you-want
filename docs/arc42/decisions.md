@@ -119,6 +119,12 @@ The 2026-12-29 entry below replaces the 2026-12-27 adaptive endpoint-threshold d
 
 `endpointing` now holds only `min_speech_ms`. The voice adapter has no adaptive threshold or silence threshold; `speech_stop` ends a real turn, and `speech_ms < min_speech_ms` still counts as a short noise burst that requeues the interrupted prompt. The silence counter no longer emits endpoints. `registry.endpoint_silence_ms()` and the onboarding payload's `endpoint_silence_ms` are removed, and capacity mode no longer changes the turn-end wait.
 
+## A crisis goes to the person's own AI (Oliver, 2026-12-30)
+
+> "I dont think that crisis is something we should have to manage. We should fall back to their ai in those cases."
+
+The person's AI answers with its own safety guidance. This program only stops its questions until the person says resume. The phone page keeps one line and the help links, because no AI is there. This replaces the two lines further down that say the crisis protocol always wins.
+
 ## Marking framework turns, skips and honest wording
 
 Where it lives: `flow/conformance.py`, `docs/3-reference/conformance.md`
