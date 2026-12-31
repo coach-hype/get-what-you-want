@@ -45,4 +45,6 @@ An item closes only with a receipt file holding one of two JSON objects:
 
 ## Attribution
 
+<!-- fill Adapted from Dan Koe, "{{launch.article_title}}" ([letter]({{launch.letter_url}}), [X]({{launch.x_post_url}})), via Ariana Pineda's [Instagram breakdown]({{launch.breakdown_url}}). Wording is an adaptation, not verbatim. -->
 Adapted from Dan Koe, "How to fix your entire life in 1 day" ([letter](https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1), [X](https://x.com/thedankoe/status/2010751592346030461)), via Ariana Pineda's [Instagram breakdown](https://www.instagram.com/share/BAgcXOvWs7). Wording is an adaptation, not verbatim.
+<!-- /fill -->

@@ -29,6 +29,12 @@ PRIVATE_PATHS = (
 )
 
 
+def render_part(launch):
+    """Return the shared credit line with today's values in it."""
+    words = (ROOT / "templates" / "parts" / "credit-adapts.part").read_text("utf-8").strip()
+    return re.sub(r"\{\{launch\.([a-z_]+)\}\}", lambda match: getattr(launch, match[1]), words)
+
+
 class PublicPagesTests(StoreCase):
     def copy_site(self, name="site"):
         """Copy ssot/, templates/ and their rendered pages into a temp root."""
@@ -46,6 +52,87 @@ class PublicPagesTests(StoreCase):
         done = self.run_tool("scripts/render_public.py", "--check")
         self.assertEqual(done.returncode, 0, done.stderr)
         self.assertTrue(json.loads(done.stdout)["ok"])
+
+    def filled_site(self, name, page):
+        """Copy the site and add one page that a person wrote by hand."""
+        root = self.copy_site(name)
+        (root / "NOTES.md").write_text(page, encoding="utf-8")
+        return root
+
+    def check_site(self, root, *flags):
+        return self.run_tool("scripts/render_public.py", "--root", str(root), *flags)
+
+    def launch(self):
+        return loader.load_config(loader.ssot_paths(ROOT)[loader.CONFIG_FILE], ROOT).launch
+
+    def test_a_changed_link_reaches_the_marked_words_of_a_page_written_by_hand(self):
+        launch = self.launch()
+        root = self.filled_site("marked", "My own words.\n\n<!-- fill {{part:credit-adapts}} -->"
+                                "\nold\n<!-- /fill -->\n\nSee <!-- fill [the code]({{launch.repo_url}}"
+                                "/issues) -->old<!-- /fill -->, and {{this}} stays.\n")
+        self.assertIn("NOTES.md", self.check_site(root, "--check").stderr)
+        self.assertEqual(self.check_site(root).returncode, 0)
+        text = (root / "NOTES.md").read_text("utf-8")
+        self.assertIn(f"\n{render_part(launch)}\n<!-- /fill -->", text)
+        self.assertIn(f"-->[the code]({launch.repo_url}/issues)<!-- /fill -->, and {{{{this}}}} stays.", text)
+        self.assertTrue(text.startswith("My own words.\n"))
+        self.assertEqual(self.check_site(root, "--check").returncode, 0)
+
+        config_path = loader.ssot_paths(root)[loader.CONFIG_FILE]
+        data = loader.spoken_view(json.loads(config_path.read_text("utf-8")))
+        data["launch"]["letter_url"] = "https://changed.example/letter"
+        config_path.write_text(json.dumps(data), encoding="utf-8")
+        self.assertIn("NOTES.md", self.check_site(root, "--check").stderr)
+        self.assertEqual(self.check_site(root).returncode, 0)
+        text = (root / "NOTES.md").read_text("utf-8")
+        self.assertIn("https://changed.example/letter", text)
+        self.assertNotIn(launch.letter_url, text)
+
+    def test_a_retyped_value_is_refused_wherever_it_hides(self):
+        launch = self.launch()
+        old_account = launch.repo_url.replace("coach-hype", "an-old-name")
+        cases = {
+            "link": f"Read [the letter]({launch.letter_url}).\n",
+            "link with more after it": f"[Tell us]({launch.repo_url}/issues/new).\n",
+            "link with an old account name": f"Get it from {old_account}.git\n",
+            "product link": f"Try {launch.products[0].url}/start.\n",
+            "title on two lines": "\"" + launch.article_title.replace(" life", "\nlife") + "\"\n",
+            "company": f"(c) {launch.license_holder}\n",
+            "inside a mark": f"<!-- fill {launch.letter_url} -->{launch.letter_url}<!-- /fill -->\n",
+        }
+        for number, (name, page) in enumerate(cases.items()):
+            with self.subTest(name):
+                done = self.check_site(self.filled_site(f"typed{number}", page), "--check")
+                self.assertEqual(done.returncode, 1)
+                self.assertIn("NOTES.md", done.stderr)
+                self.assertIn("typed by hand", done.stderr)
+                self.assertEqual(done.stderr.count("Fix:"), 1)
+
+    def test_a_template_cannot_retype_a_value(self):
+        root = self.copy_site()
+        (root / "templates" / "EXTRA.md.tmpl").write_text(self.launch().x_post_url, encoding="utf-8")
+        done = self.check_site(root, "--check")
+        self.assertEqual(done.returncode, 1)
+        self.assertIn("templates/EXTRA.md.tmpl", done.stderr)
+
+    def test_a_mark_that_never_closes_and_a_missing_part_are_refused(self):
+        for number, page in enumerate(("<!-- fill {{launch.repo_url}} -->\nx\n",
+                                       "<!-- fill {{part:nothing}} -->x<!-- /fill -->\n")):
+            with self.subTest(page):
+                done = self.check_site(self.filled_site(f"broken{number}", page), "--check")
+                self.assertEqual(done.returncode, 1)
+                self.assertIn("REFUSED", done.stderr)
+
+    def test_only_dated_records_may_keep_a_typed_value(self):
+        scripts = str(ROOT / "scripts")
+        if scripts not in sys.path:
+            sys.path.insert(0, scripts)
+        import render_public
+        self.assertLessEqual(len(render_public.RECORDS), 3, "a new page belongs in fill marks")
+        for name, reason in render_public.RECORDS.items():
+            with self.subTest(name):
+                self.assertTrue((ROOT / name).is_file())
+                self.assertTrue(reason)
 
     def test_a_changed_license_year_is_caught_and_rendered(self):
         root = self.copy_site()

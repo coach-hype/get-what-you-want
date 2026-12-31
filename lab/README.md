@@ -70,4 +70,6 @@ If you tune the program to the stories here, they stop being a fair test. Keep a
 
 Why it is built this way: [how we test](../docs/4-explanation/how-we-test.md).
 
+<!-- fill **Credit:** the program adapts Dan Koe's "{{launch.article_title}}" ([letter]({{launch.letter_url}}), [X post]({{launch.x_post_url}})), via Ariana Pineda's [breakdown]({{launch.breakdown_url}}). -->
 **Credit:** the program adapts Dan Koe's "How to fix your entire life in 1 day" ([letter](https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1), [X post](https://x.com/thedankoe/status/2010751592346030461)), via Ariana Pineda's [breakdown](https://www.instagram.com/share/BAgcXOvWs7).
+<!-- /fill -->

@@ -47,4 +47,6 @@ The installer reads `install.skill_dirs` from the loaded configuration, expands 
 
 ## Attribution
 
+<!-- fill {{part:credit-keep}} -->
 Inspired by **Dan Koe**, "How to fix your entire life in 1 day" ([letter](https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1), [X post](https://x.com/thedankoe/status/2010751592346030461)), via **Ariana Pineda's** [breakdown](https://www.instagram.com/share/BAgcXOvWs7). The question wording is an adaptation. Keep this credit on every copy.
+<!-- /fill -->

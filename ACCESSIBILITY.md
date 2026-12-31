@@ -3,7 +3,7 @@
 **What this is:** what we did so more people can use this, how we checked it, and what we haven't checked.
 **Why it exists:** "accessible" is easy to say. You should be able to see the proof.
 **Benefits:** you know what will work for you before you spend any energy.
-**How to use it:** read the two lists. If something is in your way, [tell us](https://github.com/coach-hype/get-what-you-want/issues/new?template=i-got-stuck.md).
+**How to use it:** read the two lists. If something is in your way, <!-- fill [tell us]({{launch.repo_url}}/issues/new?template=i-got-stuck.md) -->[tell us](https://github.com/coach-hype/get-what-you-want/issues/new?template=i-got-stuck.md)<!-- /fill -->.
 **One next step:** pick talking or typing. Both get you the whole thing.
 
 ## What we did, and what checks it

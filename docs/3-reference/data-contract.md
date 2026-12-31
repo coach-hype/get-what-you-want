@@ -13,11 +13,9 @@ No Space edits were made. Source files read: `server/src/schema.ts`,
 `client/src/analysis.ts`, `client/src/App.tsx`, `drizzle/0002_answers_table.sql`,
 `drizzle/0003_remap_legacy_answer_keys.sql`.
 
-Attribution (keep everywhere): adapted from **Dan Koe**, "How to fix your entire
-life in 1 day" (letter: https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1 ;
-X: https://x.com/thedankoe/status/2010751592346030461), via **Ariana Pineda's**
-Instagram breakdown (https://www.instagram.com/share/BAgcXOvWs7). Question wording
-is an adaptation, not Dan Koe verbatim.
+<!-- fill Attribution (keep everywhere): adapted from **Dan Koe**, "{{launch.article_title}}" (letter: {{launch.letter_url}} ; X: {{launch.x_post_url}}), via **Ariana Pineda's** Instagram breakdown ({{launch.breakdown_url}}). Question wording is an adaptation, not Dan Koe verbatim. -->
+Attribution (keep everywhere): adapted from **Dan Koe**, "How to fix your entire life in 1 day" (letter: https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1 ; X: https://x.com/thedankoe/status/2010751592346030461), via **Ariana Pineda's** Instagram breakdown (https://www.instagram.com/share/BAgcXOvWs7). Question wording is an adaptation, not Dan Koe verbatim.
+<!-- /fill -->
 
 ## 1. Storage model
 

@@ -8,7 +8,9 @@
 
 ## Attribution
 
+<!-- fill {{part:credit-adapts}} -->
 This project adapts Dan Koe's "How to fix your entire life in 1 day" ([letter](https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1), [X post](https://x.com/thedankoe/status/2010751592346030461)), via Ariana Pineda's [breakdown](https://www.instagram.com/share/BAgcXOvWs7).
+<!-- /fill -->
 
 Source: ticket COA-1426, attached document "Micro-sequencing architecture (Oliver's NotebookLM ADHD corpus)", 2026-12-27. Everything below the line is the document as attached; only ticket links are written as plain ids.
 

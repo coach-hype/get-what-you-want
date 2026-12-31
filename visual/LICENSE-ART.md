@@ -6,7 +6,9 @@
 **How to use it:** read the terms before you copy a picture anywhere else.
 **One next step:** keep this file next to the pictures.
 
+<!-- fill Copyright (c) {{launch.license_year}} {{launch.license_holder}}. All rights reserved, except as given below. -->
 Copyright (c) 2026 Coach Hype LLC. All rights reserved, except as given below.
+<!-- /fill -->
 
 ## You may
 
@@ -39,7 +41,7 @@ These show one or more of the pictures above, so the same terms cover them: `her
 
 ## Pictures of our other products
 
-The four in `more/` show Coach Hype, Antidote Kit, Rel8r and Continuity Bible. They belong to those products. Keep them in a fork to point people there, and use them nowhere else.
+The four in `more/` show <!-- fill {{launch.products.0.name}}, {{launch.products.1.name}}, {{launch.products.2.name}} and {{launch.products.3.name}} -->Coach Hype, Antidote Kit, Rel8r and Continuity Bible<!-- /fill -->. They belong to those products. Keep them in a fork to point people there, and use them nowhere else.
 
 ## Everything else in `visual/`
 

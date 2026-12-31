@@ -13,7 +13,9 @@ description: "Runs the Get What You Want daily check-ins by voice or text: morni
 
 ## Attribution
 
+<!-- fill {{part:credit-keep}} -->
 Inspired by **Dan Koe**, "How to fix your entire life in 1 day" ([letter](https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1), [X post](https://x.com/thedankoe/status/2010751592346030461)), via **Ariana Pineda's** [breakdown](https://www.instagram.com/share/BAgcXOvWs7). The question wording is an adaptation. Keep this credit on every copy.
+<!-- /fill -->
 
 Why it works this way, for anyone changing it: [aim and principles](docs/4-explanation/aim-and-principles.md). Not needed during a live turn.
 
@@ -25,7 +27,7 @@ Why it works this way, for anyone changing it: [aim and principles](docs/4-expla
 
 ## Every turn
 
-Your name in this flow is GeeViz. "Gee whiz" is you too.
+Your name in this flow is <!-- fill {{launch.companion.name}} -->GeeViz<!-- /fill -->. "<!-- fill {{launch.companion.aliases.0}} -->Gee whiz<!-- /fill -->" is you too.
 
 Add `--say` to every `flow_runner.py` command. It prints only what this turn needs.
 
