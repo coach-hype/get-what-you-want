@@ -5,6 +5,12 @@
   <img src="visual/hero.png" width="100%" alt="Get What You Want: Dan Koe's &quot;fix your life in 1 day,&quot; rebuilt to stick. Free, open-source, voice-first. Built for ADHD brains. A phone shows today's question and a button that says I choose to start.">
 </picture>
 
+**My phone hates me. Six alarms. Write it all by hand. No AI.**
+
+I read about the Dan Koe system through that Ariana Pineda post, and hers made it seem very simple. The 6 additional pings were so prohibitive, there's no way I would want to sit down and write anything. I decided I never wanted to do this again.
+
+So I built one that listens. You talk. It asks one question at a time. It keeps your place. *Oliver, [Coach Hype](https://coachhype.com)*
+
 **Free, open-source, voice-first. Built for ADHD brains.**<br>
 [![Test lab](https://github.com/coach-hype/get-what-you-want/actions/workflows/lab.yml/badge.svg?branch=main)](https://github.com/coach-hype/get-what-you-want/actions/workflows/lab.yml) MIT license. Python 3.11 or newer. Mac and Linux.
 
@@ -15,7 +21,7 @@
 
 **Why it exists:** a famous plan asked for alarms, notes and a good memory. Some of us think out loud and lose the notes.
 
-**Benefits:** you talk, it keeps your place. Vanish for three days, and it picks up at the same question.
+**Benefits:** you talk, it keeps your place. The chat dies, and it picks up at the same question. Vanish for three days, and you come back to a fresh day, with every word you said still saved.
 
 **How to use it:** paste one message into an AI assistant you can talk to. It sets this up and asks the first question.
 
@@ -24,6 +30,8 @@
 **Credit:** inspired by Dan Koe's "How to fix your entire life in 1 day" ([letter](https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1), [X post](https://x.com/thedankoe/status/2010751592346030461)), via Ariana Pineda ([breakdown](https://www.instagram.com/share/BAgcXOvWs7)). This is an adaptation, not his product.
 
 ## See it work
+
+**The chat died. The list kept its place.**
 
 <picture>
   <source media="(max-width: 600px)" srcset="visual/show/tour-phone.webp">
@@ -63,12 +71,14 @@ your list | [ ] Clear one shelf (open)
 
 ## How a day goes
 
+**At 11 a.m. it asks what you're avoiding right now by doing what you're doing.**
+
 <picture>
   <source media="(max-width: 600px)" srcset="visual/show/day-phone.webp">
   <img src="visual/show/day.webp" width="100%" alt="Morning: What do you want? What are you done with? A garden at sunrise with paths meeting at a pillar. Six times a day: What are you avoiding right now? A hand on a ship's tiller beside an open compass. Night plan: What's fixed tomorrow? Rest and play go in first. An open planner on a terrace at sunrise, with coffee and fruit. Evening: What was true today? An empty throne inside a pyramid of light. Your list: Do it, date it, decide it, or park it. A crown, a shield, a compass and a rose on a stone floor split in four. ">
 </picture>
 
-You can wander. You can stop. You can say "skip." The question waits, and tomorrow starts clean.
+Same six times as Dan Koe's plan, minus the handwriting. You say it out loud, and it writes it down. You can wander. You can stop. You can say "skip." The question waits all day, and tomorrow starts clean.
 
 <details>
 <summary><b>The whole thing in one paragraph</b></summary>
@@ -79,7 +89,7 @@ You talk, and it listens. It asks the day's questions out loud and lets you wand
 
 ## Who ran your last New Year's resolution?
 
-It's January 14. The $35 planner is blank after the 6th, and the new running shoes have only met the front door. So who was driving?
+It's January 14. The new planner is blank after the 6th, and the new running shoes have only met the front door. So who was driving?
 
 Everybody has all six of these. This is about which one grabs the wheel.
 
@@ -101,16 +111,18 @@ The six names are Robert Moore and Douglas Gillette's, from *King, Warrior, Magi
 | The Grandstander Bully | "Watch me." | Posts the plan. Buys the shoes. Books every hour of January, loudly. | If someone filmed the last two hours, what would they conclude I want from my life? |
 | The Coward | "I work best under pressure." | Sees the email. Closes the tab. Waits until the three-week job has three hours left. | What am I avoiding right now by doing what I'm doing? |
 | The Weakling Prince | "I can't start until things calm down." | Waits for a better week, a better mood, or somebody to come and fix it. | What are the two or three actions tomorrow that the emerging version of you would do? |
-| The Know-It-All Trickster | "I already know all this." | Forty videos on habits. Could teach the class. Hasn't done day one. | What's the most important thing I'm pretending isn't important? |
-| The Dreamer | "Once I can picture it, it'll happen." | Nine notebooks. One gorgeous vision board. No Tuesday. | Where does each non-negotiable go in tomorrow's blocks? |
+| The Know-It-All Trickster | "I already know all this." | Watched every video on habits. Could teach the class. Hasn't done day one. | What's the most important thing I'm pretending isn't important? |
+| The Dreamer | "Once I can picture it, it'll happen." | A drawer of planners. One gorgeous vision board. No Tuesday. | Where does each non-negotiable go in tomorrow's blocks? |
 
 </details>
 
 ## Where you are by next December
 
+**You'll vanish in week three.** You come back to a fresh day, and nothing you said gets taken away.
+
 <picture>
   <source media="(max-width: 600px)" srcset="visual/show/year-phone.webp">
-  <img src="visual/show/year.webp" width="100%" alt="Day 1: You dig. Thirteen questions. What you're done putting up with, and what you want instead. Week 1: You catch it in the act. Six short check-ins while the day is still going. You hear the dodge at 11 a.m., before it eats the day. Week 3: You vanish. Three days, no excuse. It picks up at the same question, and nothing you did gets taken away. Every 90 days: You start a new season. Old plans go in the archive. Nobody reads you a list of what you missed. December 31: You read it back. A year of your own words, in your own folder. What you wanted, how you dodged, and what you did anyway. ">
+  <img src="visual/show/year.webp" width="100%" alt="Day 1: You dig. Thirteen questions. What you're done putting up with, and what you want instead. Week 1: You catch it in the act. Six short check-ins while the day is still going. You hear the dodge at 11 a.m., before it eats the day. Week 3: You vanish. You come back to a fresh day, and nothing you said gets taken away. Every 90 days: You start a new season. Old plans go in the archive. Nobody reads you a list of what you missed. December 31: You read it back. A year of your own words, in your own folder. What you wanted, how you dodged, and what you did anyway. ">
 </picture>
 
 **You will forget this page exists.** So will we. A star is a bookmark: press **Star** at the top, and this waits in [your stars](https://github.com/stars) for the day you need it.
@@ -119,7 +131,7 @@ The six names are Robert Moore and Douglas Gillette's, from *King, Warrior, Magi
 
 ## Start here
 
-Pick your assistant. Copy its message. Paste it in. That's your whole first step.
+**Copy one message. Paste it in. Answer four short questions.** Pick your assistant below and take the message under its name.
 
 On your phone? This runs on a computer. Send yourself the link.
 
@@ -245,9 +257,9 @@ Its name is GeeViz, as in Grand Vizier. "Gee whiz" works too.
 
 ## Queer on purpose, built for everybody
 
-We're queer, and we put the rainbow on the front door. It's a welcome mat. Wipe your feet and come in, whoever you are.
+**We're queer, and we put the rainbow on the front door.** It's a welcome mat. Wipe your feet and come in, whoever you are.
 
-If the life you want has two boyfriends and a garden, it saves those exact words. A wife, three kids and a bass boat? Same. Married, single, trans, straight, a parent of four, or back in your mom's spare room at 41: you get the same questions, and you get to be the one who answers them.
+Say you want two boyfriends and a garden, and it saves those exact words. A wife, three kids and a bass boat? Same. Married, single, trans, straight, a parent of four, or back in your mom's spare room: you get the same questions, and you get to be the one who answers them.
 
 You show up loud and uneven, and you still get to rule your own day.
 
@@ -255,14 +267,16 @@ Setup asks four things: a name, a time zone, your check-in times and a folder. U
 
 ## Is it safe?
 
+**An AI skill is a stranger's page of orders, and your assistant will follow them.**
+
 <picture>
   <source media="(max-width: 600px)" srcset="visual/show/scan-phone.webp">
   <img src="visual/show/scan.webp" width="100%" alt="NVIDIA SkillSpector 2.14.0: the 4 instruction files score 0 out of 100, and the whole folder scores 100 out of 100. Lower is safer.">
 </picture>
 
-An AI skill is a page of instructions your assistant will follow. A bad one is a real problem, so NVIDIA makes a free scanner for them. Each `SKILL.md` here scores 0 on NVIDIA's [SkillSpector](https://github.com/NVIDIA/skillspector), version 2.14.0, checked 2026-12-31. It found no security issues in any of them. Two still say "caution": they point to other files, and the scanner marked that part of the check as incomplete.
+So NVIDIA makes a free scanner for them, and we ran it on ours. Each `SKILL.md` here scores 0 on NVIDIA's [SkillSpector](https://github.com/NVIDIA/skillspector), version 2.14.0, checked 2026-12-31. It found no security issues in any of them. Two still say "caution": they point to other files, and the scanner marked that part of the check as incomplete.
 
-**Now the ugly number.** Point the same scanner at the whole folder, with the program and its tests, and it says 100 out of 100: don't install. We read all 46 of its high-risk flags. They're ordinary parts of a program that saves files, and tests that check it. [See what it flagged and what we found](docs/3-reference/safety-scan.md), then decide for yourself.
+**Point the same scanner at the whole folder,** with the program and its tests, and it says 100 out of 100: don't install. That's the bad end. We read all 46 of its high-risk flags. They're ordinary parts of a program that saves files, and tests that check it. [See what it flagged and what we found](docs/3-reference/safety-scan.md), then decide for yourself.
 
 It's NVIDIA's tool and our result. NVIDIA hasn't reviewed this project and doesn't endorse it.
 
@@ -304,7 +318,7 @@ Moore and Gillette built on Carl Jung. Here's who they are, and what has been te
 - In 2025, a study of 104 patients in Jungian therapy found large drops in symptoms by the end of treatment. Both papers say the next step is a randomized trial, the strictest kind of test. ([source](https://pmc.ncbi.nlm.nih.gov/articles/PMC12522562/))
 - Archetypes are the theory underneath. Jungian researchers still argue about where they come from. ([source](https://taylorfrancis.com/books/9781032390499))
 
-Those studies tested the therapy. Nobody has tested the characters as a New Year's tool, or this program. Use them as a mirror, and pick the one that makes you laugh a little too hard.
+Those studies tested the therapy. No study has tested the characters as a New Year's tool, or this program. Use them as a mirror, and pick the one that makes you laugh a little too hard.
 
 </details>
 
@@ -312,17 +326,31 @@ Those studies tested the therapy. Nobody has tested the characters as a New Year
 
 Dan Koe's "How to fix your entire life in 1 day" went viral. I tried it. And here's what happened. And here's what I did about the parts that didn't work for me.
 
+My brain is just doing something different than the average person's would be doing at all points in time, even as my hands are doing something else.
+
+Like eating an entire box of Oreos in a 15-minute period between client meetings. By the time I realize that it's happened, it's already happened.
+
+I'm autistic, and I have ADHD, and I'm hyperverbal, meaning I don't think until I say things out loud.
+
+Then all of the punishment of the alarms. Then the reminders that I hadn't done the things that the alarms did.
+
+I literally on day 1 was like, my phone, it hates me.
+
+So I built one that listens.
+
+Fix your life in one day. Get what you want all year. *Oliver, [Coach Hype](https://coachhype.com)*
+
 Read his letter. Then watch Ariana Pineda's breakdown, the one that got me started. Give them the like before you give us the star. Both are linked at the top of this page.
 
 **Get the book, too.** Neil Fiore's *The Now Habit* is where play comes first and "I have to" becomes "I choose to." The first edition is older than some of the people reading this. It still works. [Buy it new](https://www.penguinrandomhouse.com/books/300389/the-now-habit-by-fiore-neil/9781585425525), or [find a library copy](https://openlibrary.org/works/OL4439701W).
 
 The six daytime check-in times are Dan Koe's own. The question wording here is an adaptation, not his text, and this is not his product. Please keep both names on every copy.
 
-The part that didn't work for me was the setup. Set the alarms. Write it down. Keep it all in order. I have ADHD, I'm autistic, and I think by talking. So I built one that listens. *Oliver, [Coach Hype](https://coachhype.com)*
-
 ## Who it is for
 
-Adults who want a daily ritual, help with planning, and a plan that bends on a hard day. It was built for ADHD brains first. It is a New Year's resolution tool that still works in March. First release: January 1, 2027.
+**A New Year's resolution tool built with March in mind.**
+
+Adults who want a daily ritual, help with planning, and a plan that bends on a hard day. It was built for ADHD brains first. First release: January 1, 2027.
 
 It is not therapy, and it is not for a crisis. If you are in danger or thinking about hurting yourself in the US, call or text 988.
 
@@ -343,13 +371,17 @@ Four other things from the same maker. Each one is separate. None of them is a p
 
 ## Made to be easy on your brain
 
-**Come back three days late, and it picks up at the same question.** You can skip, or stop. Talk or type, whichever is easier today.
+**Nothing on this page moves.**
 
-Nothing on this page moves. Every picture has its words written out for a screen reader.
+**Come back three days late, and you get a fresh day.** You can skip, or stop. Talk or type, whichever is easier today.
+
+Every picture has its words written out for a screen reader.
 
 We measured the contrast, and a test fails if it drops. [What we checked, and what we haven't](ACCESSIBILITY.md).
 
 ## Privacy
+
+**We never see your answers.**
 
 Your answers stay on your computer, in a folder you choose. This project sends them nowhere. The AI assistant you pick will hear them, so check its own privacy page. What we share here is the empty system: the questions and the program, never anyone's answers.
 
@@ -361,7 +393,7 @@ Your answers stay on your computer, in a folder you choose. This project sends t
 
 | The AI forgets | The program | Read the code |
 |---|---|---|
-| Which question you were on | It stays open until you answer | [flow/reply_obligations.py](./flow/reply_obligations.py) |
+| Which question you were on | It stays open all day, until you answer | [flow/reply_obligations.py](./flow/reply_obligations.py) |
 | The words you used | Saved word for word, with a receipt | [flow_runner.py](./flow_runner.py) |
 | What you said you'd do | One list, one line for each thing | [flow/commitment_ledger.py](./flow/commitment_ledger.py) |
 | What you changed | Both versions are kept | [flow/repair_amend.py](./flow/repair_amend.py) |
@@ -384,6 +416,8 @@ This is an achievement framework, not a model wrapper. It makes no model calls a
 Start with a picture: [who uses it](docs/c4/context.md), [the parts](docs/c4/parts.md), or [one turn](docs/c4/one-turn.md). Then [the map of the code](docs/3-reference/repository-map.md), [the one home for every value](ssot/README.md), and [what was decided and why](docs/arc42/decisions.md).
 
 ## Copy one good idea
+
+**It said "saved," and it wasn't. There's a short file for that.**
 
 You don't have to use the whole thing. Each of these is one short file. It runs by itself, and you may take it.
 

@@ -1526,6 +1526,15 @@
           "title": "Journey Title",
           "type": "string"
         },
+        "page": {
+          "additionalProperties": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minProperties": 1,
+          "title": "Page",
+          "type": "object"
+        },
         "journey_opening": {
           "minLength": 1,
           "title": "Journey Opening",
@@ -1720,6 +1729,7 @@
         "companion",
         "tour",
         "journey_title",
+        "page",
         "journey_opening",
         "patterns",
         "catch_label",
