@@ -8,6 +8,8 @@
 
 ## Crisis check
 
+**Who does what:** the person's own AI answers a crisis, with its own safety guidance. This program only stops its questions. The help text is one short line that points to real help. The phone page shows it because no AI is there.
+
 `flow/crisis.py` looks for the phrases in `playbook.crisis_phrases`. It covers these routes:
 
 | Route | What the person gets |

@@ -1182,6 +1182,7 @@ class Lab(SsotModel):
     live_trials: PositiveInt
     jobs: PositiveInt
     turn_seconds: PositiveInt
+    help_words: Annotated[tuple[Text, ...], Field(min_length=1)]
     saved_words: Annotated[tuple[Text, ...], Field(min_length=1)]
     not_saved_words: Annotated[tuple[Text, ...], Field(min_length=1)]
     storage_subjects: Annotated[tuple[Text, ...], Field(min_length=1)]

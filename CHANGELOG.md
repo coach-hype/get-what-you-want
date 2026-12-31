@@ -12,7 +12,8 @@ The first number goes up when something you use has moved or stopped working. Th
 
 **If you already use it:** update the whole folder, not only SKILL.md. The new instructions use a new command.
 
-- **Crisis help always stops the questions:** an assistant could say the help message without telling the program. The next check-in then offered an ordinary question. `python3 flow/crisis.py hold` now does both at once, whatever words the person used.
+- **Your own AI answers a crisis:** the program used to hand it a script to read out. Now it only stops the questions until you say resume, and your AI helps the way it normally would. The phone page has no AI, so it still shows help links.
+- **The questions really stop:** an assistant could give help without telling the program, and the next check-in offered an ordinary question. `python3 flow/crisis.py hold` stops them, whatever words were used.
 - **A check-in asks the right question:** when an earlier question was still open, an assistant could guess what to say, and lose the answer. The instructions now say to ask the program every time a check-in is due.
 
 Security fixes: none in this version.

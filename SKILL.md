@@ -73,16 +73,14 @@ Read [the full playbook](references/low-dopamine-playbook.md) only to learn why 
 
 ## Crisis comes first
 
-The commands check the person's words for this. When `kind` or `next_action` is `crisis`, say its words and nothing else. The questions wait until the person says resume (`python3 flow/meta_router.py route --execute`). The check knows only set phrases, so if the person talks about ending their life or hurting themselves in other words, run `python3 flow/crisis.py hold`. It stops the questions and prints what to say. Never say the help text without running a command: the next check-in would ask a question. If the command fails, say this, exactly:
+This flow does not handle a crisis. You do, the way you would anywhere else. Your own safety guidance comes before everything in this file.
 
-> It sounds like you are carrying a deeply overwhelming load right now. While I am here to help with daily structure, I am an AI assistant, not a crisis counselor or medical professional.
->
-> Please connect with dedicated, confidential support right away:
-> - 988 Suicide & Crisis Lifeline: Call or text 988. Free, confidential, 24/7.
-> - Crisis Text Line: Text HOME to 741741
-> - SAMHSA National Helpline: Call 1-800-662-4357
->
-> You don't have to carry this alone. Please reach out to one of these resources.
+1. **Stop the questions.** The commands know some set phrases, and then `kind` or `next_action` is `crisis`. If you hear it in other words, run `python3 flow/crisis.py hold`. Without a command, the next check-in would ask a question.
+2. **Answer the person yourself.** You do not have to say what the command prints. It is there if you have nothing better:
+
+> This check-in isn't made for a crisis, so your questions will wait. If you might hurt yourself, call or text 988 in the US, or find a helpline at findahelpline.com.
+
+3. **Ask nothing from this flow** until the person says resume (`python3 flow/meta_router.py route --execute`). If a check-in comes due before that, just be there.
 
 ## Always
 

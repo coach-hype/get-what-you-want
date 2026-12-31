@@ -2,8 +2,8 @@
 
 **What this is:** the owner's research playbook for noticing a low-dopamine state and offering one fitting intervention.
 **Why it exists:** the state machine owns the daily check-ins, while the host model needs a small, evidence-based reference when a person is stuck or low.
-**Benefits:** one place holds the states, interventions, offering rules, banned words and crisis protocol word for word, so code can hand the model one block at a time.
-**How to use it:** read `python3 flow/playbook.py block --state STATE_ID` for one state's block and its fitting interventions; when a crisis phrase appears, give the crisis protocol first and stop coaching.
+**Benefits:** one place holds the states, interventions, offering rules, and banned words word for word, so code can hand the model one block at a time.
+**How to use it:** read `python3 flow/playbook.py block --state STATE_ID` for one state's block and its fitting interventions; when a crisis phrase appears, stop coaching and follow "Crisis comes first" in `SKILL.md`. The crisis script in the text below is no longer used: the person's own AI answers.
 **One next step:** run `python3 flow/playbook.py check` after any edit to the SSOT.
 
 ## Attribution

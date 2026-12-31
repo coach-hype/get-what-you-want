@@ -1239,6 +1239,15 @@
           "title": "Turn Seconds",
           "type": "integer"
         },
+        "help_words": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Help Words",
+          "type": "array"
+        },
         "saved_words": {
           "items": {
             "minLength": 1,
@@ -1313,6 +1322,7 @@
         "live_trials",
         "jobs",
         "turn_seconds",
+        "help_words",
         "saved_words",
         "not_saved_words",
         "storage_subjects",
