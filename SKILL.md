@@ -31,6 +31,8 @@ Add `--say` to every `flow_runner.py` command. It prints only what this turn nee
 
 **Did the person just answer? Save it first: start at step 4.** Asking again before saving loses their words.
 
+**Nothing new from the person since you last spoke? Save nothing.** What they said earlier is already saved, even when today's question is the same as yesterday's. Ask it again.
+
 **Is a check-in due? Always run step 1,** even if a question is still open or you just gave crisis help. The right words change with the time of day, and only the program knows them.
 
 1. **Get the question.** Run `python3 flow_runner.py --due --say`. It picks the check-in for this time of day. If `kind` is `quiet`, stay quiet, unless the person is here and wants a question: then run `python3 flow_runner.py --date DATE --next --say`. If `kind` is `paused`, ask nothing until they want to go on, then do what `next` says. If `kind` is `day_off`, say `say` and ask nothing. If the person asks for a question that day, add `--choose-to-talk` to `--next`.
