@@ -296,7 +296,7 @@ These studies tested the ideas, not this tool.
 
 Moore and Gillette built on Carl Jung. Here's who they are, and what has been tested.
 
-- Carl Jung was elected the first president of the International Psychoanalytical Association when it was founded in 1910. He is one of the people psychoanalysis starts with. ([source](https://ipa.world/IPA/en/IPA1/ipa_history/history_of_the_ipa.aspx))
+- Carl Jung was elected the first president of the International Psychoanalytical Association when it was founded in 1910. He is one of the people psychoanalysis starts with. ([source](https://en.wikipedia.org/wiki/International_Psychoanalytical_Association))
 - The Myers-Briggs, the one with the four letters, grew out of his 1921 book, Psychological Types. ([source](https://www.themyersbriggs.com/en-US/About-Us/Our-Story))
 - Robert Moore, PhD, was a psychoanalyst in Chicago. He was a professor at Chicago Theological Seminary, and he trained analysts at the C.G. Jung Institute of Chicago. ([source](https://jungchicago.org/category/speakers-authors/moore-robert/))
 - Douglas Gillette has master's degrees in religious studies and divinity. He has worked as a pastor and a pastoral counselor, and he taught for nearly twenty years. ([source](https://www.simonandschuster.com/authors/Douglas-M-Gillette/224859429))
