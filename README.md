@@ -93,7 +93,7 @@ It's January 14. The new planner is blank after the 6th, and the new running sho
 
 Everybody has all six of these. This is about which one grabs the wheel.
 
-**2027 is your journey.** From High Chair Tyrant to Queen. From Coward to King. From Weakling Prince to Sovereign. You say which crown fits, and you can change it.
+**2027 is your promotion.** From High Chair Tyrant to Queen. From Coward to King. From Weakling Prince to Sovereign. You say which crown fits, and you can change it.
 
 <picture>
   <source media="(max-width: 600px)" srcset="visual/show/journey-phone.webp">
@@ -356,16 +356,16 @@ It is not therapy, and it is not for a crisis. If you are in danger or thinking 
 
 ## More from Coach Hype
 
-Four other things from the same maker. Each one is separate. None of them is a part of Get What You Want, and you don't need any of them to use it.
+I have ADHD, so of course there are four more. There's one for each time you know what to do and watch yourself do something else. Each one is separate, and Get What You Want works without any of them.
 
 <table>
   <tr>
-    <td width="50%" valign="top"><a href="https://coachhype.com"><img src="visual/more/coach-hype.webp" width="100%" alt="Coach Hype's site: a coach in a gold-trimmed black robe floats in a golden observatory"></a><br><b><a href="https://coachhype.com">Coach Hype</a></b><br>ADHD coaching, a free four-minute readout, and a focus tool you keep.<br><sub>coachhype.com</sub></td>
-    <td width="50%" valign="top"><a href="https://sloppyxbaby.com"><img src="visual/more/antidote-kit.webp" width="100%" alt="Antidote Kit's site: Stop pasting your rules into every chat"></a><br><b><a href="https://sloppyxbaby.com">Antidote Kit</a></b><br>Your AI coder forgets your rules. This keeps them in the project.<br><sub>sloppyxbaby.com</sub></td>
+    <td width="50%" valign="top"><a href="https://coachhype.com"><img src="visual/more/coach-hype.webp" width="100%" alt="Coach Hype's site: a coach in a gold-trimmed black robe floats in a golden observatory"></a><br><b><a href="https://coachhype.com">Coach Hype</a></b><br>A human who notices when you dodge. ADHD coaching, a free four-minute readout, and a focus tool you keep.<br><sub>coachhype.com</sub></td>
+    <td width="50%" valign="top"><a href="https://sloppyxbaby.com"><img src="visual/more/antidote-kit.webp" width="100%" alt="Antidote Kit's site: Stop pasting your rules into every chat"></a><br><b><a href="https://sloppyxbaby.com">Antidote Kit</a></b><br>Your AI coder can't keep a resolution either. This puts your rules in files it reads first.<br><sub>sloppyxbaby.com</sub></td>
   </tr>
   <tr>
-    <td width="50%" valign="top"><a href="https://rel8r.me"><img src="visual/more/rel8r.webp" width="100%" alt="Rel8r's site: two dolls in a hot-pink convertible under a neon sign that says Triggered"></a><br><b><a href="https://rel8r.me">Rel8r</a></b><br>Left on read at 2 AM? Find your pattern and get one clear move.<br><sub>rel8r.me</sub></td>
-    <td width="50%" valign="top"><a href="https://github.com/coach-hype/continuity-bible"><img src="visual/more/continuity-bible.webp" width="100%" alt="Continuity Bible: the same character, the same coat, in every picture"></a><br><b><a href="https://github.com/coach-hype/continuity-bible">Continuity Bible</a></b><br>Keeps your character's face the same in every AI picture.<br><sub>free, on GitHub</sub></td>
+    <td width="50%" valign="top"><a href="https://rel8r.me"><img src="visual/more/rel8r.webp" width="100%" alt="Rel8r's site: two dolls in a hot-pink convertible under a neon sign that says Triggered"></a><br><b><a href="https://rel8r.me">Rel8r</a></b><br>You resolved to stop texting them. It's 2 AM. Find your pattern and get one clear move.<br><sub>rel8r.me</sub></td>
+    <td width="50%" valign="top"><a href="https://github.com/coach-hype/continuity-bible"><img src="visual/more/continuity-bible.webp" width="100%" alt="Continuity Bible: the same character, the same coat, in every picture"></a><br><b><a href="https://github.com/coach-hype/continuity-bible">Continuity Bible</a></b><br>Your hero had green eyes on page one. This keeps a character's face the same in every AI picture.<br><sub>free, on GitHub</sub></td>
   </tr>
 </table>
 
@@ -388,6 +388,8 @@ Your answers stay on your computer, in a folder you choose. This project sends t
 ## For developers
 
 **The AI can forget. The program can't.** Lose the chat, open a new one, and it asks the question you left open. Each row below links to the code that does it.
+
+**Got six minutes? Read six files.** Each one is a habit this whole project runs on, cut down to 31 lines or fewer. It runs by itself and prints something you can see. [Pick one by your problem](#copy-one-good-idea).
 
 ![The AI can forget. The program can't. The table below says the same thing.](visual/memory.svg)
 
@@ -443,7 +445,7 @@ We assume nobody knows anything, and we have no ego about it. We also hold a hig
 - **Free to use.** The license is MIT, held by Coach Hype LLC, 2026. See [LICENSE](LICENSE). The pictures in `visual/art/` have their own terms: [visual/LICENSE-ART.md](visual/LICENSE-ART.md).
 - **Scanned skills.** `python3 scripts/check_skill_safety.py` runs the scan again and compares it with [the score above](#is-it-safe).
 - **Checks you can watch.** GitHub runs the unit tests and the [test lab](lab/README.md) on each change, on Linux and Mac. [See the runs](https://github.com/coach-hype/get-what-you-want/actions/workflows/lab.yml). [CONTRIBUTING.md](CONTRIBUTING.md) has the commands to run them yourself.
-- **Scored in the open.** We checked this repo against five projects we admire, and wrote down where it still falls short. [The scorecard](docs/3-reference/repo-scorecard.md).
+- **Scored in the open: 42 out of 50.** We checked this repo against five projects we admire, from FastAPI to Karpathy's micrograd. The 8 points we missed are written down too. The big one: you can't read the whole program in one sitting yet. The first version tag, v1.0.0, is set for January 1, 2027. [The scorecard](docs/3-reference/repo-scorecard.md).
 
 <a href="docs/TRIADIC.md"><img src="docs/triadic.svg" width="600" alt="triADiC: A is Agreed, the choices and why. D is Docs, help for a reader. C is Charts, the pictures."></a>
 

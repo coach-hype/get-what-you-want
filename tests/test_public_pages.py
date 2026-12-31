@@ -250,6 +250,19 @@ class PublicPagesTests(StoreCase):
         self.assertEqual(links, {product.url for product in launch.products},
                          "this block sends people to the products and nowhere else")
 
+    def test_the_score_and_the_six_files_on_the_front_page_are_true(self):
+        page = loader.load_config(
+            loader.ssot_paths(ROOT)[loader.CONFIG_FILE], ROOT).launch.page
+        card = (ROOT / "docs" / "3-reference" / "repo-scorecard.md").read_text("utf-8")
+        got, out_of = map(int, re.search(
+            r"^\| \*\*Total\*\* .*\*\*(\d+) of (\d+)\*\* \|$", card, re.M).groups())
+        self.assertIn(f"{got} out of {out_of}", page["scored"])
+        self.assertIn(f"The {out_of - got} points we missed", page["scored_why"])
+        files = list((ROOT / "examples" / "good-habits").glob("*.py"))
+        self.assertEqual(len(files), 6)
+        longest = max(len(file.read_text("utf-8").splitlines()) for file in files)
+        self.assertIn(f"{longest} lines or fewer", page["six_files_why"])
+
     def test_changed_ssot_values_change_the_readme_copy(self):
         root = self.copy_site()
         config_path = loader.ssot_paths(root)[loader.CONFIG_FILE]
