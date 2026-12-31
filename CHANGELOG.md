@@ -8,6 +8,14 @@
 
 The first number goes up when something you use has moved or stopped working. The second goes up for something new, and the third for a fix.
 
+## 3.14.3 (2026-12-31)
+
+**If you already use it:** update the whole folder, so your assistant gets the new line.
+
+- **Save only what is new:** one AI saved yesterday's answer again as today's, because the question was the same. The instructions now say not to. We have not rechecked that AI yet.
+
+Security fixes: none in this version.
+
 ## 3.14.2 (2026-12-30)
 
 **If you already use it:** if you downloaded it with git, run `git remote set-url origin https://github.com/coach-hype/get-what-you-want` once.
