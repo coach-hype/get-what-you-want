@@ -12,7 +12,7 @@ The first number goes up when something you use has moved or stopped working. Th
 
 **If you already use it:** update the whole folder, so your assistant gets the new line.
 
-- **Yesterday's answer stays yesterday's:** one AI saved an old answer again as today's, because the question was the same. The instructions now say to save only something new.
+- **Save only what is new:** one AI saved yesterday's answer again as today's, because the question was the same. The instructions now say not to. We have not rechecked that AI yet.
 
 Security fixes: none in this version.
 
