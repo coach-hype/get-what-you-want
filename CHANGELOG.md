@@ -12,6 +12,7 @@ The first number goes up when something you use has moved or stopped working. Th
 
 **If you already use it:** nothing to do.
 
+- **The truth about days away:** the front page said you'd pick up at the same question after three days. You come back to a fresh day, with every saved word kept.
 - **One list of packages:** the install page and the setup page said there was only one package. Now they point to `requirements.txt`, and the program reads its list from there too.
 - **Updating in Muse:** the steps now run `setup.py` first, which adds any missing package. Before, they only ran the check.
 
