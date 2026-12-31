@@ -168,6 +168,22 @@ class RealCommands(CrisisCase):
 
 
 class HoldTests(CrisisCase):
+    def test_help_said_in_other_words_still_holds_the_next_question(self):
+        out = self.run_tool("flow/crisis.py", "hold", "--date", DAY)
+        self.assertEqual((out["kind"], out["say"]), ("crisis", HELP))
+        self.assertEqual(self.runner("--next", "--say")["say"], HELP)
+        words = self.words("resume")
+        self.run_tool("flow/meta_router.py", "route", "--date", DAY,
+                      "--utterance-file", words, "--execute")
+        self.assertNotEqual(self.runner("--next", "--say")["say"], HELP)
+
+    def test_the_hold_gives_help_even_when_it_cannot_be_saved(self):
+        blocker = self.dir / "a-file"
+        blocker.write_text("")
+        out = self.run_tool("flow/crisis.py", "hold", "--date", DAY,
+                            "--answers-dir", str(blocker / "answers"))
+        self.assertEqual(out["say"], HELP)
+
     def test_design_talk_and_pause_keep_the_hold(self):
         crisis.hold(self.dir, DAY)
         router = meta_router.MetaRouter(self.dir, date=DAY)

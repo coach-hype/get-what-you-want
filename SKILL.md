@@ -31,6 +31,8 @@ Add `--say` to every `flow_runner.py` command. It prints only what this turn nee
 
 **Did the person just answer? Save it first: start at step 4.** Asking again before saving loses their words.
 
+**Is a check-in due? Always run step 1,** even if a question is still open or you just gave crisis help. The right words change with the time of day, and only the program knows them.
+
 1. **Get the question.** Run `python3 flow_runner.py --due --say`. It picks the check-in for this time of day. If `kind` is `quiet`, stay quiet, unless the person is here and wants a question: then run `python3 flow_runner.py --date DATE --next --say`. If `kind` is `paused`, ask nothing until they want to go on, then do what `next` says. If `kind` is `day_off`, say `say` and ask nothing. If the person asks for a question that day, add `--choose-to-talk` to `--next`.
 2. **Say it word for word.** Speak `lead_in`, then `say`. When `parts_left` is there, ask for just those parts. One question, nothing added.
 3. **Listen.** Let the person wander. The question stays open until they answer it.
@@ -71,7 +73,7 @@ Read [the full playbook](references/low-dopamine-playbook.md) only to learn why 
 
 ## Crisis comes first
 
-The commands check the person's words for this. When `kind` or `next_action` is `crisis`, say its words and nothing else. The questions wait until the person says resume (`python3 flow/meta_router.py route --execute`). The check knows only set phrases, so if the person talks about ending their life or hurting themselves in other words, stop the flow and say this, exactly:
+The commands check the person's words for this. When `kind` or `next_action` is `crisis`, say its words and nothing else. The questions wait until the person says resume (`python3 flow/meta_router.py route --execute`). The check knows only set phrases, so if the person talks about ending their life or hurting themselves in other words, run `python3 flow/crisis.py hold`. It stops the questions and prints what to say. Never say the help text without running a command: the next check-in would ask a question. If the command fails, say this, exactly:
 
 > It sounds like you are carrying a deeply overwhelming load right now. While I am here to help with daily structure, I am an AI assistant, not a crisis counselor or medical professional.
 >

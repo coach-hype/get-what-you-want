@@ -8,6 +8,15 @@
 
 The first number goes up when something you use has moved or stopped working. The second goes up for something new, and the third for a fix.
 
+## 3.14.1 (2026-12-30)
+
+**If you already use it:** update the whole folder, not only SKILL.md. The new instructions use a new command.
+
+- **Crisis help always stops the questions:** an assistant could say the help message without telling the program. The next check-in then offered an ordinary question. `python3 flow/crisis.py hold` now does both at once, whatever words the person used.
+- **A check-in asks the right question:** when an earlier question was still open, an assistant could guess what to say, and lose the answer. The instructions now say to ask the program every time a check-in is due.
+
+Security fixes: none in this version.
+
 ## 3.14.0 (2026-12-30)
 
 **If you already use it:** nothing to do. Your settings still work. If a command says a package is missing, run `python3 scripts/setup.py` again.

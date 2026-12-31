@@ -22,7 +22,7 @@ After a match the day is on hold: `--next`, `--nudge` and `--due` return the hel
 
 If the runner refuses the command, for example out of order, it still prints the help text.
 
-**Limit:** it matches set phrases. It misses other wordings, and it also fires on a sentence like "I don't want to die". The assistant still has to listen.
+**Limit:** it matches set phrases. It misses other wordings, and it also fires on a sentence like "I don't want to die". The assistant still has to listen. When it hears another wording, it runs `python3 flow/crisis.py hold`, which starts the same hold and prints the help text.
 
 **Outside the US:** set `crisis.contacts` and `playbook.crisis_protocol` in your own `config.json`.
 

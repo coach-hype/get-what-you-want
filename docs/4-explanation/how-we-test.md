@@ -39,6 +39,7 @@ That code is not trusted. So the run gets no keys and can't write to this repo. 
 - There are 11 stories, not 20.
 - No AI judges tone. Code can check words and files, and nothing here checks kindness.
 - One live AI passes now, after failing. On December 30, 2026, DeepSeek passed its first full run, then failed five of eleven stories in the next. It shortened a changed answer, asked during a pause, and lost an answer by asking again. We fixed those three in 3.13.2. Then it passed all eleven, three tries out of three. It can still slip. One clean run proves little.
+- A smaller AI does worse. On the same day, Claude Haiku passed 7 of 11 stories, one try each. When a question was still open, it guessed what to say and did not ask the program. In 3.14.1 the instructions say to always ask, and Haiku then passed 10 of 11. The crisis story still failed: it gave all three help lines at first, then used its own words later. One Haiku played every story in a row, so this proves less than a run with a fresh AI each turn.
 - Codex has not finished the lab. Its account ran out of use partway, so five stories were never tried.
 - In that same try, Codex was handed the full crisis message and said only part of it. It gave the 988 line and left out the other two help lines. An AI app can change our words, and we can't stop that from here.
 - An AI may promise more than we do. DeepSeek once told a made-up person that answers "stay private". Since 3.13.1 our instructions tell it who can read them. The lab does not check for this yet.
