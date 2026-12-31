@@ -7,7 +7,7 @@
     "what_this_is": "Example configuration for the Get What You Want flow bundle. Copy to config.json at the repo root and edit every value for the person who will use it.",
     "why_it_exists": "Name, timezone, schedule, host, paths, and Space slug differ per person and per assistant. They live here, in one file, instead of being guessed from memory or scattered through prompts."
   },
-  "bundle_version": "3.14.3",
+  "bundle_version": "3.14.4",
   "logging": {
     "dropbox_state_patch": "not part of logging; never required",
     "model": "one-leg",
@@ -711,7 +711,7 @@
     "lineage": [
       {
         "claim": "Carl Jung was elected the first president of the International Psychoanalytical Association when it was founded in 1910. He is one of the people psychoanalysis starts with.",
-        "url": "https://ipa.world/IPA/en/IPA1/ipa_history/history_of_the_ipa.aspx",
+        "url": "https://en.wikipedia.org/wiki/International_Psychoanalytical_Association",
         "checked_on": "2026-12-31"
       },
       {

@@ -8,6 +8,16 @@
 
 The first number goes up when something you use has moved or stopped working. The second goes up for something new, and the third for a fix.
 
+## 3.14.4 (2026-12-31)
+
+**If you already use it:** nothing to do.
+
+- **A new front page:** it opens on pictures of the real screens, a day and the year.
+- **The AI we fixed in 3.14.3 now passes:** Codex got the new-day story right three times out of three.
+- **A dead link:** the source for the line about Carl Jung works again.
+
+Security fixes: none in this version.
+
 ## 3.14.3 (2026-12-31)
 
 **If you already use it:** update the whole folder, so your assistant gets the new line.
