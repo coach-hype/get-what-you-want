@@ -10,12 +10,12 @@
 
 ## 1. Place the bundle and verify it
 
-Copy this whole folder to `~/get-what-you-want/` (or your assistant's skill folder), keeping `scripts/`. Then install the one dependency and verify the files before trusting them:
+Copy this whole folder to `~/get-what-you-want/` (or your assistant's skill folder), keeping `scripts/`. Then install the packages and verify the files before trusting them:
 
 ```bash
 cd ~/get-what-you-want
 python3 -m venv .venv && . .venv/bin/activate   # a private Python for this folder
-pip install -r requirements.txt                # the one dependency: Pydantic, pinned
+pip install -r requirements.txt                # every package it needs, at the tested version
 python3 flow/registry.py                            # derives question/slot counts from ssot/registry.json and verifies approved totals
 python3 scripts/mirror_setup.py --check-only   # verifies setup.html embeds the canonical SSOT files byte-exact; prints "ok": true
 ```

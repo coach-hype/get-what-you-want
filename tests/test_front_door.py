@@ -4,6 +4,7 @@ Why it exists: on 2026-12-30 setup said "Nothing is broken," and the next comman
 on the page failed, because the computer's own Python has none of the packages.
 How to use it: python3 -m unittest tests.test_front_door
 """
+import os
 import re
 import subprocess
 import sys
@@ -52,6 +53,19 @@ class FrontDoorTests(_Setup):
         done = self.bare("flow/commitment_ledger.py", "list", **self.half_ready())
         self.assertEqual(done.returncode, 1)
         self.assertTrue(done.stderr.strip().endswith("Fix: python3 scripts/setup.py"), done.stderr)
+
+    def test_a_package_added_to_the_list_is_noticed_with_no_other_change(self):
+        """requirements.txt is the one list, so nothing else may name the packages."""
+        listed = self.site / "requirements.txt"
+        listed.write_text(listed.read_text("utf-8") + "no-such-package==1.0\n", "utf-8")
+        done = self.bare("flow_runner.py", "--date", "2027-01-01", "--next",
+                         PYTHONPATH=os.pathsep.join(p for p in sys.path if p.endswith("site-packages")))
+        self.assertEqual(done.returncode, 1)
+        self.assertTrue(done.stderr.strip().endswith("Fix: python3 scripts/setup.py"), done.stderr)
+        for page in ("INSTALL.md", "setup.html", "ssot/loader.py", "scripts/setup.py"):
+            words = (ROOT / page).read_text("utf-8")
+            self.assertNotIn("one dependency", words, page)
+        self.assertNotIn('"rapidfuzz"', (ROOT / "ssot/loader.py").read_text("utf-8"))
 
     def test_a_computer_with_some_of_the_packages_uses_the_private_python(self):
         self.make_offline_venv()
