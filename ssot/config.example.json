@@ -392,7 +392,7 @@
         "name": "Coach Hype",
         "url": "https://coachhype.com",
         "where": "coachhype.com",
-        "line": "ADHD coaching, a free four-minute readout, and a focus tool you keep.",
+        "line": "A human who notices when you dodge. ADHD coaching, a free four-minute readout, and a focus tool you keep.",
         "file": "visual/more/coach-hype.webp",
         "alt": "Coach Hype's site: a coach in a gold-trimmed black robe floats in a golden observatory"
       },
@@ -400,7 +400,7 @@
         "name": "Antidote Kit",
         "url": "https://sloppyxbaby.com",
         "where": "sloppyxbaby.com",
-        "line": "Your AI coder forgets your rules. This keeps them in the project.",
+        "line": "Your AI coder can't keep a resolution either. This puts your rules in files it reads first.",
         "file": "visual/more/antidote-kit.webp",
         "alt": "Antidote Kit's site: Stop pasting your rules into every chat"
       },
@@ -408,7 +408,7 @@
         "name": "Rel8r",
         "url": "https://rel8r.me",
         "where": "rel8r.me",
-        "line": "Left on read at 2 AM? Find your pattern and get one clear move.",
+        "line": "You resolved to stop texting them. It's 2 AM. Find your pattern and get one clear move.",
         "file": "visual/more/rel8r.webp",
         "alt": "Rel8r's site: two dolls in a hot-pink convertible under a neon sign that says Triggered"
       },
@@ -416,7 +416,7 @@
         "name": "Continuity Bible",
         "url": "https://github.com/coach-hype/continuity-bible",
         "where": "free, on GitHub",
-        "line": "Keeps your character's face the same in every AI picture.",
+        "line": "Your hero had green eyes on page one. This keeps a character's face the same in every AI picture.",
         "file": "visual/more/continuity-bible.webp",
         "alt": "Continuity Bible: the same character, the same coat, in every picture"
       }
@@ -581,7 +581,7 @@
     "book_url": "https://www.penguinrandomhouse.com/books/300389/the-now-habit-by-fiore-neil/9781585425525",
     "book_library_url": "https://openlibrary.org/works/OL4439701W",
     "products_title": "More from Coach Hype",
-    "products_intro": "Four other things from the same maker. Each one is separate. None of them is a part of Get What You Want, and you don't need any of them to use it.",
+    "products_intro": "I have ADHD, so of course there are four more. There's one for each time you know what to do and watch yourself do something else. Each one is separate, and Get What You Want works without any of them.",
     "tour": [
       {
         "file": "visual/screens/today.webp",
@@ -627,7 +627,12 @@
       "easy": "Nothing on this page moves.",
       "easy_late": "Come back three days late, and you get a fresh day.",
       "privacy": "We never see your answers.",
-      "copy": "It said \"saved,\" and it wasn't. There's a short file for that."
+      "copy": "It said \"saved,\" and it wasn't. There's a short file for that.",
+      "promotion": "2027 is your promotion.",
+      "six_files": "Got six minutes? Read six files.",
+      "six_files_why": "Each one is a habit this whole project runs on, cut down to 31 lines or fewer. It runs by itself and prints something you can see.",
+      "scored": "Scored in the open: 42 out of 50.",
+      "scored_why": "We checked this repo against five projects we admire, from FastAPI to Karpathy's micrograd. The 8 points we missed are written down too. The big one: you can't read the whole program in one sitting yet. The first version tag, v1.0.0, is set for January 1, 2027."
     },
     "journey_opening": "It's January 14. The new planner is blank after the 6th, and the new running shoes have only met the front door. So who was driving?",
     "patterns": [
