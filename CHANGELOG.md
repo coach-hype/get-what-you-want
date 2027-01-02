@@ -8,6 +8,14 @@
 
 The first number goes up when something you use has moved or stopped working. The second goes up for something new, and the third for a fix.
 
+## 3.14.6 (2027-01-02)
+
+**If you already use it:** run `python3 scripts/pointer_block.py add` on the same file again, or paste `pointer_block.py show` into your assistant's settings again.
+
+- **"Check in" always gets a question:** when you asked for a check-in after a timed one had already gone out, the assistant's standing lines said to run the timed command, which answers "quiet", so it said nothing. Now a timed check-in and one you ask for run different commands, and the one you ask for always asks the next question.
+
+Security fixes: none in this version.
+
 ## 3.14.5 (2026-12-31)
 
 **If you already use it:** nothing to do.

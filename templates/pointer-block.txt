@@ -7,7 +7,8 @@ Next step: change a line here, then run add again.
 <!-- get-what-you-want:start -->
 ## Get What You Want
 
-- When a check-in is due, or the person says "check in" or "where was I": read {folder}/SKILL.md, then run `{runner} --due --say` and follow it.
+- When a scheduled check-in fires: read {folder}/SKILL.md, then run `{runner} --due --say` and follow it.
+- When the person says "check in", "where was I" or asks for a question: read {folder}/SKILL.md, then run `{runner} --date TODAY --next --say`, with TODAY as their date (YYYY-MM-DD) in their time zone, and ask what it prints.
 - Their place in the day and their answers live in that program's files. Never trust memory for either, and never copy an answer into memory or a shared page.
 - Ask the printed question word for word. A pause or a side story is not an answer, so the question stays open.
 - Say an answer is saved only when `saved` comes back.

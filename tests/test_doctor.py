@@ -161,6 +161,16 @@ class PointerBlockTests(Case):
                 self.run_tool("scripts/pointer_block.py", "remove", path)
                 self.assertEqual(path.read_bytes(), raw + b"added later\n")
 
+    def test_asking_for_a_check_in_gets_a_question_not_silence(self):
+        """2027-01-02 dry run: after the first nudge, --due says quiet, so "check in" must use --next."""
+        block = self.run_tool("scripts/pointer_block.py", "show").stdout
+        asked = [line for line in block.splitlines() if '"check in"' in line]
+        timed = [line for line in block.splitlines() if "scheduled check-in" in line]
+        self.assertEqual(len(asked), 1, block)
+        self.assertIn("--next --say", asked[0])
+        self.assertNotIn("--due", asked[0])
+        self.assertTrue(timed and "--due --say" in timed[0], block)
+
     def test_an_old_block_is_brought_up_to_date(self):
         path = self.dir / "AGENTS.md"
         path.write_text("mine\n")
